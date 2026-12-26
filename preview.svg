@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" font-family="Segoe UI,Tahoma,Arial,sans-serif">
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0b2e35"/><stop offset="1" stop-color="#12707c"/></linearGradient></defs>
+<rect width="1200" height="675" fill="url(#g)"/>
+<circle cx="1050" cy="60" r="260" fill="#e8a13a" opacity=".22"/>
+<rect x="70" y="70" width="86" height="86" rx="24" fill="#e8a13a"/>
+<text x="113" y="132" font-size="52" font-weight="800" fill="#0b2e35" text-anchor="middle">م</text>
+<text x="180" y="118" font-size="56" font-weight="800" fill="#ffffff">Mizan ERP · ميزان</text>
+<text x="182" y="158" font-size="24" fill="#bfe0e2">Original integrated ERP — accounting · sales · inventory · treasury · HR</text>
+<g font-size="21" font-weight="700" fill="#0b2e35">
+<rect x="70" y="220" width="240" height="120" rx="20" fill="#ffffff"/><text x="95" y="270">📊 Dashboard</text><text x="95" y="305" font-size="17" fill="#5c7175">Live KPIs &amp; charts</text>
+<rect x="335" y="220" width="240" height="120" rx="20" fill="#ffffff"/><text x="360" y="270">📒 Accounting</text><text x="360" y="305" font-size="17" fill="#5c7175">Journal → statements</text>
+<rect x="600" y="220" width="240" height="120" rx="20" fill="#ffffff"/><text x="625" y="270">🧾 Sales</text><text x="625" y="305" font-size="17" fill="#5c7175">Invoices &amp; aging</text>
+<rect x="865" y="220" width="240" height="120" rx="20" fill="#ffffff"/><text x="890" y="270">📦 Inventory</text><text x="890" y="305" font-size="17" fill="#5c7175">Counts &amp; alerts</text>
+<rect x="70" y="365" width="240" height="120" rx="20" fill="#ffffff"/><text x="95" y="415">🏦 Treasury</text><text x="95" y="450" font-size="17" fill="#5c7175">Bank reconciliation</text>
+<rect x="335" y="365" width="240" height="120" rx="20" fill="#ffffff"/><text x="360" y="415">👥 HR &amp; Payroll</text><text x="360" y="450" font-size="17" fill="#5c7175">Advances &amp; payslips</text>
+<rect x="600" y="365" width="240" height="120" rx="20" fill="#ffffff"/><text x="625" y="415">📈 Reports</text><text x="625" y="450" font-size="17" fill="#5c7175">Branch P&amp;L</text>
+<rect x="865" y="365" width="240" height="120" rx="20" fill="#e8a13a"/><text x="890" y="415">⚖️ Zero diff</text><text x="890" y="450" font-size="17" fill="#0b2e35">TB &amp; BS balanced</text>
+</g>
+<text x="70" y="575" font-size="22" fill="#f6c26b" font-weight="700">SAMPLE portfolio project · fictional data · Arabic RTL + English · fully responsive</text>
+<text x="70" y="615" font-size="20" fill="#bfe0e2">Designed by Ahmed Ezzat Ahmed, accountant — Cairo &amp; Remote · ahmedezzat72.github.io</text>
+</svg>

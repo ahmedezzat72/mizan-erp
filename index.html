@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mizan ERP | ميزان — نظام إدارة موارد المؤسسات</title>
+<meta name="description" content="Mizan ERP: original SAMPLE portfolio ERP web app — accounting, sales, purchases, inventory, treasury, HR and reports. Designed by Ahmed Ezzat Ahmed, accountant.">
+<style>
+:root{--ink:#0b2e35;--teal:#0e4f57;--teal2:#12707c;--amber:#e8a13a;--amber2:#f6c26b;--bg:#eef3f2;--card:#fff;--mut:#5c7175;--line:#dbe6e3;--ok:#1d8a5f;--bad:#c0392b;--warn:#d9822b;--r:16px;--sh:0 10px 30px rgba(11,46,53,.10)}
+*{box-sizing:border-box}html,body{margin:0;padding:0}body{font-family:"IBM Plex Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.55}
+a{color:var(--teal2)}button,input,select,textarea{font:inherit}input,select,textarea{font-size:16px}
+.topbar{position:sticky;top:0;z-index:60;background:linear-gradient(90deg,var(--ink),var(--teal));color:#fff;padding:calc(8px + env(safe-area-inset-top)) 14px 8px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;box-shadow:var(--sh)}
+.brand{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;background:none;border:0;color:#fff;padding:0}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,var(--amber),var(--amber2));display:grid;place-items:center;font-weight:800;color:var(--ink);font-size:20px}
+.brand b{font-size:19px;letter-spacing:.2px}.brand small{display:block;color:#bfe0e2;font-size:11px}
+.topbar .sp{flex:1}.topbar select,.topbar input[type=search]{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;padding:8px 10px;max-width:190px}
+.topbar select option{color:#111}.iconbtn{min-width:44px;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;position:relative;font-size:17px}
+.badge{position:absolute;top:-6px;inset-inline-end:-6px;background:var(--amber);color:var(--ink);border-radius:99px;font-size:11px;font-weight:800;padding:1px 6px}
+.layout{display:flex;align-items:stretch;min-height:calc(100dvh - 64px)}
+.side{width:228px;flex:0 0 228px;background:var(--ink);color:#d7ecec;padding:16px 12px;position:sticky;top:64px;height:calc(100dvh - 64px);overflow:auto}
+.side button{display:flex;gap:10px;align-items:center;width:100%;min-height:46px;padding:10px 12px;margin:2px 0;border:0;border-radius:12px;background:transparent;color:#d7ecec;cursor:pointer;text-align:start;font-weight:600}
+.side button:hover{background:rgba(255,255,255,.08)}.side button.on{background:linear-gradient(90deg,var(--teal2),var(--teal));color:#fff;box-shadow:inset 3px 0 0 var(--amber)}
+.main{flex:1;min-width:0;padding:20px clamp(12px,3vw,30px) 40px;max-width:1380px;margin:0 auto;width:100%}
+h1{font-size:clamp(24px,4vw,36px);margin:4px 0 4px}h2{font-size:20px;margin:0 0 10px}h3{margin:0 0 8px}.sub{color:var(--mut);margin:0 0 16px}
+.hero{background:radial-gradient(700px 320px at 85% -10%,rgba(232,161,58,.35),transparent 60%),linear-gradient(135deg,var(--ink),var(--teal));color:#fff;border-radius:24px;padding:clamp(20px,4vw,38px);box-shadow:var(--sh);margin-bottom:18px}
+.hero h1{color:#fff}.hero p{color:#cfe8e9;max-width:760px}.pill{display:inline-block;background:rgba(232,161,58,.18);border:1px solid rgba(232,161,58,.55);color:var(--amber2);border-radius:99px;padding:3px 12px;font-weight:700;font-size:13px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px 16px;cursor:pointer;text-align:start;box-shadow:0 4px 14px rgba(11,46,53,.05);transition:.18s;min-height:138px}
+.tile:hover{transform:translateY(-3px);box-shadow:var(--sh);border-color:var(--amber)}
+.tile .ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;margin-bottom:12px}
+.tile b{display:block;font-size:17px}.tile span{color:var(--mut);font-size:13px}
+.grid{display:grid;gap:14px}.kpis{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;box-shadow:0 4px 14px rgba(11,46,53,.05);min-width:0}
+.kpi small{color:var(--mut);font-weight:700}.kpi .v{font-size:clamp(20px,3vw,28px);font-weight:800;margin:2px 0}.kpi .d{font-size:12px;color:var(--mut)}
+.up{color:var(--ok)}.down{color:var(--bad)}
+.cols2{grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr))}
+.tblwrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+table{border-collapse:collapse;width:100%;min-width:560px}th,td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:start;white-space:nowrap}th{background:#f2f7f6;color:var(--teal);font-size:13px}
+td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}tr.tot td{font-weight:800;background:#fdf6e9}
+.btn{min-height:44px;padding:9px 16px;border-radius:12px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer;font-weight:700}
+.btn:hover{background:var(--teal2)}.btn.alt{background:#fff;color:var(--teal)}.btn.amber{background:var(--amber);border-color:var(--amber);color:var(--ink)}.btn.sm{min-height:44px;padding:6px 12px;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row.sp{justify-content:space-between}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tabs button{min-height:44px;padding:8px 16px;border-radius:99px;border:1px solid var(--line);background:#fff;cursor:pointer;font-weight:700;color:var(--teal)}
+.tabs button.on{background:var(--teal);color:#fff;border-color:var(--teal)}
+form .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:12px}
+label{font-weight:700;font-size:13px;color:var(--teal);display:block}label input,label select,label textarea{width:100%;margin-top:5px;min-height:46px;border:1px solid var(--line);border-radius:12px;padding:9px 11px;background:#fff;color:var(--ink);font-weight:400}
+.tag{display:inline-block;border-radius:99px;padding:2px 10px;font-size:12px;font-weight:800}.tag.ok{background:#e2f4ea;color:var(--ok)}.tag.warn{background:#fdeeda;color:var(--warn)}.tag.bad{background:#fbe7e4;color:var(--bad)}.tag.info{background:#e3eff7;color:var(--teal2)}
+.kanban{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:14px;align-items:start}
+.kcol{background:#e6efed;border-radius:16px;padding:12px}.kcol h3{color:var(--teal)}
+.kcard{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0;box-shadow:0 3px 10px rgba(11,46,53,.06)}
+.check{display:flex;gap:10px;align-items:center;background:#eef7f2;border:1px solid #cde8d8;border-radius:12px;padding:10px 14px;font-weight:700;color:var(--ok);margin:10px 0}
+.check.bad{background:#fbe7e4;border-color:#f2c6c0;color:var(--bad)}
+.toast{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));inset-inline-start:50%;transform:translateX(50%);background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;z-index:99;box-shadow:var(--sh);max-width:92vw;text-align:center}
+[dir=ltr] .toast{transform:translateX(-50%)}
+footer{color:var(--mut);font-size:13px;padding:22px;text-align:center}
+.bar{height:10px;background:#e6efed;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal2),var(--amber))}
+@media(max-width:900px){.side{position:fixed;inset-inline-start:0;top:0;height:100dvh;z-index:80;transform:translateX(105%);transition:.25s;width:260px;flex-basis:260px;padding-top:calc(16px + env(safe-area-inset-top))}
+[dir=ltr] .side{transform:translateX(-105%)}.side.open{transform:none;box-shadow:var(--sh)}
+.topbar input[type=search]{display:none}.topbar select{max-width:132px}}
+@media(min-width:901px){#menuBtn{display:none}}
+@media(max-width:520px){.tiles{grid-template-columns:repeat(2,1fr)}.tile{min-height:122px;padding:16px 12px}.brand small{display:none}.topbar select{max-width:104px;font-size:14px}}
+@media print{.topbar,.side,.btn,.tabs,#menuBtn{display:none!important}.main{padding:0}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header class="topbar">
+<button class="iconbtn" id="menuBtn" aria-label="Menu">☰</button>
+<button class="brand" id="homeBtn"><span class="logo">م</span><span><b>Mizan ERP · ميزان</b><small id="coNameTop"></small></span></button>
+<div class="sp"></div>
+<input type="search" id="globalSearch" placeholder="بحث…">
+<select id="branchSel" aria-label="Branch"></select>
+<select id="monthSel" aria-label="Month"></select>
+<button class="iconbtn" id="bellBtn" aria-label="Notifications">🔔<span class="badge" id="bellBadge"></span></button>
+<button class="iconbtn" id="langBtn" aria-label="Language">EN</button>
+</header>
+<div class="layout">
+<nav class="side" id="sideNav"></nav>
+<main class="main" id="app"></main>
+</div>
+<footer id="foot"></footer>
+<div id="toast"></div>
+<script>
+"use strict";
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const fmt=n=>Math.round(n).toLocaleString("en-US");
+const uid=p=>p+Math.random().toString(36).slice(2,8);
+let lang=localStorage.getItem("mizan-lang")||"ar";
+const T={
+ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",settings:"الإعدادات",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وتقارير — كل عملية ترحّل قيودها فورًا وتتحرك القوائم لحظيًا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
+en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",settings:"Settings",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll and reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
+const t=k=>(T[lang]&&T[lang][k])||k;
+const MODULES=[["dashboard","📊","#e3f0f2"],["accounting","📒","#fdf0da"],["sales","🧾","#e2f4ea"],["purchases","🛒","#fdeeda"],["inventory","📦","#e8e6f7"],["treasury","🏦","#e3eff7"],["hr","👥","#fbe7ef"],["reports","📈","#eef7e2"],["settings","⚙️","#eceff1"]];
+const MOD_DESC={dashboard:["مؤشرات ورسوم حية","Live KPIs & charts"],accounting:["قيود وأستاذ وميزان وقوائم","Journals, ledger, statements"],sales:["فواتير وتحصيل وأعمار ديون","Invoices, collections, aging"],purchases:["فواتير موردين وسداد","Bills & supplier payments"],inventory:["أصناف وجرد وتنبيهات","Items, counts, alerts"],treasury:["خزينة وبنك وتسوية","Cash, bank, reconciliation"],hr:["موظفون وسلف ورواتب","Employees, advances, payroll"],reports:["أرباح فروع ومطابقات","Branch P&L & reconciliations"],settings:["شركة وفروع وضريبة","Company, branches, VAT"]};
+function seed(){
+ const S={company:"شركة النور التجارية (تجريبي)",currency:"EGP",vat:14,
+ branches:[{id:"b1",name:"الفرع الرئيسي — القاهرة"},{id:"b2",name:"فرع التجمع"},{id:"b3",name:"فرع مدينة نصر"}],
+ accounts:[["1010","الخزينة","asset"],["1020","البنك","asset"],["1030","العملاء","asset"],["1040","المخزون","asset"],["1050","الأصول الثابتة","asset"],["2010","الموردون","liab"],["2020","ضريبة قيمة مضافة مستحقة","liab"],["2030","رواتب مستحقة","liab"],["3010","رأس المال","equity"],["3020","أرباح مرحلة","equity"],["4010","إيرادات المبيعات","income"],["4020","إيرادات أخرى","income"],["5010","تكلفة المبيعات","expense"],["5020","رواتب وأجور","expense"],["5030","إيجارات","expense"],["5040","مرافق وخدمات","expense"],["5050","عمولات منصات توصيل","expense"],["5060","مصروفات أخرى","expense"]].map(a=>({code:a[0],name:a[1],type:a[2]})),
+ journal:[],invoices:[],bills:[],customers:[{id:"c1",name:"عميل الجملة أ",terms:30},{id:"c2",name:"عميل التجزئة ب",terms:14},{id:"c3",name:"عميل الشركات ج",terms:45},{id:"c4",name:"عميل نقدي",terms:0}],
+ suppliers:[{id:"s1",name:"مورد المواد الخام أ"},{id:"s2",name:"مورد التغليف ب"},{id:"s3",name:"مورد الخدمات ج"}],
+ items:[{id:"i1",code:"SKU-001",name:"صنف رئيسي أ",unit:"قطعة",qty:420,cost:85,min:100},{id:"i2",code:"SKU-002",name:"صنف رئيسي ب",unit:"قطعة",qty:260,cost:140,min:80},{id:"i3",code:"SKU-003",name:"مواد تغليف",unit:"كرتونة",qty:38,cost:220,min:60},{id:"i4",code:"SKU-004",name:"مستلزمات تشغيل",unit:"وحدة",qty:150,cost:45,min:40},{id:"i5",code:"SKU-005",name:"منتج موسمي",unit:"قطعة",qty:12,cost:310,min:25}],
+ employees:[{id:"e1",name:"موظف أ — محاسب",branch:"b1",salary:14000},{id:"e2",name:"موظف ب — مبيعات",branch:"b2",salary:11000},{id:"e3",name:"موظف ج — مخزن",branch:"b3",salary:9500},{id:"e4",name:"موظف د — تشغيل",branch:"b1",salary:8500},{id:"e5",name:"موظف هـ — كاشير",branch:"b2",salary:8000}],
+ advances:[{id:"a1",emp:"e2",amount:2000,branch:"b1",date:"2026-12-05"},{id:"a2",emp:"e4",amount:1500,branch:"b3",date:"2026-12-08"}],
+ deductions:{e1:200,e2:0,e3:150,e4:0,e5:100},bankRec:{},seq:{inv:1004,bill:504,je:1}};
+ const E=(date,branch,memo,lines)=>S.journal.push({id:"JE-"+(S.seq.je++),date,branch,memo,lines:lines.map(l=>({acc:l[0],debit:l[1]||0,credit:l[2]||0}))});
+ E("2026-11-01","b1","قيد افتتاحي",[["1010",60000],["1020",240000],["1040",95000],["1050",180000],["2010",0,45000],["3010",0,450000],["3020",0,80000]]);
+ const months=[["2026-11",0.88],["2026-12",1]];
+ months.forEach(([m,f])=>{
+  [["b1",185000],["b2",142000],["b3",118000]].forEach(([b,amt])=>{const a=Math.round(amt*f);
+   E(m+"-10",b,"مبيعات الشهر",[["1030",a],["4010",0,a]]);
+   E(m+"-15",b,"تكلفة مبيعات",[["5010",Math.round(a*.58)],["1040",0,Math.round(a*.58)]]);
+   E(m+"-20",b,"تحصيلات عملاء",[["1020",Math.round(a*.72)],["1030",0,Math.round(a*.72)]]);
+   E(m+"-22",b,"تحصيل نقدي",[["1010",Math.round(a*.14)],["1030",0,Math.round(a*.14)]]);
+   E(m+"-25",b,"عمولات توصيل",[["5050",Math.round(a*.045)],["1020",0,Math.round(a*.045)]]);});
+  E(m+"-05","b1","مشتريات مخزون",[["1040",Math.round(210000*f)],["2010",0,Math.round(210000*f)]]);
+  E(m+"-18","b1","سداد موردين",[["2010",Math.round(165000*f)],["1020",0,Math.round(165000*f)]]);
+  [["b1",22000],["b2",17000],["b3",15000]].forEach(([b,r])=>E(m+"-02",b,"إيجار",[["5030",r],["1020",0,r]]));
+  E(m+"-12","b1","مرافق",[["5040",Math.round(9500*f)],["1010",0,Math.round(9500*f)]]);
+  E(m+"-28","b1","رواتب",[["5020",51000],["2030",0,51000]]);
+  E(m+"-29","b1","صرف رواتب",[["2030",51000],["1020",0,51000]]);
+  E(m+"-26","b2","مصروفات أخرى",[["5060",Math.round(6200*f)],["1010",0,Math.round(6200*f)]]);});
+ S.invoices=[{id:"INV-1001",date:"2026-12-03",due:"2026-12-17",cust:"c2",branch:"b2",total:48500,paid:48500,item:"i1",qty:120},
+ {id:"INV-1002",date:"2026-12-06",due:"2027-01-05",cust:"c1",branch:"b1",total:96000,paid:40000,item:"i2",qty:200},
+ {id:"INV-1003",date:"2026-11-18",due:"2026-12-18",cust:"c3",branch:"b3",total:72000,paid:0,item:"i1",qty:90},
+ {id:"INV-1004",date:"2026-12-09",due:"2026-12-09",cust:"c4",branch:"b1",total:12500,paid:12500,item:"i4",qty:60}];
+ S.bills=[{id:"BILL-501",date:"2026-12-04",due:"2026-12-24",sup:"s1",branch:"b1",total:88000,paid:50000},
+ {id:"BILL-502",date:"2026-11-20",due:"2026-12-10",sup:"s2",branch:"b2",total:34000,paid:0},
+ {id:"BILL-503",date:"2026-12-07",due:"2026-12-21",sup:"s3",branch:"b3",total:19500,paid:19500}];
+ return S;
+}
+let S;try{S=JSON.parse(localStorage.getItem("mizan-erp-v1"))||seed()}catch(e){S=seed()}
+let view="home",branchF="all",monthF="2026-12",accTab="coa",salesView="list",ledgerAcc="1010";
+const save=()=>localStorage.setItem("mizan-erp-v1",JSON.stringify(S));
+const accName=c=>{const a=S.accounts.find(x=>x.code===c);return a?a.code+" — "+a.name:c};
+const brName=id=>{const b=S.branches.find(x=>x.id===id);return b?b.name:id};
+const custName=id=>(S.customers.find(x=>x.id===id)||{}).name||id;
+const supName=id=>(S.suppliers.find(x=>x.id===id)||{}).name||id;
+const empName=id=>(S.employees.find(x=>x.id===id)||{}).name||id;
+function post(date,branch,memo,lines){const d=lines.reduce((s,l)=>s+(+l[1]||0),0),c=lines.reduce((s,l)=>s+(+l[2]||0),0);
+ if(Math.abs(d-c)>0.01||d===0)return false;
+ S.journal.push({id:"JE-"+(S.seq.je++),date,branch,memo,lines:lines.map(l=>({acc:l[0],debit:+l[1]||0,credit:+l[2]||0}))});save();return true}
+function bal(code,opt={}){let s=0;S.journal.forEach(j=>{if(opt.branch&&opt.branch!=="all"&&j.branch!==opt.branch)return;
+ if(opt.month&&!j.date.startsWith(opt.month))return;if(opt.until&&j.date>opt.until)return;
+ j.lines.forEach(l=>{if(l.acc===code)s+=l.debit-l.credit})});return s}
+function typeBal(type,opt={}){return S.accounts.filter(a=>a.type===type).reduce((s,a)=>s+bal(a.code,opt),0)}
+function pl(opt={}){const inc=-typeBal("income",opt),exp=typeBal("expense",opt);return{inc,exp,net:inc-exp}}
+function toast(msg){$("#toast").innerHTML='<div class="toast">'+msg+"</div>";setTimeout(()=>$("#toast").innerHTML="",3200)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function tbl(head,rows){return '<div class="tblwrap"><table><thead><tr>'+head.map(h=>"<th"+(h[1]?' class="num"':"")+">"+h[0]+"</th>").join("")+"</tr></thead><tbody>"+rows+"</tbody></table></div>"}
+function kpi(label,val,sub,cls){return '<div class="card kpi"><small>'+label+'</small><div class="v '+(cls||"")+'">'+val+'</div><div class="d">'+(sub||"")+"</div></div>"}
+function statusTag(paid,total){if(paid>=total)return '<span class="tag ok">'+t("paid")+"</span>";if(paid>0)return '<span class="tag warn">'+t("partial")+"</span>";return '<span class="tag bad">'+t("unpaid")+"</span>"}
+function aging(rows){const now=new Date("2026-12-26");const b=[0,0,0,0];rows.forEach(r=>{const open=r.total-r.paid;if(open<=0)return;
+ const d=Math.floor((now-new Date(r.due))/864e5);b[d<=0?0:d<=30?1:d<=60?2:3]+=open});return b}
+function barChart(data){const max=Math.max(...data.map(d=>d[1]),1);const w=560,h=200,bw=w/data.length;
+ return '<svg viewBox="0 0 '+w+" "+h+'" width="100%" role="img">'+data.map((d,i)=>{const bh=(d[1]/max)*(h-50);
+ return '<rect x="'+(i*bw+14)+'" y="'+(h-30-bh)+'" width="'+(bw-28)+'" height="'+bh+'" rx="8" fill="'+(d[2]||"#12707c")+'"/><text x="'+(i*bw+bw/2)+'" y="'+(h-10)+'" text-anchor="middle" font-size="13" fill="#5c7175">'+d[0]+'</text><text x="'+(i*bw+bw/2)+'" y="'+(h-38-bh)+'" text-anchor="middle" font-size="12" font-weight="bold" fill="#0b2e35">'+fmt(d[1])+"</text>"}).join("")+"</svg>"}
+function vHome(){const p=pl({branch:branchF,month:monthF});
+ return '<section class="hero"><span class="pill">'+t("sample")+" · "+monthF+'</span><h1>'+t("heroT")+'</h1><p>'+t("heroP")+'</p><div class="row"><button class="btn amber" data-go="dashboard">📊 '+t("dashboard")+'</button><button class="btn alt" data-go="accounting">📒 '+t("accounting")+"</button></div></section>"
+ +'<div class="grid kpis" style="margin-bottom:16px">'+kpi(t("salesK"),fmt(-bal("4010",{branch:branchF,month:monthF})),S.currency)+kpi(t("profitK"),fmt(p.net),S.currency,p.net>=0?"up":"down")+kpi(t("cashBank"),fmt(bal("1010")+bal("1020")),S.currency)+kpi(t("arK"),fmt(bal("1030")),S.currency)+"</div>"
+ +'<div class="tiles">'+MODULES.map(m=>'<button class="tile" data-go="'+m[0]+'"><span class="ic" style="background:'+m[2]+'">'+m[1]+"</span><b>"+t(m[0])+"</b><span>"+MOD_DESC[m[0]][lang==="ar"?0:1]+"</span></button>").join("")+"</div>"}
+function vDash(){const o={branch:branchF,month:monthF},p=pl(o);
+ const coll=S.journal.filter(j=>(branchF==="all"||j.branch===branchF)&&j.date.startsWith(monthF)&&/تحصيل/.test(j.memo)).reduce((s,j)=>s+j.lines.filter(l=>l.acc==="1030").reduce((x,l)=>x+l.credit,0),0);
+ const byBranch=S.branches.map(b=>[b.name.split("—")[0].trim(),Math.max(-bal("4010",{branch:b.id,month:monthF}),0)]);
+ const expCats=S.accounts.filter(a=>a.type==="expense").map(a=>[a.name,Math.max(bal(a.code,o),0),"#e8a13a"]).filter(x=>x[1]>0);
+ return "<h1>"+t("dashboard")+'</h1><p class="sub">'+(branchF==="all"?t("allBranches"):brName(branchF))+" · "+monthF+" · "+t("sample")+"</p>"
+ +'<div class="grid kpis">'+kpi(t("salesK"),fmt(-bal("4010",o)),S.currency)+kpi(t("collK"),fmt(coll),S.currency)+kpi(t("expK"),fmt(p.exp),S.currency)+kpi(t("profitK"),fmt(p.net),S.currency,p.net>=0?"up":"down")
+ +kpi(t("cashBank"),fmt(bal("1010")+bal("1020")),S.currency)+kpi(t("arK"),fmt(bal("1030")),S.currency)+kpi(t("apK"),fmt(-bal("2010")),S.currency)+kpi(t("stockK"),fmt(S.items.reduce((s,i)=>s+i.qty*i.cost,0)),S.currency)+"</div>"
+ +'<div class="grid cols2" style="margin-top:14px"><div class="card"><h2>'+(lang==="ar"?"المبيعات بالفرع":"Sales by branch")+"</h2>"+barChart(byBranch)+'</div><div class="card"><h2>'+(lang==="ar"?"المصروفات بالبند":"Expenses by category")+"</h2>"+barChart(expCats)+"</div></div>"
+ +checks()}
+function checks(){let td=0,tc=0;S.journal.forEach(j=>j.lines.forEach(l=>{td+=l.debit;tc+=l.credit}));
+ const assets=typeBal("asset"),liab=-typeBal("liab"),eq=-typeBal("equity"),ret=pl({}).net;
+ const bsDiff=assets-(liab+eq+ret);
+ return '<div class="check'+(Math.abs(td-tc)>0.01?" bad":"")+'">⚖️ '+(lang==="ar"?"ميزان المراجعة: ":"Trial balance: ")+fmt(td)+" = "+fmt(tc)+" · "+(Math.abs(td-tc)<0.01?t("balanced"):t("unbalanced"))+"</div>"
+ +'<div class="check'+(Math.abs(bsDiff)>0.01?" bad":"")+'">🏛️ '+(lang==="ar"?"الميزانية العمومية: أصول ":"Balance sheet: assets ")+fmt(assets)+" · "+(lang==="ar"?"خصوم وحقوق وأرباح ":"liab+equity+profit ")+fmt(liab+eq+ret)+" · "+t("diff")+" "+fmt(bsDiff)+"</div>"}
+function vAcc(){const tabs=[["coa",lang==="ar"?"دليل الحسابات":"Chart of accounts"],["journal",lang==="ar"?"القيود":"Journals"],["ledger",lang==="ar"?"دفتر الأستاذ":"Ledger"],["tb",lang==="ar"?"ميزان المراجعة":"Trial balance"],["pl","P&L"],["bs",lang==="ar"?"الميزانية":"Balance sheet"]];
+ let body="";
+ if(accTab==="coa")body=tbl([[t("account")],["النوع / Type"],["الرصيد / Balance",1]],S.accounts.map(a=>"<tr><td>"+a.code+" — "+esc(a.name)+"</td><td>"+a.type+'</td><td class="num">'+fmt(bal(a.code))+"</td></tr>").join(""));
+ if(accTab==="journal"){body='<div class="card" style="margin-bottom:14px"><h2>'+(lang==="ar"?"قيد يدوي جديد (لازم يتوازن)":"New journal entry (must balance)")+'</h2><form id="jeForm"><div class="f">'
+  +'<label>'+t("date")+'<input type="date" name="date" value="2026-12-26" required></label><label>'+t("branch")+'<select name="branch">'+S.branches.map(b=>'<option value="'+b.id+'">'+esc(b.name)+"</option>").join("")+"</select></label>"
+  +'<label>'+t("memo")+'<input name="memo" required placeholder="…"></label><label>'+t("amount")+'<input type="number" name="amount" min="1" required></label>'
+  +'<label>'+t("debit")+'<select name="dacc">'+S.accounts.map(a=>'<option value="'+a.code+'">'+a.code+" "+esc(a.name)+"</option>").join("")+'</select></label><label>'+t("credit")+'<select name="cacc">'+S.accounts.map(a=>'<option value="'+a.code+'">'+a.code+" "+esc(a.name)+"</option>").join("")+'</select></label>'
+  +'</div><p><button class="btn">'+t("save")+"</button></p></form></div>"
+  +tbl([["#"],[t("date")],[t("branch")],[t("memo")],[t("debit"),1],[t("credit"),1]],[...S.journal].reverse().slice(0,40).map(j=>"<tr><td>"+j.id+"</td><td>"+j.date+"</td><td>"+esc(brName(j.branch))+"</td><td>"+esc(j.memo)+'<br><small>'+j.lines.map(l=>l.acc+" "+(l.debit?"Dr "+fmt(l.debit):"Cr "+fmt(l.credit))).join(" · ")+'</small></td><td class="num">'+fmt(j.lines.reduce((s,l)=>s+l.debit,0))+'</td><td class="num">'+fmt(j.lines.reduce((s,l)=>s+l.credit,0))+"</td></tr>").join(""))}
+ if(accTab==="ledger"){let run=0;const rows=[];S.journal.forEach(j=>j.lines.forEach(l=>{if(l.acc===ledgerAcc){run+=l.debit-l.credit;rows.push("<tr><td>"+j.date+"</td><td>"+j.id+"</td><td>"+esc(j.memo)+'</td><td class="num">'+fmt(l.debit)+'</td><td class="num">'+fmt(l.credit)+'</td><td class="num">'+fmt(run)+"</td></tr>")}}));
+  body='<div class="row" style="margin-bottom:12px"><select id="ledgerSel" style="min-height:46px;border-radius:12px;border:1px solid var(--line);padding:8px">'+S.accounts.map(a=>'<option value="'+a.code+'"'+(a.code===ledgerAcc?" selected":"")+">"+a.code+" "+esc(a.name)+"</option>").join("")+"</select></div>"
+  +tbl([[t("date")],["#"],[t("memo")],[t("debit"),1],[t("credit"),1],[t("balance"),1]],rows.join("")||'<tr><td colspan="6">—</td></tr>')}
+ if(accTab==="tb"){let td=0,tc=0;const rows=S.accounts.map(a=>{const b=bal(a.code);const d=b>0?b:0,c=b<0?-b:0;td+=d;tc+=c;return "<tr><td>"+a.code+" "+esc(a.name)+'</td><td class="num">'+fmt(d)+'</td><td class="num">'+fmt(c)+"</td></tr>"}).join("");
+  body=tbl([[t("account")],[t("debit"),1],[t("credit"),1]],rows+'<tr class="tot"><td>'+t("total")+'</td><td class="num">'+fmt(td)+'</td><td class="num">'+fmt(tc)+"</td></tr>")+checks()}
+ if(accTab==="pl"){const o={branch:branchF,month:monthF};const rows=S.accounts.filter(a=>a.type==="income"||a.type==="expense").map(a=>{const v=a.type==="income"?-bal(a.code,o):bal(a.code,o);return "<tr><td>"+esc(a.name)+'</td><td class="num">'+fmt(v)+"</td></tr>"}).join("");
+  body='<p class="sub">'+monthF+" · "+(branchF==="all"?t("allBranches"):brName(branchF))+"</p>"+tbl([[t("account")],[t("amount"),1]],rows+'<tr class="tot"><td>'+t("profitK")+'</td><td class="num">'+fmt(pl(o).net)+"</td></tr>")}
+ if(accTab==="bs"){const sec=(title,type,sign)=>"<h3>"+title+"</h3>"+tbl([[t("account")],[t("amount"),1]],S.accounts.filter(a=>a.type===type).map(a=>"<tr><td>"+esc(a.name)+'</td><td class="num">'+fmt(sign*bal(a.code))+"</td></tr>").join(""));
+  body='<div class="grid cols2"><div class="card">'+sec(lang==="ar"?"الأصول":"Assets","asset",1)+'</div><div class="card">'+sec(lang==="ar"?"الخصوم":"Liabilities","liab",-1)+sec(lang==="ar"?"حقوق الملكية + أرباح الفترة":"Equity + period profit","equity",-1)+"<p><b>"+(lang==="ar"?"أرباح مرحلة الفترة: ":"Period profit: ")+fmt(pl({}).net)+"</b></p></div></div>"+checks()}
+ return "<h1>"+t("accounting")+'</h1><div class="tabs">'+tabs.map(x=>'<button data-acctab="'+x[0]+'" class="'+(accTab===x[0]?"on":"")+'">'+x[1]+"</button>").join("")+"</div>"+body}
+function agingCard(rows,title){const b=aging(rows);const L=lang==="ar"?["غير مستحق","1-30 يوم","31-60 يوم","+60 يوم"]:["Current","1-30d","31-60d","60d+"];
+ return '<div class="card" style="margin-top:14px"><h2>'+title+'</h2><div class="grid kpis">'+b.map((v,i)=>kpi(L[i],fmt(v),S.currency,i===3&&v>0?"down":"")).join("")+"</div></div>"}
+function vSales(){const rows=S.invoices.filter(i=>branchF==="all"||i.branch===branchF);
+ let list;
+ if(salesView==="kanban"){const cols=[[t("unpaid"),rows.filter(i=>i.paid===0)],[t("partial"),rows.filter(i=>i.paid>0&&i.paid<i.total)],[t("paid"),rows.filter(i=>i.paid>=i.total)]];
+  list='<div class="kanban">'+cols.map(c=>'<div class="kcol"><h3>'+c[0]+" ("+c[1].length+")</h3>"+c[1].map(i=>'<div class="kcard"><b>'+i.id+"</b> · "+esc(custName(i.cust))+"<br>"+fmt(i.total)+" "+S.currency+"<br><small>"+i.date+" · "+esc(brName(i.branch))+"</small>"+(i.paid<i.total?'<p><button class="btn sm" data-collect="'+i.id+'">'+t("collect")+" "+fmt(i.total-i.paid)+"</button></p>":"")+"</div>").join("")+"</div>").join("")+"</div>"}
+ else list=tbl([["#"],[t("date")],[t("customer")],[t("branch")],[t("total"),1],[t("paid"),1],[t("status")],[""]],
+  rows.map(i=>"<tr><td>"+i.id+"</td><td>"+i.date+"</td><td>"+esc(custName(i.cust))+"</td><td>"+esc(brName(i.branch))+'</td><td class="num">'+fmt(i.total)+'</td><td class="num">'+fmt(i.paid)+"</td><td>"+statusTag(i.paid,i.total)+"</td><td>"+(i.paid<i.total?'<button class="btn sm" data-collect="'+i.id+'">'+t("collect")+"</button>":"")+"</td></tr>").join(""));
+ return "<h1>"+t("sales")+'</h1><div class="tabs"><button data-sv="list" class="'+(salesView==="list"?"on":"")+'">☰ '+(lang==="ar"?"قائمة":"List")+'</button><button data-sv="kanban" class="'+(salesView==="kanban"?"on":"")+'">▦ Kanban</button></div>'
+ +'<div class="card" style="margin-bottom:14px"><h2>'+(lang==="ar"?"فاتورة بيع جديدة (ترحّل: عميل / مبيعات + تكلفة / مخزون)":"New invoice (posts AR/Sales + COGS/Inventory)")+'</h2><form id="invForm"><div class="f">'
+ +'<label>'+t("customer")+'<select name="cust">'+S.customers.map(c=>'<option value="'+c.id+'">'+esc(c.name)+"</option>").join("")+'</select></label><label>'+t("branch")+'<select name="branch">'+S.branches.map(b=>'<option value="'+b.id+'">'+esc(b.name)+"</option>").join("")+"</select></label>"
+ +'<label>'+t("item")+'<select name="item">'+S.items.map(i=>'<option value="'+i.id+'">'+esc(i.name)+" ("+i.qty+")</option>").join("")+'</select></label><label>'+t("qty")+'<input type="number" name="qty" value="10" min="1" required></label>'
+ +'<label>'+t("price")+'<input type="number" name="price" value="150" min="1" required></label><label>'+t("date")+'<input type="date" name="date" value="2026-12-26" required></label>'
+ +'</div><p><button class="btn">'+t("save")+"</button></p></form></div>"+list+agingCard(rows,lang==="ar"?"أعمار ديون العملاء":"Customer aging")}
+function vPurch(){const rows=S.bills.filter(i=>branchF==="all"||i.branch===branchF);
+ return "<h1>"+t("purchases")+"</h1>"
+ +'<div class="card" style="margin-bottom:14px"><h2>'+(lang==="ar"?"فاتورة مورد جديدة (ترحّل: مخزون / موردون)":"New supplier bill (posts Inventory/AP)")+'</h2><form id="billForm"><div class="f">'
+ +'<label>'+t("supplier")+'<select name="sup">'+S.suppliers.map(c=>'<option value="'+c.id+'">'+esc(c.name)+"</option>").join("")+'</select></label><label>'+t("branch")+'<select name="branch">'+S.branches.map(b=>'<option value="'+b.id+'">'+esc(b.name)+"</option>").join("")+"</select></label>"
+ +'<label>'+t("item")+'<select name="item">'+S.items.map(i=>'<option value="'+i.id+'">'+esc(i.name)+"</option>").join("")+'</select></label><label>'+t("qty")+'<input type="number" name="qty" value="50" min="1" required></label>'
+ +'<label>'+t("amount")+'<input type="number" name="amount" value="20000" min="1" required></label><label>'+t("date")+'<input type="date" name="date" value="2026-12-26" required></label>'
+ +'</div><p><button class="btn">'+t("save")+"</button></p></form></div>"
+ +tbl([["#"],[t("date")],[t("supplier")],[t("branch")],[t("total"),1],[t("paid"),1],[t("status")],[""]],
+ rows.map(i=>"<tr><td>"+i.id+"</td><td>"+i.date+"</td><td>"+esc(supName(i.sup))+"</td><td>"+esc(brName(i.branch))+'</td><td class="num">'+fmt(i.total)+'</td><td class="num">'+fmt(i.paid)+"</td><td>"+statusTag(i.paid,i.total)+"</td><td>"+(i.paid<i.total?'<button class="btn sm" data-paybill="'+i.id+'">'+t("pay")+"</button>":"")+"</td></tr>").join(""))
+ +agingCard(rows,lang==="ar"?"أعمار مستحقات الموردين":"Supplier aging")}
+function vInv(){const low=S.items.filter(i=>i.qty<i.min);
+ return "<h1>"+t("inventory")+'</h1><p class="sub">'+t("stockK")+": <b>"+fmt(S.items.reduce((s,i)=>s+i.qty*i.cost,0))+" "+S.currency+"</b></p>"
+ +(low.length?'<div class="check bad">⚠️ '+(lang==="ar"?"تنبيه نقص مخزون: ":"Low stock: ")+low.map(i=>esc(i.name)+" ("+i.qty+")").join("، ")+"</div>":"")
+ +tbl([["SKU"],[t("item")],[t("qty"),1],["الحد الأدنى / Min",1],["تكلفة / Cost",1],["القيمة / Value",1],[t("status")],["جرد فعلي / Count"]],
+ S.items.map(i=>"<tr><td>"+i.code+"</td><td>"+esc(i.name)+" ("+esc(i.unit)+')</td><td class="num">'+i.qty+'</td><td class="num">'+i.min+'</td><td class="num">'+fmt(i.cost)+'</td><td class="num">'+fmt(i.qty*i.cost)+"</td><td>"+(i.qty<i.min?'<span class="tag bad">⚠️</span>':'<span class="tag ok">✓</span>')+'</td><td><span class="row"><input type="number" min="0" value="'+i.qty+'" id="cnt-'+i.id+'" style="width:90px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:6px"><button class="btn sm alt" data-count="'+i.id+'">'+(lang==="ar"?"تسوية جرد":"Adjust")+"</button></span></td></tr>").join(""))
+ +'<p class="sub">'+(lang==="ar"?"تسوية الجرد ترحّل الفرق: عجز = تكلفة مبيعات/مخزون، زيادة = مخزون/إيرادات أخرى. المبيعات والمشتريات تحرك الكميات تلقائيًا.":"Count adjustment posts the variance to COGS/Inventory or Inventory/Other income. Sales and purchases move quantities automatically.")+"</p>"}
+function vTreas(){const bankLines=S.journal.flatMap(j=>j.lines.filter(l=>l.acc==="1020").map(l=>({j,l}))).slice(-12).reverse();
+ const cleared=bankLines.filter(x=>S.bankRec[x.j.id]).reduce((s,x)=>s+x.l.debit-x.l.credit,0);
+ const book=bal("1020");
+ return "<h1>"+t("treasury")+'</h1><div class="grid kpis">'+kpi(lang==="ar"?"الخزينة":"Cash",fmt(bal("1010")),S.currency)+kpi(lang==="ar"?"البنك (دفتري)":"Bank (book)",fmt(book),S.currency)+kpi(lang==="ar"?"مطابق بالكشف":"Cleared",fmt(cleared),S.currency)+kpi(t("diff"),fmt(book-cleared),S.currency,Math.abs(book-cleared)<0.01?"up":"down")+"</div>"
+ +'<div class="card" style="margin:14px 0"><h2>'+(lang==="ar"?"قبض / صرف سريع":"Quick receipt / payment")+'</h2><form id="treasForm"><div class="f">'
+ +'<label>'+(lang==="ar"?"النوع":"Type")+'<select name="kind"><option value="in">'+(lang==="ar"?"قبض من عميل":"Receipt from customer")+'</option><option value="out">'+(lang==="ar"?"صرف مصروف":"Pay expense")+'</option><option value="dep">'+(lang==="ar"?"إيداع خزينة → بنك":"Deposit cash → bank")+"</option></select></label>"
+ +'<label>'+t("amount")+'<input type="number" name="amount" min="1" value="5000" required></label><label>'+t("branch")+'<select name="branch">'+S.branches.map(b=>'<option value="'+b.id+'">'+esc(b.name)+"</option>").join("")+'</select></label><label>'+t("date")+'<input type="date" name="date" value="2026-12-26" required></label>'
+ +'</div><p><button class="btn">'+t("save")+"</button></p></form></div>"
+ +'<div class="card"><h2>'+(lang==="ar"?"تسوية بنكية — علّم على الحركات المطابقة للكشف":"Bank reconciliation — tick cleared lines")+"</h2>"
+ +tbl([[t("date")],["#"],[t("memo")],[t("debit"),1],[t("credit"),1],["✓"]],
+ bankLines.map(x=>"<tr><td>"+x.j.date+"</td><td>"+x.j.id+"</td><td>"+esc(x.j.memo)+'</td><td class="num">'+fmt(x.l.debit)+'</td><td class="num">'+fmt(x.l.credit)+'</td><td><input type="checkbox" data-bankrec="'+x.j.id+'" '+(S.bankRec[x.j.id]?"checked":"")+' style="width:26px;height:26px"></td></tr>').join(""))
+ +'<div class="check'+(Math.abs(book-cleared)>0.01?" bad":"")+'">'+t("diff")+": "+fmt(book-cleared)+" "+S.currency+"</div></div>"}
+function payrollRows(){return S.employees.map(e=>{const adv=S.advances.filter(a=>a.emp===e.id).reduce((s,a)=>s+a.amount,0);
+ const ded=S.deductions[e.id]||0;return{e,adv,ded,net:e.salary-adv-ded}})}
+function vHR(){const pr=payrollRows();
+ return "<h1>"+t("hr")+"</h1>"
+ +tbl([[t("name")],[t("branch")],["الراتب / Salary",1],["سلف / Advances",1],["خصومات / Deductions",1],["الصافي / Net",1],[""]],
+ pr.map(r=>"<tr><td>"+esc(r.e.name)+"</td><td>"+esc(brName(r.e.branch))+'</td><td class="num">'+fmt(r.e.salary)+'</td><td class="num">'+fmt(r.adv)+'</td><td class="num">'+fmt(r.ded)+'</td><td class="num"><b>'+fmt(r.net)+'</b></td><td><button class="btn sm alt" data-payslip="'+r.e.id+'">🧾 '+(lang==="ar"?"قسيمة":"Payslip")+"</button></td></tr>").join("")
+ +'<tr class="tot"><td>'+t("total")+'</td><td></td><td class="num">'+fmt(pr.reduce((s,r)=>s+r.e.salary,0))+'</td><td class="num">'+fmt(pr.reduce((s,r)=>s+r.adv,0))+'</td><td class="num">'+fmt(pr.reduce((s,r)=>s+r.ded,0))+'</td><td class="num">'+fmt(pr.reduce((s,r)=>s+r.net,0))+"</td><td></td></tr>")
+ +'<div class="grid cols2" style="margin-top:14px"><div class="card"><h2>'+(lang==="ar"?"سلفة جديدة (حتى من فرع آخر)":"New advance (any branch)")+'</h2><form id="advForm"><div class="f">'
+ +'<label>'+(lang==="ar"?"الموظف":"Employee")+'<select name="emp">'+S.employees.map(e=>'<option value="'+e.id+'">'+esc(e.name)+"</option>").join("")+'</select></label><label>'+t("amount")+'<input type="number" name="amount" min="1" value="1000" required></label>'
+ +'<label>'+(lang==="ar"?"فرع الصرف":"Paid from branch")+'<select name="branch">'+S.branches.map(b=>'<option value="'+b.id+'">'+esc(b.name)+"</option>").join("")+'</select></label><label>'+t("date")+'<input type="date" name="date" value="2026-12-26" required></label>'
+ +'</div><p><button class="btn">'+t("save")+'</button></p></form></div><div class="card"><h2>'+(lang==="ar"?"سجل السلف":"Advances log")+"</h2>"
+ +tbl([[t("date")],[(lang==="ar"?"الموظف":"Employee")],[t("branch")],[t("amount"),1]],S.advances.map(a=>"<tr><td>"+a.date+"</td><td>"+esc(empName(a.emp))+"</td><td>"+esc(brName(a.branch))+'</td><td class="num">'+fmt(a.amount)+"</td></tr>").join(""))+"</div></div>"
+ +'<div id="payslip"></div>'}
+function vReports(){const o={month:monthF};
+ const branchRows=S.branches.map(b=>{const p=pl({branch:b.id,month:monthF});const sales=-bal("4010",{branch:b.id,month:monthF});
+  const coll=S.journal.filter(j=>j.branch===b.id&&j.date.startsWith(monthF)&&/تحصيل/.test(j.memo)).reduce((s,j)=>s+j.lines.filter(l=>l.acc==="1030").reduce((x,l)=>x+l.credit,0),0);
+  return{b,sales,coll,diff:sales-coll,p}});
+ const exp=S.accounts.filter(a=>a.type==="expense").map(a=>[a.name,bal(a.code,{branch:branchF,month:monthF})]).filter(x=>x[1]!==0);
+ return "<h1>"+t("reports")+' — '+monthF+'</h1><div class="row" style="margin-bottom:14px"><button class="btn" id="csvBtn">⬇ '+t("exportCsv")+'</button><button class="btn alt" onclick="window.print()">🖨 '+t("print")+"</button></div>"
+ +'<div class="card"><h2>'+(lang==="ar"?"أرباح وخسائر بالفرع + مبيعات مقابل تحصيلات":"P&L by branch + sales vs collections")+"</h2>"
+ +tbl([[t("branch")],[t("salesK"),1],[t("collK"),1],[t("diff"),1],[t("expK"),1],[t("profitK"),1]],
+ branchRows.map(r=>"<tr><td>"+esc(r.b.name)+'</td><td class="num">'+fmt(r.sales)+'</td><td class="num">'+fmt(r.coll)+'</td><td class="num">'+fmt(r.diff)+'</td><td class="num">'+fmt(r.p.exp)+'</td><td class="num"><b>'+fmt(r.p.net)+"</b></td></tr>").join("")
+ +'<tr class="tot"><td>'+t("total")+'</td><td class="num">'+fmt(branchRows.reduce((s,r)=>s+r.sales,0))+'</td><td class="num">'+fmt(branchRows.reduce((s,r)=>s+r.coll,0))+'</td><td class="num">'+fmt(branchRows.reduce((s,r)=>s+r.diff,0))+'</td><td class="num">'+fmt(branchRows.reduce((s,r)=>s+r.p.exp,0))+'</td><td class="num">'+fmt(branchRows.reduce((s,r)=>s+r.p.net,0))+"</td></tr>")
+ +'<p class="sub">'+(lang==="ar"?"الفرق بين المبيعات والتحصيلات = مبيعات آجلة لم تُحصّل بعد + فروق نقدية تحت المتابعة.":"Sales minus collections = credit sales not yet collected + cash differences under follow-up.")+"</p></div>"
+ +'<div class="card" style="margin-top:14px"><h2>'+(lang==="ar"?"المصروفات بالبند":"Expenses by category")+"</h2>"+barChart(exp.map(x=>[x[0],Math.max(x[1],0),"#e8a13a"]))+"</div>"+checks()}
+function vSettings(){return "<h1>"+t("settings")+'</h1><div class="card"><form id="setForm"><div class="f">'
+ +'<label>'+(lang==="ar"?"اسم الشركة":"Company name")+'<input name="company" value="'+esc(S.company)+'"></label>'
+ +'<label>'+(lang==="ar"?"العملة":"Currency")+'<input name="currency" value="'+esc(S.currency)+'"></label>'
+ +'<label>VAT %<input type="number" name="vat" value="'+S.vat+'" min="0" max="30"></label>'
+ +S.branches.map((b,i)=>'<label>'+t("branch")+" "+(i+1)+'<input name="br'+i+'" value="'+esc(b.name)+'"></label>').join("")
+ +'</div><p class="row"><button class="btn">'+t("save")+'</button><button type="button" class="btn alt" id="resetBtn">↺ '+t("reset")+"</button></p></form>"
+ +'<p class="sub">'+(lang==="ar"?"كل البيانات محفوظة محليًا في متصفحك (localStorage) ولا تُرسل لأي مكان.":"All data is stored locally in your browser (localStorage) and never sent anywhere.")+"</p></div>"}
+const VIEWS={home:vHome,dashboard:vDash,accounting:vAcc,sales:vSales,purchases:vPurch,inventory:vInv,treasury:vTreas,hr:vHR,reports:vReports,settings:vSettings};
+function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ $("#langBtn").textContent=lang==="ar"?"EN":"عربي";$("#coNameTop").textContent=S.company;
+ $("#globalSearch").placeholder=t("search");
+ $("#branchSel").innerHTML='<option value="all">'+t("allBranches")+"</option>"+S.branches.map(b=>'<option value="'+b.id+'"'+(branchF===b.id?" selected":"")+">"+esc(b.name)+"</option>").join("");
+ const months=[...new Set(S.journal.map(j=>j.date.slice(0,7)))].sort().reverse();
+ $("#monthSel").innerHTML=months.map(m=>'<option'+(monthF===m?" selected":"")+">"+m+"</option>").join("");
+ const alerts=S.items.filter(i=>i.qty<i.min).length+S.invoices.filter(i=>i.paid<i.total&&i.due<"2026-12-26").length;
+ $("#bellBadge").textContent=alerts||"";$("#bellBadge").style.display=alerts?"":"none";
+ $("#sideNav").innerHTML='<button data-go="home" class="'+(view==="home"?"on":"")+'">🏠 '+t("home")+"</button>"
+  +MODULES.map(m=>'<button data-go="'+m[0]+'" class="'+(view===m[0]?"on":"")+'">'+m[1]+" "+t(m[0])+"</button>").join("");
+ $("#app").innerHTML=VIEWS[view]();
+ $("#foot").innerHTML="Mizan ERP · ميزان — "+(lang==="ar"?"مشروع بورتفوليو تجريبي SAMPLE ببيانات وهمية، صممه أحمد عزت أحمد (محاسب). نظام أصلي وليس Odoo ولا يدّعي خبرة Odoo. بُني بمساعدة الذكاء الاصطناعي.":"SAMPLE portfolio project with fictional data, designed by Ahmed Ezzat Ahmed (accountant). An original system — not Odoo, and no Odoo experience is claimed. Built with AI assistance.")
+  +' · <a href="https://ahmedezzat72.github.io/">Portfolio</a> · <a href="https://github.com/ahmedezzat72">GitHub</a>';
+ bind()}
+function go(v){view=v;$("#sideNav").classList.remove("open");render();window.scrollTo({top:0})}
+function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
+ $$("[data-acctab]").forEach(b=>b.onclick=()=>{accTab=b.dataset.acctab;render()});
+ $$("[data-sv]").forEach(b=>b.onclick=()=>{salesView=b.dataset.sv;render()});
+ const ls=$("#ledgerSel");if(ls)ls.onchange=()=>{ledgerAcc=ls.value;render()};
+ $$("[data-collect]").forEach(b=>b.onclick=()=>{const i=S.invoices.find(x=>x.id===b.dataset.collect);const amt=i.total-i.paid;
+  post("2026-12-26",i.branch,"تحصيل فاتورة "+i.id,[["1020",amt],["1030",0,amt]]);i.paid=i.total;save();toast("✓ "+t("collect")+" "+fmt(amt));render()});
+ $$("[data-paybill]").forEach(b=>b.onclick=()=>{const i=S.bills.find(x=>x.id===b.dataset.paybill);const amt=i.total-i.paid;
+  post("2026-12-26",i.branch,"سداد مورد "+i.id,[["2010",amt],["1020",0,amt]]);i.paid=i.total;save();toast("✓ "+t("pay")+" "+fmt(amt));render()});
+ $$("[data-count]").forEach(b=>b.onclick=()=>{const it=S.items.find(x=>x.id===b.dataset.count);const counted=+$("#cnt-"+it.id).value;
+  const diff=counted-it.qty;if(diff===0)return toast("✓ "+(lang==="ar"?"لا فرق":"No variance"));
+  const val=Math.abs(diff)*it.cost;
+  if(diff<0)post("2026-12-26","b1","عجز جرد "+it.name,[["5010",val],["1040",0,val]]);
+  else post("2026-12-26","b1","زيادة جرد "+it.name,[["1040",val],["4020",0,val]]);
+  it.qty=counted;save();toast("✓ "+t("diff")+": "+diff);render()});
+ $$("[data-bankrec]").forEach(c=>c.onchange=()=>{S.bankRec[c.dataset.bankrec]=c.checked;save();render()});
+ $$("[data-payslip]").forEach(b=>b.onclick=()=>{const r=payrollRows().find(x=>x.e.id===b.dataset.payslip);
+  $("#payslip").innerHTML='<div class="card" style="margin-top:14px"><h2>🧾 '+(lang==="ar"?"قسيمة راتب — ":"Payslip — ")+esc(r.e.name)+"</h2>"
+  +tbl([[(lang==="ar"?"البند":"Item")],[t("amount"),1]],"<tr><td>"+(lang==="ar"?"الراتب الأساسي":"Base salary")+'</td><td class="num">'+fmt(r.e.salary)+"</td></tr><tr><td>"+(lang==="ar"?"سلف مخصومة":"Advances deducted")+'</td><td class="num">-'+fmt(r.adv)+"</td></tr><tr><td>"+(lang==="ar"?"خصومات":"Deductions")+'</td><td class="num">-'+fmt(r.ded)+'</td></tr><tr class="tot"><td>'+(lang==="ar"?"الصافي":"Net pay")+'</td><td class="num">'+fmt(r.net)+"</td></tr>")
+  +'<p><button class="btn alt" onclick="window.print()">🖨 '+t("print")+"</button></p></div>";
+  $("#payslip").scrollIntoView({behavior:"smooth"})});
+ const je=$("#jeForm");if(je)je.onsubmit=e=>{e.preventDefault();const f=new FormData(je);
+  if(f.get("dacc")===f.get("cacc"))return toast("✗ "+(lang==="ar"?"الحسابان لا يمكن أن يكونا نفسه":"Debit and credit accounts must differ"));
+  post(f.get("date"),f.get("branch"),f.get("memo"),[[f.get("dacc"),+f.get("amount")],[f.get("cacc"),0,+f.get("amount")]]);
+  toast("✓ "+t("balanced"));render()};
+ const inv=$("#invForm");if(inv)inv.onsubmit=e=>{e.preventDefault();const f=new FormData(inv);
+  const it=S.items.find(x=>x.id===f.get("item")),qty=+f.get("qty"),total=qty*(+f.get("price"));
+  if(qty>it.qty)return toast("✗ "+(lang==="ar"?"الكمية أكبر من المخزون":"Qty exceeds stock"));
+  const id="INV-"+(++S.seq.inv);
+  post(f.get("date"),f.get("branch"),"فاتورة بيع "+id,[["1030",total],["4010",0,total]]);
+  post(f.get("date"),f.get("branch"),"تكلفة فاتورة "+id,[["5010",qty*it.cost],["1040",0,qty*it.cost]]);
+  it.qty-=qty;S.invoices.unshift({id,date:f.get("date"),due:f.get("date"),cust:f.get("cust"),branch:f.get("branch"),total,paid:0,item:it.id,qty});
+  save();toast("✓ "+id+" · "+fmt(total));render()};
+ const bill=$("#billForm");if(bill)bill.onsubmit=e=>{e.preventDefault();const f=new FormData(bill);
+  const it=S.items.find(x=>x.id===f.get("item")),qty=+f.get("qty"),amt=+f.get("amount");
+  const id="BILL-"+(++S.seq.bill);
+  post(f.get("date"),f.get("branch"),"فاتورة مورد "+id,[["1040",amt],["2010",0,amt]]);
+  it.qty+=qty;it.cost=Math.round(amt/qty);
+  S.bills.unshift({id,date:f.get("date"),due:f.get("date"),sup:f.get("sup"),branch:f.get("branch"),total:amt,paid:0});
+  save();toast("✓ "+id+" · "+fmt(amt));render()};
+ const tr=$("#treasForm");if(tr)tr.onsubmit=e=>{e.preventDefault();const f=new FormData(tr);const amt=+f.get("amount");
+  const lines=f.get("kind")==="in"?[["1010",amt],["1030",0,amt]]:f.get("kind")==="out"?[["5060",amt],["1010",0,amt]]:[["1020",amt],["1010",0,amt]];
+  post(f.get("date"),f.get("branch"),f.get("kind")==="in"?"تحصيل نقدي سريع":f.get("kind")==="out"?"صرف مصروف سريع":"إيداع بنكي",lines);
+  toast("✓ "+fmt(amt));render()};
+ const adv=$("#advForm");if(adv)adv.onsubmit=e=>{e.preventDefault();const f=new FormData(adv);
+  S.advances.unshift({id:uid("a"),emp:f.get("emp"),amount:+f.get("amount"),branch:f.get("branch"),date:f.get("date")});
+  save();toast("✓ "+fmt(+f.get("amount")));render()};
+ const set=$("#setForm");if(set)set.onsubmit=e=>{e.preventDefault();const f=new FormData(set);
+  S.company=f.get("company");S.currency=f.get("currency");S.vat=+f.get("vat");
+  S.branches.forEach((b,i)=>b.name=f.get("br"+i));save();toast("✓");render()};
+ const rb=$("#resetBtn");if(rb)rb.onclick=()=>{S=seed();save();toast("↺ "+t("reset"));render()};
+ const csv=$("#csvBtn");if(csv)csv.onclick=()=>{let out="branch,sales,expenses,net_profit\n";
+  S.branches.forEach(b=>{const p=pl({branch:b.id,month:monthF});
+   out+='"'+b.name+'",'+(-bal("4010",{branch:b.id,month:monthF}))+","+p.exp+","+p.net+"\n"});
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+out],{type:"text/csv"}));
+  a.download="mizan-report-"+monthF+".csv";a.click()}}
+$("#menuBtn").onclick=()=>$("#sideNav").classList.toggle("open");
+$("#homeBtn").onclick=()=>go("home");
+$("#langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("mizan-lang",lang);render()};
+$("#branchSel").onchange=e=>{branchF=e.target.value;render()};
+$("#monthSel").onchange=e=>{monthF=e.target.value;render()};
+$("#bellBtn").onclick=()=>{const low=S.items.filter(i=>i.qty<i.min).map(i=>i.name);
+ const od=S.invoices.filter(i=>i.paid<i.total&&i.due<"2026-12-26").map(i=>i.id);
+ toast("🔔 "+(lang==="ar"?"نقص مخزون: ":"Low stock: ")+(low.join("، ")||"—")+" · "+(lang==="ar"?"فواتير متأخرة: ":"Overdue: ")+(od.join("، ")||"—"))};
+$("#globalSearch").oninput=e=>{const q=e.target.value.trim().toLowerCase();if(q.length<2)return;
+ const hit=MODULES.find(m=>t(m[0]).toLowerCase().includes(q)||m[0].includes(q));
+ if(hit)go(hit[0])};
+render();
+</script>
+</body>
+</html>

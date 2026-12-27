@@ -77,8 +77,21 @@ for phrase in ["migratePhase2","docOpen","docPayStatus","allocateOldest","agingB
     check(f"phase2: {phrase}", phrase in html or phrase in readme)
 check("no silent delete of posted (guard)", 'doc.state!=="draft"' in html)
 check("draft delete only", "data-deldraft" in html and "حذف مسودة" in html)
-check("backup version 2", 'version:2' in html)
+check("backup version 3 (old restores migrate)", 'version:3' in html)
 check("import creates allocations", html.count("allocations:[{docId:id,amount:paidAmt}]")==2)
+
+
+# --- phase 3: bank matching, rules, close checks, lock, audit, trash ---
+for phrase in ["migratePhase3","bankSignedAmount","bankBookLines","matchBankLines","ruleMatches",
+               "proposeBankRule","adjustedBank","isPeriodLocked","monthCloseChecks","trashBlockers",
+               "phase3Html","bindPhase3","parseBankImport","مطابقة البنك بالاستثناء","قواعد مقترحة للمراجعة فقط",
+               "فحوصات اقفال الشهر","سجل التدقيق","سلة المحذوفات والعوائق","المرحلة 3","Phase 3",
+               "Bank Statement كشف بنك","Audit Log سجل تدقيق","data-bankaccept","data-bankjournal",
+               "bankImportApply","lockForm","unlockForm","data-trashrestore"]:
+    check(f"phase3: {phrase}", phrase in html or phrase in readme)
+check("rules propose only, never silent post", 'mode:"propose"' in html and "لا ترحل صامتة" in html)
+check("period lock guards post()", "isPeriodLocked(S.periodLocks||[],date)" in html)
+check("draft delete goes to trash", 'audit("trash",doc.id' in html)
 
 # --- logic checks via Node on pure functions ---
 import shutil, subprocess, tempfile, os
@@ -135,6 +148,36 @@ assert("statement opening", st.opening===1000);
 assert("statement rows+running", st.rows.length===3&&st.rows[0].running===1500&&st.rows[1].running===800&&st.closing===700);
 assert("note limit", noteLimit(inv("A","2026-12-10",1000,800,250))===750);
 
+
+const stmt=[{id:"BS1",date:"2026-12-20",desc:"تحصيل",ref:"JE-9",amount:5000,status:"exception"},
+ {id:"BS2",date:"2026-12-22",desc:"ايجار",ref:"",amount:-2000,status:"exception"},
+ {id:"BS3",date:"2026-12-27",desc:"مصاريف",ref:"CHG",amount:-450,status:"exception"},
+ {id:"BS4",date:"2026-12-27",desc:"مبلغ فقط",ref:"",amount:777,status:"exception"}];
+const book=[{journalId:"JE-9",date:"2026-12-20",ref:"JE-9",amount:5000},
+ {journalId:"JE-10",date:"2026-12-21",ref:"JE-10",amount:-2000},
+ {journalId:"JE-11",date:"2026-11-01",ref:"JE-11",amount:777}];
+const props=matchBankLines(stmt,book,7);
+assert("bank exact ref proposal", props[0].kind==="exactRef"&&props[0].journalId==="JE-9");
+assert("bank amount+date proposal", props[1].kind==="amountDate"&&props[1].journalId==="JE-10");
+assert("bank amount-only flagged", props[2].kind==="amountOnly");
+assert("bank unmatched exception stays", props.length===3);
+assert("signed deposit/withdrawal", bankSignedAmount(1000,250,"")===750&&bankSignedAmount("","",-450)===-450);
+const rules=[{id:"R1",name:"charges",direction:"out",field:"desc",op:"contains",value:"مصاريف",account:"5060",amountLimit:1000,active:true,mode:"propose"}];
+assert("rule proposes charges", proposeBankRule(stmt[2],rules).account==="5060");
+assert("rule amount limit blocks", !ruleMatches(rules[0],{date:"2026-12-27",desc:"مصاريف كبيرة",ref:"",amount:-5000}));
+assert("rule direction blocks deposit", !ruleMatches(rules[0],{desc:"مصاريف",ref:"",amount:450}));
+const adj=adjustedBank(100000,100750,[],[{amount:-450},{amount:1200}]);
+assert("adjusted balances zero", adj.adjustedBook===100750&&adj.adjustedStatement===100750&&adj.diff===0&&adj.zero);
+const adj2=adjustedBank(100000,99000,[{amount:3000}],[]);
+assert("adjusted statement with transit", adj2.adjustedStatement===102000&&adj2.diff===-2000&&!adj2.zero);
+assert("period locked check", isPeriodLocked([{month:"2026-12",active:true}],"2026-12-15")&&!isPeriodLocked([{month:"2026-12",active:false}],"2026-12-15"));
+const cc=monthCloseChecks({month:"2026-12",journal:[{date:"2026-12-01",lines:[{debit:100,credit:90}]}],
+ invoices:[inv("D1","2026-12-10",500,0,0,"draft")],bills:[],bankStatements:stmt,items:[{qty:-1}],
+ payments:[{date:"2026-12-05",unallocated:200}],periodLocks:[],agingResidualCustomer:50,agingResidualSupplier:0});
+assert("close checks flag all", cc.filter(c=>!c.ok).length===7&&cc.find(c=>c.key==="bank").count===4);
+assert("trash blockers posted+note+lock", trashBlockers({id:"INV-1",state:"posted",date:"2026-12-01"},
+ [{docId:"INV-1"}],[],[{month:"2026-12",active:true}]).join(",")==="postedUseNote,linkedNote,periodLocked");
+assert("trash draft clean", trashBlockers({id:"INV-2",state:"draft",date:"2026-12-01"},[],[],[]).length===0);
 """
     with tempfile.NamedTemporaryFile("w",suffix=".js",delete=False,encoding="utf-8") as f:
         f.write(js); path=f.name

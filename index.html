@@ -105,8 +105,8 @@ const fmt=n=>Math.round(n).toLocaleString("en-US");
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 let lang=localStorage.getItem("mizan-lang")||"ar";
 const T={
-ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",settings:"الإعدادات",import:"الاستيراد الذكي",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 2 — دورة مستندات وتخصيص وكشوف أطراف) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وتقارير — كل عملية ترحّل قيودها فورًا وتتحرك القوائم لحظيًا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
-en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",settings:"Settings",import:"Smart Import",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 2 — document lifecycle, allocation & party statements) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll and reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
+ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",settings:"الإعدادات",import:"الاستيراد الذكي",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 3 — مطابقة بنك بالاستثناء وقفل فترة وسجل تدقيق، 2026-12-27) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وتقارير — كل عملية ترحّل قيودها فورًا وتتحرك القوائم لحظيًا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
+en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",settings:"Settings",import:"Smart Import",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 3 — bank matching by exception, period lock & audit log, 2026-12-27) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll and reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
 const t=k=>(T[lang]&&T[lang][k])||k;
 const MODULES=[["dashboard","📊","#e3f0f2"],["accounting","📒","#fdf0da"],["sales","🧾","#e2f4ea"],["purchases","🛒","#fdeeda"],["inventory","📦","#e8e6f7"],["treasury","🏦","#e3eff7"],["hr","👥","#fbe7ef"],["reports","📈","#eef7e2"],["import","📥","#e2f4ea"],["settings","⚙️","#eceff1"]];
 const MOD_DESC={dashboard:["مؤشرات ورسوم حية","Live KPIs & charts"],accounting:["قيود وأستاذ وميزان وقوائم","Journals, ledger, statements"],sales:["فواتير وتحصيل وأعمار ديون","Invoices, collections, aging"],purchases:["فواتير موردين وسداد","Bills & supplier payments"],inventory:["أصناف وجرد وتنبيهات","Items, counts, alerts"],treasury:["خزينة وبنك وتسوية","Cash, bank, reconciliation"],hr:["موظفون وسلف ورواتب","Employees, advances, payroll"],reports:["أرباح فروع ومطابقات","Branch P&L & reconciliations"],import:["Excel وCSV بترتيب أعمدة ذكي","Excel/CSV with smart column mapping"],settings:["شركة وفروع وضريبة ونسخ احتياطي","Company, branches, VAT, backup"]};
@@ -119,7 +119,7 @@ function seed(){
  items:[{id:"i1",code:"SKU-001",name:"صنف رئيسي أ",unit:"قطعة",qty:420,cost:85,min:100},{id:"i2",code:"SKU-002",name:"صنف رئيسي ب",unit:"قطعة",qty:260,cost:140,min:80},{id:"i3",code:"SKU-003",name:"مواد تغليف",unit:"كرتونة",qty:38,cost:220,min:60},{id:"i4",code:"SKU-004",name:"مستلزمات تشغيل",unit:"وحدة",qty:150,cost:45,min:40},{id:"i5",code:"SKU-005",name:"منتج موسمي",unit:"قطعة",qty:12,cost:310,min:25}],
  employees:[{id:"e1",name:"موظف أ — محاسب",branch:"b1",salary:14000},{id:"e2",name:"موظف ب — مبيعات",branch:"b2",salary:11000},{id:"e3",name:"موظف ج — مخزن",branch:"b3",salary:9500},{id:"e4",name:"موظف د — تشغيل",branch:"b1",salary:8500},{id:"e5",name:"موظف هـ — كاشير",branch:"b2",salary:8000}],
  advances:[{id:"a1",emp:"e2",amount:2000,branch:"b1",date:"2026-12-05"},{id:"a2",emp:"e4",amount:1500,branch:"b3",date:"2026-12-08"}],
- deductions:{e1:200,e2:0,e3:150,e4:0,e5:100},bankRec:{},payments:[],notes:[],seq:{inv:1004,bill:504,je:1,pay:1,note:1}};
+ deductions:{e1:200,e2:0,e3:150,e4:0,e5:100},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],phase3:true,seq:{inv:1004,bill:504,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1}};
  const E=(date,branch,memo,lines)=>S.journal.push({id:"JE-"+(S.seq.je++),date,branch,memo,lines:lines.map(l=>({acc:l[0],debit:l[1]||0,credit:l[2]||0}))});
  E("2026-11-01","b1","قيد افتتاحي",[["1010",60000],["1020",240000],["1040",95000],["1050",180000],["2010",0,45000],["3010",0,450000],["3020",0,80000]]);
  const months=[["2026-11",0.88],["2026-12",1]];
@@ -137,6 +137,11 @@ function seed(){
   E(m+"-28","b1","رواتب",[["5020",51000],["2030",0,51000]]);
   E(m+"-29","b1","صرف رواتب",[["2030",51000],["1020",0,51000]]);
   E(m+"-26","b2","مصروفات أخرى",[["5060",Math.round(6200*f)],["1010",0,Math.round(6200*f)]]);});
+ S.bankStatements=S.journal.flatMap(j=>j.lines.filter(l=>l.acc==="1020").map(l=>({id:"BS-"+(S.seq.bank++),date:j.date,desc:j.memo,ref:j.id,amount:l.debit-l.credit,branch:j.branch,status:"matched",matchedJournalId:j.id,exceptionType:"",note:"SAMPLE"})));
+ S.bankStatements.push({id:"BS-"+(S.seq.bank++),date:"2026-12-27",desc:"مصاريف بنكية SAMPLE",ref:"CHG-12",amount:-450,branch:"b1",status:"exception",matchedJournalId:"",exceptionType:"charges",note:""});
+ S.bankStatements.push({id:"BS-"+(S.seq.bank++),date:"2026-12-27",desc:"فوائد بنكية SAMPLE",ref:"INT-12",amount:1200,branch:"b1",status:"exception",matchedJournalId:"",exceptionType:"interest",note:""});
+ S.bankStatements.forEach(x=>{if(x.matchedJournalId)S.bankRec[x.matchedJournalId]=true});
+ S.bankStatementBalance=S.journal.reduce((sum,j)=>sum+j.lines.filter(l=>l.acc==="1020").reduce((a,l)=>a+l.debit-l.credit,0),0)+750;
  S.invoices=[{id:"INV-1001",date:"2026-12-03",due:"2026-12-17",cust:"c2",branch:"b2",total:48500,paid:48500,item:"i1",qty:120},
  {id:"INV-1002",date:"2026-12-06",due:"2027-01-05",cust:"c1",branch:"b1",total:96000,paid:40000,item:"i2",qty:200},
  {id:"INV-1003",date:"2026-11-18",due:"2026-12-18",cust:"c3",branch:"b3",total:72000,paid:0,item:"i1",qty:90},
@@ -151,6 +156,7 @@ if(!WS.find(w=>w.id===activeWs))activeWs=WS[0].id;
 let S=loadWsData(activeWs);
 let view="home",branchF="all",monthF="2026-12",accTab="coa",salesView="list",ledgerAcc="1010";
 let allocDraft=null,stmtParty={customer:"",supplier:""},stmtFrom="",stmtTo="",journalViewId="";
+let bankImp={headers:[],rows:[],map:{},errors:[],preview:[]},bankProposals=[];
 const save=()=>localStorage.setItem(wsKey(activeWs),JSON.stringify(S));
 const accName=c=>{const a=S.accounts.find(x=>x.code===c);return a?a.code+" — "+a.name:c};
 const brName=id=>{const b=S.branches.find(x=>x.id===id);return b?b.name:id};
@@ -159,6 +165,7 @@ const supName=id=>(S.suppliers.find(x=>x.id===id)||{}).name||id;
 const empName=id=>(S.employees.find(x=>x.id===id)||{}).name||id;
 function post(date,branch,memo,lines){const d=lines.reduce((s,l)=>s+(+l[1]||0),0),c=lines.reduce((s,l)=>s+(+l[2]||0),0);
  if(Math.abs(d-c)>0.01||d===0)return false;
+ if(typeof isPeriodLocked==="function"&&isPeriodLocked(S.periodLocks||[],date)){toast("🔒 "+(lang==="ar"?"الفترة مقفلة — افتح القفل بسبب موثق الاول":"Period locked — unlock with a documented reason first"));return false}
  const jid="JE-"+(S.seq.je++);S.journal.push({id:jid,date,branch,memo,lines:lines.map(l=>({acc:l[0],debit:+l[1]||0,credit:+l[2]||0}))});save();return jid}
 function bal(code,opt={}){let s=0;S.journal.forEach(j=>{if(opt.branch&&opt.branch!=="all"&&j.branch!==opt.branch)return;
  if(opt.month&&!j.date.startsWith(opt.month))return;if(opt.until&&j.date>opt.until)return;
@@ -224,7 +231,15 @@ function migratePhase2(st){st.payments=st.payments||[];st.notes=st.notes||[];
     branch:doc.branch,amount:+doc.paid,methodAcc:"1020",journalId:(doc.journalIds||[])[0]||"",
     allocations:[{docId:doc.id,amount:+doc.paid}],unallocated:0,legacy:true})}};
  (st.invoices||[]).forEach(d=>link(d,"customer"));(st.bills||[]).forEach(d=>link(d,"supplier"));
- st.phase2=true;return st}
+ st.phase2=true;return migratePhase3(st)}
+function migratePhase3(st){st.bankStatements=st.bankStatements||[];st.bankRules=st.bankRules||[];
+ st.bankMapping=st.bankMapping||{};if(st.bankStatementBalance===undefined)st.bankStatementBalance=null;
+ st.periodLocks=st.periodLocks||[];st.auditLog=st.auditLog||[];st.trash=st.trash||[];st.bankRec=st.bankRec||{};
+ st.seq=st.seq||{};st.seq.bank=st.seq.bank||(st.bankStatements.length+1);st.seq.rule=st.seq.rule||1;
+ st.seq.audit=st.seq.audit||1;st.seq.trash=st.seq.trash||1;st.seq.lock=st.seq.lock||1;st.phase3=true;return st}
+function audit(action,record,before,after,reason){S.auditLog=S.auditLog||[];
+ S.auditLog.unshift({id:"AUD-"+(S.seq.audit++),at:new Date().toISOString(),actor:wsName(),action,record:String(record||""),
+ before:String(before??""),after:String(after??""),reason:String(reason||"")});if(S.auditLog.length>500)S.auditLog.length=500}
 function docList(kind){return kind==="customer"?S.invoices:S.bills}
 function partyList(kind){return kind==="customer"?S.customers:S.suppliers}
 function partyName(kind,id){return kind==="customer"?custName(id):supName(id)}
@@ -396,6 +411,180 @@ function vInv(){const low=S.items.filter(i=>i.qty<i.min);
  +tbl([["SKU"],[t("item")],[t("qty"),1],["الحد الأدنى / Min",1],["تكلفة / Cost",1],["القيمة / Value",1],[t("status")],["جرد فعلي / Count"]],
  S.items.map(i=>"<tr><td>"+i.code+"</td><td>"+esc(i.name)+" ("+esc(i.unit)+')</td><td class="num">'+i.qty+'</td><td class="num">'+i.min+'</td><td class="num">'+fmt(i.cost)+'</td><td class="num">'+fmt(i.qty*i.cost)+"</td><td>"+(i.qty<i.min?'<span class="tag bad">⚠️</span>':'<span class="tag ok">✓</span>')+'</td><td><span class="row"><input type="number" min="0" value="'+i.qty+'" id="cnt-'+i.id+'" style="width:90px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:6px"><button class="btn sm alt" data-count="'+i.id+'">'+(lang==="ar"?"تسوية جرد":"Adjust")+"</button></span></td></tr>").join(""))
  +'<p class="sub">'+(lang==="ar"?"تسوية الجرد ترحّل الفرق: عجز = تكلفة مبيعات/مخزون، زيادة = مخزون/إيرادات أخرى. المبيعات والمشتريات تحرك الكميات تلقائيًا.":"Count adjustment posts the variance to COGS/Inventory or Inventory/Other income. Sales and purchases move quantities automatically.")+"</p>"}
+/* ===== Phase 3: bank matching by exception, rules, close checks, lock, audit, trash ===== */
+function bankExceptionLabel(x){const ar=lang==="ar";const L={charges:ar?"مصاريف بنكية":"Bank charges",interest:ar?"فوائد":"Interest",directDebit:ar?"خصم مباشر":"Direct debit",nsf:ar?"شيك مرتد":"Bounced cheque",bankError:ar?"خطأ بنكي":"Bank error",unknown:ar?"غير مصنف":"Unclassified"};
+ return L[x]||L.unknown}
+function phase3Html(){const ar=lang==="ar";const bookLines=bankBookLines(S.journal);
+ const matchedIds=new Set((S.bankStatements||[]).filter(x=>x.matchedJournalId).map(x=>x.matchedJournalId));
+ const unmatchedBook=bookLines.filter(b=>!matchedIds.has(b.journalId)&&!S.bankRec[b.journalId]);
+ const unmatchedStmt=(S.bankStatements||[]).filter(x=>x.status!=="matched"&&x.status!=="journalCreated");
+ const adj=adjustedBank(bal("1020"),S.bankStatementBalance,unmatchedBook,unmatchedStmt);
+ const checks=monthCloseChecks({month:monthF,journal:S.journal,invoices:S.invoices,bills:S.bills,
+  bankStatements:S.bankStatements,items:S.items,payments:S.payments,periodLocks:S.periodLocks,
+  agingResidualCustomer:agingRecon("customer").residual,agingResidualSupplier:agingRecon("supplier").residual});
+ const checkLabel={journals:ar?"قيود غير متوازنة":"Unbalanced journals",drafts:ar?"مستندات مسودة او معتمدة لم ترحل":"Draft/confirmed documents",bank:ar?"استثناءات بنك غير معالجة":"Unresolved bank exceptions",stock:ar?"مخزون سالب":"Negative stock",unallocated:ar?"دفعات غير مخصصة":"Unallocated payments",aging:ar?"فرق اعمار مقابل الاستاذ":"Aging vs ledger residual",locked:ar?"الفترة مقفلة":"Period locked"};
+ const locked=isPeriodLocked(S.periodLocks,monthF+"-01");
+ const fields=[["date",ar?"التاريخ":"Date"],["desc",ar?"البيان":"Description"],["ref",ar?"المرجع":"Reference"],["deposit",ar?"ايداع":"Deposit"],["withdrawal",ar?"سحب":"Withdrawal"],["amount",ar?"مبلغ موقع":"Signed amount"]];
+ let h='<div class="card" style="margin-top:14px"><h2>🏦 '+(ar?"مطابقة البنك بالاستثناء — المرحلة 3 (2026-12-27)":"Bank matching by exception — Phase 3 (2026-12-27)")+'</h2>'
+ +'<p class="sub">'+(ar?"استورد كشف البنك، راجع ربط الاعمدة المحفوظ والمعاينة والاخطاء المرقمة، ثم اعتمد اقتراحات المطابقة او عالج الاستثناء بقيد. القواعد تقترح فقط ولا ترحل صامتة ابدا.":"Import the statement, review saved column mapping, preview and numbered errors, then approve match proposals or clear exceptions with a journal. Rules only propose; they never post silently.")+'</p>'
+ +'<div class="grid kpis">'+kpi(ar?"رصيد دفتري معدل":"Adjusted book",fmt(adj.adjustedBook),S.currency)
+ +kpi(ar?"رصيد كشف معدل":"Adjusted statement",adj.adjustedStatement===null?"—":fmt(adj.adjustedStatement),S.currency)
+ +kpi(ar?"فرق التسوية":"Reconciliation difference",adj.diff===null?"—":fmt(adj.diff),adj.zero?(ar?"الفرق صفر ✓":"Zero ✓"):(ar?"ادخل رصيد الكشف وراجع الاستثناءات":"Enter statement balance and review exceptions"),adj.zero?"up":"down")
+ +kpi(ar?"استثناءات مفتوحة":"Open exceptions",String(unmatchedStmt.length),fmt(adj.unmatchedStatementTotal)+" "+S.currency,unmatchedStmt.length?"down":"up")+'</div>'
+ +'<form id="stmtBalForm"><div class="f"><label>'+(ar?"رصيد كشف البنك الختامي":"Statement ending balance")+'<input type="number" step="0.01" name="balance" value="'+(S.bankStatementBalance??"")+'"></label></div><p><button class="btn alt">'+(ar?"حفظ رصيد الكشف":"Save statement balance")+'</button></p></form>'
+ +'<h3>'+(ar?"استيراد كشف بنك Excel او CSV":"Import bank statement Excel/CSV")+'</h3>'
+ +'<p><input type="file" id="bankFile" accept=".csv,.xlsx,.xls" aria-label="Bank statement file"> '
+ +'<button class="btn alt" id="bankTemplate">'+(ar?"قالب كشف CSV":"Statement CSV template")+'</button></p>';
+ if(bankImp.headers.length){
+  h+='<div class="mapgrid">'+fields.map(([f,label])=>'<label>'+label+'<select data-bankmap="'+f+'"><option value="-1">—</option>'
+   +bankImp.headers.map((hd,i)=>'<option value="'+i+'"'+(bankImp.map[f]===i?" selected":"")+'>'+esc(hd)+'</option>').join("")+'</select></label>').join("")+'</div>'
+  +'<p class="sub">'+(ar?"معاينة: ":"Preview: ")+bankImp.preview.length+(ar?" سطر صالح، ":" valid lines, ")+bankImp.errors.length+(ar?" خطا":" errors")+'</p>'
+  +(bankImp.errors.length?'<div class="check bad">'+bankImp.errors.slice(0,12).map(e=>esc(e)).join("<br>")+'</div>':"")
+  +tbl([[ar?"التاريخ":"Date"],[ar?"البيان":"Description"],[ar?"المرجع":"Ref"],[ar?"المبلغ":"Amount",1]],
+    bankImp.preview.slice(0,10).map(x=>"<tr><td>"+x.date+"</td><td>"+esc(x.desc)+"</td><td>"+esc(x.ref)+'</td><td class="num">'+fmt(x.amount)+"</td></tr>").join(""))
+  +'<p><button class="btn" id="bankImportApply">'+(ar?"تطبيق الاستيراد وحفظ ربط الاعمدة":"Apply import & save mapping")+'</button></p>';
+ }
+ h+='<p><button class="btn" id="bankPropose">'+(ar?"اقترح مطابقة للمراجعة":"Propose matches for review")+'</button></p>';
+ if(bankProposals.length){
+  h+='<h3>'+(ar?"اقتراحات مطابقة تنتظر اعتمادك":"Match proposals awaiting your approval")+'</h3>'
+  +tbl([[ar?"سطر كشف":"Statement"],[ar?"قيد دفتري":"Book journal"],[ar?"النوع":"Kind"],[ar?"المبلغ":"Amount",1],[""]],
+   bankProposals.map((pr,i)=>{const st=S.bankStatements.find(x=>x.id===pr.statementId);
+    return "<tr><td>"+esc(st?st.desc:pr.statementId)+"<br><small>"+pr.statementId+"</small></td><td>"+pr.journalId+"</td><td>"
+    +(pr.kind==="exactRef"?(ar?"مرجع ومبلغ":"Ref + amount"):pr.kind==="amountDate"?(ar?"مبلغ وتاريخ قريب":"Amount + near date"):(ar?"مبلغ فقط — راجع بحذر":"Amount only — review carefully"))
+    +'</td><td class="num">'+fmt(pr.amount)+'</td><td><button class="btn sm" data-bankaccept="'+i+'">'+(ar?"اعتماد":"Approve")+'</button></td></tr>'}).join(""));
+ }
+ h+='<h3>'+(ar?"الاستثناءات: صنف، طابق يدويا، او انشئ قيدا":"Exceptions: classify, match manually, or create a journal")+'</h3>';
+ if(unmatchedStmt.length){
+  h+=tbl([[ar?"التاريخ":"Date"],[ar?"البيان":"Description"],[ar?"المبلغ":"Amount",1],[ar?"تصنيف":"Classify"],[ar?"معالجة":"Action"]],
+   unmatchedStmt.slice(0,40).map(x=>{const rule=proposeBankRule(x,S.bankRules);
+    const defAcc=rule?rule.account:(x.amount<0?"5060":"4020");
+    return "<tr><td>"+x.date+"</td><td>"+esc(x.desc)+"<br><small>"+esc(x.ref||"")+" · "+x.id+"</small>"
+    +(rule?'<br><span class="tag info">'+(ar?"قاعدة مقترحة: ":"Rule proposes: ")+esc(rule.name)+" → "+esc(accName(rule.account))+"</span>":"")
+    +'</td><td class="num">'+fmt(x.amount)+'</td><td><select data-bankclass="'+x.id+'" style="min-height:44px">'
+    +["charges","interest","directDebit","nsf","bankError","unknown"].map(k=>'<option value="'+k+'"'+(x.exceptionType===k?" selected":"")+">"+bankExceptionLabel(k)+"</option>").join("")
+    +'</select></td><td><div class="row"><select id="bankAcc-'+x.id+'" style="min-height:44px">'
+    +S.accounts.filter(a=>a.code!=="1020").map(a=>'<option value="'+a.code+'"'+(a.code===defAcc?" selected":"")+">"+a.code+" "+esc(a.name)+"</option>").join("")
+    +'</select><button class="btn sm" data-bankjournal="'+x.id+'">'+(ar?"انشئ قيدا":"Create journal")+'</button>'
+    +'<select id="bankMatch-'+x.id+'" style="min-height:44px"><option value="">'+(ar?"مطابقة يدوية…":"Manual match…")+'</option>'
+    +unmatchedBook.filter(b=>Math.abs(b.amount-x.amount)<=0.01).slice(0,30).map(b=>'<option value="'+b.journalId+'">'+b.journalId+" · "+b.date+" · "+fmt(b.amount)+"</option>").join("")
+    +'</select><button class="btn sm alt" data-bankmanual="'+x.id+'">'+(ar?"طابق":"Match")+'</button>'
+    +'<button class="btn sm alt" data-banktrash="'+x.id+'">🗑 '+(ar?"سلة":"Trash")+"</button></div></td></tr>"}).join(""));
+ }else h+='<div class="check">✓ '+(ar?"لا استثناءات بنك مفتوحة":"No open bank exceptions")+"</div>";
+ h+='<h3>'+(ar?"قواعد مقترحة للمراجعة فقط":"Rules — proposals only, review required")+'</h3>'
+ +'<form id="bankRuleForm"><div class="f">'
+ +'<label>'+(ar?"اسم القاعدة":"Rule name")+'<input name="name" required placeholder="'+(ar?"مصاريف بنكية":"Bank charges")+'"></label>'
+ +'<label>'+(ar?"الاتجاه":"Direction")+'<select name="direction"><option value="out">'+(ar?"سحب":"Withdrawal")+'</option><option value="in">'+(ar?"ايداع":"Deposit")+'</option><option value="any">'+(ar?"الكل":"Any")+'</select></label>'
+ +'<label>'+(ar?"الحقل":"Field")+'<select name="field"><option value="desc">'+(ar?"البيان":"Description")+'</option><option value="ref">'+(ar?"المرجع":"Reference")+'</option></select></label>'
+ +'<label>'+(ar?"الشرط":"Operator")+'<select name="op"><option value="contains">'+(ar?"يحتوي":"Contains")+'</option><option value="starts">'+(ar?"يبدأ بـ":"Starts with")+'</option><option value="is">'+(ar?"يساوي":"Is")+'</option></select></label>'
+ +'<label>'+(ar?"القيمة":"Value")+'<input name="value" required></label>'
+ +'<label>'+(ar?"الحساب المقترح":"Proposed account")+'<select name="account">'+S.accounts.filter(a=>a.code!=="1020").map(a=>'<option value="'+a.code+'">'+a.code+" "+esc(a.name)+"</option>").join("")+'</select></label>'
+ +'<label>'+(ar?"حد مبلغ اختياري":"Optional amount limit")+'<input type="number" name="amountLimit" min="0" step="0.01"></label>'
+ +'</div><p><button class="btn alt">'+(ar?"حفظ قاعدة مقترحة":"Save proposal rule")+'</button></p></form>'
+ +((S.bankRules||[]).length?tbl([[ar?"القاعدة":"Rule"],[ar?"الشرط":"Condition"],[ar?"الحساب":"Account"],[""]],
+   S.bankRules.map(r=>"<tr><td>"+esc(r.name)+"</td><td>"+r.direction+" · "+r.field+" "+r.op+" «"+esc(r.value)+"»"+(r.amountLimit?" ≤ "+fmt(r.amountLimit):"")+"</td><td>"+esc(accName(r.account))+'</td><td><button class="btn sm alt" data-bankruledel="'+r.id+'">🗑</button></td></tr>').join("")):"")
+ +'<h3>'+(ar?"فحوصات اقفال الشهر وقفل الفترة":"Month-close checks & period lock")+" — "+monthF+"</h3>"
+ +tbl([[ar?"الفحص":"Check"],[ar?"الحالة":"Status"],[ar?"العدد":"Count",1],[ar?"المبلغ":"Amount",1]],
+   checks.map(c=>"<tr><td>"+checkLabel[c.key]+'</td><td><span class="tag '+(c.ok?"ok":"warn")+'">'+(c.ok?"✓":"!")+'</span></td><td class="num">'+c.count+'</td><td class="num">'+fmt(c.amount)+"</td></tr>").join(""))
+ +(locked?'<div class="check">🔒 '+(ar?"فترة ":"Period ")+monthF+(ar?" مقفلة. فك القفل يحتاج سببا موثقا.":" is locked. Unlocking needs a documented reason.")+'</div>'
+   +'<form id="unlockForm"><div class="f"><label>'+(ar?"سبب فك القفل":"Unlock reason")+'<input name="reason" required></label></div><p><button class="btn alt">'+(ar?"فك قفل الفترة":"Unlock period")+'</button></p></form>'
+  :'<form id="lockForm"><div class="f"><label>'+(ar?"سبب قفل الفترة":"Lock reason")+'<input name="reason" required placeholder="'+(ar?"اقفال شهر ":"Month close ")+monthF+'"></label></div><p><button class="btn amber">🔒 '+(ar?"قفل فترة ":"Lock period ")+monthF+"</button></p></form>")
+ +'<h3>'+(ar?"سلة المحذوفات والعوائق":"Trash & blockers")+'</h3>'
+ +'<p class="sub">'+(ar?"المسودة فقط تدخل السلة. المستند المرحل لا يحذف: البديل اشعار دائن او مدين. الارتباط باشعار او دفعة او فترة مقفلة يمنع الحذف ويظهر سببه.":"Only drafts enter trash. Posted documents are never deleted: use a credit/debit note instead. Linked notes/payments or a locked period block deletion with the reason shown.")+'</p>'
+ +((S.trash||[]).length?tbl([[ar?"العنصر":"Item"],[ar?"النوع":"Kind"],[ar?"حذف في":"Deleted"],[ar?"السبب":"Reason"],[""]],
+   S.trash.map(x=>"<tr><td>"+esc(x.label)+"</td><td>"+esc(x.kind)+"</td><td>"+esc(String(x.deletedAt).slice(0,10))+"</td><td>"+esc(x.reason||"")
+   +'</td><td><div class="row"><button class="btn sm" data-trashrestore="'+x.id+'">'+(ar?"استعادة":"Restore")+'</button><button class="btn sm alt" data-trashpurge="'+x.id+'">'+(ar?"حذف نهائي":"Purge")+"</button></div></td></tr>").join(""))
+  :'<p class="sub">'+(ar?"السلة فارغة":"Trash is empty")+"</p>")
+ +'<h3>'+(ar?"سجل التدقيق":"Audit log")+'</h3>'
+ +((S.auditLog||[]).length?tbl([[ar?"الوقت":"Time"],[ar?"من":"Who"],[ar?"الاجراء":"Action"],[ar?"السجل":"Record"],[ar?"قبل":"Before"],[ar?"بعد":"After"],[ar?"السبب":"Reason"]],
+   S.auditLog.slice(0,30).map(a=>"<tr><td>"+esc(String(a.at).slice(0,16).replace("T"," "))+"</td><td>"+esc(a.actor)+"</td><td>"+esc(a.action)+"</td><td>"+esc(a.record)+"</td><td>"+esc(a.before)+"</td><td>"+esc(a.after)+"</td><td>"+esc(a.reason)+"</td></tr>").join(""))
+  :'<p class="sub">'+(ar?"لا اجراءات مسجلة بعد في هذه المرحلة":"No Phase 3 actions logged yet")+"</p>")
+ +"</div>";
+ return h}
+function parseBankImport(){const fields=["date","desc","ref","deposit","withdrawal","amount"];
+ const val=(row,f)=>{const i=bankImp.map[f];return i===undefined||i<0?"":row[i]};
+ bankImp.preview=[];bankImp.errors=[];
+ const existing=new Set((S.bankStatements||[]).map(x=>x.date+"|"+String(x.ref||"").toLowerCase()+"|"+x.amount));
+ bankImp.rows.forEach((row,idx)=>{const rn=idx+2;const date=parseDate(val(row,"date"));
+  const amount=bankSignedAmount(val(row,"deposit"),val(row,"withdrawal"),val(row,"amount"));
+  const desc=String(val(row,"desc")||"").trim(),ref=String(val(row,"ref")||"").trim();
+  if(!date){bankImp.errors.push((lang==="ar"?"صف ":"Row ")+rn+(lang==="ar"?": تاريخ غير صالح":" : invalid date"));return}
+  if(!amount){bankImp.errors.push((lang==="ar"?"صف ":"Row ")+rn+(lang==="ar"?": مبلغ صفر او غير صالح":" : zero/invalid amount"));return}
+  if(existing.has(date+"|"+ref.toLowerCase()+"|"+amount)){bankImp.errors.push((lang==="ar"?"صف ":"Row ")+rn+(lang==="ar"?": مكرر موجود بالفعل":" : duplicate already exists"));return}
+  bankImp.preview.push({date,desc:desc||(lang==="ar"?"حركة بنك":"Bank line"),ref,amount})})}
+function bindPhase3(){
+ const bf=$("#bankFile");if(bf)bf.onchange=async()=>{const f=bf.files[0];if(!f)return;
+  try{let rows;
+   if(/\.csv$/i.test(f.name))rows=parseCSV(await f.text());
+   else{if(typeof XLSX==="undefined"){toast("⚠️ "+(lang==="ar"?"مكتبة Excel غير متاحة بدون انترنت — جرب CSV":"Excel library unavailable offline — try CSV"));return}
+    const wb=XLSX.read(await f.arrayBuffer());const ws=wb.Sheets[wb.SheetNames[0]];
+    rows=XLSX.utils.sheet_to_json(ws,{header:1,raw:true,defval:""})}
+   if(!rows.length)return toast("✗ "+(lang==="ar"?"ملف فارغ":"Empty file"));
+   bankImp.headers=rows[0].map(x=>String(x));bankImp.rows=rows.slice(1);
+   bankImp.map=mapColumns(bankImp.headers,["date","desc","ref","deposit","withdrawal","amount"]);
+   Object.entries(S.bankMapping||{}).forEach(([field,header])=>{const i=bankImp.headers.indexOf(header);if(i>=0)bankImp.map[field]=i});
+   parseBankImport();render()}catch(e){toast("✗ "+e.message)}};
+ $$("[data-bankmap]").forEach(sel=>sel.onchange=()=>{bankImp.map[sel.dataset.bankmap]=+sel.value;parseBankImport();render()});
+ const bt=$("#bankTemplate");if(bt)bt.onclick=()=>download("mizan-bank-statement-template.csv",
+  "\ufeffالتاريخ,البيان,المرجع,ايداع,سحب\n2026-12-27,مصاريف بنكية,CHG-1,,450\n2026-12-27,تحصيل عميل,JE-1,5000,","text/csv;charset=utf-8");
+ const ba=$("#bankImportApply");if(ba)ba.onclick=()=>{if(!bankImp.preview.length)return toast("✗ "+(lang==="ar"?"لا سطور صالحة":"No valid lines"));
+  bankImp.preview.forEach(x=>S.bankStatements.unshift({id:"BS-"+(S.seq.bank++),...x,branch:S.branches[0].id,status:"exception",matchedJournalId:"",exceptionType:"unknown",note:""}));
+  S.bankMapping={};Object.entries(bankImp.map).forEach(([f,i])=>{if(i>=0)S.bankMapping[f]=bankImp.headers[i]});
+  audit("bankImport","statement","",""+bankImp.preview.length+" lines","mapping saved");
+  bankImp={headers:[],rows:[],map:{},errors:[],preview:[]};save();toast("📥 ✓");render()};
+ const sb=$("#stmtBalForm");if(sb)sb.onsubmit=e=>{e.preventDefault();const v=new FormData(sb).get("balance");
+  const before=S.bankStatementBalance;S.bankStatementBalance=v===""?null:+v;
+  audit("statementBalance","bank",before,S.bankStatementBalance,"");save();render()};
+ const bp=$("#bankPropose");if(bp)bp.onclick=()=>{const matchedIds=new Set(S.bankStatements.filter(x=>x.matchedJournalId).map(x=>x.matchedJournalId));
+  const book=bankBookLines(S.journal).filter(b=>!matchedIds.has(b.journalId)&&!S.bankRec[b.journalId]);
+  bankProposals=matchBankLines(S.bankStatements,book,7);
+  toast("🏦 "+bankProposals.length+" "+(lang==="ar"?"اقتراح للمراجعة":"proposals for review"));render()};
+ $$("[data-bankaccept]").forEach(b=>b.onclick=()=>{const pr=bankProposals[+b.dataset.bankaccept];if(!pr)return;
+  const st=S.bankStatements.find(x=>x.id===pr.statementId);if(!st)return;
+  st.status="matched";st.matchedJournalId=pr.journalId;S.bankRec[pr.journalId]=true;
+  audit("bankMatch",st.id,"exception","matched "+pr.journalId,pr.kind);
+  bankProposals=bankProposals.filter(x=>x!==pr);save();toast("✓ "+pr.journalId);render()});
+ $$("[data-bankclass]").forEach(sel=>sel.onchange=()=>{const st=S.bankStatements.find(x=>x.id===sel.dataset.bankclass);
+  if(st){const before=st.exceptionType;st.exceptionType=sel.value;audit("bankClassify",st.id,before,sel.value,"");save();render()}});
+ $$("[data-bankjournal]").forEach(b=>b.onclick=()=>{const st=S.bankStatements.find(x=>x.id===b.dataset.bankjournal);if(!st)return;
+  const acc=($("#bankAcc-"+st.id)||{}).value||"5060";const amt=Math.abs(st.amount);
+  const rule=proposeBankRule(st,S.bankRules);
+  const jid=st.amount>=0?post(st.date,st.branch||S.branches[0].id,st.desc+" "+(st.ref||""),[["1020",amt],[acc,0,amt]])
+   :post(st.date,st.branch||S.branches[0].id,st.desc+" "+(st.ref||""),[[acc,amt],["1020",0,amt]]);
+  if(!jid)return;st.status="journalCreated";st.matchedJournalId=jid;S.bankRec[jid]=true;
+  audit("bankJournal",st.id,"exception","journal "+jid,rule?"rule "+rule.name:st.exceptionType);
+  save();toast("📒 "+jid);render()});
+ $$("[data-bankmanual]").forEach(b=>b.onclick=()=>{const st=S.bankStatements.find(x=>x.id===b.dataset.bankmanual);
+  const jid=($("#bankMatch-"+st.id)||{}).value;if(!jid)return toast("✗ "+(lang==="ar"?"اختر قيدا بنفس المبلغ":"Choose a same-amount journal"));
+  st.status="matched";st.matchedJournalId=jid;S.bankRec[jid]=true;
+  audit("bankMatchManual",st.id,"exception","matched "+jid,"");save();render()});
+ $$("[data-banktrash]").forEach(b=>b.onclick=()=>{const st=S.bankStatements.find(x=>x.id===b.dataset.banktrash);if(!st)return;
+  if(!confirm((lang==="ar"?"نقل سطر الكشف للسلة؟ ":"Move statement line to trash? ")+st.id))return;
+  S.trash.unshift({id:"TR-"+(S.seq.trash++),kind:"bankLine",recordId:st.id,label:st.desc+" "+fmt(st.amount),deletedAt:new Date().toISOString(),reason:"",data:st});
+  S.bankStatements=S.bankStatements.filter(x=>x.id!==st.id);audit("trash","bankLine "+st.id,"exception","trash","");save();render()});
+ const rf=$("#bankRuleForm");if(rf)rf.onsubmit=e=>{e.preventDefault();const f=new FormData(rf);
+  const rule={id:"RULE-"+(S.seq.rule++),name:String(f.get("name")).trim(),direction:f.get("direction"),field:f.get("field"),
+   op:f.get("op"),value:String(f.get("value")).trim(),account:f.get("account"),amountLimit:+f.get("amountLimit")||0,active:true,mode:"propose"};
+  S.bankRules.unshift(rule);audit("bankRuleCreate",rule.id,"",rule.name+" → "+rule.account,"propose only");save();toast("✓ "+rule.name);render()};
+ $$("[data-bankruledel]").forEach(b=>b.onclick=()=>{const r=S.bankRules.find(x=>x.id===b.dataset.bankruledel);
+  S.bankRules=S.bankRules.filter(x=>x.id!==b.dataset.bankruledel);audit("bankRuleDelete",b.dataset.bankruledel,r?r.name:"","","");save();render()});
+ const lf=$("#lockForm");if(lf)lf.onsubmit=e=>{e.preventDefault();const reason=String(new FormData(lf).get("reason")).trim();if(!reason)return;
+  const open=monthCloseChecks({month:monthF,journal:S.journal,invoices:S.invoices,bills:S.bills,bankStatements:S.bankStatements,items:S.items,payments:S.payments,periodLocks:S.periodLocks,agingResidualCustomer:agingRecon("customer").residual,agingResidualSupplier:agingRecon("supplier").residual}).filter(c=>!c.ok&&c.key!=="locked");
+  if(open.length&&!confirm((lang==="ar"?"في فحوصات مفتوحة: ":"Open checks remain: ")+open.map(c=>c.key+" "+c.count).join(", ")+(lang==="ar"?". قفل برغم ذلك؟":". Lock anyway?")))return;
+  S.periodLocks.unshift({id:"LOCK-"+(S.seq.lock++),month:monthF,active:true,lockedAt:new Date().toISOString(),reason,unlockedAt:"",unlockReason:""});
+  audit("periodLock",monthF,"open","locked",reason);save();toast("🔒 "+monthF);render()};
+ const uf=$("#unlockForm");if(uf)uf.onsubmit=e=>{e.preventDefault();const reason=String(new FormData(uf).get("reason")).trim();if(!reason)return;
+  const lock=S.periodLocks.find(l=>l.month===monthF&&l.active);if(lock){lock.active=false;lock.unlockedAt=new Date().toISOString();lock.unlockReason=reason}
+  audit("periodUnlock",monthF,"locked","open",reason);save();toast("🔓 "+monthF);render()};
+ $$("[data-trashrestore]").forEach(b=>b.onclick=()=>{const x=S.trash.find(t=>t.id===b.dataset.trashrestore);if(!x)return;
+  if(x.data&&x.data.date&&isPeriodLocked(S.periodLocks,x.data.date))return toast("🔒 "+(lang==="ar"?"تاريخ العنصر داخل فترة مقفلة — افتحها بسبب اولا":"Item date is in a locked period — unlock with reason first"));
+  if(x.kind==="bankLine"){if(S.bankStatements.some(y=>y.id===x.recordId))return toast("✗ duplicate");S.bankStatements.unshift(x.data)}
+  else if(x.kind==="customer"){if(S.invoices.some(y=>y.id===x.recordId))return toast("✗ duplicate");S.invoices.unshift(x.data)}
+  else if(x.kind==="supplier"){if(S.bills.some(y=>y.id===x.recordId))return toast("✗ duplicate");S.bills.unshift(x.data)}
+  S.trash=S.trash.filter(t=>t.id!==x.id);audit("trashRestore",x.recordId,"trash","restored","");save();toast("↩ "+x.recordId);render()});
+ $$("[data-trashpurge]").forEach(b=>b.onclick=()=>{const x=S.trash.find(t=>t.id===b.dataset.trashpurge);if(!x)return;
+  if(!confirm((lang==="ar"?"حذف نهائي لا يتراجع عنه؟ ":"Permanent purge, cannot undo? ")+x.label))return;
+  S.trash=S.trash.filter(t=>t.id!==x.id);audit("trashPurge",x.recordId,"trash","purged","");save();render()});
+}
 function vTreas(){const bankLines=S.journal.flatMap(j=>j.lines.filter(l=>l.acc==="1020").map(l=>({j,l}))).slice(-12).reverse();
  const cleared=bankLines.filter(x=>S.bankRec[x.j.id]).reduce((s,x)=>s+x.l.debit-x.l.credit,0);
  const book=bal("1020");
@@ -407,7 +596,7 @@ function vTreas(){const bankLines=S.journal.flatMap(j=>j.lines.filter(l=>l.acc==
  +'<div class="card"><h2>'+(lang==="ar"?"تسوية بنكية — علّم على الحركات المطابقة للكشف":"Bank reconciliation — tick cleared lines")+"</h2>"
  +tbl([[t("date")],["#"],[t("memo")],[t("debit"),1],[t("credit"),1],["✓"]],
  bankLines.map(x=>"<tr><td>"+x.j.date+"</td><td>"+x.j.id+"</td><td>"+esc(x.j.memo)+'</td><td class="num">'+fmt(x.l.debit)+'</td><td class="num">'+fmt(x.l.credit)+'</td><td><input type="checkbox" data-bankrec="'+x.j.id+'" '+(S.bankRec[x.j.id]?"checked":"")+' style="width:26px;height:26px"></td></tr>').join(""))
- +'<div class="check'+(Math.abs(book-cleared)>0.01?" bad":"")+'">'+t("diff")+": "+fmt(book-cleared)+" "+S.currency+"</div></div>"}
+ +'<div class="check'+(Math.abs(book-cleared)>0.01?" bad":"")+'">'+t("diff")+": "+fmt(book-cleared)+" "+S.currency+"</div></div>"+phase3Html()}
 function payrollRows(){return S.employees.map(e=>{const adv=S.advances.filter(a=>a.emp===e.id).reduce((s,a)=>s+a.amount,0);
  const ded=S.deductions[e.id]||0;return{e,adv,ded,net:e.salary-adv-ded}})}
 function vHR(){const pr=payrollRows();
@@ -471,7 +660,7 @@ function postDocument(kind,doc){const ar=lang==="ar";
   const j1=post(doc.date,doc.branch,"فاتورة مورد "+doc.id,[["1040",net-disc],["2020",tax],["2010",0,doc.total]].filter(l=>l[1]||l[2]));
   doc.journalIds=[j1];
   if(it&&doc.qty>0){it.qty+=doc.qty;if(doc.qty>0)it.cost=Math.round((net-disc)/doc.qty)}}
- doc.state="posted";save();toast("📌 "+doc.id+" "+(ar?"اترحّلت":"posted"))}
+ doc.state="posted";audit("postDocument",doc.id,"confirmed","posted","");save();toast("📌 "+doc.id+" "+(ar?"اترحّلت":"posted"))}
 function createNote(kind,doc,amt,rqty,reason){const ar=lang==="ar";
  const ratio=doc.total>0?amt/doc.total:0;
  const netPart=Math.round(((doc.net??doc.total)-(doc.discount||0))*ratio*100)/100;
@@ -506,9 +695,12 @@ function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
  $$("[data-deldraft]").forEach(b=>b.onclick=()=>{const{kind,doc}=findDoc(b.dataset.deldraft);
   if(!doc||doc.state!=="draft")return toast("✗ "+(lang==="ar"?"المستند المرحّل لا يُحذف — استخدم إشعارًا":"Posted documents are never deleted — use a note"));
   if(!confirm((lang==="ar"?"حذف المسودة ":"Delete draft ")+doc.id+"؟"))return;
+  const blockers=trashBlockers(doc,S.notes,S.payments,S.periodLocks).filter(x=>x!=="postedUseNote");
+   if(blockers.length)return toast("✗ "+(lang==="ar"?"عوائق حذف: ":"Delete blockers: ")+blockers.join(", "));
+   S.trash.unshift({id:"TR-"+(S.seq.trash++),kind,recordId:doc.id,label:doc.id+" "+fmt(doc.total),deletedAt:new Date().toISOString(),reason:"draft",data:doc});
   if(kind==="customer")S.invoices=S.invoices.filter(x=>x.id!==doc.id);
   else S.bills=S.bills.filter(x=>x.id!==doc.id);
-  save();toast("🗑 "+doc.id);render()});
+  audit("trash",doc.id,"draft","trash","draft delete");save();toast("🗑 "+doc.id);render()});
  $$("[data-postdoc]").forEach(b=>b.onclick=()=>{const{kind,doc}=findDoc(b.dataset.postdoc);
   if(doc)postDocument(kind,doc);render()});
  $$("[data-allocdoc]").forEach(b=>b.onclick=()=>{const{kind,doc}=findDoc(b.dataset.allocdoc);
@@ -601,7 +793,7 @@ function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   S.branches.forEach(b=>{const p=pl({branch:b.id,month:monthF});
    out+='"'+b.name+'",'+(-bal("4010",{branch:b.id,month:monthF}))+","+p.exp+","+p.net+"\n"});
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+out],{type:"text/csv"}));
-  a.download="mizan-report-"+monthF+".csv";a.click()};bindExtra()}
+  a.download="mizan-report-"+monthF+".csv";a.click()};bindPhase3();bindExtra()}
 $("#menuBtn").onclick=()=>$("#sideNav").classList.toggle("open");
 $("#homeBtn").onclick=()=>go("home");
 $("#langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("mizan-lang",lang);render()};
@@ -636,7 +828,9 @@ const SYNONYMS={
  memo:["البيان","بيان","description","memo","notes","ملاحظات","الوصف"],
  name:["الاسم","اسم","name"],unit:["الوحده","unit"],min:["الحد الادني","min","minimum"],
  cost:["التكلفه","تكلفه","cost","unit cost"],terms:["اجل","شروط","terms","ايام الائتمان"],
- deductions:["خصومات","الخصومات","deductions"],due:["الاستحقاق","تاريخ الاستحقاق","due","due date"]};
+ deductions:["خصومات","الخصومات","deductions"],due:["الاستحقاق","تاريخ الاستحقاق","due","due date"],
+ deposit:["ايداع","إيداع","دائن","credit","deposit","in"],withdrawal:["سحب","مدين","debit","withdrawal","out","منصرف"],
+ balance:["الرصيد","رصيد","balance"]};
 function mapColumns(headers,fields){const map={};const used=new Set();
  fields.forEach(f=>{const syn=(SYNONYMS[f]||[f]).map(normHeader);
   let idx=headers.findIndex((hd,i)=>!used.has(i)&&syn.includes(normHeader(hd)));
@@ -702,6 +896,71 @@ function buildStatement(docs,payments,notes,from,to){
  let run=opening;rows.forEach(r=>{run=Math.round((run+r.debit-r.credit)*100)/100;r.running=run});
  return{opening:Math.round(opening*100)/100,rows,closing:Math.round(run*100)/100}}
 function noteLimit(doc){return Math.max(0,Math.round(((+doc.total||0)-(+doc.returned||0))*100)/100)}
+
+/* Phase 3 pure logic: bank matching, rules, adjusted balances, close checks, trash blockers */
+function bankSignedAmount(deposit,withdrawal,amount){const d=num(deposit),w=num(withdrawal);
+ if(d||w)return Math.round((Math.abs(d)-Math.abs(w))*100)/100;return Math.round(num(amount)*100)/100}
+function bankBookLines(journal){return (journal||[]).flatMap(j=>(j.lines||[]).filter(l=>l.acc==="1020")
+ .map(l=>({journalId:j.id,date:j.date,ref:j.id,memo:j.memo,branch:j.branch,amount:Math.round(((+l.debit||0)-(+l.credit||0))*100)/100})))}
+function matchBankLines(statement,book,windowDays){const win=windowDays===undefined?7:windowDays;
+ const used=new Set(),proposals=[];
+ const open=(statement||[]).filter(x=>x.status!=="matched"&&x.status!=="journalCreated");
+ const score=(st,bk)=>{if(Math.abs(st.amount-bk.amount)>0.01)return -1;
+  const days=Math.abs((new Date(st.date)-new Date(bk.date))/864e5);
+  const refHit=st.ref&&bk.ref&&String(st.ref).trim().toLowerCase()===String(bk.ref).trim().toLowerCase();
+  if(refHit&&days<=win)return 100-days;if(days<=win)return 80-days;return 40};
+ open.slice().sort((a,b)=>String(a.date).localeCompare(String(b.date))).forEach(st=>{
+  let best=null,bestScore=-1;
+  (book||[]).forEach(bk=>{if(used.has(bk.journalId))return;const sc=score(st,bk);
+   if(sc>bestScore){bestScore=sc;best=bk}});
+  if(best){used.add(best.journalId);
+   proposals.push({statementId:st.id,journalId:best.journalId,amount:st.amount,
+    kind:bestScore>=90?"exactRef":bestScore>=70?"amountDate":"amountOnly",
+    days:Math.abs(Math.round((new Date(st.date)-new Date(best.date))/864e5))})}});
+ return proposals}
+function ruleMatches(rule,line){if(!rule||rule.active===false)return false;
+ const dir=line.amount>=0?"in":"out";if(rule.direction&&rule.direction!=="any"&&rule.direction!==dir)return false;
+ const field=rule.field==="ref"?"ref":"desc";const hay=String(line[field]||"").toLowerCase();
+ const needle=String(rule.value||"").trim().toLowerCase();if(!needle)return false;
+ const textOk=rule.op==="is"?hay===needle:rule.op==="starts"?hay.startsWith(needle):hay.includes(needle);
+ if(!textOk)return false;
+ if(rule.amountLimit&&Math.abs(line.amount)>+rule.amountLimit)return false;return true}
+function proposeBankRule(line,rules){return (rules||[]).find(r=>ruleMatches(r,line))||null}
+function adjustedBank(bookBalance,statementBalance,unmatchedBook,unmatchedStatement){
+ const ub=(unmatchedBook||[]).reduce((s,x)=>s+(+x.amount||0),0);
+ const us=(unmatchedStatement||[]).reduce((s,x)=>s+(+x.amount||0),0);
+ const adjustedBook=Math.round(((+bookBalance||0)+us)*100)/100;
+ const hasStmt=statementBalance!==null&&statementBalance!==undefined&&statementBalance!=="";
+ const adjustedStatement=hasStmt?Math.round(((+statementBalance||0)+ub)*100)/100:null;
+ const diff=hasStmt?Math.round((adjustedBook-adjustedStatement)*100)/100:null;
+ return{unmatchedBookTotal:Math.round(ub*100)/100,unmatchedStatementTotal:Math.round(us*100)/100,
+  adjustedBook,adjustedStatement,diff,zero:hasStmt&&Math.abs(diff)<=0.01}}
+function isPeriodLocked(locks,date){const m=String(date||"").slice(0,7);
+ return (locks||[]).some(l=>l.month===m&&l.active)}
+function monthCloseChecks(input){const month=input.month;
+ const inMonth=d=>String(d||"").startsWith(month);
+ const unbalanced=(input.journal||[]).filter(j=>inMonth(j.date)&&Math.abs(
+  j.lines.reduce((s,l)=>s+(+l.debit||0),0)-j.lines.reduce((s,l)=>s+(+l.credit||0),0))>0.01);
+ const drafts=[...(input.invoices||[]),...(input.bills||[])].filter(d=>inMonth(d.date)&&(d.state==="draft"||d.state==="confirmed"));
+ const bankExc=(input.bankStatements||[]).filter(x=>inMonth(x.date)&&x.status!=="matched"&&x.status!=="journalCreated");
+ const neg=(input.items||[]).filter(i=>i.qty<0);
+ const unalloc=(input.payments||[]).filter(p=>inMonth(p.date)&&(+p.unallocated||0)>0.01);
+ const agingDiff=Math.abs(+input.agingResidualCustomer||0)+Math.abs(+input.agingResidualSupplier||0);
+ return[
+  {key:"journals",ok:unbalanced.length===0,count:unbalanced.length,amount:0},
+  {key:"drafts",ok:drafts.length===0,count:drafts.length,amount:drafts.reduce((s,d)=>s+(+d.total||0),0)},
+  {key:"bank",ok:bankExc.length===0,count:bankExc.length,amount:bankExc.reduce((s,x)=>s+(+x.amount||0),0)},
+  {key:"stock",ok:neg.length===0,count:neg.length,amount:0},
+  {key:"unallocated",ok:unalloc.length===0,count:unalloc.length,amount:unalloc.reduce((s,p)=>s+(+p.unallocated||0),0)},
+  {key:"aging",ok:agingDiff<=0.01,count:agingDiff>0.01?1:0,amount:Math.round(agingDiff*100)/100},
+  {key:"locked",ok:isPeriodLocked(input.periodLocks,month+"-01"),count:isPeriodLocked(input.periodLocks,month+"-01")?1:0,amount:0}]}
+function trashBlockers(doc,notes,payments,locks){const blockers=[];
+ if(!doc)return["notFound"];
+ if(doc.state&&doc.state!=="draft")blockers.push("postedUseNote");
+ if((notes||[]).some(n=>n.docId===doc.id))blockers.push("linkedNote");
+ if((payments||[]).some(p=>(p.allocations||[]).some(a=>a.docId===doc.id)))blockers.push("linkedPayment");
+ if(isPeriodLocked(locks,doc.date))blockers.push("periodLocked");
+ return blockers}
 //PURE-END
 function today(){return new Date().toISOString().slice(0,10)}
 function wsKey(id){return "mizan-ws-data-"+id}
@@ -719,7 +978,7 @@ function emptyState(company,currency,branchNames){const s=seed();
  return{company:company||"شركتي",currency:currency||"EGP",vat:14,
  branches:(branchNames&&branchNames.length?branchNames:["الفرع الرئيسي"]).map((n,i)=>({id:"b"+(i+1),name:n})),
  accounts:s.accounts,journal:[],invoices:[],bills:[],customers:[],suppliers:[],items:[],employees:[],
- advances:[],deductions:{},bankRec:{},payments:[],notes:[],phase2:true,seq:{inv:1000,bill:500,je:1,pay:1,note:1},lastBackup:""}}
+ advances:[],deductions:{},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],phase2:true,phase3:true,seq:{inv:1000,bill:500,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1},lastBackup:""}}
 function unlocked(id){return sessionStorage.getItem("mizan-unlocked-"+id)==="1"}
 function switchWs(id){const w=WS.find(x=>x.id===id);if(!w)return;
  if(w.pin&&!unlocked(id)){const pin=prompt(lang==="ar"?"أدخل الرقم السري المحلي لهذه المساحة:":"Enter this workspace local PIN:");
@@ -749,7 +1008,7 @@ function payAcc(){const el=$("#payMethod");return el?el.value:"1020"}
 function download(name,content,type){const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain;charset=utf-8"}));a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-function exportBackup(){const payload={app:"mizan-erp",version:2,exportedAt:new Date().toISOString(),
+function exportBackup(){const payload={app:"mizan-erp",version:3,exportedAt:new Date().toISOString(),
  workspace:WS.find(w=>w.id===activeWs),data:S};
  download("mizan-backup-"+wsName().replace(/[^\w؀-ۿ-]+/g,"-")+"-"+today()+".json",
   JSON.stringify(payload,null,2),"application/json");
@@ -905,6 +1164,15 @@ function exportSheets(only){const o={branch:branchF,month:monthF},p=pl(o);
    ["مفتوح المستندات Open documents",c.open,s.open],["حساب الرقابة Control account",c.gl,s.gl],
    ["دفعات غير مخصصة Unallocated",c.unalloc,s.unalloc],["مرتجع زائد Excess returns",c.excess,s.excess],
    ["متوقع Expected",c.expected,s.expected],["فرق غير مفسر Residual (zero check)",c.residual,s.residual]]})()},
+ {name:"Bank Statement كشف بنك",head:["رقم","التاريخ","البيان","المرجع","المبلغ","الحالة","قيد مطابق","تصنيف"],
+   rows:(S.bankStatements||[]).map(x=>[x.id,x.date,x.desc,x.ref||"",x.amount,x.status,x.matchedJournalId||"",x.exceptionType||""])},
+ {name:"Bank Rules قواعد بنك",head:["القاعدة","الاتجاه","الحقل","الشرط","القيمة","الحساب المقترح","حد مبلغ"],
+   rows:(S.bankRules||[]).map(r=>[r.name,r.direction,r.field,r.op,r.value,accName(r.account),r.amountLimit||0])},
+ {name:"Audit Log سجل تدقيق",head:["الوقت","من","الاجراء","السجل","قبل","بعد","السبب"],
+   rows:(S.auditLog||[]).map(a=>[a.at,a.actor,a.action,a.record,a.before,a.after,a.reason])},
+ {name:"Period Locks قفل فترات",head:["الفترة","نشط","قفل في","سبب القفل","فتح في","سبب الفتح"],
+   rows:(S.periodLocks||[]).map(l=>[l.month,l.active?"yes":"no",l.lockedAt,l.reason,l.unlockedAt||"",l.unlockReason||""])},
+ {name:"Trash سلة",head:["العنصر","النوع","حذف في","السبب"],rows:(S.trash||[]).map(x=>[x.label,x.kind,x.deletedAt,x.reason||""])},
  {name:"Inventory المخزون",head:["الكود","الصنف","الوحدة","الكمية","التكلفة","القيمة","الحد الأدنى"],
   rows:S.items.map(i=>[i.code,i.name,i.unit,i.qty,i.cost,i.qty*i.cost,i.min])},
  {name:"Cust Aging أعمار عملاء",head:["الفئة Bucket","المبلغ Amount"],rows:agingRows(S.invoices)},

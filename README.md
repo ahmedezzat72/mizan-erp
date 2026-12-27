@@ -13,7 +13,17 @@ An original, integrated, **local-first ERP web application usable for real work*
 
 > Designed by **Ahmed Ezzat Ahmed** (accountant — financial reporting, restaurant P&L, revenue reconciliation & Excel systems, Cairo & Remote). This is an original system: it is **not Odoo**, uses no Odoo code/branding/design, and makes **no claim of Odoo experience**. Built with AI assistance. The **Demo | تجريبي** workspace uses fully fictional SAMPLE data; create your own workspace for real data.
 
-## Phase 2 expansion (2026-12-27) | توسعة المرحلة الثانية
+## Phase 3 expansion (2026-12-27) | توسعة المرحلة الثالثة
+
+- **Bank matching by exception مطابقة البنك بالاستثناء** — import a bank statement (`.xlsx`/`.xls`/`.csv`, Arabic/English headers), review column mapping (saved by header name for next time), preview valid lines and numbered row errors (invalid date, zero amount, duplicates skipped), then apply. Match proposals are ranked exact reference+amount, then amount within a 7-day window, then amount-only flagged for careful review; nothing matches until you approve each proposal. Manual matching only accepts the same amount.
+- **Exceptions الاستثناءات** — unmatched statement lines are classified (bank charges, interest, direct debit, bounced cheque, bank error, unclassified), can create the missing balanced journal in one click (bank vs chosen account), or move to trash. **Rules القواعد** (direction, description/reference contains/starts/is, optional amount limit, proposed account) only *propose* a category for review — they never post silently.
+- **Adjusted balances ارصدة معدلة** — enter the statement ending balance; adjusted book (book + unmatched statement lines) vs adjusted statement (statement + unmatched book lines) with an explicit zero-difference check. The SAMPLE demo statement mirrors the seed bank journals plus SAMPLE charges/interest exceptions, so the adjusted difference is zero once those two exceptions are journalled.
+- **Month-close checks and period lock فحوصات اقفال وقفل فترة** — automated checks for the selected month: unbalanced journals, draft/confirmed documents, unresolved bank exceptions, negative stock, unallocated payments, AR/AP aging residual vs ledger, and lock status. Locking warns about open checks and needs a reason; a locked month blocks new postings into it, and unlocking needs a documented reason.
+- **Audit log سجل تدقيق** — Phase 3 actions (statement import, matches, classification, exception journals, rules, lock/unlock, trash/restore/purge, document posting) record who (workspace), when, record, before/after and reason. Local-first honesty: this is a device-local log, not a tamper-proof cloud audit trail.
+- **Trash with explained blockers سلة بعوائق مفهومة** — only drafts and unmatched statement lines enter trash and can be restored (blocked with a reason if the date sits in a locked period or the id already exists); posted documents are never deleted — the alternative is a credit/debit note, and linked notes/payments or a locked period are named as blockers.
+- **Migration** — Phase 1/2 workspaces and older backups migrate automatically (new bank/rules/locks/audit/trash collections start empty, existing data preserved). Backup format is now version 3. Excel export gained Bank Statement, Bank Rules, Audit Log, Period Locks and Trash sheets.
+
+## Phase 2 expansion (2026-12-27) | توسعة المرحلة 2 الثانية
 
 - **Document lifecycle دورة المستند** — sales invoices and supplier bills move **draft → confirmed → posted → partially/fully paid → returned**. Drafts/confirmed documents create **no journal and no stock movement**; posting creates the journal(s), moves stock, and links them to the document. A posted document is **never silently deleted** (only drafts can be deleted); corrections/returns happen through a **credit note (sales) / debit note (purchases)** with amount, returned quantity to stock, and reason, reversing revenue/inventory and VAT proportionally.
 - **«شوف القيد» View journal** — every invoice/bill (and statement movement) opens its linked journal entries with accounts, debit/credit and totals; drafts explain that no journal exists until posting.
@@ -39,7 +49,7 @@ An original, integrated, **local-first ERP web application usable for real work*
 3. **Sales & Customers المبيعات والعملاء** — list + kanban by lifecycle state, draft/confirm/post, view journal, allocation oldest-first, credit notes, party statement, aging reconciled to AR control.
 4. **Purchases & Suppliers المشتريات والموردون** — bills with VAT/discount, draft/confirm/post, view journal, payment allocation, debit notes, supplier statement, aging reconciled to AP control.
 5. **Inventory المخزون** — items, values, low-stock alerts, count-variance posting.
-6. **Treasury & Bank الخزينة والبنك** — balances from journal, quick receipt/payment/deposit, bank reconciliation.
+6. **Treasury & Bank الخزينة والبنك** — balances from journal, quick receipt/payment/deposit, bank statement import with saved mapping, match proposals by exception, proposal-only rules, adjusted-balance zero check, month-close checks, period lock, audit log and trash.
 7. **HR & Payroll الموارد البشرية والرواتب** — employees, cross-branch advances, deductions, net pay, payslip.
 8. **Reports التقارير** — branch P&L, sales vs collections, expenses, formatted Excel/CSV export + print.
 9. **Smart Import الاستيراد الذكي** — see above.

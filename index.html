@@ -118,21 +118,21 @@ const fmt=n=>Math.round(n).toLocaleString("en-US");
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 let lang=localStorage.getItem("mizan-lang")||"ar";
 const T={
-ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",settings:"الإعدادات",import:"الاستيراد الذكي",setup:"الاعداد والتعليم",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 7 — مستندات متعددة الاسطر بيع وشراء، 2026-12-27) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وتقارير — كل عملية ترحّل قيودها فورًا وتتحرك القوائم لحظيًا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
-en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",settings:"Settings",import:"Smart Import",setup:"Setup & learn",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 7 — multi-line sales and purchase documents, 2026-12-27) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll and reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
+ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",settings:"الإعدادات",import:"الاستيراد الذكي",setup:"الاعداد والتعليم",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 8 — اوامر بيع وتسليم وفوترة وحجز مخزون، 2026-12-27) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وتقارير — كل عملية ترحّل قيودها فورًا وتتحرك القوائم لحظيًا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
+en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",settings:"Settings",import:"Smart Import",setup:"Setup & learn",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 8 — sales orders, delivery, invoicing & stock reservation, 2026-12-27) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll and reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
 const t=k=>(T[lang]&&T[lang][k])||k;
 const MODULES=[["dashboard","📊","#e3f0f2"],["accounting","📒","#fdf0da"],["sales","🧾","#e2f4ea"],["purchases","🛒","#fdeeda"],["inventory","📦","#e8e6f7"],["treasury","🏦","#e3eff7"],["hr","👥","#fbe7ef"],["reports","📈","#eef7e2"],["import","📥","#e2f4ea"],["setup","🧭","#fdf0da"],["settings","⚙️","#eceff1"]];
 const MOD_DESC={dashboard:["مؤشرات ورسوم حية","Live KPIs & charts"],accounting:["قيود وأستاذ وميزان وقوائم","Journals, ledger, statements"],sales:["فواتير وتحصيل وأعمار ديون","Invoices, collections, aging"],purchases:["فواتير موردين وسداد","Bills & supplier payments"],inventory:["أصناف وجرد وتنبيهات","Items, counts, alerts"],treasury:["خزينة وبنك وتسوية","Cash, bank, reconciliation"],hr:["موظفون وسلف ورواتب","Employees, advances, payroll"],reports:["أرباح فروع ومطابقات","Branch P&L & reconciliations"],import:["Excel وCSV بترتيب أعمدة ذكي","Excel/CSV with smart column mapping"],setup:["اعداد موجه وارصدة افتتاحية وتعليم","Guided setup, opening balances, learning"],settings:["شركة وفروع وضريبة ونسخ احتياطي","Company, branches, VAT, backup"]};
 function seed(){
  const S={company:"شركة النور التجارية (تجريبي)",currency:"EGP",vat:14,
  branches:[{id:"b1",name:"الفرع الرئيسي — القاهرة"},{id:"b2",name:"فرع التجمع"},{id:"b3",name:"فرع مدينة نصر"}],
- accounts:[["1010","الخزينة","asset"],["1020","البنك","asset"],["1030","العملاء","asset"],["1040","المخزون","asset"],["1050","الأصول الثابتة","asset"],["2010","الموردون","liab"],["2020","ضريبة قيمة مضافة مستحقة","liab"],["2030","رواتب مستحقة","liab"],["3010","رأس المال","equity"],["3020","أرباح مرحلة","equity"],["4010","إيرادات المبيعات","income"],["4020","إيرادات أخرى","income"],["5010","تكلفة المبيعات","expense"],["5020","رواتب وأجور","expense"],["5030","إيجارات","expense"],["5040","مرافق وخدمات","expense"],["5050","عمولات منصات توصيل","expense"],["5060","مصروفات أخرى","expense"],["1060","مصروفات مدفوعة مقدما","asset"],["1070","مجمع الاهلاك","asset"],["2040","ايرادات مؤجلة","liab"],["2050","مصروفات مستحقة","liab"],["5070","مصروف اهلاك","expense"],["2060","مستلم غير مفوتر GRIR","liab"],["5080","فرق سعر شراء","expense"]].map(a=>({code:a[0],name:a[1],type:a[2]})),
+ accounts:[["1010","الخزينة","asset"],["1020","البنك","asset"],["1030","العملاء","asset"],["1040","المخزون","asset"],["1050","الأصول الثابتة","asset"],["2010","الموردون","liab"],["2020","ضريبة قيمة مضافة مستحقة","liab"],["2030","رواتب مستحقة","liab"],["3010","رأس المال","equity"],["3020","أرباح مرحلة","equity"],["4010","إيرادات المبيعات","income"],["4020","إيرادات أخرى","income"],["5010","تكلفة المبيعات","expense"],["5020","رواتب وأجور","expense"],["5030","إيجارات","expense"],["5040","مرافق وخدمات","expense"],["5050","عمولات منصات توصيل","expense"],["5060","مصروفات أخرى","expense"],["1060","مصروفات مدفوعة مقدما","asset"],["1070","مجمع الاهلاك","asset"],["2040","ايرادات مؤجلة","liab"],["2050","مصروفات مستحقة","liab"],["5070","مصروف اهلاك","expense"],["2060","مستلم غير مفوتر GRIR","liab"],["5080","فرق سعر شراء","expense"],["1045","بضاعة مسلمة غير مفوترة","asset"]].map(a=>({code:a[0],name:a[1],type:a[2]})),
  journal:[],invoices:[],bills:[],customers:[{id:"c1",name:"عميل الجملة أ",terms:30},{id:"c2",name:"عميل التجزئة ب",terms:14},{id:"c3",name:"عميل الشركات ج",terms:45},{id:"c4",name:"عميل نقدي",terms:0}],
  suppliers:[{id:"s1",name:"مورد المواد الخام أ"},{id:"s2",name:"مورد التغليف ب"},{id:"s3",name:"مورد الخدمات ج"}],
  items:[{id:"i1",code:"SKU-001",name:"صنف رئيسي أ",unit:"قطعة",purchaseUnit:"كرتونة",convFactor:20,valuationMethod:"fifo",qty:420,cost:85,min:100},{id:"i2",code:"SKU-002",name:"صنف رئيسي ب",unit:"قطعة",purchaseUnit:"كرتونة",convFactor:10,valuationMethod:"moving",qty:260,cost:140,min:80},{id:"i3",code:"SKU-003",name:"مواد تغليف",unit:"كرتونة",purchaseUnit:"كرتونة",convFactor:1,valuationMethod:"moving",qty:38,cost:220,min:60},{id:"i4",code:"SKU-004",name:"مستلزمات تشغيل",unit:"وحدة",qty:150,cost:45,min:40},{id:"i5",code:"SKU-005",name:"منتج موسمي",unit:"قطعة",qty:12,cost:310,min:25}],
  employees:[{id:"e1",name:"موظف أ — محاسب",branch:"b1",salary:14000},{id:"e2",name:"موظف ب — مبيعات",branch:"b2",salary:11000},{id:"e3",name:"موظف ج — مخزن",branch:"b3",salary:9500},{id:"e4",name:"موظف د — تشغيل",branch:"b1",salary:8500},{id:"e5",name:"موظف هـ — كاشير",branch:"b2",salary:8000}],
  advances:[{id:"a1",emp:"e2",amount:2000,branch:"b1",date:"2026-12-05"},{id:"a2",emp:"e4",amount:1500,branch:"b3",date:"2026-12-08"}],
- deductions:{e1:200,e2:0,e3:150,e4:0,e5:100},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],schedules:[],dimensions:{channels:[{id:"ch1",name:"تجزئة"},{id:"ch2",name:"جملة"},{id:"ch3",name:"اونلاين وتوصيل"}],projects:[{id:"pr1",name:"مشروع تشغيل رئيسي"}],costCenters:[{id:"cc1",name:"تشغيل"},{id:"cc2",name:"ادارة"},{id:"cc3",name:"مبيعات وتسويق"}]},phase3:true,phase4:true,purchaseOrders:[{id:"PO-1",date:"2026-12-02",expected:"2026-12-05",sup:"s1",branch:"b1",item:"i1",qty:10,purchaseUnit:"كرتونة",convFactor:20,stockQty:200,unitPrice:1700,stockPrice:85,status:"confirmed",ref:"SAMPLE-PO-1"}],goodsReceipts:[{id:"GRN-1",date:"2026-12-05",poId:"PO-1",sup:"s1",branch:"b1",item:"i1",qty:10,accepted:10,rejected:0,purchaseUnit:"كرتونة",convFactor:20,stockQty:200,acceptedStockQty:200,status:"posted",condition:"سليم SAMPLE",journalId:""}],matchSettings:{priceTolPct:2,priceTolAmt:500,qtyTol:0},seq:{inv:1004,bill:504,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:2,grn:2}};
+ deductions:{e1:200,e2:0,e3:150,e4:0,e5:100},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],schedules:[],dimensions:{channels:[{id:"ch1",name:"تجزئة"},{id:"ch2",name:"جملة"},{id:"ch3",name:"اونلاين وتوصيل"}],projects:[{id:"pr1",name:"مشروع تشغيل رئيسي"}],costCenters:[{id:"cc1",name:"تشغيل"},{id:"cc2",name:"ادارة"},{id:"cc3",name:"مبيعات وتسويق"}]},phase3:true,phase4:true,purchaseOrders:[{id:"PO-1",date:"2026-12-02",expected:"2026-12-05",sup:"s1",branch:"b1",item:"i1",qty:10,purchaseUnit:"كرتونة",convFactor:20,stockQty:200,unitPrice:1700,stockPrice:85,status:"confirmed",ref:"SAMPLE-PO-1"}],goodsReceipts:[{id:"GRN-1",date:"2026-12-05",poId:"PO-1",sup:"s1",branch:"b1",item:"i1",qty:10,accepted:10,rejected:0,purchaseUnit:"كرتونة",convFactor:20,stockQty:200,acceptedStockQty:200,status:"posted",condition:"سليم SAMPLE",journalId:""}],matchSettings:{priceTolPct:2,priceTolAmt:500,qtyTol:0},salesOrders:[{id:"SO-1",date:"2026-12-26",promised:"2026-12-30",cust:"c1",branch:"b1",status:"confirmed",policy:"delivered",ref:"SAMPLE-SO-1",lines:[{lineKey:"SO-1-L1",item:"i1",description:"صنف رئيسي ا SAMPLE",qty:50,unit:"قطعة",convFactor:1,stockQty:50,price:480,net:24000,discount:0,taxRate:14,tax:3360,total:27360,account:"4010"},{lineKey:"SO-1-L2",item:"",description:"خدمة تركيب SAMPLE",qty:1,unit:"",convFactor:1,stockQty:0,price:2000,net:2000,discount:0,taxRate:14,tax:280,total:2280,account:"4020"}]}],deliveryNotes:[],seq:{inv:1004,bill:504,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:2,grn:2,so:2,dn:1}};
  const E=(date,branch,memo,lines)=>S.journal.push({id:"JE-"+(S.seq.je++),date,branch,memo,lines:lines.map(l=>({acc:l[0],debit:l[1]||0,credit:l[2]||0}))});
  E("2026-11-01","b1","قيد افتتاحي",[["1010",60000],["1020",240000],["1040",95000],["1050",180000],["2010",0,45000],["3010",0,450000],["3020",0,80000]]);
  const months=[["2026-11",0.88],["2026-12",1]];
@@ -396,7 +396,7 @@ function bindPhase6(){const ar=lang==="ar";
 
 /* Phase 7 UI: multi-line sales/purchase documents */
 let docViewId="";
-function docLineRow(kind){const ar=lang==="ar";const isSale=kind==="customer";
+function docLineRow(kind){const ar=lang==="ar";const isSale=kind==="customer"||kind==="order";
  const accounts=S.accounts.filter(a=>isSale?a.type==="income":(a.code==="1040"||a.type==="expense"));
  return '<div class="docline" data-dockind="'+kind+'" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px;margin:10px 0">'
  +'<label>'+t("item")+'<select name="lineItem"><option value="">'+(ar?"خدمة / بدون صنف":"Service / no item")+'</option>'
@@ -410,8 +410,8 @@ function docLineRow(kind){const ar=lang==="ar";const isSale=kind==="customer";
  +'<div class="row" style="align-items:end"><b class="lineTotal"></b>'
  +'<button type="button" class="btn sm alt" data-dupline>⧉ '+(ar?"تكرار":"Duplicate")+'</button>'
  +'<button type="button" class="btn sm alt" data-delline>🗑 '+(ar?"حذف سطر":"Remove")+'</button></div></div>'}
-function docLinesHtml(kind){const ar=lang==="ar";const id=kind==="customer"?"invLines":"billLines";
- return '<div style="margin-top:14px"><h3>'+(ar?"اسطر المستند — المرحلة 7":"Document lines — Phase 7")+'</h3>'
+function docLinesHtml(kind){const ar=lang==="ar";const id=kind==="customer"?"invLines":kind==="order"?"soLines":"billLines";
+ return '<div style="margin-top:14px"><h3>'+(ar?"اسطر المستند":"Document lines")+'</h3>'
  +'<p class="sub">'+(ar?"كل سطر صنف او خدمة بكمية وسعر وخصم وضريبة وحساب. اجمالي المستند هو مجموع الاسطر بالقرش، والمخزون يتحرك لكل صنف عند الترحيل فقط.":"Each line is an item or service with qty, price, discount, tax and account. Document total is the sum of lines to the piastre; stock moves per item only on posting.")+'</p>'
  +'<div id="'+id+'">'+docLineRow(kind)+'</div>'
  +'<p class="row"><button type="button" class="btn alt" data-addline="'+kind+'">＋ '+(ar?"اضافة سطر":"Add line")+'</button>'
@@ -429,15 +429,15 @@ function collectDocLines(form,kind){const rows=[...form.querySelectorAll(".docli
 function refreshDocLineTotals(form,kind){if(!form)return;const lines=collectDocLines(form,kind);const t=docLineTotals(lines);
  [...form.querySelectorAll(".docline")].forEach((row,i)=>{const el=row.querySelector(".lineTotal");
   if(el)el.textContent=fmt(lines[i].total)+" "+S.currency});
- const id=kind==="customer"?"invLinesTotal":"billLinesTotal";const el=document.getElementById(id);
+ const id=kind==="customer"?"invLinesTotal":kind==="order"?"soLinesTotal":"billLinesTotal";const el=document.getElementById(id);
  if(el)el.textContent=(lang==="ar"?"قبل الضريبة ":"Net ")+fmt(t.net)+" · "+(lang==="ar"?"خصم ":"Discount ")+fmt(t.discount)
   +" · "+(lang==="ar"?"ضريبة ":"Tax ")+fmt(t.tax)+" · "+(lang==="ar"?"الاجمالي ":"Total ")+fmt(t.total)+" "+S.currency}
-function bindDocLines(){[["#invForm","customer"],["#billForm","supplier"]].forEach(([sel,kind])=>{
+function bindDocLines(){[["#invForm","customer"],["#billForm","supplier"],["#soForm","order"]].forEach(([sel,kind])=>{
  const form=$(sel);if(!form)return;refreshDocLineTotals(form,kind);
  form.addEventListener("input",()=>refreshDocLineTotals(form,kind));
  form.addEventListener("change",()=>refreshDocLineTotals(form,kind))});
  $$("[data-addline]").forEach(b=>b.onclick=()=>{const kind=b.dataset.addline;
-  const box=document.getElementById(kind==="customer"?"invLines":"billLines");
+  const box=document.getElementById(kind==="customer"?"invLines":kind==="order"?"soLines":"billLines");
   box.insertAdjacentHTML("beforeend",docLineRow(kind));bindDocLineButtons();refreshDocLineTotals(b.closest("form"),kind)});
  bindDocLineButtons()}
 function bindDocLineButtons(){$$("[data-delline]").forEach(b=>b.onclick=()=>{const row=b.closest(".docline");
@@ -465,6 +465,133 @@ function docModal(){if(!docViewId)return"";const ar=lang==="ar";
  +(ar?"فرق الهيدر: ":"Header difference: ")+fmt(round2(doc.total-t.total))+"</p>"
  +'<p class="row"><button class="btn alt" onclick="window.print()">🖨 '+t("print")+'</button>'
  +'<button class="btn alt" data-closedocview>✕ '+(ar?"اغلاق":"Close")+"</button></p></div>"}
+
+/* Phase 8 UI: sales orders, delivery notes, reservation */
+let soDeliverId="";
+function soStatusLabel(st){const ar=lang==="ar";const L={draft:ar?"مسودة":"Draft",confirmed:ar?"معتمد محجوز":"Confirmed reserved",
+ partial:ar?"تنفيذ جزئي":"Partially fulfilled",toBill:ar?"مسلم بانتظار فوترة":"Delivered, to bill",
+ toDeliver:ar?"مفوتر بانتظار تسليم":"Billed, to deliver",completed:ar?"مكتمل":"Completed",
+ closed:ar?"مقفل الرصيد":"Balance closed",cancelled:ar?"ملغي":"Cancelled"};return L[st]||st}
+function phase8SalesHtml(){const ar=lang==="ar";const plan=reservationPlan(S.items,S.salesOrders||[],S.deliveryNotes||[]);
+ const rows=(S.salesOrders||[]).filter(o=>branchF==="all"||o.branch===branchF).map(o=>{
+  const pr=soProgress(o,S.deliveryNotes||[],S.invoices),st=soStatus(o,S.deliveryNotes||[],S.invoices);
+  const res=Object.values(plan.byOrder[o.id]||{}).reduce((a,x)=>a+x.reserved,0);
+  const short=Object.values(plan.byOrder[o.id]||{}).reduce((a,x)=>a+x.shortage,0);
+  const overdue=o.status==="confirmed"&&o.promised&&o.promised<today()&&pr.remainingDeliveryQty>0;
+  let acts="";
+  if(o.status==="draft")acts+='<button class="btn sm" data-soconfirm="'+o.id+'">✔ '+(ar?"اعتماد وحجز":"Confirm & reserve")+'</button> ';
+  if(o.status==="confirmed"&&pr.remainingDeliveryQty>0)acts+='<button class="btn sm amber" data-sodeliver="'+o.id+'">🚚 '+(ar?"تسليم":"Deliver")+'</button> ';
+  if(o.status==="confirmed"&&pr.lines.some(l=>invoiceableQty(o,l)>0))acts+='<button class="btn sm" data-soinvoice="'+o.id+'">🧾 '+(ar?"انشاء فاتورة":"Create invoice")+'</button> ';
+  if(o.status==="confirmed"&&(pr.remainingDeliveryQty>0||pr.remainingInvoiceQty>0))acts+='<button class="btn sm alt" data-soclose="'+o.id+'">'+(ar?"قفل الرصيد":"Close balance")+'</button> ';
+  if((o.status==="draft"||o.status==="confirmed")&&pr.delivered===0&&pr.invoiced===0)acts+='<button class="btn sm alt" data-socancel="'+o.id+'">'+(ar?"الغاء":"Cancel")+'</button>';
+  return"<tr><td><b>"+o.id+"</b><br><small>"+esc(o.ref||"")+"</small></td><td>"+esc(custName(o.cust))+"<br>"+esc(brName(o.branch))
+   +"</td><td>"+o.date+"<br><small>"+(ar?"وعد ":"promised ")+(o.promised||"—")+(overdue?' <span class="tag bad">'+(ar?"متاخر":"overdue")+"</span>":"")+"</small></td>"
+   +'<td class="num">'+fmt(pr.total)+"</td><td>"+(o.policy==="ordered"?(ar?"فوترة على المطلوب":"Bill ordered"):(ar?"فوترة على المسلم":"Bill delivered"))
+   +'<br><small>'+(ar?"محجوز ":"reserved ")+res+(short?" · "+(ar?"ناقص ":"short ")+short:"")+"</small></td>"
+   +'<td class="num">'+pr.deliveredPct+"%<br><small>"+pr.delivered+" / "+pr.ordered+"</small></td>"
+   +'<td class="num">'+pr.billedPct+"%<br><small>"+pr.invoiced+" / "+pr.ordered+"</small></td>"
+   +'<td><span class="tag '+(st==="completed"?"ok":st==="cancelled"||st==="closed"?"bad":"warn")+'">'+soStatusLabel(st)+"</span>"
+   +(o.closeReason?"<br><small>"+esc(o.closeReason)+"</small>":"")+"</td><td>"+acts+"</td></tr>"}).join("");
+ const dnRows=(S.deliveryNotes||[]).slice(0,20).map(d=>"<tr><td><b>"+d.id+"</b></td><td>"+d.date+"</td><td>"+d.soId+"</td><td>"
+  +esc(custName(d.cust))+"</td><td>"+(d.lines||[]).map(l=>esc(l.description||l.item)+" × "+l.qty).join("<br>")
+  +'</td><td class="num">'+fmt((d.lines||[]).reduce((a,l)=>a+(+l.cost||0),0))+"</td><td>"+esc(d.receiver||"")
+  +(d.vehicle?"<br><small>"+esc(d.vehicle)+"</small>":"")+"</td><td>"+esc(d.journalId||"—")+"</td></tr>").join("");
+ let deliverForm="";
+ const so=(S.salesOrders||[]).find(o=>o.id===soDeliverId);
+ if(so&&so.status==="confirmed"){const pr=soProgress(so,S.deliveryNotes||[],S.invoices);
+  deliverForm='<div class="card" style="margin:14px 0"><h3>🚚 '+(ar?"اذن تسليم عن ":"Delivery note for ")+so.id+" — "+esc(custName(so.cust))+'</h3>'
+  +'<p class="sub">'+(ar?"اكتب كمية التسليم الان لكل سطر، والباقي يفضل مفتوحا كطلب مؤجل. التسليم ينقص المخزون ويرحل تكلفته الى بضاعة مسلمة غير مفوترة 1045، والفاتورة بعدها تقفل 1045 الى تكلفة مبيعات من غير نقص مخزون تاني. لو فوترت قبل التسليم، الجزء المفوتر لا ينقص مخزون مرة تانية عند التسليم.":"Enter qty delivered now per line; remainder stays as backorder. Delivery reduces stock to delivered-not-invoiced 1045; later invoice clears 1045 to COGS without reducing stock again. Already-invoiced qty is not stock-reduced again.")+'</p>'
+  +'<form id="dnForm"><div class="f"><label>'+t("date")+'<input type="date" name="date" value="'+today()+'" required></label>'
+  +'<label>'+(ar?"اسم المستلم":"Receiver")+'<input name="receiver"></label>'
+  +'<label>'+(ar?"مركبة او مرجع شحن":"Vehicle / shipment ref")+'<input name="vehicle"></label></div>'
+  +pr.lines.map((l,i)=>'<div class="f" style="margin-top:10px"><label>'+esc(l.description||(S.items.find(x=>x.id===l.item)||{}).name||l.item)
+   +' — '+(ar?"مطلوب ":"ordered ")+l.ordered+" · "+(ar?"مسلم ":"delivered ")+l.delivered+" · "+(ar?"متبقي ":"remaining ")+l.remainingDelivery
+   +'<input type="number" step="0.001" min="0" max="'+l.remainingDelivery+'" name="dnqty'+i+'" value="'+l.remainingDelivery+'"></label></div>').join("")
+  +'<p class="row"><button class="btn amber">🚚 '+(ar?"ترحيل التسليم":"Post delivery")+'</button>'
+  +'<button type="button" class="btn alt" data-dncancel>✕ '+(ar?"اغلاق":"Close")+'</button></p></form></div>'}
+ return '<div class="card" style="margin-bottom:14px"><h2>📦 '+(ar?"المرحلة 8 — اوامر بيع وتسليم وفوترة وحجز مخزون (2026-12-27)":"Phase 8 — sales orders, delivery, invoicing & stock reservation (2026-12-27)")+'</h2>'
+ +'<p class="sub">'+(ar?"امر البيع المعتمد يحجز المتاح جزئيا عند النقص ولا يرحل قيدا ولا ينقص مخزونا. التسليم الجزئي يبقي الباقي مفتوحا. سياسة الفوترة على المسلم تفوتر ما سلم فقط، وعلى المطلوب تفوتر قبل التسليم للخدمات والدفعات. قفل الرصيد يحرر الحجز ولا يلغي تسليما او فاتورة.":"Confirmed order reserves available stock, partially if short, with no journal or stock reduction. Partial delivery leaves a backorder. Bill-delivered invoices only what shipped; bill-ordered invoices before delivery. Closing balance releases reservation without cancelling deliveries or invoices.")+'</p>'
+ +'<h3>'+(ar?"امر بيع جديد":"New sales order")+'</h3><form id="soForm"><div class="f">'
+ +'<label>'+t("customer")+'<select name="cust">'+S.customers.map(c=>'<option value="'+c.id+'">'+esc(c.name)+"</option>").join("")+"</select></label>"
+ +'<label>'+t("branch")+'<select name="branch">'+S.branches.map(b=>'<option value="'+b.id+'">'+esc(b.name)+"</option>").join("")+"</select></label>"
+ +'<label>'+t("date")+'<input type="date" name="date" value="'+today()+'" required></label>'
+ +'<label>'+(ar?"وعد التسليم":"Promised delivery")+'<input type="date" name="promised" value="'+today()+'"></label>'
+ +'<label>'+(ar?"سياسة الفوترة":"Invoicing policy")+'<select name="policy"><option value="delivered">'+(ar?"على المسلم":"Delivered quantities")+'</option><option value="ordered">'+(ar?"على المطلوب":"Ordered quantities")+"</option></select></label>"
+ +'<label>'+(ar?"مرجع العميل":"Customer ref")+'<input name="ref"></label></div>'
+ +docLinesHtml("order")
+ +'<p class="row"><button class="btn alt" name="mode" value="draft">📝 '+(ar?"حفظ مسودة":"Save draft")+'</button>'
+ +'<button class="btn" name="mode" value="confirmed">✔ '+(ar?"اعتماد وحجز مخزون":"Confirm & reserve")+"</button></p></form>"
+ +tbl([[ar?"امر":"Order"],[t("customer")],[t("date")],[t("total"),1],[ar?"سياسة وحجز":"Policy/reserved"],[ar?"مسلم %":"Delivered %",1],[ar?"مفوتر %":"Billed %",1],[t("status")],[""]],
+  rows||'<tr><td colspan="9">—</td></tr>')
+ +deliverForm
+ +'<h3>'+(ar?"اذون التسليم":"Delivery notes")+"</h3>"
+ +tbl([["#"],[t("date")],[ar?"امر":"Order"],[t("customer")],[ar?"اسطر":"Lines"],[ar?"تكلفة مسلمة":"Delivered cost",1],[ar?"مستلم":"Receiver"],[ar?"قيد":"Journal"]],
+  dnRows||'<tr><td colspan="8">—</td></tr>')+"</div>"}
+function phase8InvHtml(){const ar=lang==="ar";const plan=reservationPlan(S.items,S.salesOrders||[],S.deliveryNotes||[]);
+ const rows=S.items.map(it=>{const res=plan.byItem[it.id]||0,short=plan.shortageByItem[it.id]||0;
+  return"<tr><td>"+esc(it.code)+"<br>"+esc(it.name)+'</td><td class="num">'+it.qty+'</td><td class="num">'+res
+  +'</td><td class="num"><b>'+Math.max(0,qty3(it.qty-res))+'</b></td><td class="num">'+short+"</td><td>"
+  +(short?'<span class="tag bad">'+(ar?"ناقص للاوامر":"short for orders")+"</span>":res?'<span class="tag warn">'+(ar?"محجوز جزئيا":"partly reserved")+'</span>':'<span class="tag ok">✓</span>')+"</td></tr>"}).join("");
+ return '<div class="card" style="margin-top:14px"><h2>🔒 '+(ar?"حجز مخزون اوامر البيع — المرحلة 8":"Sales-order stock reservation — Phase 8")+'</h2>'
+ +'<p class="sub">'+(ar?"المتاح للبيع هو في المخزن ناقص المحجوز لاوامر معتمدة اقدم اولا. الحجز جزئي عند النقص ويظهر الناقص، والفاتورة المباشرة لا تاخد مخزونا محجوزا.":"Available to promise is on hand minus reserved for confirmed orders, oldest first. Partial reservation shows shortage; direct invoices cannot take reserved stock.")+"</p>"
+ +tbl([["SKU"],[ar?"في المخزن":"On hand",1],[ar?"محجوز":"Reserved",1],[ar?"متاح للبيع":"Available",1],[ar?"ناقص":"Shortage",1],[t("status")]],rows)+"</div>"}
+function bindPhase8(){const ar=lang==="ar";
+ const form=$("#soForm");if(form)form.onsubmit=e=>{e.preventDefault();const f=new FormData(form);
+  const lines=collectDocLines(form,"order");const errs=validateDocLines(lines);
+  if(errs.length)return toast("✗ "+(ar?"راجع الاسطر: ":"Check lines: ")+errs.join(", "));
+  const id="SO-"+(S.seq.so++);const mode=(e.submitter&&e.submitter.value)||"draft";
+  const so={id,date:f.get("date"),promised:f.get("promised")||"",cust:f.get("cust"),branch:f.get("branch"),
+   status:mode==="confirmed"?"confirmed":"draft",policy:f.get("policy")==="ordered"?"ordered":"delivered",
+   ref:String(f.get("ref")||""),lines:lines.map((l,i)=>({...l,lineKey:id+"-L"+(i+1)}))};
+  S.salesOrders.unshift(so);audit("salesOrder",id,"",so.status+" "+so.policy,"");save();toast("✓ "+id);render()};
+ $$("[data-soconfirm]").forEach(b=>b.onclick=()=>{const o=S.salesOrders.find(x=>x.id===b.dataset.soconfirm);if(!o)return;
+  o.status="confirmed";audit("salesOrder",o.id,"draft","confirmed reserved","");save();render()});
+ $$("[data-sodeliver]").forEach(b=>b.onclick=()=>{soDeliverId=b.dataset.sodeliver;render()});
+ $$("[data-dncancel]").forEach(b=>b.onclick=()=>{soDeliverId="";render()});
+ const dn=$("#dnForm");if(dn)dn.onsubmit=e=>{e.preventDefault();const f=new FormData(dn);
+  const so=S.salesOrders.find(x=>x.id===soDeliverId);if(!so)return;
+  const date=f.get("date");if(isPeriodLocked(S.periodLocks||[],date))return toast("✗ "+(ar?"الشهر مقفل":"Period locked"));
+  const pr=soProgress(so,S.deliveryNotes||[],S.invoices);const out=[];let totalCost=0;
+  for(let i=0;i<pr.lines.length;i++){const l=pr.lines[i];const qty=qty3(+f.get("dnqty"+i)||0);
+   if(qty<0||qty>l.remainingDelivery+0.0005)return toast("✗ "+(ar?"كمية تسليم اكبر من المتبقي: ":"Delivery exceeds remaining: ")+(l.description||l.item));
+   if(qty<=0)continue;const split=deliverySplit(l,qty);
+   if(l.item&&split.stockPortion>0){const it=S.items.find(x=>x.id===l.item);
+    if(!it||split.stockPortion>it.qty+0.0005)return toast("✗ "+(ar?"مخزون غير كاف للتسليم: ":"Insufficient stock: ")+(it?it.name:l.item))}
+   out.push({line:l,qty,...split})}
+  if(!out.length)return toast("✗ "+(ar?"اكتب كمية تسليم":"Enter delivery qty"));
+  const id="DN-"+(S.seq.dn++);
+  out.forEach(x=>{x.cost=0;if(x.line.item&&x.stockPortion>0){const it=S.items.find(i=>i.id===x.line.item);
+   x.cost=consumeStock(it,x.stockPortion).amount;totalCost=round2(totalCost+x.cost)}});
+  let jid="";if(totalCost>0){jid=post(date,so.branch,"تسليم بضاعة "+id+" عن "+so.id,[["1045",totalCost],["1040",0,totalCost]]);
+   if(!jid)return}
+  S.deliveryNotes.unshift({id,date,soId:so.id,cust:so.cust,branch:so.branch,receiver:String(f.get("receiver")||""),
+   vehicle:String(f.get("vehicle")||""),status:"posted",journalId:jid,
+   lines:out.map(x=>({lineKey:x.line.lineKey,item:x.line.item,description:x.line.description,qty:x.qty,
+    alreadyInvoicedQty:x.alreadyInvoicedQty,stockPortion:x.stockPortion,cost:x.cost}))});
+  audit("deliveryNote",id,"","posted cost "+totalCost,"");soDeliverId="";save();toast("🚚 "+id);render()};
+ $$("[data-soinvoice]").forEach(b=>b.onclick=()=>{const so=S.salesOrders.find(x=>x.id===b.dataset.soinvoice);if(!so)return;
+  const pr=soProgress(so,S.deliveryNotes||[],S.invoices);const lines=[];
+  pr.lines.forEach(l=>{const q=invoiceableQty(so,l);if(q<=0)return;
+   const ratio=l.ordered?q/l.ordered:0;
+   const stockMovedQty=qty3(Math.min(q,l.deliveredUninvoiced));
+   const basis=stockMovedQty>0&&l.stockDelivered>0?round2(l.deliveryCost*stockMovedQty/l.stockDelivered):0;
+   lines.push(calcDocLine({item:l.item,description:l.description,qty:q,unit:l.unit,convFactor:1,stockQty:l.item?q:0,
+    price:l.price,discount:round2(l.discount*ratio),taxRate:l.taxRate,account:l.account,
+    soLineKey:l.lineKey,stockMovedQty,deliveryCostBasis:basis}))});
+  if(!lines.length)return toast("✗ "+(ar?"لا كمية قابلة للفوترة بعد":"Nothing invoiceable yet"));
+  const id="INV-"+(++S.seq.inv);
+  const doc=syncDocFromLines({id,date:today(),due:today(),cust:so.cust,branch:so.branch,paid:0,returned:0,
+   state:"draft",soId:so.id,lines,journalIds:[]},"customer");
+  S.invoices.unshift(doc);audit("salesOrderInvoice",doc.id,"","draft from "+so.id,"");save();
+  toast("🧾 "+id+" "+(ar?"مسودة للمراجعة والترحيل":"draft to review and post"));render()});
+ $$("[data-soclose]").forEach(b=>b.onclick=()=>{const o=S.salesOrders.find(x=>x.id===b.dataset.soclose);if(!o)return;
+  const reason=prompt(ar?"سبب قفل الرصيد المتبقي:":"Reason to close remaining balance:","");if(!reason)return;
+  o.status="closed";o.closeReason=reason;o.closedAt=today();audit("salesOrder",o.id,"confirmed","closed",reason);save();render()});
+ $$("[data-socancel]").forEach(b=>b.onclick=()=>{const o=S.salesOrders.find(x=>x.id===b.dataset.socancel);if(!o)return;
+  const pr=soProgress(o,S.deliveryNotes||[],S.invoices);
+  if(pr.delivered>0||pr.invoiced>0)return toast("✗ "+(ar?"فيه تسليم او فوترة، اقفل الرصيد بدل الالغاء":"Delivered/invoiced exists; close balance instead"));
+  o.status="cancelled";audit("salesOrder",o.id,"confirmed","cancelled","");save();render()})}
+
 function audit(action,record,before,after,reason){S.auditLog=S.auditLog||[];
  S.auditLog.unshift({id:"AUD-"+(S.seq.audit++),at:new Date().toISOString(),actor:wsName(),action,record:String(record||""),
  before:String(before??""),after:String(after??""),reason:String(reason||"")});if(S.auditLog.length>500)S.auditLog.length=500}
@@ -607,7 +734,7 @@ function vSales(){const rows=S.invoices.filter(i=>branchF==="all"||i.branch===br
   +'</div>'+docLinesHtml("customer")+'<p class="row"><button class="btn alt" name="mode" value="draft">📝 '+(ar?"حفظ مسودة":"Save draft")
   +'</button><button class="btn" name="mode" value="confirmed">✔ '+(ar?"حفظ واعتماد":"Save & confirm")
   +'</button><button class="btn amber" name="mode" value="posted">📌 '+(ar?"اعتماد وترحيل فوري":"Confirm & post now")+"</button></p></form></div>"
-  +docModal()+allocPanel("customer")+list+agingCard(rows.filter(i=>i.state==="posted"),ar?"أعمار ديون العملاء":"Customer aging","customer")
+  +docModal()+phase8SalesHtml()+allocPanel("customer")+list+agingCard(rows.filter(i=>i.state==="posted"),ar?"أعمار ديون العملاء":"Customer aging","customer")
   +statementCard("customer")+journalModal()}
 function vPurch(){const rows=S.bills.filter(i=>branchF==="all"||i.branch===branchF);const ar=lang==="ar";
  return "<h1>"+t("purchases")+" "+payMethodSel()+"</h1>"+lifecycleNote()
@@ -632,7 +759,7 @@ function vInv(){const low=S.items.filter(i=>i.qty<i.min);
  +(low.length?'<div class="check bad">⚠️ '+(lang==="ar"?"تنبيه نقص مخزون: ":"Low stock: ")+low.map(i=>esc(i.name)+" ("+i.qty+")").join("، ")+"</div>":"")
  +tbl([["SKU"],[t("item")],[t("qty"),1],["الحد الأدنى / Min",1],["تكلفة / Cost",1],["القيمة / Value",1],[t("status")],["جرد فعلي / Count"]],
  S.items.map(i=>"<tr><td>"+i.code+"</td><td>"+esc(i.name)+" ("+esc(i.unit)+')</td><td class="num">'+i.qty+'</td><td class="num">'+i.min+'</td><td class="num">'+fmt(i.cost)+'</td><td class="num">'+fmt(i.qty*i.cost)+"</td><td>"+(i.qty<i.min?'<span class="tag bad">⚠️</span>':'<span class="tag ok">✓</span>')+'</td><td><span class="row"><input type="number" min="0" value="'+i.qty+'" id="cnt-'+i.id+'" style="width:90px;min-height:44px;border:1px solid var(--line);border-radius:10px;padding:6px"><button class="btn sm alt" data-count="'+i.id+'">'+(lang==="ar"?"تسوية جرد":"Adjust")+"</button></span></td></tr>").join(""))
- +phase6InvHtml()+'<p class="sub">'+(lang==="ar"?"تسوية الجرد ترحّل الفرق: عجز = تكلفة مبيعات/مخزون، زيادة = مخزون/إيرادات أخرى. المبيعات والمشتريات تحرك الكميات تلقائيًا.":"Count adjustment posts the variance to COGS/Inventory or Inventory/Other income. Sales and purchases move quantities automatically.")+"</p>"}
+  +phase8InvHtml()+phase6InvHtml()+'<p class="sub">'+(lang==="ar"?"تسوية الجرد ترحّل الفرق: عجز = تكلفة مبيعات/مخزون، زيادة = مخزون/إيرادات أخرى. المبيعات والمشتريات تحرك الكميات تلقائيًا.":"Count adjustment posts the variance to COGS/Inventory or Inventory/Other income. Sales and purchases move quantities automatically.")+"</p>"}
 /* ===== Phase 3: bank matching by exception, rules, close checks, lock, audit, trash ===== */
 function bankExceptionLabel(x){const ar=lang==="ar";const L={charges:ar?"مصاريف بنكية":"Bank charges",interest:ar?"فوائد":"Interest",directDebit:ar?"خصم مباشر":"Direct debit",nsf:ar?"شيك مرتد":"Bounced cheque",bankError:ar?"خطأ بنكي":"Bank error",unknown:ar?"غير مصنف":"Unclassified"};
  return L[x]||L.unknown}
@@ -992,17 +1119,22 @@ function postDocument(kind,doc){const ar=lang==="ar";
  if(errs.length)return toast("✗ "+(ar?"راجع اسطر المستند: ":"Check document lines: ")+errs.join(", "));
  const totals=docLineTotals(doc.lines);
  if(kind==="customer"){
-  const need=aggregateLineStock(doc.lines);
-  for(const [itemId,qty] of Object.entries(need)){const it=S.items.find(x=>x.id===itemId);
-   if(it&&qty>it.qty+0.0005)return toast("✗ "+(ar?"كمية اكبر من المخزون: ":"Qty exceeds stock: ")+it.name)}
+  const need={};totals.lines.forEach(l=>{if(l.item){const q=Math.max(0,(+l.stockQty||0)-(+l.stockMovedQty||0));need[l.item]=Math.round(((need[l.item]||0)+q)*1000)/1000}});
+  const plan=reservationPlan(S.items,S.salesOrders||[],S.deliveryNotes||[]);
+  for(const [itemId,qty] of Object.entries(need)){const it=S.items.find(x=>x.id===itemId);if(!it)continue;
+   const free=doc.soId?it.qty:Math.max(0,it.qty-(plan.byItem[itemId]||0));
+   if(qty>free+0.0005)return toast("✗ "+(ar?(doc.soId?"كمية اكبر من المخزون: ":"كمية اكبر من المتاح غير المحجوز: "):"Qty exceeds available stock: ")+it.name+" ("+free+")")}
   const byAcc={};totals.lines.forEach(l=>{const acc=l.account||"4010";byAcc[acc]=round2((byAcc[acc]||0)+l.net-l.discount)});
   const jlines=[["1030",doc.total],...Object.entries(byAcc).map(([acc,amt])=>[acc,0,amt]),["2020",0,doc.tax]].filter(l=>l[1]||l[2]);
   const j1=post(doc.date,doc.branch,"فاتورة بيع "+doc.id,jlines);if(!j1)return;
-  doc.journalIds=[j1];let cogsTotal=0;
-  totals.lines.forEach(l=>{if(!l.item||l.stockQty<=0)return;const it=S.items.find(x=>x.id===l.item);if(!it)return;
-   const c=consumeStock(it,l.stockQty).amount;l.cogs=c;cogsTotal=round2(cogsTotal+c)});
+  doc.journalIds=[j1];let cogsTotal=0,normalCogs=0,deliveredCogs=0;
+  totals.lines.forEach(l=>{const moved=Math.min(+l.stockQty||0,+l.stockMovedQty||0);
+   const basis=moved>0?round2(+l.deliveryCostBasis||0):0;deliveredCogs=round2(deliveredCogs+basis);
+   const normalQty=Math.max(0,(+l.stockQty||0)-moved);let c=basis;
+   if(l.item&&normalQty>0){const it=S.items.find(x=>x.id===l.item);if(it){const cc=consumeStock(it,normalQty).amount;normalCogs=round2(normalCogs+cc);c=round2(c+cc)}}
+   l.cogs=c;cogsTotal=round2(cogsTotal+c)});
   doc.lines=totals.lines;doc.cogs=cogsTotal;
-  if(cogsTotal>0){const j2=post(doc.date,doc.branch,"تكلفة فاتورة "+doc.id,[["5010",cogsTotal],["1040",0,cogsTotal]]);
+  if(cogsTotal>0){const j2=post(doc.date,doc.branch,"تكلفة فاتورة "+doc.id,[["5010",cogsTotal],["1040",0,normalCogs],["1045",0,deliveredCogs]].filter(l=>l[1]||l[2]));
    if(j2)doc.journalIds.push(j2)}
  }else{
   const poDoc=doc.poId?(S.purchaseOrders||[]).find(x=>x.id===doc.poId):null;
@@ -1190,7 +1322,7 @@ function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   S.branches.forEach(b=>{const p=pl({branch:b.id,month:monthF});
    out+='"'+b.name+'",'+(-bal("4010",{branch:b.id,month:monthF}))+","+p.exp+","+p.net+"\n"});
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+out],{type:"text/csv"}));
-  a.download="mizan-report-"+monthF+".csv";a.click()};bindPhase3();bindPhase4();bindPhase5();bindPhase6();bindExtra()}
+  a.download="mizan-report-"+monthF+".csv";a.click()};bindPhase3();bindPhase4();bindPhase5();bindPhase6();bindPhase8();bindExtra()}
 $("#menuBtn").onclick=()=>$("#sideNav").classList.toggle("open");
 $("#homeBtn").onclick=()=>go("home");
 $("#langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("mizan-lang",lang);render()};
@@ -1716,7 +1848,7 @@ function syncDocFromLines(doc,kind){if(!Array.isArray(doc.lines)||!doc.lines.len
  const t=docLineTotals(doc.lines);doc.lines=t.lines;doc.net=t.net;doc.discount=t.discount;doc.tax=t.tax;doc.total=t.total;
  doc.qty=t.qty;doc.stockQty=t.stockQty;doc.item=(t.lines[0]||{}).item||doc.item||"";doc.linesVersion=7;return doc}
 function migratePhase7(st){(st.invoices||[]).forEach(d=>syncDocFromLines(d,"customer"));
- (st.bills||[]).forEach(d=>syncDocFromLines(d,"supplier"));st.phase7=true;return st}
+ (st.bills||[]).forEach(d=>syncDocFromLines(d,"supplier"));st.phase7=true;return migratePhase8(st)}
 function validateDocLines(lines){const e=[];if(!Array.isArray(lines)||!lines.length)return["empty"];
  lines.forEach((raw,i)=>{const l=calcDocLine(raw);const n=i+1;
   if(!(l.qty>0))e.push("line"+n+":qty");if(l.price<0)e.push("line"+n+":price");
@@ -1735,6 +1867,62 @@ function groupDocImportRows(rows){const groups=new Map();
   const key=ref?["ref",ref,r.partyName||"",r.date||"",r.branch||""].join("|"):"row|"+i;
   if(!groups.has(key))groups.set(key,{key,ref,rows:[]});groups.get(key).rows.push(r)});
  return[...groups.values()]}
+
+/* Phase 8 pure logic: sales orders, reservation, delivery, invoicing policy */
+function migratePhase8(st){st.accounts=st.accounts||[];
+ if(!st.accounts.some(x=>x.code==="1045"))st.accounts.push({code:"1045",name:"بضاعة مسلمة غير مفوترة",type:"asset"});
+ st.salesOrders=st.salesOrders||[];st.deliveryNotes=st.deliveryNotes||[];
+ st.salesOrders.forEach(o=>{o.policy=o.policy==="ordered"?"ordered":"delivered";o.status=o.status||"draft";
+  o.lines=(o.lines||[]).map((l,i)=>calcDocLine({...l,lineKey:l.lineKey||(o.id+"-L"+(i+1))}))});
+ st.seq=st.seq||{};st.seq.so=st.seq.so||(st.salesOrders.length+1);st.seq.dn=st.seq.dn||(st.deliveryNotes.length+1);
+ st.phase8=true;return st}
+function qty3(v){return Math.round((+v||0)*1000)/1000}
+function soLineProgress(so,deliveries,invoices){return (so.lines||[]).map((raw,i)=>{const l=calcDocLine(raw);
+ const key=l.lineKey||(so.id+"-L"+(i+1));
+ const delivered=qty3((deliveries||[]).filter(d=>d.soId===so.id).reduce((sum,d)=>sum+(d.lines||[]).filter(x=>x.lineKey===key).reduce((a,x)=>a+(+x.qty||0),0),0));
+ const invoiced=qty3((invoices||[]).filter(d=>d.soId===so.id).reduce((sum,d)=>sum+(d.lines||[]).filter(x=>x.soLineKey===key).reduce((a,x)=>a+(+x.qty||0),0),0));
+ const deliveryCost=round2((deliveries||[]).filter(d=>d.soId===so.id).reduce((sum,d)=>sum+(d.lines||[]).filter(x=>x.lineKey===key).reduce((a,x)=>a+(+x.cost||0),0),0));
+ const stockDelivered=qty3((deliveries||[]).filter(d=>d.soId===so.id).reduce((sum,d)=>sum+(d.lines||[]).filter(x=>x.lineKey===key).reduce((a,x)=>a+(+x.stockPortion||0),0),0));
+ return{...l,lineKey:key,ordered:l.qty,delivered,invoiced,deliveryCost,stockDelivered,
+  remainingDelivery:qty3(Math.max(0,l.qty-delivered)),remainingInvoice:qty3(Math.max(0,l.qty-invoiced)),
+  deliveredUninvoiced:qty3(Math.max(0,delivered-invoiced)),invoicedUndelivered:qty3(Math.max(0,invoiced-delivered))}})}
+function soProgress(so,deliveries,invoices){const lines=soLineProgress(so,deliveries,invoices);
+ const ordered=qty3(lines.reduce((s,l)=>s+l.ordered,0)),delivered=qty3(lines.reduce((s,l)=>s+Math.min(l.delivered,l.ordered),0)),
+ invoiced=qty3(lines.reduce((s,l)=>s+Math.min(l.invoiced,l.ordered),0));
+ return{lines,ordered,delivered,invoiced,deliveredPct:ordered?Math.round(delivered/ordered*1000)/10:0,
+ billedPct:ordered?Math.round(invoiced/ordered*1000)/10:0,
+ remainingDeliveryQty:qty3(lines.reduce((s,l)=>s+l.remainingDelivery,0)),
+ remainingInvoiceQty:qty3(lines.reduce((s,l)=>s+l.remainingInvoice,0)),
+ total:docLineTotals(so.lines).total}}
+function soStatus(so,deliveries,invoices){if(so.status==="cancelled")return"cancelled";
+ if(so.status==="closed")return"closed";if(so.status!=="confirmed")return"draft";
+ const p=soProgress(so,deliveries,invoices);
+ if(p.remainingDeliveryQty<=0.0005&&p.remainingInvoiceQty<=0.0005)return"completed";
+ if(p.remainingDeliveryQty<=0.0005)return"toBill";
+ if(p.remainingInvoiceQty<=0.0005)return"toDeliver";
+ if(p.delivered>0||p.invoiced>0)return"partial";
+ return"confirmed"}
+function reservationPlan(items,orders,deliveries){const byItem={},shortageByItem={},byOrder={};
+ const allocated={};const confirmed=(orders||[]).filter(o=>o.status==="confirmed")
+  .slice().sort((a,b)=>String(a.date||"").localeCompare(String(b.date||""))||String(a.id).localeCompare(String(b.id)));
+ confirmed.forEach(o=>{byOrder[o.id]={};
+  soLineProgress(o,deliveries,[]).forEach(l=>{if(!l.item||l.remainingDelivery<=0)return;
+   const it=(items||[]).find(x=>x.id===l.item);const onHand=it?+it.qty||0:0;
+   const free=Math.max(0,onHand-(allocated[l.item]||0));
+   const reserved=qty3(Math.min(l.remainingDelivery,free));
+   const shortage=qty3(l.remainingDelivery-reserved);
+   allocated[l.item]=qty3((allocated[l.item]||0)+reserved);
+   byItem[l.item]=qty3((byItem[l.item]||0)+reserved);
+   shortageByItem[l.item]=qty3((shortageByItem[l.item]||0)+shortage);
+   byOrder[o.id][l.lineKey]={reserved,shortage,remaining:l.remainingDelivery}})});
+ return{byItem,shortageByItem,byOrder}}
+function availableQty(item,orders,deliveries){const plan=reservationPlan([item],orders,deliveries);
+ return qty3(Math.max(0,(+item.qty||0)-(plan.byItem[item.id]||0)))}
+function invoiceableQty(so,lineProgress){return so.policy==="ordered"?lineProgress.remainingInvoice:
+ qty3(Math.min(lineProgress.deliveredUninvoiced,lineProgress.remainingInvoice))}
+function deliverySplit(lineProgress,qty){const already=qty3(Math.min(qty,lineProgress.invoicedUndelivered));
+ return{alreadyInvoicedQty:already,stockPortion:qty3(Math.max(0,qty-already))}}
+
 //PURE-END
 function today(){return new Date().toISOString().slice(0,10)}
 function wsKey(id){return "mizan-ws-data-"+id}
@@ -1752,7 +1940,7 @@ function emptyState(company,currency,branchNames){const s=seed();
  return{company:company||"شركتي",currency:currency||"EGP",vat:14,
  branches:(branchNames&&branchNames.length?branchNames:["الفرع الرئيسي"]).map((n,i)=>({id:"b"+(i+1),name:n})),
  accounts:s.accounts,journal:[],invoices:[],bills:[],customers:[],suppliers:[],items:[],employees:[],
- advances:[],deductions:{},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],schedules:[],dimensions:{channels:[],projects:[],costCenters:[]},phase2:true,phase3:true,phase4:true,seq:{inv:1000,bill:500,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1},lastBackup:""}}
+ advances:[],deductions:{},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],schedules:[],dimensions:{channels:[],projects:[],costCenters:[]},phase2:true,phase3:true,phase4:true,purchaseOrders:[],goodsReceipts:[],matchSettings:{priceTolPct:2,priceTolAmt:500,qtyTol:0},salesOrders:[],deliveryNotes:[],seq:{inv:1000,bill:500,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:1,grn:1,so:1,dn:1},lastBackup:""}}
 function unlocked(id){return sessionStorage.getItem("mizan-unlocked-"+id)==="1"}
 function switchWs(id){const w=WS.find(x=>x.id===id);if(!w)return;
  if(w.pin&&!unlocked(id)){const pin=prompt(lang==="ar"?"أدخل الرقم السري المحلي لهذه المساحة:":"Enter this workspace local PIN:");
@@ -1782,7 +1970,7 @@ function payAcc(){const el=$("#payMethod");return el?el.value:"1020"}
 function download(name,content,type){const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain;charset=utf-8"}));a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-function exportBackup(){const payload={app:"mizan-erp",version:7,exportedAt:new Date().toISOString(),
+function exportBackup(){const payload={app:"mizan-erp",version:8,exportedAt:new Date().toISOString(),
  workspace:WS.find(w=>w.id===activeWs),data:S};
  download("mizan-backup-"+wsName().replace(/[^\w؀-ۿ-]+/g,"-")+"-"+today()+".json",
   JSON.stringify(payload,null,2),"application/json");
@@ -1998,6 +2186,12 @@ function exportSheets(only){const o={branch:branchF,month:monthF},p=pl(o);
   rows:(S.purchaseOrders||[]).map(p=>{const m=threeWayMatch(p,S.goodsReceipts,S.bills,S.matchSettings);return[p.id,m.ordered,m.received,m.rejected,m.billed,m.poStockPrice,m.billPrice,m.priceVar,m.tolerance,m.grir,matchLabel(m.status),m.held?"yes":"no",m.suggestedPayable,m.remainingToReceive,m.remainingToBill]})},
  {name:"Stock Layers طبقات مخزون",head:["كود","صنف","طريقة","وحدة مخزون","وحدة شراء","معامل","كمية","كمية طبقات","متوسط","قيمة FIFO","قيمة متوسط","طبقات"],
   rows:S.items.map(i=>[i.code,i.name,i.valuationMethod,i.unit,i.purchaseUnit||i.unit,i.convFactor||1,i.qty,layerQty(i),i.avgRate||i.cost,layerValue(i),Math.round((+i.qty||0)*(+i.avgRate||0)*100)/100,(i.layers||[]).map(l=>l.qty+" @ "+l.rate+" "+(l.ref||"")).join(" | ")])},
+ {name:"Sales Orders اوامر بيع",head:["رقم","التاريخ","وعد تسليم","العميل","الفرع","سياسة فوترة","الحالة","الاجمالي","مسلم %","مفوتر %","متبقي تسليم","متبقي فوترة","مرجع"],
+  rows:(S.salesOrders||[]).map(o=>{const pr=soProgress(o,S.deliveryNotes||[],S.invoices);return[o.id,o.date,o.promised||"",custName(o.cust),brName(o.branch),o.policy,soStatusLabel(soStatus(o,S.deliveryNotes||[],S.invoices)),docLineTotals(o.lines).total,pr.deliveredPct,pr.billedPct,pr.remainingDeliveryQty,pr.remainingInvoiceQty,o.ref||""]})},
+ {name:"Deliveries اذون تسليم",head:["رقم","التاريخ","امر بيع","العميل","الفرع","المستلم","مركبة/مرجع","سطر","الوصف","كمية مسلمة","منها مفوتر قبلا","منها من المخزون","تكلفة مسلمة","قيد"],
+  rows:(S.deliveryNotes||[]).flatMap(d=>(d.lines||[]).map(l=>[d.id,d.date,d.soId,custName(d.cust),brName(d.branch),d.receiver||"",d.vehicle||"",l.lineKey,l.description||"",l.qty,l.alreadyInvoicedQty||0,l.stockPortion||0,l.cost||0,d.journalId||""]))},
+ {name:"Reservations حجوزات",head:["كود","صنف","في المخزن","محجوز","متاح للبيع","ناقص للاوامر"],
+  rows:S.items.map(i=>{const plan=reservationPlan(S.items,S.salesOrders||[],S.deliveryNotes||[]);return[i.code,i.name,i.qty,plan.byItem[i.id]||0,Math.max(0,Math.round((i.qty-(plan.byItem[i.id]||0))*1000)/1000),plan.shortageByItem[i.id]||0]})},
  {name:"Inventory المخزون",head:["الكود","الصنف","الوحدة","الكمية","التكلفة","القيمة","الحد الأدنى"],
   rows:S.items.map(i=>[i.code,i.name,i.unit,i.qty,i.cost,i.qty*i.cost,i.min])},
  {name:"Cust Aging أعمار عملاء",head:["الفئة Bucket","المبلغ Amount"],rows:agingRows(S.invoices)},

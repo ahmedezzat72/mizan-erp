@@ -64,7 +64,7 @@ check("import types complete", all(k in html for k in
       ["sales:{","purchases:{","journal:{","items:{","customers:{","suppliers:{","employees:{"]))
 check("export sheets complete", all(k in html for k in
       ["Summary","Trial Balance","Journal","Inventory","Cust Aging","Supp Aging","Payroll"]))
-for phrase in ["migratePhase6","threeWayMatch","purchaseOrders","goodsReceipts","2060","5080","convFactor","valuationMethod","المرحلة 6","Phase 6","version:6"]:
+for phrase in ["migratePhase6","threeWayMatch","purchaseOrders","goodsReceipts","2060","5080","convFactor","valuationMethod","المرحلة 6","Phase 6"]:
     check(f"phase6: {phrase}", phrase in html)
 check("no fake cloud login", "signInWithPassword" not in html and "supabase.createClient" not in html)
 
@@ -79,8 +79,8 @@ for phrase in ["migratePhase2","docOpen","docPayStatus","allocateOldest","agingB
     check(f"phase2: {phrase}", phrase in html or phrase in readme)
 check("no silent delete of posted (guard)", 'doc.state!=="draft"' in html)
 check("draft delete only", "data-deldraft" in html and "حذف مسودة" in html)
-check("backup version 6 (old restores migrate)", 'version:6' in html)
-check("import creates allocations", html.count("allocations:[{docId:id,amount:paidAmt}]")==2)
+check("backup version 8 (old restores migrate)", 'version:8' in html)
+check("import creates allocations", html.count("allocations:[{docId:id,amount:paidAmt}]")==1)
 
 
 # --- phase 3: bank matching, rules, close checks, lock, audit, trash ---
@@ -115,6 +115,28 @@ for phrase in ["migratePhase5","openingAccounts","openingTotals","openingJournal
     check(f"phase5: {phrase}", phrase in html or phrase in readme)
 check("opening correction by reversal not delete", "openingReverse" in html and "عكس قيد ارصدة افتتاحية" in html)
 check("learning honest disclaimer", "مش استشارة ضريبية" in html)
+
+# --- phase 7: multi-line documents + legacy migration ---
+for phrase in ["migratePhase7","calcDocLine","docLineTotals","legacyDocLine","syncDocFromLines",
+               "validateDocLines","aggregateLineStock","billMatchTotals","groupDocImportRows",
+               "docLinesHtml","collectDocLines","bindDocLines","docModal","data-addline","data-dupline",
+               "اسطر المستند","Sales Lines اسطر مبيعات",
+               "Purchase Lines اسطر مشتريات"]:
+    check(f"phase7: {phrase}", phrase in html or phrase in readme)
+check("legacy totals preserved marker", "legacy:true" in html)
+check("import groups same ref lines", "runDocImport" in html and "groupDocImportRows(parsed)" in html)
+
+
+# --- phase 8: sales orders, delivery, invoicing policy, reservation ---
+for phrase in ["migratePhase8","salesOrders","deliveryNotes","soLineProgress","soProgress","soStatus",
+               "reservationPlan","availableQty","invoiceableQty","deliverySplit","phase8SalesHtml",
+               "phase8InvHtml","bindPhase8","1045","بضاعة مسلمة غير مفوترة","اوامر بيع",
+               "اذن تسليم","حجز مخزون","فوترة على المسلم","فوترة على المطلوب","قفل الرصيد",
+               "المرحلة 8","Phase 8","Sales Orders اوامر بيع","Deliveries اذون تسليم",
+               "Reservations حجوزات","version:8","data-sodeliver","data-soinvoice"]:
+    check(f"phase8: {phrase}", phrase in html or phrase in readme)
+check("direct invoice cannot take reserved", "كمية اكبر من المتاح غير المحجوز" in html)
+check("delivery clears via 1045 not stock twice", "stockMovedQty" in html and "deliveryCostBasis" in html)
 
 # --- logic checks via Node on pure functions ---
 import shutil, subprocess, tempfile, os
@@ -254,6 +276,60 @@ addStock(mov,10,100,"2026-12-01","GRN-A");addStock(mov,10,120,"2026-12-02","GRN-
 assert("moving average receipt", mov.avgRate===110&&itemValue(mov)===2200);
 const movOut=consumeStock(mov,15);
 assert("moving average issue", movOut.amount===1650&&mov.qty===5&&mov.avgRate===110&&itemValue(mov)===550);
+
+const ml=docLineTotals([
+ {item:"i1",description:"A",qty:10,price:150,discount:100,taxRate:14,account:"4010"},
+ {item:"",description:"Service",qty:2,price:500,discountPct:10,taxRate:0,account:"4020"}]);
+assert("multi-line totals piastre", ml.net===2500&&ml.discount===200&&ml.tax===196&&ml.total===2496);
+assert("multi-line qty stock", ml.qty===12&&ml.stockQty===10);
+const legacy={id:"INV-OLD",total:48500,paid:48500,item:"i1",qty:120};
+syncDocFromLines(legacy,"customer");
+assert("legacy single-line migration total preserved", legacy.lines.length===1&&legacy.total===48500&&legacy.net===48500&&legacy.tax===0&&legacy.lines[0].legacy);
+const legacyTax={id:"BILL-OLD",total:22800,net:20000,discount:0,tax:2800,item:"i1",qty:50,convFactor:20,stockQty:1000};
+syncDocFromLines(legacyTax,"supplier");
+assert("legacy tax preserved exact", legacyTax.total===22800&&legacyTax.tax===2800&&legacyTax.stockQty===1000);
+const migrated7=migratePhase7({invoices:[{id:"I1",total:100,item:"i1",qty:1}],bills:[{id:"B1",total:200}]});
+assert("phase7 migration both docs", migrated7.phase7&&migrated7.invoices[0].lines.length===1&&migrated7.bills[0].lines.length===1&&migrated7.bills[0].total===200);
+assert("validate lines blocks discount over net", validateDocLines([{item:"i1",qty:1,price:100,discount:150,taxRate:14}]).includes("line1:discount"));
+assert("validate service needs description", validateDocLines([{item:"",description:"",qty:1,price:100}]).includes("line1:description"));
+assert("aggregate stock same item", aggregateLineStock([{item:"i1",qty:2,stockQty:40},{item:"i1",qty:1,stockQty:20},{item:"i2",qty:3}]).i1===60);
+const multiBill={poId:"PO-T",state:"posted",lines:[
+ {item:"i1",qty:9,convFactor:20,stockQty:180,price:1700,net:15300,discount:0,tax:0,total:15300},
+ {item:"i3",qty:2,convFactor:1,stockQty:2,price:1000,net:2000,discount:0,tax:0,total:2000}]};
+const poItem={...po6,item:"i1"};
+assert("bill match totals only PO item lines", billMatchTotals(multiBill,poItem).stockQty===180&&billMatchTotals(multiBill,poItem).netDisc===15300);
+assert("three-way multi-line bill matched", threeWayMatch(poItem,gr6,[multiBill],{priceTolPct:2,priceTolAmt:500,qtyTol:0}).status==="matched");
+const grouped=groupDocImportRows([
+ {ref:"INV-1",partyName:"A",date:"2026-12-01",branch:"b1"},
+ {ref:"INV-1",partyName:"A",date:"2026-12-01",branch:"b1"},
+ {ref:"",partyName:"A",date:"2026-12-01",branch:"b1"},
+ {ref:"",partyName:"A",date:"2026-12-01",branch:"b1"}]);
+assert("import grouping ref only", grouped.length===3&&grouped[0].rows.length===2);
+
+const so8={id:"SO-T",date:"2026-12-26",status:"confirmed",policy:"delivered",lines:[
+ {lineKey:"SO-T-L1",item:"i1",description:"A",qty:100,price:10,discount:0,taxRate:14,account:"4010"},
+ {lineKey:"SO-T-L2",item:"",description:"Service",qty:1,price:500,discount:0,taxRate:0,account:"4020"}]};
+const dn8=[{id:"DN-T",soId:"SO-T",lines:[{lineKey:"SO-T-L1",item:"i1",qty:40,stockPortion:40,cost:3200}]}];
+const inv8=[{id:"INV-T",soId:"SO-T",state:"draft",lines:[{soLineKey:"SO-T-L1",item:"i1",qty:25}]}];
+const pr8=soProgress(so8,dn8,inv8);
+assert("so progress delivered billed", pr8.delivered===40&&pr8.invoiced===25&&pr8.remainingDeliveryQty===61);
+assert("so delivered uninvoiced", pr8.lines[0].deliveredUninvoiced===15&&invoiceableQty(so8,pr8.lines[0])===15);
+assert("so service not invoiceable before delivery", invoiceableQty(so8,pr8.lines[1])===0);
+assert("so partial status", soStatus(so8,dn8,inv8)==="partial");
+const soOrdered={...so8,policy:"ordered"};
+assert("ordered policy invoices remaining", invoiceableQty(soOrdered,pr8.lines[0])===75);
+assert("delivery split already invoiced", deliverySplit({...pr8.lines[0],invoicedUndelivered:10},30).stockPortion===20);
+const plan8=reservationPlan([{id:"i1",qty:70}],[
+ {id:"SO-A",date:"2026-12-20",status:"confirmed",policy:"delivered",lines:[{lineKey:"A1",item:"i1",qty:50,price:10}]},
+ {id:"SO-B",date:"2026-12-21",status:"confirmed",policy:"delivered",lines:[{lineKey:"B1",item:"i1",qty:50,price:10}]},
+ {id:"SO-D",date:"2026-12-19",status:"draft",policy:"delivered",lines:[{lineKey:"D1",item:"i1",qty:50,price:10}]}],[]);
+assert("reservation oldest partial shortage", plan8.byItem.i1===70&&plan8.shortageByItem.i1===30&&plan8.byOrder["SO-B"].B1.reserved===20);
+assert("available after reservation zero", availableQty({id:"i1",qty:70},[{id:"SO-A",date:"2026-12-20",status:"confirmed",lines:[{lineKey:"A1",item:"i1",qty:50,price:10}]}],[])===20);
+const mig8=migratePhase8({accounts:[],invoices:[],bills:[],seq:{}});
+assert("phase8 migration account arrays", mig8.phase8&&mig8.accounts.some(a=>a.code==="1045")&&mig8.salesOrders.length===0&&mig8.seq.so===1);
+const soDone={...so8,lines:[so8.lines[0]]};
+assert("so completed status", soStatus(soDone,[{soId:"SO-T",lines:[{lineKey:"SO-T-L1",qty:100,stockPortion:100,cost:8000}]}], [{soId:"SO-T",lines:[{soLineKey:"SO-T-L1",qty:100}]}])==="completed");
+assert("so closed releases status", soStatus({...so8,status:"closed"},[],[])==="closed");
 assert("opening accounts BS only", openingAccounts([{code:"1010",type:"asset"},{code:"4010",type:"income"},{code:"3090",type:"equity"}]).length===1);
 """
     with tempfile.NamedTemporaryFile("w",suffix=".js",delete=False,encoding="utf-8") as f:

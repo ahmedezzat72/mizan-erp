@@ -63,3 +63,5 @@ An original, integrated, **local-first ERP web application usable for real work*
 
 Ahmed Ezzat Ahmed — Accountant | Financial reporting, restaurant P&L, revenue reconciliation & Excel systems. Cairo & Remote.
 Portfolio: https://ahmedezzat72.github.io/ · GitHub: https://github.com/ahmedezzat72
+
+> Visual polish 2026-12-27: larger small text (brand/KPI notes/tags), tabular numbers, KPI overflow wrap, visible keyboard focus, 44px touch targets, reduced-motion support.

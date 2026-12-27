@@ -118,8 +118,8 @@ const fmt=n=>Math.round(n).toLocaleString("en-US");
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 let lang=localStorage.getItem("mizan-lang")||"ar";
 const T={
-ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",settings:"الإعدادات",import:"الاستيراد الذكي",setup:"الاعداد والتعليم",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 6 — مطابقة ثلاثية وتحويل وحدات وFIFO ومتوسط متحرك، 2026-12-27) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وتقارير — كل عملية ترحّل قيودها فورًا وتتحرك القوائم لحظيًا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
-en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",settings:"Settings",import:"Smart Import",setup:"Setup & learn",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 6 — three-way match, unit conversion, FIFO & moving average, 2026-12-27) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll and reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
+ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",settings:"الإعدادات",import:"الاستيراد الذكي",setup:"الاعداد والتعليم",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 7 — مستندات متعددة الاسطر بيع وشراء، 2026-12-27) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وتقارير — كل عملية ترحّل قيودها فورًا وتتحرك القوائم لحظيًا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
+en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",settings:"Settings",import:"Smart Import",setup:"Setup & learn",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 7 — multi-line sales and purchase documents, 2026-12-27) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll and reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
 const t=k=>(T[lang]&&T[lang][k])||k;
 const MODULES=[["dashboard","📊","#e3f0f2"],["accounting","📒","#fdf0da"],["sales","🧾","#e2f4ea"],["purchases","🛒","#fdeeda"],["inventory","📦","#e8e6f7"],["treasury","🏦","#e3eff7"],["hr","👥","#fbe7ef"],["reports","📈","#eef7e2"],["import","📥","#e2f4ea"],["setup","🧭","#fdf0da"],["settings","⚙️","#eceff1"]];
 const MOD_DESC={dashboard:["مؤشرات ورسوم حية","Live KPIs & charts"],accounting:["قيود وأستاذ وميزان وقوائم","Journals, ledger, statements"],sales:["فواتير وتحصيل وأعمار ديون","Invoices, collections, aging"],purchases:["فواتير موردين وسداد","Bills & supplier payments"],inventory:["أصناف وجرد وتنبيهات","Items, counts, alerts"],treasury:["خزينة وبنك وتسوية","Cash, bank, reconciliation"],hr:["موظفون وسلف ورواتب","Employees, advances, payroll"],reports:["أرباح فروع ومطابقات","Branch P&L & reconciliations"],import:["Excel وCSV بترتيب أعمدة ذكي","Excel/CSV with smart column mapping"],setup:["اعداد موجه وارصدة افتتاحية وتعليم","Guided setup, opening balances, learning"],settings:["شركة وفروع وضريبة ونسخ احتياطي","Company, branches, VAT, backup"]};
@@ -156,10 +156,10 @@ function seed(){
  S.bankStatements.forEach(x=>{if(x.matchedJournalId)S.bankRec[x.matchedJournalId]=true});
  S.bankStatementBalance=S.journal.reduce((sum,j)=>sum+j.lines.filter(l=>l.acc==="1020").reduce((a,l)=>a+l.debit-l.credit,0),0)+750;
  S.invoices=[{id:"INV-1001",date:"2026-12-03",due:"2026-12-17",cust:"c2",branch:"b2",total:48500,paid:48500,item:"i1",qty:120},
- {id:"INV-1002",date:"2026-12-06",due:"2027-01-05",cust:"c1",branch:"b1",total:96000,paid:40000,item:"i2",qty:200},
+ {id:"INV-1002",date:"2026-12-06",due:"2027-01-05",cust:"c1",branch:"b1",total:96000,paid:40000,item:"i2",qty:200,lines:[{item:"i2",description:"صنف رئيسي ب SAMPLE",qty:150,unit:"قطعة",convFactor:1,stockQty:150,price:480,net:72000,discount:0,taxRate:0,tax:0,total:72000,account:"4010"},{item:"i1",description:"صنف رئيسي ا SAMPLE",qty:50,unit:"قطعة",convFactor:1,stockQty:50,price:480,net:24000,discount:0,taxRate:0,tax:0,total:24000,account:"4010"}]},
  {id:"INV-1003",date:"2026-11-18",due:"2026-12-18",cust:"c3",branch:"b3",total:72000,paid:0,item:"i1",qty:90},
  {id:"INV-1004",date:"2026-12-09",due:"2026-12-09",cust:"c4",branch:"b1",total:12500,paid:12500,item:"i4",qty:60}];
- S.bills=[{id:"BILL-501",date:"2026-12-04",due:"2026-12-24",sup:"s1",branch:"b1",total:88000,paid:50000},
+ S.bills=[{id:"BILL-501",date:"2026-12-04",due:"2026-12-24",sup:"s1",branch:"b1",total:88000,paid:50000,item:"i1",qty:50,lines:[{item:"i1",description:"خامات SAMPLE",qty:40,unit:"كرتونة",convFactor:20,stockQty:800,price:1700,net:68000,discount:0,taxRate:0,tax:0,total:68000,account:"1040"},{item:"i3",description:"تغليف SAMPLE",qty:10,unit:"كرتونة",convFactor:1,stockQty:10,price:2000,net:20000,discount:0,taxRate:0,tax:0,total:20000,account:"1040"}]},
  {id:"BILL-502",date:"2026-11-20",due:"2026-12-10",sup:"s2",branch:"b2",total:34000,paid:0},
  {id:"BILL-503",date:"2026-12-07",due:"2026-12-21",sup:"s3",branch:"b3",total:19500,paid:19500}];
  S.schedules=[
@@ -282,7 +282,7 @@ function migratePhase6(st){
   if(!Array.isArray(it.layers))it.layers=(+it.qty>0)?[{qty:+it.qty,rate:+it.cost||0,date:"",ref:"opening"}]:[];
   it.layers=it.layers.filter(l=>+l.qty>0).map(l=>({qty:+l.qty,rate:+l.rate||0,date:l.date||"",ref:l.ref||""}))});
  st.seq=st.seq||{};st.seq.po=st.seq.po||(st.purchaseOrders.length+1);st.seq.grn=st.seq.grn||(st.goodsReceipts.length+1);
- st.phase6=true;return st}
+ st.phase6=true;return migratePhase7(st)}
 function stockQtyOf(qty,factor){return Math.round((+qty||0)*(+factor>0?+factor:1)*1000)/1000}
 function stockPriceOf(price,factor){return Math.round((+price||0)/(+factor>0?+factor:1)*10000)/10000}
 function layerQty(it){return Math.round(((it.layers||[]).reduce((s,l)=>s+(+l.qty||0),0))*1000)/1000}
@@ -314,8 +314,8 @@ function threeWayMatch(po,receipts,bills,settings){
  const received=Math.round(rec.reduce((s,r)=>s+(+r.acceptedStockQty||stockQtyOf(r.accepted,r.convFactor)),0)*1000)/1000;
  const rejected=Math.round(rec.reduce((s,r)=>s+stockQtyOf(r.rejected,r.convFactor),0)*1000)/1000;
  const postedBills=(bills||[]).filter(b=>b.poId===po.id&&b.state==="posted");
- const billed=Math.round(postedBills.reduce((s,b)=>s+(+b.stockQty||stockQtyOf(b.qty,b.convFactor||1)),0)*1000)/1000;
- const billedNet=Math.round(postedBills.reduce((s,b)=>s+((+b.net??+b.total)-(+b.discount||0)),0)*100)/100;
+ const billed=Math.round(postedBills.reduce((s,b)=>s+billMatchTotals(b,po).stockQty,0)*1000)/1000;
+ const billedNet=Math.round(postedBills.reduce((s,b)=>s+billMatchTotals(b,po).netDisc,0)*100)/100;
  const billPrice=billed>0?billedNet/billed:0;
  const priceVar=Math.round((billPrice-poStockPrice)*billed*100)/100;
  const tol=Math.min(Math.abs(poStockPrice*billed)*(+cfg.priceTolPct||0)/100,+cfg.priceTolAmt||0);
@@ -394,6 +394,77 @@ function bindPhase6(){const ar=lang==="ar";
   it.unit=String(f.get("unit")||it.unit);it.purchaseUnit=String(f.get("purchaseUnit")||it.unit);it.convFactor=factor;it.valuationMethod=method;
   audit("itemUnit",it.id,"",it.purchaseUnit+" x"+factor+" "+method,"");save();toast("✓ "+it.code);render()}}
 
+/* Phase 7 UI: multi-line sales/purchase documents */
+let docViewId="";
+function docLineRow(kind){const ar=lang==="ar";const isSale=kind==="customer";
+ const accounts=S.accounts.filter(a=>isSale?a.type==="income":(a.code==="1040"||a.type==="expense"));
+ return '<div class="docline" data-dockind="'+kind+'" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px;margin:10px 0">'
+ +'<label>'+t("item")+'<select name="lineItem"><option value="">'+(ar?"خدمة / بدون صنف":"Service / no item")+'</option>'
+ +S.items.map(i=>'<option value="'+i.id+'">'+esc(i.name)+" ("+i.qty+" "+esc(i.unit)+")</option>").join("")+'</select></label>'
+ +'<label>'+(ar?"وصف السطر":"Line description")+'<input name="lineDesc" placeholder="'+(ar?"وصف يظهر في المستند":"Shown on document")+'"></label>'
+ +'<label>'+(isSale?t("qty"):(ar?"كمية بوحدة شراء":"Qty purchase unit"))+'<input type="number" step="0.001" min="0.001" name="lineQty" value="'+(isSale?10:50)+'" required></label>'
+ +'<label>'+(isSale?t("price"):(ar?"سعر وحدة الشراء":"Purchase unit price"))+'<input type="number" step="0.01" min="0" name="linePrice" value="'+(isSale?150:400)+'" required></label>'
+ +'<label>'+(ar?"خصم السطر":"Line discount")+'<input type="number" step="0.01" min="0" name="lineDiscount" value="0"></label>'
+ +'<label>'+(ar?"ضريبة السطر %":"Line tax %")+'<input type="number" step="0.01" min="0" max="100" name="lineTaxRate" value="'+S.vat+'"></label>'
+ +'<label>'+t("account")+'<select name="lineAccount">'+accounts.map(a=>'<option value="'+a.code+'">'+a.code+" — "+esc(a.name)+'</option>').join("")+'</select></label>'
+ +'<div class="row" style="align-items:end"><b class="lineTotal"></b>'
+ +'<button type="button" class="btn sm alt" data-dupline>⧉ '+(ar?"تكرار":"Duplicate")+'</button>'
+ +'<button type="button" class="btn sm alt" data-delline>🗑 '+(ar?"حذف سطر":"Remove")+'</button></div></div>'}
+function docLinesHtml(kind){const ar=lang==="ar";const id=kind==="customer"?"invLines":"billLines";
+ return '<div style="margin-top:14px"><h3>'+(ar?"اسطر المستند — المرحلة 7":"Document lines — Phase 7")+'</h3>'
+ +'<p class="sub">'+(ar?"كل سطر صنف او خدمة بكمية وسعر وخصم وضريبة وحساب. اجمالي المستند هو مجموع الاسطر بالقرش، والمخزون يتحرك لكل صنف عند الترحيل فقط.":"Each line is an item or service with qty, price, discount, tax and account. Document total is the sum of lines to the piastre; stock moves per item only on posting.")+'</p>'
+ +'<div id="'+id+'">'+docLineRow(kind)+'</div>'
+ +'<p class="row"><button type="button" class="btn alt" data-addline="'+kind+'">＋ '+(ar?"اضافة سطر":"Add line")+'</button>'
+ +'<b id="'+id+'Total"></b></p></div>'}
+function collectDocLines(form,kind){const rows=[...form.querySelectorAll(".docline")];
+ return rows.map(row=>{const itemId=row.querySelector('[name="lineItem"]').value;
+  const it=S.items.find(x=>x.id===itemId);const qty=+row.querySelector('[name="lineQty"]').value||0;
+  const factor=kind==="supplier"&&it?(+it.convFactor||1):1;
+  return calcDocLine({item:itemId,description:row.querySelector('[name="lineDesc"]').value.trim()||(it?it.name:""),
+   qty,unit:kind==="supplier"&&it?(it.purchaseUnit||it.unit):(it?it.unit:""),convFactor:factor,
+   stockQty:stockQtyOf(qty,factor),price:+row.querySelector('[name="linePrice"]').value||0,
+   discount:+row.querySelector('[name="lineDiscount"]').value||0,
+   taxRate:+row.querySelector('[name="lineTaxRate"]').value||0,
+   account:row.querySelector('[name="lineAccount"]').value})})}
+function refreshDocLineTotals(form,kind){if(!form)return;const lines=collectDocLines(form,kind);const t=docLineTotals(lines);
+ [...form.querySelectorAll(".docline")].forEach((row,i)=>{const el=row.querySelector(".lineTotal");
+  if(el)el.textContent=fmt(lines[i].total)+" "+S.currency});
+ const id=kind==="customer"?"invLinesTotal":"billLinesTotal";const el=document.getElementById(id);
+ if(el)el.textContent=(lang==="ar"?"قبل الضريبة ":"Net ")+fmt(t.net)+" · "+(lang==="ar"?"خصم ":"Discount ")+fmt(t.discount)
+  +" · "+(lang==="ar"?"ضريبة ":"Tax ")+fmt(t.tax)+" · "+(lang==="ar"?"الاجمالي ":"Total ")+fmt(t.total)+" "+S.currency}
+function bindDocLines(){[["#invForm","customer"],["#billForm","supplier"]].forEach(([sel,kind])=>{
+ const form=$(sel);if(!form)return;refreshDocLineTotals(form,kind);
+ form.addEventListener("input",()=>refreshDocLineTotals(form,kind));
+ form.addEventListener("change",()=>refreshDocLineTotals(form,kind))});
+ $$("[data-addline]").forEach(b=>b.onclick=()=>{const kind=b.dataset.addline;
+  const box=document.getElementById(kind==="customer"?"invLines":"billLines");
+  box.insertAdjacentHTML("beforeend",docLineRow(kind));bindDocLineButtons();refreshDocLineTotals(b.closest("form"),kind)});
+ bindDocLineButtons()}
+function bindDocLineButtons(){$$("[data-delline]").forEach(b=>b.onclick=()=>{const row=b.closest(".docline");
+  const form=b.closest("form"),kind=row.dataset.dockind;
+  if(form.querySelectorAll(".docline").length<=1)return toast(lang==="ar"?"لازم سطر واحد على الاقل":"At least one line is required");
+  row.remove();refreshDocLineTotals(form,kind)});
+ $$("[data-dupline]").forEach(b=>b.onclick=()=>{const row=b.closest(".docline"),form=b.closest("form"),kind=row.dataset.dockind;
+  const clone=row.cloneNode(true);
+  [...row.querySelectorAll("input,select")].forEach((el,i)=>{clone.querySelectorAll("input,select")[i].value=el.value});
+  row.after(clone);bindDocLineButtons();refreshDocLineTotals(form,kind)})}
+function docLinesSummary(doc){const lines=doc.lines||[];if(!lines.length)return"";
+ return "<br><small>"+lines.length+" "+(lang==="ar"?"سطر":"lines")+": "
+ +lines.slice(0,3).map(l=>esc(l.description||(S.items.find(i=>i.id===l.item)||{}).name||l.item)+" × "+l.qty).join("، ")
+ +(lines.length>3?"…":"")+"</small>"}
+function docModal(){if(!docViewId)return"";const ar=lang==="ar";
+ const doc=[...S.invoices,...S.bills].find(d=>d.id===docViewId);if(!doc)return"";
+ const isSale=S.invoices.includes(doc);const t=docLineTotals(doc.lines||[]);
+ const rows=t.lines.map((l,i)=>"<tr><td>"+(i+1)+"</td><td>"+esc(l.description||(S.items.find(x=>x.id===l.item)||{}).name||l.item||"—")
+  +"</td><td class=num>"+l.qty+" "+esc(l.unit||"")+"</td><td class=num>"+fmt(l.price)+"</td><td class=num>"+fmt(l.net)
+  +"</td><td class=num>"+fmt(l.discount)+"</td><td class=num>"+l.taxRate+"% · "+fmt(l.tax)+"</td><td class=num><b>"+fmt(l.total)+"</b></td></tr>").join("");
+ return '<div class="card" style="margin-top:14px"><h2>🧾 '+doc.id+" — "+esc(isSale?custName(doc.cust):supName(doc.sup))+'</h2>'
+ +'<p class="sub">'+doc.date+" · "+(ar?"الاستحقاق ":"Due ")+(doc.due||doc.date)+" · "+esc(brName(doc.branch))+" · "+statusTag(doc)+"</p>"
+ +tbl([[ar?"سطر":"Line"],[ar?"الوصف":"Description"],[t("qty"),1],[t("price"),1],[ar?"قبل الضريبة":"Net",1],[ar?"خصم":"Discount",1],[ar?"ضريبة":"Tax",1],[t("total"),1]],rows)
+ +'<p><b>'+(ar?"اجمالي الاسطر: ":"Lines total: ")+fmt(t.total)+" "+S.currency+"</b> · "
+ +(ar?"فرق الهيدر: ":"Header difference: ")+fmt(round2(doc.total-t.total))+"</p>"
+ +'<p class="row"><button class="btn alt" onclick="window.print()">🖨 '+t("print")+'</button>'
+ +'<button class="btn alt" data-closedocview>✕ '+(ar?"اغلاق":"Close")+"</button></p></div>"}
 function audit(action,record,before,after,reason){S.auditLog=S.auditLog||[];
  S.auditLog.unshift({id:"AUD-"+(S.seq.audit++),at:new Date().toISOString(),actor:wsName(),action,record:String(record||""),
  before:String(before??""),after:String(after??""),reason:String(reason||"")});if(S.auditLog.length>500)S.auditLog.length=500}
@@ -425,6 +496,7 @@ function agingCard(rows,title,kind){const b=aging(rows);const ar=lang==="ar";
  return '<div class="card" style="margin-top:14px"><h2>'+title+" — "+today()+'</h2><div class="grid kpis">'
   +b.map((v,i)=>kpi(L[i],fmt(v),S.currency,i===3&&v>0?"down":"")).join("")+"</div>"+recon+"</div>"}
 function docButtons(kind,doc){const ar=lang==="ar";let b='<span class="docbtns">';
+ b+='<button class="btn sm alt" data-docview="'+doc.id+'">🧾 '+(ar?"اسطر المستند":"Lines")+"</button>";
  b+='<button class="btn sm alt" data-journal="'+doc.id+'">📒 '+(ar?"شوف القيد":"View journal")+"</button>";
  if(doc.state==="draft")b+='<button class="btn sm" data-confirm="'+kind+":"+doc.id+'">✔ '+(ar?"اعتماد":"Confirm")+'</button>'
   +'<button class="btn sm alt" data-deldraft="'+kind+":"+doc.id+'">🗑 '+(ar?"حذف مسودة":"Delete draft")+"</button>";
@@ -521,7 +593,7 @@ function vSales(){const rows=S.invoices.filter(i=>branchF==="all"||i.branch===br
    +c[1].map(i=>'<div class="kcard"><b>'+i.id+"</b> · "+esc(custName(i.cust))+"<br>"+fmt(i.total)+" "+S.currency
     +" · "+statusTag(i)+"<br><small>"+i.date+" · "+esc(brName(i.branch))+"</small><p>"+docButtons("customer",i)+"</p></div>").join("")+"</div>").join("")+"</div>"}
  else list=tbl([["#"],[t("date")],[ar?"الاستحقاق":"Due"],[t("customer")],[t("branch")],[t("total"),1],[t("paid"),1],[ar?"مرتجع":"Returned",1],[ar?"المفتوح":"Open",1],[t("status")],[""]],
-  rows.map(i=>"<tr><td>"+i.id+"</td><td>"+i.date+"</td><td>"+(i.due||i.date)+"</td><td>"+esc(custName(i.cust))+"</td><td>"+esc(brName(i.branch))
+  rows.map(i=>"<tr><td>"+i.id+docLinesSummary(i)+"</td><td>"+i.date+"</td><td>"+(i.due||i.date)+"</td><td>"+esc(custName(i.cust))+"</td><td>"+esc(brName(i.branch))
    +'</td><td class="num">'+fmt(i.total)+'</td><td class="num">'+fmt(i.paid)+'</td><td class="num">'+fmt(i.returned||0)
    +'</td><td class="num"><b>'+fmt(docOpen(i))+"</b></td><td>"+statusTag(i)+"</td><td>"+docButtons("customer",i)+"</td></tr>").join(""));
  return "<h1>"+t("sales")+" "+payMethodSel()+'</h1>'+lifecycleNote()
@@ -530,35 +602,27 @@ function vSales(){const rows=S.invoices.filter(i=>branchF==="all"||i.branch===br
   +'<div class="card" style="margin-bottom:14px"><h2>'+(ar?"فاتورة بيع جديدة":"New sales invoice")+'</h2><form id="invForm"><div class="f">'
   +'<label>'+t("customer")+'<select name="cust">'+S.customers.map(c=>'<option value="'+c.id+'">'+esc(c.name)+"</option>").join("")+'</select></label>'
   +'<label>'+t("branch")+'<select name="branch">'+S.branches.map(b=>'<option value="'+b.id+'">'+esc(b.name)+"</option>").join("")+"</select></label>"
-  +'<label>'+t("item")+'<select name="item">'+S.items.map(i=>'<option value="'+i.id+'">'+esc(i.name)+" ("+i.qty+")</option>").join("")+'</select></label>'
-  +'<label>'+t("qty")+'<input type="number" name="qty" value="10" min="1" required></label>'
-  +'<label>'+t("price")+'<input type="number" name="price" value="150" min="1" required></label>'
-  +'<label>'+(ar?"الخصم":"Discount")+'<input type="number" name="discount" value="0" min="0"></label>'
   +'<label>'+t("date")+'<input type="date" name="date" value="'+today()+'" required></label>'
   +'<label>'+(ar?"تاريخ الاستحقاق":"Due date")+'<input type="date" name="due" value="'+today()+'"></label>'
-  +'</div><p class="row"><button class="btn alt" name="mode" value="draft">📝 '+(ar?"حفظ مسودة":"Save draft")
+  +'</div>'+docLinesHtml("customer")+'<p class="row"><button class="btn alt" name="mode" value="draft">📝 '+(ar?"حفظ مسودة":"Save draft")
   +'</button><button class="btn" name="mode" value="confirmed">✔ '+(ar?"حفظ واعتماد":"Save & confirm")
   +'</button><button class="btn amber" name="mode" value="posted">📌 '+(ar?"اعتماد وترحيل فوري":"Confirm & post now")+"</button></p></form></div>"
-  +allocPanel("customer")+list+agingCard(rows.filter(i=>i.state==="posted"),ar?"أعمار ديون العملاء":"Customer aging","customer")
+  +docModal()+allocPanel("customer")+list+agingCard(rows.filter(i=>i.state==="posted"),ar?"أعمار ديون العملاء":"Customer aging","customer")
   +statementCard("customer")+journalModal()}
 function vPurch(){const rows=S.bills.filter(i=>branchF==="all"||i.branch===branchF);const ar=lang==="ar";
  return "<h1>"+t("purchases")+" "+payMethodSel()+"</h1>"+lifecycleNote()
   +'<div class="card" style="margin-bottom:14px"><h2>'+(ar?"فاتورة مورد جديدة":"New supplier bill")+'</h2><form id="billForm"><div class="f">'
   +'<label>'+t("supplier")+'<select name="sup">'+S.suppliers.map(c=>'<option value="'+c.id+'">'+esc(c.name)+"</option>").join("")+'</select></label>'
   +'<label>'+t("branch")+'<select name="branch">'+S.branches.map(b=>'<option value="'+b.id+'">'+esc(b.name)+"</option>").join("")+"</select></label>"
-  +'<label>'+t("item")+'<select name="item">'+S.items.map(i=>'<option value="'+i.id+'">'+esc(i.name)+"</option>").join("")+'</select></label>'
   +'<label>'+(ar?"امر شراء مرتبط (اختياري)":"Linked PO (optional)")+'<select name="poId"><option value="">—</option>'+(S.purchaseOrders||[]).filter(p=>p.status!=="cancelled").map(p=>'<option value="'+p.id+'">'+p.id+" · "+esc(supName(p.sup))+"</option>").join("")+'</select></label>'
-  +'<label>'+(ar?"كمية بوحدة شراء الصنف":"Qty purchase unit")+'<input type="number" step="0.001" name="qty" value="50" min="0.001" required></label>'
-  +'<label>'+t("amount")+'<input type="number" name="amount" value="20000" min="1" required></label>'
-  +'<label>'+(ar?"الخصم":"Discount")+'<input type="number" name="discount" value="0" min="0"></label>'
   +'<label>'+t("date")+'<input type="date" name="date" value="'+today()+'" required></label>'
   +'<label>'+(ar?"تاريخ الاستحقاق":"Due date")+'<input type="date" name="due" value="'+today()+'"></label>'
-  +'</div><p class="row"><button class="btn alt" name="mode" value="draft">📝 '+(ar?"حفظ مسودة":"Save draft")
+  +'</div>'+docLinesHtml("supplier")+'<p class="row"><button class="btn alt" name="mode" value="draft">📝 '+(ar?"حفظ مسودة":"Save draft")
   +'</button><button class="btn" name="mode" value="confirmed">✔ '+(ar?"حفظ واعتماد":"Save & confirm")
   +'</button><button class="btn amber" name="mode" value="posted">📌 '+(ar?"اعتماد وترحيل فوري":"Confirm & post now")+"</button></p></form></div>"
-  +phase6PurchHtml()+allocPanel("supplier")
+  +docModal()+phase6PurchHtml()+allocPanel("supplier")
   +tbl([["#"],[t("date")],[ar?"الاستحقاق":"Due"],[t("supplier")],[t("branch")],[t("total"),1],[t("paid"),1],[ar?"مرتجع":"Returned",1],[ar?"المفتوح":"Open",1],[t("status")],[""]],
-   rows.map(i=>"<tr><td>"+i.id+"</td><td>"+i.date+"</td><td>"+(i.due||i.date)+"</td><td>"+esc(supName(i.sup))+"</td><td>"+esc(brName(i.branch))
+   rows.map(i=>"<tr><td>"+i.id+docLinesSummary(i)+"</td><td>"+i.date+"</td><td>"+(i.due||i.date)+"</td><td>"+esc(supName(i.sup))+"</td><td>"+esc(brName(i.branch))
     +'</td><td class="num">'+fmt(i.total)+'</td><td class="num">'+fmt(i.paid)+'</td><td class="num">'+fmt(i.returned||0)
     +'</td><td class="num"><b>'+fmt(docOpen(i))+"</b></td><td>"+statusTag(i)+"</td><td>"+docButtons("supplier",i)+"</td></tr>").join(""))
   +agingCard(rows.filter(i=>i.state==="posted"),ar?"أعمار مستحقات الموردين":"Supplier aging","supplier")
@@ -924,45 +988,90 @@ function go(v){view=v;$("#sideNav").classList.remove("open");render();window.scr
 
 function postDocument(kind,doc){const ar=lang==="ar";
  if(doc.state==="posted")return toast("✓ "+doc.id);
- if(kind==="customer"){const it=S.items.find(x=>x.id===doc.item);
-  const sqC=+doc.stockQty||+doc.qty||0;if(it&&sqC>it.qty)return toast("✗ "+(ar?"الكمية أكبر من المخزون الحالي":"Qty exceeds current stock"));
-  const net=doc.net??doc.total,disc=doc.discount||0,tax=doc.tax||0;
-  const j1=post(doc.date,doc.branch,"فاتورة بيع "+doc.id,[["1030",doc.total],["4010",0,net-disc],["2020",0,tax]].filter(l=>l[1]||l[2]));
-  doc.journalIds=[j1];
-  if(it&&sqC>0){const cogs=consumeStock(it,sqC).amount;doc.cogs=cogs;const j2=post(doc.date,doc.branch,"تكلفة فاتورة "+doc.id,[["5010",cogs],["1040",0,cogs]]);if(j2)doc.journalIds.push(j2)}
- }else{const it=S.items.find(x=>x.id===doc.item);
-  const net=doc.net??doc.total,disc=doc.discount||0,tax=doc.tax||0,netDisc=Math.round((net-disc)*100)/100;
-  const sqS=+doc.stockQty||stockQtyOf(doc.qty,doc.convFactor||(it?it.convFactor:1)||1);doc.stockQty=sqS;
+ syncDocFromLines(doc,kind);const errs=validateDocLines(doc.lines);
+ if(errs.length)return toast("✗ "+(ar?"راجع اسطر المستند: ":"Check document lines: ")+errs.join(", "));
+ const totals=docLineTotals(doc.lines);
+ if(kind==="customer"){
+  const need=aggregateLineStock(doc.lines);
+  for(const [itemId,qty] of Object.entries(need)){const it=S.items.find(x=>x.id===itemId);
+   if(it&&qty>it.qty+0.0005)return toast("✗ "+(ar?"كمية اكبر من المخزون: ":"Qty exceeds stock: ")+it.name)}
+  const byAcc={};totals.lines.forEach(l=>{const acc=l.account||"4010";byAcc[acc]=round2((byAcc[acc]||0)+l.net-l.discount)});
+  const jlines=[["1030",doc.total],...Object.entries(byAcc).map(([acc,amt])=>[acc,0,amt]),["2020",0,doc.tax]].filter(l=>l[1]||l[2]);
+  const j1=post(doc.date,doc.branch,"فاتورة بيع "+doc.id,jlines);if(!j1)return;
+  doc.journalIds=[j1];let cogsTotal=0;
+  totals.lines.forEach(l=>{if(!l.item||l.stockQty<=0)return;const it=S.items.find(x=>x.id===l.item);if(!it)return;
+   const c=consumeStock(it,l.stockQty).amount;l.cogs=c;cogsTotal=round2(cogsTotal+c)});
+  doc.lines=totals.lines;doc.cogs=cogsTotal;
+  if(cogsTotal>0){const j2=post(doc.date,doc.branch,"تكلفة فاتورة "+doc.id,[["5010",cogsTotal],["1040",0,cogsTotal]]);
+   if(j2)doc.journalIds.push(j2)}
+ }else{
   const poDoc=doc.poId?(S.purchaseOrders||[]).find(x=>x.id===doc.poId):null;
-  const receivedVal=poDoc?Math.round(((S.goodsReceipts||[]).filter(r=>r.poId===poDoc.id&&r.status==="posted").reduce((s,r)=>s+(+r.acceptedStockQty||0),0))*stockPriceOf(poDoc.unitPrice,poDoc.convFactor)*100)/100:0;
-  const billedBefore=poDoc?(S.bills||[]).filter(b=>b.poId===poDoc.id&&b.state==="posted"&&b.id!==doc.id).reduce((s,b)=>s+(((+b.net??+b.total)-(+b.discount||0))),0):0;
-  const grirClear=poDoc?Math.max(0,Math.min(netDisc,Math.round((receivedVal-billedBefore)*100)/100)):0;
-  const variance=Math.round((netDisc-grirClear)*100)/100;
-  const lines=poDoc?[["2060",grirClear],["5080",variance>0?variance:0],["2020",tax],["2010",0,doc.total],["5080",0,variance<0?-variance:0]]
-   :[["1040",netDisc],["2020",tax],["2010",0,doc.total]];
-  const j1=post(doc.date,doc.branch,"فاتورة مورد "+doc.id+(poDoc?" عن "+poDoc.id+" مطابقة ثلاثية":""),lines.filter(l=>l[1]||l[2]));
-  if(!j1)return;doc.journalIds=[j1];doc.grirCleared=grirClear;doc.priceVariance=variance;
-  if(!poDoc&&it&&sqS>0)addStock(it,sqS,sqS>0?netDisc/sqS:0,doc.date,doc.id)}
- doc.state="posted";audit("postDocument",doc.id,"confirmed","posted","");save();toast("📌 "+doc.id+" "+(ar?"اترحّلت":"posted"))}
+  if(poDoc&&totals.lines.some(l=>l.item!==poDoc.item))
+   return toast("✗ "+(ar?"فاتورة امر الشراء لازم كل اسطرها نفس صنف الامر":"PO bill lines must all be the PO item"));
+  const netDisc=round2(doc.net-doc.discount);
+  let jlines,grirClear=0,variance=0;
+  if(poDoc){
+   const receivedVal=round2(((S.goodsReceipts||[]).filter(r=>r.poId===poDoc.id&&r.status==="posted")
+    .reduce((s,r)=>s+(+r.acceptedStockQty||0),0))*stockPriceOf(poDoc.unitPrice,poDoc.convFactor));
+   const billedBefore=round2((S.bills||[]).filter(b=>b.poId===poDoc.id&&b.state==="posted"&&b.id!==doc.id)
+    .reduce((s,b)=>s+billMatchTotals(b,poDoc).netDisc,0));
+   grirClear=Math.max(0,Math.min(netDisc,round2(receivedVal-billedBefore)));
+   variance=round2(netDisc-grirClear);
+   jlines=[["2060",grirClear],["5080",variance>0?variance:0],["2020",doc.tax],["2010",0,doc.total],["5080",0,variance<0?-variance:0]];
+  }else{
+   const byAcc={};totals.lines.forEach(l=>{const acc=l.account||(l.item?"1040":"5060");
+    byAcc[acc]=round2((byAcc[acc]||0)+l.net-l.discount)});
+   jlines=[...Object.entries(byAcc).map(([acc,amt])=>[acc,amt]),["2020",doc.tax],["2010",0,doc.total]];
+  }
+  const j1=post(doc.date,doc.branch,"فاتورة مورد "+doc.id+(poDoc?" عن "+poDoc.id+" مطابقة ثلاثية":""),
+   jlines.filter(l=>l[1]||l[2]));
+  if(!j1)return;doc.journalIds=[j1];doc.grirCleared=grirClear;doc.priceVariance=variance;doc.lines=totals.lines;
+  if(!poDoc)totals.lines.forEach(l=>{if(!l.item||l.stockQty<=0||(l.account&&l.account!=="1040"))return;
+   const it=S.items.find(x=>x.id===l.item);if(it)addStock(it,l.stockQty,(l.net-l.discount)/l.stockQty,doc.date,doc.id)});
+ }
+ doc.state="posted";audit("postDocument",doc.id,"confirmed","posted","");save();toast("📌 "+doc.id+" "+(ar?"اترحلت":"posted"))}
 function createNote(kind,doc,amt,rqty,reason){const ar=lang==="ar";
+ syncDocFromLines(doc,kind);
  const ratio=doc.total>0?amt/doc.total:0;
- const netPart=Math.round(((doc.net??doc.total)-(doc.discount||0))*ratio*100)/100;
- const taxPart=Math.round(amt-netPart);
+ const netPart=round2((doc.net-doc.discount)*ratio);
+ const taxPart=round2(amt-netPart);
  const nid=(kind==="customer"?"CN-":"DN-")+(S.seq.note++);
- const it=S.items.find(x=>x.id===doc.item);let jid;
- if(kind==="customer"){jid=post(today(),doc.branch,"إشعار دائن "+nid+" عن "+doc.id+(reason?" — "+reason:""),
-   [["4010",netPart],["2020",taxPart],["1030",0,amt]].filter(l=>l[1]||l[2]));
-  if(it&&rqty>0){const rv=Math.round(rqty*(+it.avgRate||+it.cost||0)*100)/100;post(today(),doc.branch,"مرتجع مخزون "+nid,[["1040",rv],["5010",0,rv]]);addStock(it,rqty,it.avgRate||it.cost,today(),nid)}
- }else{jid=post(today(),doc.branch,"إشعار مدين "+nid+" عن "+doc.id+(reason?" — "+reason:""),
-   [["2010",amt],["1040",0,netPart],["2020",0,taxPart]].filter(l=>l[1]||l[2]));
-  if(it&&rqty>0)consumeStock(it,Math.min(rqty,it.qty))}
- doc.returned=Math.round(((+doc.returned||0)+amt)*100)/100;
+ const lineQtyTotal=doc.lines.reduce((s,l)=>s+(+l.stockQty||0),0);
+ const noteLines=doc.lines.map(l=>({...l,returnedQty:rqty>0&&lineQtyTotal>0?Math.round(rqty*(+l.stockQty||0)/lineQtyTotal*1000)/1000:0,
+  returnedAmount:round2(l.total*ratio)}));
+ let jid;
+ if(kind==="customer"){
+  const byAcc={};doc.lines.forEach(l=>{const acc=l.account||"4010";
+   byAcc[acc]=round2((byAcc[acc]||0)+(l.net-l.discount)*ratio)});
+  const diff=round2(netPart-Object.values(byAcc).reduce((s,v)=>s+v,0));
+  if(diff&&Object.keys(byAcc).length)byAcc[Object.keys(byAcc)[0]]=round2(byAcc[Object.keys(byAcc)[0]]+diff);
+  jid=post(today(),doc.branch,"اشعار دائن "+nid+" عن "+doc.id+(reason?" — "+reason:""),
+   [...Object.entries(byAcc).map(([acc,v])=>[acc,v]),["2020",taxPart],["1030",0,amt]].filter(l=>l[1]||l[2]));
+  let rvTotal=0;noteLines.forEach(l=>{if(!l.item||l.returnedQty<=0)return;
+   const it=S.items.find(x=>x.id===l.item);if(!it)return;
+   const rv=round2(l.returnedQty*(+it.avgRate||+it.cost||0));rvTotal=round2(rvTotal+rv);
+   addStock(it,l.returnedQty,it.avgRate||it.cost,today(),nid)});
+  if(rvTotal>0)post(today(),doc.branch,"مرتجع مخزون "+nid,[["1040",rvTotal],["5010",0,rvTotal]]);
+ }else{
+  const byAcc={};doc.lines.forEach(l=>{const acc=l.account||(l.item?"1040":"5060");
+   byAcc[acc]=round2((byAcc[acc]||0)+(l.net-l.discount)*ratio)});
+  const diff=round2(netPart-Object.values(byAcc).reduce((s,v)=>s+v,0));
+  if(diff&&Object.keys(byAcc).length)byAcc[Object.keys(byAcc)[0]]=round2(byAcc[Object.keys(byAcc)[0]]+diff);
+  jid=post(today(),doc.branch,"اشعار مدين "+nid+" عن "+doc.id+(reason?" — "+reason:""),
+   [["2010",amt],...Object.entries(byAcc).map(([acc,v])=>[acc,0,v]),["2020",0,taxPart]].filter(l=>l[1]||l[2]));
+  noteLines.forEach(l=>{if(!l.item||l.returnedQty<=0)return;
+   const it=S.items.find(x=>x.id===l.item);if(it)consumeStock(it,Math.min(l.returnedQty,it.qty))});
+ }
+ doc.returned=round2((+doc.returned||0)+amt);
  S.notes.unshift({id:nid,type:kind==="customer"?"credit":"debit",docId:doc.id,partyType:kind,
-  partyId:docPartyId(kind,doc),date:today(),branch:doc.branch,amount:amt,qty:rqty,reason,journalId:jid});
+  partyId:docPartyId(kind,doc),date:today(),branch:doc.branch,amount:amt,qty:rqty,reason,journalId:jid,lines:noteLines});
  save();toast("↩ "+nid+" · "+fmt(amt))}
 function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
  $$("[data-acctab]").forEach(b=>b.onclick=()=>{accTab=b.dataset.acctab;render()});
  $$("[data-sv]").forEach(b=>b.onclick=()=>{salesView=b.dataset.sv;render()});
+ bindDocLines();
+ $$("[data-docview]").forEach(b=>b.onclick=()=>{docViewId=b.dataset.docview;render()});
+ $$("[data-closedocview]").forEach(b=>b.onclick=()=>{docViewId="";render()});
  const ls=$("#ledgerSel");if(ls)ls.onchange=()=>{ledgerAcc=ls.value;render()};
 
  /* Phase 2 document actions */
@@ -1045,19 +1154,24 @@ function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   const jd={channel:f.get("dimChannel")||"",project:f.get("dimProject")||"",costCenter:f.get("dimCostCenter")||""};post(f.get("date"),f.get("branch"),f.get("memo"),[[f.get("dacc"),+f.get("amount"),0,jd],[f.get("cacc"),0,+f.get("amount"),jd]]);
   toast("✓ "+t("balanced"));render()};
  const inv=$("#invForm");if(inv)inv.onsubmit=e=>{e.preventDefault();const f=new FormData(inv);
-  const mode=(e.submitter&&e.submitter.value)||"draft";
-  const it=S.items.find(x=>x.id===f.get("item")),qty=+f.get("qty"),net=qty*(+f.get("price")),disc=+f.get("discount")||0,tax=Math.round((net-disc)*S.vat/100),total=net-disc+tax;
-  if(mode==="posted"&&it&&qty>it.qty)return toast("✗ "+(lang==="ar"?"الكمية أكبر من المخزون":"Qty exceeds stock"));
+  const mode=(e.submitter&&e.submitter.value)||"draft";const lines=collectDocLines(inv,"customer");
+  const errs=validateDocLines(lines);if(errs.length)return toast("✗ "+(lang==="ar"?"راجع الاسطر: ":"Check lines: ")+errs.join(", "));
+  if(mode==="posted"){const need=aggregateLineStock(lines);
+   for(const [itemId,qty] of Object.entries(need)){const it=S.items.find(x=>x.id===itemId);
+    if(it&&qty>it.qty+0.0005)return toast("✗ "+(lang==="ar"?"كمية اكبر من المخزون: ":"Qty exceeds stock: ")+it.name)}}
   const id="INV-"+(++S.seq.inv);
-  const doc={id,date:f.get("date"),due:f.get("due")||f.get("date"),cust:f.get("cust"),branch:f.get("branch"),total,paid:0,returned:0,state:mode,item:it?it.id:"",qty,net,discount:disc,tax,journalIds:[]};
+  const doc=syncDocFromLines({id,date:f.get("date"),due:f.get("due")||f.get("date"),cust:f.get("cust"),branch:f.get("branch"),paid:0,returned:0,state:mode,lines,journalIds:[]},"customer");
   S.invoices.unshift(doc);
   if(mode==="posted")postDocument("customer",doc);else{save();toast("📝 "+id)}
   render()};
  const bill=$("#billForm");if(bill)bill.onsubmit=e=>{e.preventDefault();const f=new FormData(bill);
-  const mode=(e.submitter&&e.submitter.value)||"draft";
-  const it=S.items.find(x=>x.id===f.get("item")),qty=+f.get("qty"),netB=+f.get("amount"),discB=+f.get("discount")||0,taxB=Math.round((netB-discB)*S.vat/100),amt=netB-discB+taxB;
+  const mode=(e.submitter&&e.submitter.value)||"draft";const lines=collectDocLines(bill,"supplier");
+  const errs=validateDocLines(lines);if(errs.length)return toast("✗ "+(lang==="ar"?"راجع الاسطر: ":"Check lines: ")+errs.join(", "));
   const id="BILL-"+(++S.seq.bill);
-  const poId=f.get("poId")||"";const poDoc=poId?(S.purchaseOrders||[]).find(x=>x.id===poId):null;const factor=poDoc?poDoc.convFactor:(it?it.convFactor||1:1);const doc={id,date:f.get("date"),due:f.get("due")||f.get("date"),sup:f.get("sup"),branch:f.get("branch"),total:amt,paid:0,returned:0,state:mode,item:poDoc?poDoc.item:(it?it.id:""),qty,purchaseUnit:poDoc?poDoc.purchaseUnit:(it?it.purchaseUnit||it.unit:""),convFactor:factor,stockQty:stockQtyOf(qty,factor),poId,net:netB,discount:discB,tax:taxB,journalIds:[]};
+  const poId=f.get("poId")||"";const poDoc=poId?(S.purchaseOrders||[]).find(x=>x.id===poId):null;
+  if(poDoc&&lines.some(l=>l.item!==poDoc.item))return toast("✗ "+(lang==="ar"?"فاتورة امر الشراء لازم كل اسطرها نفس صنف الامر":"PO bill lines must all be the PO item"));
+  const doc=syncDocFromLines({id,date:f.get("date"),due:f.get("due")||f.get("date"),sup:f.get("sup"),branch:f.get("branch"),paid:0,returned:0,state:mode,poId,lines,journalIds:[]},"supplier");
+  if(poDoc){doc.purchaseUnit=poDoc.purchaseUnit;doc.convFactor=poDoc.convFactor}
   S.bills.unshift(doc);
   if(mode==="posted")postDocument("supplier",doc);else{save();toast("📝 "+id)}
   render()};
@@ -1560,8 +1674,8 @@ function threeWayMatch(po,receipts,bills,settings){
  const received=Math.round(rec.reduce((s,r)=>s+(+r.acceptedStockQty||stockQtyOf(r.accepted,r.convFactor)),0)*1000)/1000;
  const rejected=Math.round(rec.reduce((s,r)=>s+stockQtyOf(r.rejected,r.convFactor),0)*1000)/1000;
  const postedBills=(bills||[]).filter(b=>b.poId===po.id&&b.state==="posted");
- const billed=Math.round(postedBills.reduce((s,b)=>s+(+b.stockQty||stockQtyOf(b.qty,b.convFactor||1)),0)*1000)/1000;
- const billedNet=Math.round(postedBills.reduce((s,b)=>s+((+b.net??+b.total)-(+b.discount||0)),0)*100)/100;
+ const billed=Math.round(postedBills.reduce((s,b)=>s+billMatchTotals(b,po).stockQty,0)*1000)/1000;
+ const billedNet=Math.round(postedBills.reduce((s,b)=>s+billMatchTotals(b,po).netDisc,0)*100)/100;
  const billPrice=billed>0?billedNet/billed:0;
  const priceVar=Math.round((billPrice-poStockPrice)*billed*100)/100;
  const tol=Math.min(Math.abs(poStockPrice*billed)*(+cfg.priceTolPct||0)/100,+cfg.priceTolAmt||0);
@@ -1577,6 +1691,50 @@ function threeWayMatch(po,receipts,bills,settings){
  const suggestedPayable=held?0:Math.round(Math.min(billed,received)*poStockPrice*100)/100;
  return{ordered,received,rejected,billed,poStockPrice,billPrice:Math.round(billPrice*10000)/10000,priceVar,tolerance:Math.round(tol*100)/100,grir,status,held,suggestedPayable,
   remainingToReceive:Math.max(0,Math.round((ordered-received)*1000)/1000),remainingToBill:Math.max(0,Math.round((received-billed)*1000)/1000)}}
+/* Phase 7 pure logic: multi-line documents, legacy single-line migration preserved */
+function round2(v){return Math.round((+v||0)*100)/100}
+function calcDocLine(line){line=line||{};const qty=+line.qty||0,price=+line.price||0;
+ const net=line.legacy&&line.net!==undefined?round2(line.net):round2(qty*price);
+ let discount=line.discount!==undefined&&line.discount!==null&&line.discount!==""?round2(line.discount):round2(net*(+line.discountPct||0)/100);
+ const taxable=round2(net-discount);const taxRate=+line.taxRate||0;
+ const tax=line.legacy&&line.tax!==undefined?round2(line.tax):round2(taxable*taxRate/100);
+ const factor=+line.convFactor>0?+line.convFactor:1;
+ const stockQty=!line.item?0:(line.stockQty!==undefined&&line.stockQty!==null?Math.round((+line.stockQty||0)*1000)/1000:stockQtyOf(qty,factor));
+ return{...line,qty,price,net,discount,taxRate,tax,total:round2(taxable+tax),convFactor:factor,stockQty}}
+function docLineTotals(lines){const ls=(lines||[]).map(calcDocLine);
+ return{lines:ls,net:round2(ls.reduce((s,l)=>s+l.net,0)),discount:round2(ls.reduce((s,l)=>s+l.discount,0)),
+ tax:round2(ls.reduce((s,l)=>s+l.tax,0)),total:round2(ls.reduce((s,l)=>s+l.total,0)),
+ qty:Math.round(ls.reduce((s,l)=>s+l.qty,0)*1000)/1000,stockQty:Math.round(ls.reduce((s,l)=>s+l.stockQty,0)*1000)/1000}}
+function legacyDocLine(doc,kind){const discount=round2(doc.discount||0),tax=round2(doc.tax||0);
+ const net=doc.net!==undefined&&doc.net!==null?round2(doc.net):round2((+doc.total||0)+discount-tax);
+ const qty=+doc.qty>0?+doc.qty:1;const factor=+doc.convFactor>0?+doc.convFactor:1;
+ return{item:doc.item||"",description:doc.description||"",qty,unit:doc.purchaseUnit||doc.unit||"",convFactor:factor,
+ stockQty:doc.stockQty!==undefined?+doc.stockQty:(kind==="supplier"?stockQtyOf(qty,factor):qty),
+ price:qty?Math.round(net/qty*10000)/10000:net,net,discount,taxRate:net-discount>0?Math.round(tax/(net-discount)*10000)/100:0,
+ tax,total:round2(doc.total||0),account:kind==="customer"?"4010":(doc.item?"1040":"5060"),legacy:true}}
+function syncDocFromLines(doc,kind){if(!Array.isArray(doc.lines)||!doc.lines.length)doc.lines=[legacyDocLine(doc,kind)];
+ const t=docLineTotals(doc.lines);doc.lines=t.lines;doc.net=t.net;doc.discount=t.discount;doc.tax=t.tax;doc.total=t.total;
+ doc.qty=t.qty;doc.stockQty=t.stockQty;doc.item=(t.lines[0]||{}).item||doc.item||"";doc.linesVersion=7;return doc}
+function migratePhase7(st){(st.invoices||[]).forEach(d=>syncDocFromLines(d,"customer"));
+ (st.bills||[]).forEach(d=>syncDocFromLines(d,"supplier"));st.phase7=true;return st}
+function validateDocLines(lines){const e=[];if(!Array.isArray(lines)||!lines.length)return["empty"];
+ lines.forEach((raw,i)=>{const l=calcDocLine(raw);const n=i+1;
+  if(!(l.qty>0))e.push("line"+n+":qty");if(l.price<0)e.push("line"+n+":price");
+  if(l.discount<0||l.discount>l.net+0.01)e.push("line"+n+":discount");
+  if(l.taxRate<0||l.taxRate>100)e.push("line"+n+":taxRate");
+  if(!l.item&&!String(l.description||"").trim())e.push("line"+n+":description")});return e}
+function aggregateLineStock(lines){const m={};(lines||[]).map(calcDocLine).forEach(l=>{if(l.item)m[l.item]=Math.round(((m[l.item]||0)+l.stockQty)*1000)/1000});return m}
+function billMatchTotals(bill,po){if(Array.isArray(bill.lines)&&bill.lines.length){
+  const ls=bill.lines.map(calcDocLine).filter(l=>l.item===po.item);
+  return{stockQty:Math.round(ls.reduce((s,l)=>s+l.stockQty,0)*1000)/1000,
+   netDisc:round2(ls.reduce((s,l)=>s+l.net-l.discount,0))}}
+ return{stockQty:+bill.stockQty||stockQtyOf(bill.qty,bill.convFactor||1),
+  netDisc:round2(((+bill.net??+bill.total)||0)-(+bill.discount||0))}}
+function groupDocImportRows(rows){const groups=new Map();
+ (rows||[]).forEach((r,i)=>{const ref=String(r.ref||"").trim();
+  const key=ref?["ref",ref,r.partyName||"",r.date||"",r.branch||""].join("|"):"row|"+i;
+  if(!groups.has(key))groups.set(key,{key,ref,rows:[]});groups.get(key).rows.push(r)});
+ return[...groups.values()]}
 //PURE-END
 function today(){return new Date().toISOString().slice(0,10)}
 function wsKey(id){return "mizan-ws-data-"+id}
@@ -1624,7 +1782,7 @@ function payAcc(){const el=$("#payMethod");return el?el.value:"1020"}
 function download(name,content,type){const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain;charset=utf-8"}));a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-function exportBackup(){const payload={app:"mizan-erp",version:6,exportedAt:new Date().toISOString(),
+function exportBackup(){const payload={app:"mizan-erp",version:7,exportedAt:new Date().toISOString(),
  workspace:WS.find(w=>w.id===activeWs),data:S};
  download("mizan-backup-"+wsName().replace(/[^\w؀-ۿ-]+/g,"-")+"-"+today()+".json",
   JSON.stringify(payload,null,2),"application/json");
@@ -1635,9 +1793,9 @@ function exportBackup(){const payload={app:"mizan-erp",version:6,exportedAt:new 
 /* ===== Smart import ===== */
 const IMPORT_TYPES={
  sales:{ar:"فواتير مبيعات",en:"Sales invoices",fields:["date","customer","item","qty","price","amount","tax","discount","collected","branch","ref"],
-  template:"التاريخ,العميل,الصنف,الكمية,السعر,المبلغ,الضريبة,الخصم,التحصيل,الفرع\n2026-12-01,عميل أ,صنف أ,10,150,,210,0,1000,الفرع الرئيسي"},
+  template:"التاريخ,العميل,الصنف,الكمية,السعر,المبلغ,الضريبة,الخصم,التحصيل,الفرع,المرجع\n2026-12-01,عميل أ,صنف أ,10,150,,210,0,1000,الفرع الرئيسي,INV-1\n2026-12-01,عميل أ,صنف ب,5,100,,70,0,,الفرع الرئيسي,INV-1"},
  purchases:{ar:"فواتير مشتريات",en:"Purchase bills",fields:["date","supplier","item","qty","amount","tax","discount","paid","branch","ref"],
-  template:"التاريخ,المورد,الصنف,الكمية,المبلغ,الضريبة,الخصم,المدفوع,الفرع\n2026-12-01,مورد أ,صنف أ,50,20000,2800,0,10000,الفرع الرئيسي"},
+  template:"التاريخ,المورد,الصنف,الكمية,المبلغ,الضريبة,الخصم,المدفوع,الفرع,المرجع\n2026-12-01,مورد أ,صنف أ,50,20000,2800,0,10000,الفرع الرئيسي,BILL-1\n2026-12-01,مورد أ,صنف ب,10,3000,420,0,,الفرع الرئيسي,BILL-1"},
  journal:{ar:"قيود يومية",en:"Journal entries",fields:["date","ref","account","debit","credit","memo","branch"],
   template:"التاريخ,المرجع,الحساب,مدين,دائن,البيان,الفرع\n2026-12-01,1,الخزينة,5000,,قبض,الفرع الرئيسي\n2026-12-01,1,إيرادات المبيعات,,5000,قبض,الفرع الرئيسي"},
  items:{ar:"أصناف",en:"Items",fields:["code","item","unit","qty","cost","min"],
@@ -1655,7 +1813,7 @@ const FIELD_LABEL={date:"التاريخ Date",ref:"المرجع Ref",customer:"�
 let imp={type:"sales",headers:[],rows:[],map:{},report:null};
 function vImport(){const ty=IMPORT_TYPES[imp.type];
  let h="<h1>📥 "+t("import")+'</h1><p class="sub">'+(lang==="ar"
-  ?"ارفع ملف Excel أو CSV حتى لو أعمدته مش مترتبة — البرنامج هيتعرف على الأعمدة بالعربي والإنجليزي، وانت تراجع الربط قبل الترحيل. المبلغ في الفواتير قبل الضريبة، والضريبة من العمود أو من إعداد VAT."
+  ?"ارفع ملف Excel أو CSV حتى لو أعمدته مش مترتبة — البرنامج هيتعرف على الأعمدة بالعربي والإنجليزي، وانت تراجع الربط قبل الترحيل. المبلغ في الفواتير قبل الضريبة، والضريبة من العمود أو من إعداد VAT. صفوف نفس المرجع والطرف والتاريخ والفرع تتجمع اسطرا في مستند واحد، والمحصل او المدفوع يؤخذ اكبر قيمة في المجموعة حتى لا يتكرر."
   :"Upload Excel/CSV even if columns are unordered — columns are auto-detected in Arabic/English and you review mapping before posting. Invoice amount is before tax; tax comes from the column or VAT setting.")+"</p>";
  h+='<div class="card"><div class="f" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px">'
   +'<label>'+(lang==="ar"?"نوع الاستيراد":"Import type")+'<select id="impType">'
@@ -1685,10 +1843,64 @@ function findOrCreate(list,name,extra){const n=String(name||"").trim();if(!n)ret
 function findAccount(v){const s=String(v||"").trim();if(!s)return null;
  return S.accounts.find(a=>a.code===s)||S.accounts.find(a=>normHeader(a.name)===normHeader(s))
   ||S.accounts.find(a=>normHeader(a.name).includes(normHeader(s))||normHeader(s).includes(normHeader(a.name)))||null}
+function runDocImport(rows,type,dry,skipped,payAccImp){const isSale=type==="sales";const parsed=[];
+ rows.forEach(r=>{try{const date=parseDate(r.get("date"))||today();
+   const partyName=String(r.get(isSale?"customer":"supplier")||"").trim();
+   const qty=num(r.get("qty"))||1;let net=num(r.get("amount"));
+   if(!net&&isSale)net=round2(qty*num(r.get("price")));
+   if(net<=0)throw (lang==="ar"?"مبلغ غير صالح":"invalid amount");
+   if(qty<=0)throw (lang==="ar"?"كمية غير صالحة":"invalid qty");
+   const disc=num(r.get("discount"));if(disc<0||disc>net)throw (lang==="ar"?"خصم غير صالح":"invalid discount");
+   const tax=imp.map.tax>=0?num(r.get("tax")):round2((net-disc)*S.vat/100);
+   parsed.push({row:r.i,date,partyName,qty,net,price:isSale?(num(r.get("price"))||net/qty):net/qty,
+    disc,tax,total:round2(net-disc+tax),branch:findBranch(r.get("branch")),
+    paid:num(r.get(isSale?"collected":"paid")),itemName:String(r.get("item")||"").trim(),
+    ref:String(r.get("ref")||"").trim()});
+  }catch(e){skipped.push((lang==="ar"?"صف ":"row ")+r.i+": "+e)}});
+ if(dry)return parsed.length;
+ groupDocImportRows(parsed).forEach(g=>{const first=g.rows[0];
+  const party=findOrCreate(isSale?S.customers:S.suppliers,first.partyName||(isSale?"عميل مستورد":"مورد مستورد"),isSale?{terms:0}:{});
+  const lines=g.rows.map(r=>{let it=null;
+   if(r.itemName)it=findOrCreate(S.items,r.itemName,{code:"SKU-"+uid(""),unit:"قطعة",purchaseUnit:"قطعة",convFactor:1,valuationMethod:"moving",qty:0,cost:0,avgRate:0,layers:[],min:0});
+   const factor=!isSale&&it?(+it.convFactor||1):1;
+   return calcDocLine({item:it?it.id:"",description:r.itemName,qty:r.qty,
+    unit:!isSale&&it?(it.purchaseUnit||it.unit):(it?it.unit:""),convFactor:factor,stockQty:stockQtyOf(r.qty,factor),
+    price:r.price,net:r.net,discount:r.disc,taxRate:r.net-r.disc>0?r.tax/(r.net-r.disc)*100:0,tax:r.tax,
+    total:r.total,account:isSale?"4010":(it?"1040":"5060"),legacy:true})});
+  const id=isSale?"INV-"+(++S.seq.inv):"BILL-"+(++S.seq.bill);
+  const doc=syncDocFromLines(isSale
+   ?{id,date:first.date,due:first.date,cust:party.id,branch:first.branch,paid:0,returned:0,state:"posted",ref:g.ref,lines,journalIds:[]}
+   :{id,date:first.date,due:first.date,sup:party.id,branch:first.branch,paid:0,returned:0,state:"posted",ref:g.ref,lines,journalIds:[]},
+   isSale?"customer":"supplier");
+  const jids=[];
+  if(isSale){jids.push(post(first.date,first.branch,"فاتورة بيع مستوردة "+id,
+     [["1030",doc.total],["4010",0,round2(doc.net-doc.discount)],["2020",0,doc.tax]].filter(l=>l[1]||l[2])));
+   let cogs=0;lines.forEach(l=>{if(!l.item)return;const it=S.items.find(x=>x.id===l.item);
+    if(it&&it.cost>0){cogs=round2(cogs+l.stockQty*it.cost);consumeStock(it,Math.min(l.stockQty,it.qty))}});
+   if(cogs>0)jids.push(post(first.date,first.branch,"تكلفة فاتورة "+id,[["5010",cogs],["1040",0,cogs]]));
+   doc.cogs=cogs;S.invoices.unshift(doc);
+  }else{const byAcc={};lines.forEach(l=>{byAcc[l.account]=round2((byAcc[l.account]||0)+l.net-l.discount)});
+   jids.push(post(first.date,first.branch,"فاتورة مورد مستوردة "+id,
+    [...Object.entries(byAcc).map(([acc,amt])=>[acc,amt]),["2020",doc.tax],["2010",0,doc.total]].filter(l=>l[1]||l[2])));
+   lines.forEach(l=>{if(!l.item||l.account!=="1040")return;const it=S.items.find(x=>x.id===l.item);
+    if(it)addStock(it,l.stockQty,(l.net-l.discount)/l.stockQty,first.date,id)});
+   S.bills.unshift(doc)}
+  doc.journalIds=jids.filter(Boolean);
+  const paidAmt=Math.min(Math.max(...g.rows.map(r=>r.paid),0),doc.total);
+  if(paidAmt>0){const pj=isSale
+    ?post(first.date,first.branch,"تحصيل فاتورة "+id,[[payAccImp,paidAmt],["1030",0,paidAmt]])
+    :post(first.date,first.branch,"سداد مورد "+id,[["2010",paidAmt],[payAccImp,0,paidAmt]]);
+   doc.paid=paidAmt;
+   S.payments.unshift({id:"PAY-"+(S.seq.pay++),date:first.date,partyType:isSale?"customer":"supplier",
+    partyId:party.id,branch:first.branch,amount:paidAmt,methodAcc:payAccImp,journalId:pj,
+    allocations:[{docId:id,amount:paidAmt}],unallocated:0})}
+ });
+ return parsed.length}
 function runImport(dry){const type=imp.type;let ok=0;const skipped=[];
  const payAccImp=($("#impPay")||{}).value||"1020";
  const rows=imp.rows.map((r,i)=>({i:i+2,get:f=>impVal(r,f)}));
- if(type==="journal"){
+ if(type==="sales"||type==="purchases"){ok=runDocImport(rows,type,dry,skipped,payAccImp)}
+ else if(type==="journal"){
   const parsed=rows.map(r=>({row:r.i,date:parseDate(r.get("date"))||today(),ref:String(r.get("ref")||""),
    account:r.get("account"),debit:num(r.get("debit")),credit:num(r.get("credit")),
    memo:String(r.get("memo")||"قيد مستورد"),branch:findBranch(r.get("branch"))}));
@@ -1714,33 +1926,6 @@ function runImport(dry){const type=imp.type;let ok=0;const skipped=[];
     if(!dry){const e=findOrCreate(S.employees,name,{branch:findBranch(r.get("branch")),salary:num(r.get("amount"))});
      e.salary=num(r.get("amount"))||e.salary;e.branch=findBranch(r.get("branch"));
      S.deductions[e.id]=num(r.get("deductions"))}ok++}
-   else if(type==="sales"||type==="purchases"){
-    const isSale=type==="sales";const date=parseDate(r.get("date"))||today();
-    const partyName=String(r.get(isSale?"customer":"supplier")||"").trim();
-    const qty=num(r.get("qty"))||1;let net=num(r.get("amount"));
-    if(!net&&isSale)net=qty*num(r.get("price"));
-    if(net<=0)throw (lang==="ar"?"مبلغ غير صالح":"invalid amount");
-    const disc=num(r.get("discount"));
-    const tax=imp.map.tax>=0?num(r.get("tax")):Math.round((net-disc)*S.vat/100);
-    const total=net-disc+tax;const branch=findBranch(r.get("branch"));
-    const paidAmt=Math.min(num(r.get(isSale?"collected":"paid")),total);
-    if(!dry){
-     const party=findOrCreate(isSale?S.customers:S.suppliers,partyName||(isSale?"عميل مستورد":"مورد مستورد"),isSale?{terms:0}:{});
-     let it=null;const itemName=String(r.get("item")||"").trim();
-     if(itemName)it=findOrCreate(S.items,itemName,{code:"SKU-"+uid(""),unit:"قطعة",qty:0,cost:0,min:0});
-     if(isSale){const id="INV-"+(++S.seq.inv);const jids=[];
-      jids.push(post(date,branch,"فاتورة بيع مستوردة "+id,[["1030",total],["4010",0,net-disc],["2020",0,tax]].filter(l=>l[1]||l[2])));
-      if(it&&it.cost>0&&qty>0){jids.push(post(date,branch,"تكلفة فاتورة "+id,[["5010",qty*it.cost],["1040",0,qty*it.cost]]));it.qty=Math.max(it.qty-qty,0)}
-      if(paidAmt>0){const pj=post(date,branch,"تحصيل فاتورة "+id,[[payAccImp,paidAmt],["1030",0,paidAmt]]);
-       S.payments.unshift({id:"PAY-"+(S.seq.pay++),date,partyType:"customer",partyId:party.id,branch,amount:paidAmt,methodAcc:payAccImp,journalId:pj,allocations:[{docId:id,amount:paidAmt}],unallocated:0})}
-      S.invoices.unshift({id,date,due:date,cust:party.id,branch,total,paid:paidAmt,returned:0,state:"posted",item:it?it.id:"",qty,net,discount:disc,tax,journalIds:jids});
-     }else{const id="BILL-"+(++S.seq.bill);const jids=[];
-      jids.push(post(date,branch,"فاتورة مورد مستوردة "+id,[["1040",net-disc],["2020",tax],["2010",0,total]].filter(l=>l[1]||l[2])));
-      if(it){it.qty+=qty;if(qty>0)it.cost=Math.round((net-disc)/qty)}
-      if(paidAmt>0){const pj=post(date,branch,"سداد مورد "+id,[["2010",paidAmt],[payAccImp,0,paidAmt]]);
-       S.payments.unshift({id:"PAY-"+(S.seq.pay++),date,partyType:"supplier",partyId:party.id,branch,amount:paidAmt,methodAcc:payAccImp,journalId:pj,allocations:[{docId:id,amount:paidAmt}],unallocated:0})}
-      S.bills.unshift({id,date,due:date,sup:party.id,branch,total,paid:paidAmt,returned:0,state:"posted",item:it?it.id:"",qty,net,discount:disc,tax,journalIds:jids})}
-    }ok++}
   }catch(e){skipped.push((lang==="ar"?"صف ":"row ")+r.i+": "+e)}});
  if(!dry)save();
  const text=(dry?(lang==="ar"?"فحص: ":"Validation: "):(lang==="ar"?"تم الاستيراد: ":"Imported: "))
@@ -1770,6 +1955,10 @@ function exportSheets(only){const o={branch:branchF,month:monthF},p=pl(o);
   rows:S.invoices.map(i=>[i.id,i.date,i.due||i.date,docPayStatus(i),custName(i.cust),brName(i.branch),i.net??i.total,i.discount||0,i.tax||0,i.total,i.paid,i.returned||0,docOpen(i)])},
  {name:"Purchases المشتريات",head:["رقم","التاريخ","الاستحقاق","الحالة","المورد","الفرع","قبل الضريبة","خصم","ضريبة","الإجمالي","المدفوع","مرتجع","المفتوح"],
   rows:S.bills.map(i=>[i.id,i.date,i.due||i.date,docPayStatus(i),supName(i.sup),brName(i.branch),i.net??i.total,i.discount||0,i.tax||0,i.total,i.paid,i.returned||0,docOpen(i)])},
+ {name:"Sales Lines اسطر مبيعات",head:["رقم","سطر","الوصف","الصنف","كمية","وحدة","سعر","قبل الضريبة","خصم","ضريبة %","ضريبة","اجمالي سطر","حساب"],
+  rows:S.invoices.flatMap(d=>(d.lines||[]).map((l,i)=>[d.id,i+1,l.description||"",(S.items.find(x=>x.id===l.item)||{}).name||l.item||"",l.qty,l.unit||"",l.price,l.net,l.discount,l.taxRate,l.tax,l.total,l.account||"4010"]))},
+ {name:"Purchase Lines اسطر مشتريات",head:["رقم","سطر","الوصف","الصنف","كمية شراء","وحدة شراء","معامل","كمية مخزون","سعر شراء","قبل الضريبة","خصم","ضريبة %","ضريبة","اجمالي سطر","حساب"],
+  rows:S.bills.flatMap(d=>(d.lines||[]).map((l,i)=>[d.id,i+1,l.description||"",(S.items.find(x=>x.id===l.item)||{}).name||l.item||"",l.qty,l.unit||"",l.convFactor||1,l.stockQty,l.price,l.net,l.discount,l.taxRate,l.tax,l.total,l.account||"1040"]))},
  {name:"Payments دفعات وتخصيص",head:["رقم الدفعة","التاريخ","النوع","الطرف","الفرع","المبلغ","مخصص","غير مخصص","التخصيص"],
   rows:(S.payments||[]).map(pay=>[pay.id,pay.date,pay.partyType,partyName(pay.partyType,pay.partyId),brName(pay.branch),pay.amount,
    (pay.allocations||[]).reduce((s,a)=>s+a.amount,0),pay.unallocated||0,(pay.allocations||[]).map(a=>a.docId+": "+a.amount).join(" | ")])},

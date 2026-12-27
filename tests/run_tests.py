@@ -79,7 +79,7 @@ for phrase in ["migratePhase2","docOpen","docPayStatus","allocateOldest","agingB
     check(f"phase2: {phrase}", phrase in html or phrase in readme)
 check("no silent delete of posted (guard)", 'doc.state!=="draft"' in html)
 check("draft delete only", "data-deldraft" in html and "حذف مسودة" in html)
-check("backup version 9 (old restores migrate)", 'version:9' in html)
+check("backup version 10 (old restores migrate)", 'version:10' in html)
 check("import creates allocations", html.count("allocations:[{docId:id,amount:paidAmt}]")==1)
 
 
@@ -145,11 +145,24 @@ for phrase in ["migratePhase9","quotations","supplierQuotes","reorderPlan","inco
                "compareSupplierQuotes","phase9SalesHtml","phase9PurchHtml","phase9InvHtml","bindPhase9",
                "تخطيط اعادة الطلب","عروض اسعار بيع","عروض موردين ومقارنة","التكلفة الواصلة قبل الضريبة",
                "المرحلة 9","Phase 9","Reorder Plan خطة اعادة طلب","Sales Quotes عروض بيع",
-               "Supplier Quotes عروض موردين","Quote Compare مقارنة عروض","version:9",
+               "Supplier Quotes عروض موردين","Quote Compare مقارنة عروض",
                "data-quoteconvert","data-squoteconvert","reorderDraftBtn","preferredSupplier"]:
     check(f"phase9: {phrase}", phrase in html or phrase in readme)
 check("quotes post no journal guard", "العرض لا يحجز مخزونا ولا يرحل قيدا" in html)
 check("cheapest not auto selected", "الارخص لا يختار تلقائيا" in html)
+
+
+# --- phase 10: price lists + discount rules ---
+for phrase in ["migratePhase10","priceLists","pricingRules","choosePriceList","itemPriceFromList",
+               "pricingRuleMatches","resolvePrice","applyPricingToLines","validatePriceList",
+               "validatePricingRule","pricingOverlapWarnings","phase10SalesHtml","bindPhase10",
+               "pricingFields","maybePriceLines","قوائم اسعار وقواعد خصم","فاحص سعر",
+               "المرحلة 10","Phase 10","Price Lists قوائم اسعار","Item Prices اسعار اصناف",
+               "Pricing Rules قواعد خصم","version:10","data-pltoggle","data-prtoggle",
+               "priceCheckForm","pricingRuleForm","SAMPLE10"]:
+    check(f"phase10: {phrase}", phrase in html or phrase in readme)
+check("old docs not silently repriced", "المستندات القديمة لا يعاد تسعيرها صامتا" in html)
+check("checker explains trace", "trace.join" in html)
 
 # --- logic checks via Node on pure functions ---
 import shutil, subprocess, tempfile, os
@@ -375,6 +388,51 @@ assert("supplier quote total freight", supplierQuoteTotals(sq9[0]).total===3241.
 assert("supplier convert selected once", canConvertSupplierQuote({...sq9[0],status:"selected"},"2026-12-27")&&!canConvertSupplierQuote({...sq9[0],status:"selected",poIds:["PO-1"]},"2026-12-27"));
 const mig9=migratePhase9({items:[{id:"i1",qty:5,min:2}],seq:{}});
 assert("phase9 migration defaults", mig9.phase9&&mig9.quotations.length===0&&mig9.supplierQuotes.length===0&&mig9.seq.qt===1&&mig9.items[0].reorderMax===5);
+
+const lists10=[
+ {id:"PL-R",name:"Retail",type:"selling",enabled:true,isDefault:true,validFrom:"2026-01-01",validTo:"",lines:[{item:"i1",price:480,minQty:0,maxQty:0}]},
+ {id:"PL-W",name:"Wholesale",type:"selling",enabled:true,isDefault:false,validFrom:"2026-01-01",validTo:"",lines:[
+  {item:"i1",price:465,minQty:0,maxQty:39},{item:"i1",price:450,minQty:40,maxQty:0}]},
+ {id:"PL-X",name:"Expired",type:"selling",enabled:true,isDefault:false,validFrom:"2025-01-01",validTo:"2025-12-31",lines:[{item:"i1",price:100,minQty:0,maxQty:0}]}];
+const item10={id:"i1",category:"main",salePrice:500,cost:300};
+const custW={id:"c1",group:"wholesale",priceListId:"PL-W"};
+const rTier=resolvePrice({item:item10,qty:40,date:"2026-12-27",party:custW,lists:lists10,rules:[]});
+assert("party default list qty tier", rTier.priceListId==="PL-W"&&rTier.basePrice===450&&rTier.listReason==="partyDefault");
+const rRetail=resolvePrice({item:item10,qty:10,date:"2026-12-27",party:{id:"c2",group:"retail"},lists:lists10,rules:[]});
+assert("default list fallback", rRetail.priceListId==="PL-R"&&rRetail.basePrice===480);
+const rExpired=resolvePrice({item:item10,qty:10,date:"2026-12-27",party:{id:"c9",priceListId:"PL-X"},lists:lists10,rules:[]});
+assert("expired party list falls to default", rExpired.priceListId==="PL-R"&&rExpired.basePrice===480);
+const rules10=[
+ {id:"PR-CAT",title:"cat",enabled:true,side:"selling",applyOn:"category",category:"main",minQty:50,resultType:"discountPct",value:3,priority:5,stackable:true,validFrom:"2026-01-01"},
+ {id:"PR-ITEM",title:"item",enabled:true,side:"selling",applyOn:"item",item:"i1",partyGroup:"wholesale",priceListId:"PL-W",minQty:100,resultType:"discountPct",value:5,priority:10,stackable:false,validFrom:"2026-01-01",minMarginPct:20},
+ {id:"PR-COUPON",title:"coupon",enabled:true,side:"selling",applyOn:"all",resultType:"discountPct",value:2,priority:1,stackable:true,coupon:"SAMPLE10",validFrom:"2026-01-01"}];
+const rSingle=resolvePrice({item:item10,qty:100,date:"2026-12-27",party:custW,lists:lists10,rules:rules10,coupon:"SAMPLE10"});
+assert("non-stackable highest priority stands alone", rSingle.applied.length===1&&rSingle.applied[0]==="PR-ITEM"&&rSingle.unitPrice===427.5&&rSingle.discountTotal===2250);
+const rStack=resolvePrice({item:item10,qty:50,date:"2026-12-27",party:{id:"c2",group:"retail"},lists:lists10,rules:rules10,coupon:"sample10"});
+assert("stackable rules compound", rStack.applied.join(",")==="PR-CAT,PR-COUPON"&&rStack.unitPrice===456.29);
+const rNext=resolvePrice({item:item10,qty:90,date:"2026-12-27",party:custW,lists:lists10,rules:rules10});
+assert("next tier suggestion", rNext.nextTier&&rNext.nextTier.ruleId==="PR-ITEM"&&rNext.nextTier.needed===10);
+const freeRule=[{id:"PR-FREE",title:"free",enabled:true,side:"selling",applyOn:"item",item:"i1",minQty:10,resultType:"freeItem",buyQty:10,freeQty:1,priority:8,stackable:false,validFrom:"2026-01-01"}];
+const rFree=resolvePrice({item:item10,qty:25,date:"2026-12-27",party:custW,lists:lists10,rules:freeRule});
+assert("free item floor groups", rFree.freeQty===2&&rFree.unitPrice===465);
+const marginRule=[{id:"PR-M",title:"margin",enabled:true,side:"selling",applyOn:"item",item:"i1",resultType:"discountPct",value:50,priority:9,stackable:false,minMarginPct:20,clampMargin:true,validFrom:"2026-01-01"}];
+const rMargin=resolvePrice({item:item10,qty:10,date:"2026-12-27",party:custW,lists:lists10,rules:marginRule});
+assert("margin floor clamp", rMargin.marginWarning&&rMargin.unitPrice===360&&rMargin.floorPrice===360);
+const roundRule=[{id:"PR-R",title:"round",enabled:true,side:"selling",applyOn:"all",resultType:"discountPct",value:20,priority:9,stackable:false,roundTo:10,extraFee:-0.01,validFrom:"2026-01-01"}];
+const rRound=resolvePrice({item:{id:"i9",category:"x",salePrice:13.5,cost:5},qty:1,date:"2026-12-27",party:{id:"c2"},lists:[],rules:roundRule});
+assert("round then extra fee", rRound.unitPrice===9.99);
+const pricedLines=applyPricingToLines([
+ {item:"i1",description:"A",qty:100,price:999,discount:0,taxRate:14,account:"4010"},
+ {item:"",description:"Service",qty:1,price:500,discount:0,taxRate:0,account:"4020"}],
+ {side:"selling",party:custW,branch:"b1",channel:"",coupon:"",priceListId:"",date:"2026-12-27",lists:lists10,rules:rules10,items:[item10]});
+assert("apply pricing lines base discount trace", pricedLines[0].price===450&&pricedLines[0].discount===2250&&pricedLines[0].appliedRules[0]==="PR-ITEM"&&pricedLines[1].price===500);
+assert("validate rule discount pct", validatePricingRule({title:"x",applyOn:"all",resultType:"discountPct",value:120}).includes("discountPct"));
+assert("validate list qty range", validatePriceList({name:"x",lines:[{item:"i1",price:10,minQty:50,maxQty:10}]}).includes("line1:qtyRange"));
+assert("overlap warning same priority", pricingOverlapWarnings([
+ {id:"A",enabled:true,side:"selling",applyOn:"item",item:"i1",priority:5,validFrom:"2026-01-01"},
+ {id:"B",enabled:true,side:"selling",applyOn:"item",item:"i1",priority:5,validFrom:"2026-06-01"}]).length===1);
+const mig10=migratePhase10({customers:[{id:"c1"}],suppliers:[{}],items:[{id:"i1"}],seq:{}});
+assert("phase10 migration defaults", mig10.phase10&&mig10.priceLists.length===0&&mig10.pricingRules.length===0&&mig10.seq.pl===1&&mig10.customers[0].group==="");
 assert("opening accounts BS only", openingAccounts([{code:"1010",type:"asset"},{code:"4010",type:"income"},{code:"3090",type:"equity"}]).length===1);
 """
     with tempfile.NamedTemporaryFile("w",suffix=".js",delete=False,encoding="utf-8") as f:

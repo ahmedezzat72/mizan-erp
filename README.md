@@ -13,6 +13,16 @@ An original, integrated, **local-first ERP web application usable for real work*
 
 > Designed by **Ahmed Ezzat Ahmed** (accountant — financial reporting, restaurant P&L, revenue reconciliation & Excel systems, Cairo & Remote). This is an original system: it is **not Odoo**, uses no Odoo code/branding/design, and makes **no claim of Odoo experience**. Built with AI assistance. The **Demo | تجريبي** workspace uses fully fictional SAMPLE data; create your own workspace for real data.
 
+## Phase 2 expansion (2026-12-27) | توسعة المرحلة الثانية
+
+- **Document lifecycle دورة المستند** — sales invoices and supplier bills move **draft → confirmed → posted → partially/fully paid → returned**. Drafts/confirmed documents create **no journal and no stock movement**; posting creates the journal(s), moves stock, and links them to the document. A posted document is **never silently deleted** (only drafts can be deleted); corrections/returns happen through a **credit note (sales) / debit note (purchases)** with amount, returned quantity to stock, and reason, reversing revenue/inventory and VAT proportionally.
+- **«شوف القيد» View journal** — every invoice/bill (and statement movement) opens its linked journal entries with accounts, debit/credit and totals; drafts explain that no journal exists until posting.
+- **Collection/payment allocation تخصيص التحصيل والسداد** — enter party + amount + date + cash/bank; allocation defaults to **oldest due first**, each document amount is manually editable before confirming, validation blocks over-allocation, and any excess stays as a visible **unallocated (advance/on-account) payment**.
+- **Professional party statement كشف حساب طرف** — customer/supplier statement with opening balance, dated movements with references (invoices, allocated/unallocated payments, credit/debit notes), running balance, closing balance, open/overdue/paid summary, period filter and print.
+- **AR/AP aging tied to the ledger أعمار مربوطة بالأستاذ** — aging buckets by due date as of today plus a reconciliation card: open documents vs AR/AP control account, less unallocated payments and excess returns, with an explicit **zero-check**; any residual is labelled as manual/legacy entries not linked to a document (the SAMPLE demo's aggregate seed journals show such a residual honestly).
+- **Migration** — Phase 1 workspaces migrate automatically: existing documents become posted with journal links inferred from memos and legacy allocation records for amounts already paid; no data is discarded. Backup format is now version 2 (older backups still restore and migrate).
+- Excel export gained document state/open columns plus **Payments & allocations**, **Return notes**, and **Aging reconciliation** sheets.
+
 ## Real-use features | الاستخدام الفعلي
 
 - **Workspaces مساحات العمل** — multiple isolated companies/users on one device (separate localStorage namespace each), create empty (real data) or SAMPLE, switch, rename, delete (with confirm), optional local PIN (device lock only, not cloud security). Existing demo data migrates to the Demo workspace without loss.
@@ -26,8 +36,8 @@ An original, integrated, **local-first ERP web application usable for real work*
 
 1. **Dashboard لوحة القيادة** — KPIs, SVG charts, branch + month filters.
 2. **Accounting المحاسبة** — chart of accounts, balanced journal entries, ledger, trial balance, P&L, balance sheet, live from the journal.
-3. **Sales & Customers المبيعات والعملاء** — list + kanban, VAT/discount invoice posting, cash/bank collection, aging.
-4. **Purchases & Suppliers المشتريات والموردون** — bills with VAT/discount, stock in, cash/bank payment, aging.
+3. **Sales & Customers المبيعات والعملاء** — list + kanban by lifecycle state, draft/confirm/post, view journal, allocation oldest-first, credit notes, party statement, aging reconciled to AR control.
+4. **Purchases & Suppliers المشتريات والموردون** — bills with VAT/discount, draft/confirm/post, view journal, payment allocation, debit notes, supplier statement, aging reconciled to AP control.
 5. **Inventory المخزون** — items, values, low-stock alerts, count-variance posting.
 6. **Treasury & Bank الخزينة والبنك** — balances from journal, quick receipt/payment/deposit, bank reconciliation.
 7. **HR & Payroll الموارد البشرية والرواتب** — employees, cross-branch advances, deductions, net pay, payslip.

@@ -44,7 +44,7 @@ check(f"opening balances balanced ({d:,.0f} = {c:,.0f})", d == c and d > 0)
 check("18 accounts in CSV", len(rows) == 18)
 # seed journal entries are constructed balanced: every E(...) call pairs equal amounts pattern
 check("seed uses balanced post guard", "Math.abs(d-c)>0.01" in html)
-check("reset sample data", "resetBtn" in html and "S=seed()" in html)
+check("reset sample data", "resetBtn" in html and "S=migratePhase2(seed())" in html)
 check("kanban view", "kanban" in html)
 check("csv export + print", "mizan-report-" in html and "window.print" in html)
 check("preview.svg exists", (ROOT / "preview.svg").exists())
@@ -65,6 +65,20 @@ check("import types complete", all(k in html for k in
 check("export sheets complete", all(k in html for k in
       ["Summary","Trial Balance","Journal","Inventory","Cust Aging","Supp Aging","Payroll"]))
 check("no fake cloud login", "signInWithPassword" not in html and "supabase.createClient" not in html)
+
+
+# --- phase 2 expansion: lifecycle, allocation, statements, aging=GL ---
+for phrase in ["migratePhase2","docOpen","docPayStatus","allocateOldest","agingBuckets",
+               "reconcileControl","buildStatement","noteLimit","postDocument","createNote",
+               "شوف القيد","إشعار دائن","إشعار مدين","كشف حساب","مطابقة الأعمار مع حساب الرقابة",
+               "المستند المرحّل لا يُحذف","للأقدم استحقاقًا أولًا","data-confirm","data-postdoc",
+               "data-note","data-journal","allocConfirm","stmtForm","Payments دفعات وتخصيص",
+               "Notes إشعارات مرتجع","Aging Recon مطابقة أعمار","المرحلة 2","Phase 2"]:
+    check(f"phase2: {phrase}", phrase in html or phrase in readme)
+check("no silent delete of posted (guard)", 'doc.state!=="draft"' in html)
+check("draft delete only", "data-deldraft" in html and "حذف مسودة" in html)
+check("backup version 2", 'version:2' in html)
+check("import creates allocations", html.count("allocations:[{docId:id,amount:paidAmt}]")==2)
 
 # --- logic checks via Node on pure functions ---
 import shutil, subprocess, tempfile, os
@@ -92,6 +106,35 @@ const g=groupJournal([
 assert("journal grouping balanced", g.length===2&&g[0].balanced&&!g[1].balanced);
 assert("excel serial date", parseDate(46023)==="2026-01-01");
 assert("dmy date", parseDate("05/12/2026")==="2026-12-05");
+const inv=(id,due,total,paid,ret,state)=>({id,date:"2026-12-01",due,total,paid:paid||0,returned:ret||0,state:state||"posted"});
+assert("draft open zero", docOpen(inv("A","2026-12-10",1000,0,0,"draft"))===0);
+assert("draft status", docPayStatus(inv("A","2026-12-10",1000,0,0,"draft"))==="draft");
+assert("confirmed status", docPayStatus(inv("A","2026-12-10",1000,0,0,"confirmed"))==="confirmed");
+assert("unpaid status", docPayStatus(inv("A","2026-12-10",1000))==="unpaid");
+assert("partial status", docPayStatus(inv("A","2026-12-10",1000,400))==="partial");
+assert("paid status", docPayStatus(inv("A","2026-12-10",1000,1000))==="paid");
+assert("returned status", docPayStatus(inv("A","2026-12-10",1000,0,1000))==="returned");
+assert("open after return", docOpen(inv("A","2026-12-10",1000,200,300))===500);
+const docs=[inv("NEW","2027-01-20",500),inv("OLD","2026-12-05",700,200),inv("MID","2026-12-25",400)];
+const al=allocateOldest(docs,900);
+assert("oldest first allocation", al.allocations[0].docId==="OLD"&&al.allocations[0].amount===500&&al.allocations[1].docId==="MID"&&al.allocations[1].amount===400);
+assert("allocation unallocated excess", allocateOldest(docs,2000).unallocated===600);
+assert("allocation exact", allocateOldest(docs,1400).unallocated===0);
+const bk=agingBuckets([inv("A","2027-01-10",100),inv("B","2026-12-20",200),inv("C","2026-11-20",300),inv("D","2026-09-01",400),inv("E","2026-09-01",999,999)],"2026-12-27");
+assert("aging buckets", bk[0]===100&&bk[1]===200&&bk[2]===300&&bk[3]===400);
+const rc=reconcileControl(1000,850,100,50);
+assert("aging=GL zero check", rc.expected===850&&rc.residual===0&&rc.zero);
+const rc2=reconcileControl(1000,900,100,50);
+assert("aging residual flagged", rc2.residual===50&&!rc2.zero);
+const st=buildStatement(
+ [{id:"INV-1",date:"2026-11-05",total:1000,journalIds:["JE-1"]},{id:"INV-2",date:"2026-12-10",total:500,journalIds:["JE-2"]}],
+ [{id:"PAY-1",date:"2026-12-15",amount:700,unallocated:200,journalId:"JE-3"}],
+ [{id:"CN-1",date:"2026-12-20",type:"credit",amount:100,reason:"مرتجع",journalId:"JE-4"}],
+ "2026-12-01","2026-12-31");
+assert("statement opening", st.opening===1000);
+assert("statement rows+running", st.rows.length===3&&st.rows[0].running===1500&&st.rows[1].running===800&&st.closing===700);
+assert("note limit", noteLimit(inv("A","2026-12-10",1000,800,250))===750);
+
 """
     with tempfile.NamedTemporaryFile("w",suffix=".js",delete=False,encoding="utf-8") as f:
         f.write(js); path=f.name

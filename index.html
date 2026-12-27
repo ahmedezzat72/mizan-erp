@@ -118,8 +118,8 @@ const fmt=n=>Math.round(n).toLocaleString("en-US");
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 let lang=localStorage.getItem("mizan-lang")||"ar";
 const T={
-ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",settings:"الإعدادات",import:"الاستيراد الذكي",setup:"الاعداد والتعليم",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 12 — شروط سداد واقساط وتذكيرات ومرتجعات مشتريات، 2026-12-27) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وتقارير — كل عملية ترحّل قيودها فورًا وتتحرك القوائم لحظيًا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
-en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",settings:"Settings",import:"Smart Import",setup:"Setup & learn",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 12 — payment terms, installments, reminders & purchase returns, 2026-12-27) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll and reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
+ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",settings:"الإعدادات",import:"الاستيراد الذكي",setup:"الاعداد والتعليم",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 13 — اصول ثابتة واهلاك واستبعاد، 2026-12-28) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وتقارير — كل عملية ترحّل قيودها فورًا وتتحرك القوائم لحظيًا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
+en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",settings:"Settings",import:"Smart Import",setup:"Setup & learn",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 13 — fixed assets, depreciation runs & disposal, 2026-12-28) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll and reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
 const t=k=>(T[lang]&&T[lang][k])||k;
 const MODULES=[["dashboard","📊","#e3f0f2"],["accounting","📒","#fdf0da"],["sales","🧾","#e2f4ea"],["purchases","🛒","#fdeeda"],["inventory","📦","#e8e6f7"],["treasury","🏦","#e3eff7"],["hr","👥","#fbe7ef"],["reports","📈","#eef7e2"],["import","📥","#e2f4ea"],["setup","🧭","#fdf0da"],["settings","⚙️","#eceff1"]];
 const MOD_DESC={dashboard:["مؤشرات ورسوم حية","Live KPIs & charts"],accounting:["قيود وأستاذ وميزان وقوائم","Journals, ledger, statements"],sales:["فواتير وتحصيل وأعمار ديون","Invoices, collections, aging"],purchases:["فواتير موردين وسداد","Bills & supplier payments"],inventory:["أصناف وجرد وتنبيهات","Items, counts, alerts"],treasury:["خزينة وبنك وتسوية","Cash, bank, reconciliation"],hr:["موظفون وسلف ورواتب","Employees, advances, payroll"],reports:["أرباح فروع ومطابقات","Branch P&L & reconciliations"],import:["Excel وCSV بترتيب أعمدة ذكي","Excel/CSV with smart column mapping"],setup:["اعداد موجه وارصدة افتتاحية وتعليم","Guided setup, opening balances, learning"],settings:["شركة وفروع وضريبة ونسخ احتياطي","Company, branches, VAT, backup"]};
@@ -134,7 +134,12 @@ function seed(){
  advances:[{id:"a1",emp:"e2",amount:2000,branch:"b1",date:"2026-12-05"},{id:"a2",emp:"e4",amount:1500,branch:"b3",date:"2026-12-08"}],
  deductions:{e1:200,e2:0,e3:150,e4:0,e5:100},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],schedules:[],dimensions:{channels:[{id:"ch1",name:"تجزئة"},{id:"ch2",name:"جملة"},{id:"ch3",name:"اونلاين وتوصيل"}],projects:[{id:"pr1",name:"مشروع تشغيل رئيسي"}],costCenters:[{id:"cc1",name:"تشغيل"},{id:"cc2",name:"ادارة"},{id:"cc3",name:"مبيعات وتسويق"}]},phase3:true,phase4:true,purchaseOrders:[{id:"PO-1",date:"2026-12-02",expected:"2026-12-05",sup:"s1",branch:"b1",item:"i1",qty:10,purchaseUnit:"كرتونة",convFactor:20,stockQty:200,unitPrice:1700,stockPrice:85,status:"confirmed",ref:"SAMPLE-PO-1"}],goodsReceipts:[{id:"GRN-1",date:"2026-12-05",poId:"PO-1",sup:"s1",branch:"b1",item:"i1",qty:10,accepted:10,rejected:0,purchaseUnit:"كرتونة",convFactor:20,stockQty:200,acceptedStockQty:200,status:"posted",condition:"سليم SAMPLE",journalId:""}],matchSettings:{priceTolPct:2,priceTolAmt:500,qtyTol:0},salesOrders:[{id:"SO-1",date:"2026-12-26",promised:"2026-12-30",cust:"c1",branch:"b1",status:"confirmed",policy:"delivered",ref:"SAMPLE-SO-1",lines:[{lineKey:"SO-1-L1",item:"i1",description:"صنف رئيسي ا SAMPLE",qty:50,unit:"قطعة",convFactor:1,stockQty:50,price:480,net:24000,discount:0,taxRate:14,tax:3360,total:27360,account:"4010"},{lineKey:"SO-1-L2",item:"",description:"خدمة تركيب SAMPLE",qty:1,unit:"",convFactor:1,stockQty:0,price:2000,net:2000,discount:0,taxRate:14,tax:280,total:2280,account:"4020"}]}],deliveryNotes:[],quotations:[{id:"QT-1",date:"2026-12-27",validTill:"2027-01-10",cust:"c1",leadName:"",branch:"b1",status:"open",terms:"سداد 30 يوم وتسليم خلال اسبوع SAMPLE",version:1,lines:[{lineKey:"QT-1-L1",item:"i1",description:"صنف رئيسي ا SAMPLE",qty:40,unit:"قطعة",convFactor:1,stockQty:40,price:480,net:19200,discount:0,taxRate:14,tax:2688,total:21888,account:"4010"},{lineKey:"QT-1-L2",item:"i2",description:"بديل صنف رئيسي ب SAMPLE",qty:40,unit:"قطعة",convFactor:1,stockQty:40,price:620,net:24800,discount:0,taxRate:14,tax:3472,total:28272,account:"4010",alternative:true}]}],
 supplierQuotes:[{id:"SQT-1",date:"2026-12-26",validTill:"2027-01-05",sup:"s2",branch:"b1",status:"open",ref:"SAMPLE-SUP-Q1",deliveryDate:"2027-01-02",paymentDays:30,freight:300,terms:"تسليم للمخزن SAMPLE",lines:[{lineKey:"SQT-1-L1",item:"i3",description:"مواد تغليف SAMPLE",qty:12,unit:"كرتونة",convFactor:1,stockQty:12,price:215,net:2580,discount:0,taxRate:14,tax:361.2,total:2941.2,account:"1040"}]},{id:"SQT-2",date:"2026-12-26",validTill:"2027-01-03",sup:"s1",branch:"b1",status:"open",ref:"SAMPLE-SUP-Q2",deliveryDate:"2026-12-31",paymentDays:14,freight:0,terms:"استلام من المورد SAMPLE",lines:[{lineKey:"SQT-2-L1",item:"i3",description:"مواد تغليف SAMPLE",qty:12,unit:"كرتونة",convFactor:1,stockQty:12,price:228,net:2736,discount:0,taxRate:14,tax:383.04,total:3119.04,account:"1040"}]}],
-priceLists:[{id:"PL-1",name:"تجزئة SAMPLE",type:"selling",currency:"EGP",enabled:true,isDefault:true,validFrom:"2026-01-01",validTo:"",branch:"",channel:"",lines:[{item:"i1",price:480,minQty:0,maxQty:0,validFrom:"",validTo:""},{item:"i2",price:620,minQty:0,maxQty:0,validFrom:"",validTo:""},{item:"i3",price:300,minQty:0,maxQty:0,validFrom:"",validTo:""},{item:"i4",price:210,minQty:0,maxQty:0,validFrom:"",validTo:""},{item:"i5",price:520,minQty:0,maxQty:0,validFrom:"",validTo:""}]},{id:"PL-2",name:"جملة SAMPLE",type:"selling",currency:"EGP",enabled:true,isDefault:false,validFrom:"2026-01-01",validTo:"",branch:"",channel:"",lines:[{item:"i1",price:465,minQty:0,maxQty:39,validFrom:"",validTo:""},{item:"i1",price:450,minQty:40,maxQty:0,validFrom:"",validTo:""},{item:"i2",price:590,minQty:0,maxQty:0,validFrom:"",validTo:""},{item:"i3",price:280,minQty:0,maxQty:0,validFrom:"",validTo:""}]}],pricingRules:[{id:"PR-1",title:"خصم كمية جملة صنف رئيسي SAMPLE",enabled:true,side:"selling",applyOn:"item",item:"i1",category:"",partyId:"",partyGroup:"جملة",priceListId:"PL-2",branch:"",channel:"",minQty:100,maxQty:0,minAmt:0,maxAmt:0,validFrom:"2026-01-01",validTo:"",resultType:"discountPct",value:5,freeItem:"",freeQty:0,buyQty:0,priority:10,stackable:false,coupon:"",roundTo:0,extraFee:0,minMarginPct:20,clampMargin:false},{id:"PR-2",title:"خصم فئة رئيسية SAMPLE",enabled:true,side:"selling",applyOn:"category",item:"",category:"منتجات رئيسية",partyId:"",partyGroup:"",priceListId:"",branch:"",channel:"",minQty:50,maxQty:0,minAmt:0,maxAmt:0,validFrom:"2026-01-01",validTo:"",resultType:"discountPct",value:3,freeItem:"",freeQty:0,buyQty:0,priority:5,stackable:true,coupon:"",roundTo:0,extraFee:0,minMarginPct:15,clampMargin:false},{id:"PR-3",title:"كوبون SAMPLE10",enabled:true,side:"selling",applyOn:"all",item:"",category:"",partyId:"",partyGroup:"",priceListId:"",branch:"",channel:"",minQty:0,maxQty:0,minAmt:0,maxAmt:0,validFrom:"2026-01-01",validTo:"2027-12-31",resultType:"discountPct",value:2,freeItem:"",freeQty:0,buyQty:0,priority:1,stackable:true,coupon:"SAMPLE10",roundTo:0,extraFee:0,minMarginPct:0,clampMargin:false},{id:"PR-4",title:"اشتري 10 وخد 1 تشغيل SAMPLE",enabled:true,side:"selling",applyOn:"item",item:"i4",category:"",partyId:"",partyGroup:"",priceListId:"",branch:"",channel:"",minQty:10,maxQty:0,minAmt:0,maxAmt:0,validFrom:"2026-01-01",validTo:"",resultType:"freeItem",value:0,freeItem:"i4",freeQty:1,buyQty:10,priority:8,stackable:false,coupon:"",roundTo:0,extraFee:0,minMarginPct:0,clampMargin:false}],creditSettings:{mode:"warn",includeOrders:true,overdueBlock:false,companyLimit:0,groupLimits:{"جملة":200000,"تجزئة":50000,"شركات":150000}},returns:[{id:"RMA-1",date:"2026-12-27",invoiceId:"INV-1002",cust:"c1",branch:"b1",item:"i1",qty:5,reason:"تالف عند الاستلام SAMPLE",action:"replace",disposition:"quarantine",restockingPct:0,status:"requested",responsible:"مسؤول مبيعات SAMPLE",approver:"",noteId:"",replacementSoId:"",repairCost:0,note:"طلب فقط، لا قيد ولا مخزون قبل الاعتماد والاستلام والفحص"}],seq:{inv:1004,bill:504,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:2,grn:2,so:2,dn:1,qt:2,sqt:3,pl:3,pr:5,rma:2}};
+priceLists:[{id:"PL-1",name:"تجزئة SAMPLE",type:"selling",currency:"EGP",enabled:true,isDefault:true,validFrom:"2026-01-01",validTo:"",branch:"",channel:"",lines:[{item:"i1",price:480,minQty:0,maxQty:0,validFrom:"",validTo:""},{item:"i2",price:620,minQty:0,maxQty:0,validFrom:"",validTo:""},{item:"i3",price:300,minQty:0,maxQty:0,validFrom:"",validTo:""},{item:"i4",price:210,minQty:0,maxQty:0,validFrom:"",validTo:""},{item:"i5",price:520,minQty:0,maxQty:0,validFrom:"",validTo:""}]},{id:"PL-2",name:"جملة SAMPLE",type:"selling",currency:"EGP",enabled:true,isDefault:false,validFrom:"2026-01-01",validTo:"",branch:"",channel:"",lines:[{item:"i1",price:465,minQty:0,maxQty:39,validFrom:"",validTo:""},{item:"i1",price:450,minQty:40,maxQty:0,validFrom:"",validTo:""},{item:"i2",price:590,minQty:0,maxQty:0,validFrom:"",validTo:""},{item:"i3",price:280,minQty:0,maxQty:0,validFrom:"",validTo:""}]}],pricingRules:[{id:"PR-1",title:"خصم كمية جملة صنف رئيسي SAMPLE",enabled:true,side:"selling",applyOn:"item",item:"i1",category:"",partyId:"",partyGroup:"جملة",priceListId:"PL-2",branch:"",channel:"",minQty:100,maxQty:0,minAmt:0,maxAmt:0,validFrom:"2026-01-01",validTo:"",resultType:"discountPct",value:5,freeItem:"",freeQty:0,buyQty:0,priority:10,stackable:false,coupon:"",roundTo:0,extraFee:0,minMarginPct:20,clampMargin:false},{id:"PR-2",title:"خصم فئة رئيسية SAMPLE",enabled:true,side:"selling",applyOn:"category",item:"",category:"منتجات رئيسية",partyId:"",partyGroup:"",priceListId:"",branch:"",channel:"",minQty:50,maxQty:0,minAmt:0,maxAmt:0,validFrom:"2026-01-01",validTo:"",resultType:"discountPct",value:3,freeItem:"",freeQty:0,buyQty:0,priority:5,stackable:true,coupon:"",roundTo:0,extraFee:0,minMarginPct:15,clampMargin:false},{id:"PR-3",title:"كوبون SAMPLE10",enabled:true,side:"selling",applyOn:"all",item:"",category:"",partyId:"",partyGroup:"",priceListId:"",branch:"",channel:"",minQty:0,maxQty:0,minAmt:0,maxAmt:0,validFrom:"2026-01-01",validTo:"2027-12-31",resultType:"discountPct",value:2,freeItem:"",freeQty:0,buyQty:0,priority:1,stackable:true,coupon:"SAMPLE10",roundTo:0,extraFee:0,minMarginPct:0,clampMargin:false},{id:"PR-4",title:"اشتري 10 وخد 1 تشغيل SAMPLE",enabled:true,side:"selling",applyOn:"item",item:"i4",category:"",partyId:"",partyGroup:"",priceListId:"",branch:"",channel:"",minQty:10,maxQty:0,minAmt:0,maxAmt:0,validFrom:"2026-01-01",validTo:"",resultType:"freeItem",value:0,freeItem:"i4",freeQty:1,buyQty:10,priority:8,stackable:false,coupon:"",roundTo:0,extraFee:0,minMarginPct:0,clampMargin:false}],creditSettings:{mode:"warn",includeOrders:true,overdueBlock:false,companyLimit:0,groupLimits:{"جملة":200000,"تجزئة":50000,"شركات":150000}},returns:[{id:"RMA-1",date:"2026-12-27",invoiceId:"INV-1002",cust:"c1",branch:"b1",item:"i1",qty:5,reason:"تالف عند الاستلام SAMPLE",action:"replace",disposition:"quarantine",restockingPct:0,status:"requested",responsible:"مسؤول مبيعات SAMPLE",approver:"",noteId:"",replacementSoId:"",repairCost:0,note:"طلب فقط، لا قيد ولا مخزون قبل الاعتماد والاستلام والفحص"}],fixedAssets:[
+ {id:"FA-1",code:"FA-001",name:"معدات تشغيل SAMPLE",category:"معدات",branch:"b1",location:"صالة التشغيل",custodian:"مسؤول تشغيل SAMPLE",purchaseDate:"2026-10-15",inServiceDate:"2026-11-01",cost:90000,salvage:9000,lifeMonths:60,method:"straight",decliningPct:0,status:"active",supplier:"s3",invoiceRef:"SAMPLE-FA-1",notes:"اصل افتتاحي ضمن قيد الافتتاح SAMPLE",openingAccum:0,accumDep:0,movements:[],disposal:null,acquisition:{mode:"opening",journalId:"",creditAcc:""}},
+ {id:"FA-2",code:"FA-002",name:"اثاث مكتبي SAMPLE",category:"اثاث",branch:"b1",location:"مكتب الادارة",custodian:"ادارة SAMPLE",purchaseDate:"2026-10-20",inServiceDate:"2026-11-01",cost:40000,salvage:4000,lifeMonths:60,method:"straight",decliningPct:0,status:"active",supplier:"s3",invoiceRef:"SAMPLE-FA-2",notes:"اصل افتتاحي ضمن قيد الافتتاح SAMPLE",openingAccum:0,accumDep:0,movements:[],disposal:null,acquisition:{mode:"opening",journalId:"",creditAcc:""}},
+ {id:"FA-3",code:"FA-003",name:"اجهزة كمبيوتر SAMPLE",category:"اجهزة",branch:"b2",location:"مكتب الفرع",custodian:"موظف مبيعات SAMPLE",purchaseDate:"2026-10-25",inServiceDate:"2026-11-01",cost:30000,salvage:3000,lifeMonths:36,method:"straight",decliningPct:0,status:"active",supplier:"s3",invoiceRef:"SAMPLE-FA-3",notes:"اصل افتتاحي ضمن قيد الافتتاح SAMPLE",openingAccum:0,accumDep:0,movements:[],disposal:null,acquisition:{mode:"opening",journalId:"",creditAcc:""}},
+ {id:"FA-4",code:"FA-004",name:"ثلاجة عرض SAMPLE",category:"معدات",branch:"b3",location:"صالة العرض",custodian:"مسؤول فرع SAMPLE",purchaseDate:"2026-11-10",inServiceDate:"2026-11-15",cost:20000,salvage:2000,lifeMonths:48,method:"declining",decliningPct:20,status:"active",supplier:"s3",invoiceRef:"SAMPLE-FA-4",notes:"اصل افتتاحي ضمن قيد الافتتاح SAMPLE، قسط متناقص للتجربة",openingAccum:0,accumDep:0,movements:[],disposal:null,acquisition:{mode:"opening",journalId:"",creditAcc:""}}],
+ depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},phase13:true,seq:{inv:1004,bill:504,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:2,grn:2,so:2,dn:1,qt:2,sqt:3,pl:3,pr:5,rma:2,asset:5,deprun:1}};
  const E=(date,branch,memo,lines)=>S.journal.push({id:"JE-"+(S.seq.je++),date,branch,memo,lines:lines.map(l=>({acc:l[0],debit:l[1]||0,credit:l[2]||0}))});
  E("2026-11-01","b1","قيد افتتاحي",[["1010",60000],["1020",240000],["1040",95000],["1050",180000],["2010",0,45000],["3010",0,450000],["3020",0,80000]]);
  const months=[["2026-11",0.88],["2026-12",1]];
@@ -222,7 +227,7 @@ function checks(){let td=0,tc=0;S.journal.forEach(j=>j.lines.forEach(l=>{td+=l.d
  const bsDiff=assets-(liab+eq+ret);
  return '<div class="check'+(Math.abs(td-tc)>0.01?" bad":"")+'">⚖️ '+(lang==="ar"?"ميزان المراجعة: ":"Trial balance: ")+fmt(td)+" = "+fmt(tc)+" · "+(Math.abs(td-tc)<0.01?t("balanced"):t("unbalanced"))+"</div>"
  +'<div class="check'+(Math.abs(bsDiff)>0.01?" bad":"")+'">🏛️ '+(lang==="ar"?"الميزانية العمومية: أصول ":"Balance sheet: assets ")+fmt(assets)+" · "+(lang==="ar"?"خصوم وحقوق وأرباح ":"liab+equity+profit ")+fmt(liab+eq+ret)+" · "+t("diff")+" "+fmt(bsDiff)+"</div>"}
-function vAcc(){const tabs=[["coa",lang==="ar"?"دليل الحسابات":"Chart of accounts"],["journal",lang==="ar"?"القيود":"Journals"],["ledger",lang==="ar"?"دفتر الأستاذ":"Ledger"],["tb",lang==="ar"?"ميزان المراجعة":"Trial balance"],["pl","P&L"],["bs",lang==="ar"?"الميزانية":"Balance sheet"],["schedules",lang==="ar"?"جداول ومتكررات":"Schedules"],["dimensions",lang==="ar"?"ابعاد تحليلية":"Dimensions"]];
+function vAcc(){const tabs=[["coa",lang==="ar"?"دليل الحسابات":"Chart of accounts"],["journal",lang==="ar"?"القيود":"Journals"],["ledger",lang==="ar"?"دفتر الأستاذ":"Ledger"],["tb",lang==="ar"?"ميزان المراجعة":"Trial balance"],["pl","P&L"],["bs",lang==="ar"?"الميزانية":"Balance sheet"],["schedules",lang==="ar"?"جداول ومتكررات":"Schedules"],["dimensions",lang==="ar"?"ابعاد تحليلية":"Dimensions"],["assets",lang==="ar"?"اصول ثابتة":"Fixed assets"]];
  let body="";
  if(accTab==="coa")body=tbl([[t("account")],["النوع / Type"],["الرصيد / Balance",1]],S.accounts.map(a=>"<tr><td>"+a.code+" — "+esc(a.name)+"</td><td>"+a.type+'</td><td class="num">'+fmt(bal(a.code))+"</td></tr>").join(""));
  if(accTab==="journal"){body='<div class="card" style="margin-bottom:14px"><h2>'+(lang==="ar"?"قيد يدوي جديد (لازم يتوازن)":"New journal entry (must balance)")+'</h2><form id="jeForm"><div class="f">'
@@ -242,6 +247,7 @@ function vAcc(){const tabs=[["coa",lang==="ar"?"دليل الحسابات":"Char
   body='<div class="grid cols2"><div class="card">'+sec(lang==="ar"?"الأصول":"Assets","asset",1)+'</div><div class="card">'+sec(lang==="ar"?"الخصوم":"Liabilities","liab",-1)+sec(lang==="ar"?"حقوق الملكية + أرباح الفترة":"Equity + period profit","equity",-1)+"<p><b>"+(lang==="ar"?"أرباح مرحلة الفترة: ":"Period profit: ")+fmt(pl({}).net)+"</b></p></div></div>"+checks()}
  if(accTab==="schedules")body=phase4Html();
  if(accTab==="dimensions")body=dimensionsHtml();
+ if(accTab==="assets")body=phase13Html();
  return "<h1>"+t("accounting")+'</h1><div class="tabs">'+tabs.map(x=>'<button data-acctab="'+x[0]+'" class="'+(accTab===x[0]?"on":"")+'">'+x[1]+"</button>").join("")+"</div>"+body}
 /* ===== Phase 2: document lifecycle, allocation, statements, aging=GL ===== */
 function migratePhase2(st){st.payments=st.payments||[];st.notes=st.notes||[];
@@ -1143,6 +1149,7 @@ function bindPhase11(){const ar=lang==="ar";
 
 /* Phase 12 UI: payment terms, installments, reminders, purchase returns */
 let termCheckResult=null;
+let deprRunPreview=null;
 function termById(id){return (S.paymentTerms||[]).find(x=>x.id===id)}
 function paymentTermField(side,party){const ar=lang==="ar";
  const opts=(S.paymentTerms||[]).filter(x=>x.enabled!==false&&(x.side==="both"||x.side===side));
@@ -1395,6 +1402,274 @@ function bindPhase12(){const ar=lang==="ar";
   r.status="closed";r.closedAt=today();
   audit("purchaseReturn",r.id,"settled","closed","");save();render()})}
 
+
+/* ===== Phase 13: fixed assets register, depreciation run, disposal, transfers ===== */
+function assetStatusLabel(a){const ar=lang==="ar";const st=assetStatus(a);
+ const L={active:ar?"شغال":"Active",disposed:ar?"مستبعد":"Disposed",
+  fullyDepreciated:ar?"مهلك بالكامل ولسه شغال":"Fully depreciated, still in use"};
+ return '<span class="tag '+(st==="active"?"ok":st==="disposed"?"bad":"warn")+'">'+L[st]+"</span>"}
+function phase13Html(){const ar=lang==="ar";const assets=S.fixedAssets||[];
+ const totals=assetRegisterTotals(assets);
+ const glCost=bal("1050"),glAccum=round2(-bal("1070"));
+ const diffCost=round2(totals.total.cost-glCost),diffAccum=round2(totals.total.accum-glAccum);
+ const policy=(S.assetSettings||{}).firstMonthPolicy||"prorata";
+ const active=assets.filter(a=>a.status!=="disposed");
+ const rows=assets.map(a=>"<tr><td><b>"+esc(a.code)+"</b><br>"+esc(a.name)
+  +"<br><small>"+esc(a.category)+" · "+esc(brName(a.branch))+" · "+esc(a.location||"")
+  +" · "+esc(a.custodian||"")+"</small></td>"
+  +"<td>"+a.purchaseDate+"<br><small>"+(ar?"تشغيل ":"in service ")+a.inServiceDate+"</small>"
+  +(a.supplier?"<br><small>"+esc(supName(a.supplier))+" "+esc(a.invoiceRef||"")+"</small>":"")
+  +(a.acquisition&&a.acquisition.mode==="opening"?"<br><small>"+(ar?"اصل افتتاحي بدون قيد":"Opening asset, no journal")+"</small>"
+    :a.acquisition&&a.acquisition.journalId?"<br><small>"+a.acquisition.journalId+"</small>":"")+"</td>"
+  +'<td class="num">'+fmt(a.cost)+'</td><td class="num">'+fmt(a.accumDep)
+  +'</td><td class="num"><b>'+fmt(assetNbv(a))+"</b></td>"
+  +"<td>"+(a.method==="declining"?(ar?"قسط متناقص ":"Declining ")+a.decliningPct+"%"
+    :(ar?"قسط ثابت":"Straight line"))+"<br><small>"+a.lifeMonths+(ar?" شهر · خردة ":" mo · salvage ")+fmt(a.salvage)+"</small></td>"
+  +"<td>"+assetStatusLabel(a)+"<br><small>"+(a.movements||[]).length+(ar?" حركة نقل":" transfers")+"</small></td></tr>").join("");
+ const catRows=totals.byCategory.map(x=>"<tr><td>"+esc(x.key)+'</td><td class="num">'+x.count
+  +'</td><td class="num">'+fmt(x.cost)+'</td><td class="num">'+fmt(x.accum)
+  +'</td><td class="num"><b>'+fmt(x.nbv)+"</b></td></tr>").join("");
+ const brRows=totals.byBranch.map(x=>"<tr><td>"+esc(brName(x.key))+'</td><td class="num">'+x.count
+  +'</td><td class="num">'+fmt(x.cost)+'</td><td class="num">'+fmt(x.accum)
+  +'</td><td class="num"><b>'+fmt(x.nbv)+"</b></td></tr>").join("");
+ let previewHtml="";
+ if(deprRunPreview){const p=deprRunPreview;
+  previewHtml="<h3>"+(ar?"معاينة اهلاك شهر ":"Depreciation preview ")+p.month+"</h3>"
+   +(p.duplicate?'<div class="check bad">✗ '+(ar?"فيه تشغيل مرحل لنفس الشهر. التصحيح بعكس التشغيل الاول، مش بتشغيل تاني."
+     :"A posted run already exists for this month. Reverse it to correct; do not run twice.")+"</div>":"")
+   +tbl([[ar?"اصل":"Asset"],[ar?"قسط الشهر":"Charge",1],[ar?"مجمع بعد":"Accum after",1],
+     [ar?"صافي دفتري بعد":"NBV after",1]],
+     p.lines.map(l=>"<tr><td>"+esc(l.code)+" "+esc(l.name)+'</td><td class="num">'+fmt(l.charge)
+      +'</td><td class="num">'+fmt(l.accumAfter)+'</td><td class="num">'+fmt(l.nbvAfter)+"</td></tr>").join("")
+     +'<tr class="tot"><td>'+t("total")+'</td><td class="num">'+fmt(p.total)+'</td><td></td><td></td></tr>')}
+ const runRows=(S.depreciationRuns||[]).map(r=>"<tr><td><b>"+r.id+"</b><br><small>"+r.month
+  +" · "+r.date+"</small></td>"+'<td class="num">'+fmt(r.total)+"</td><td>"
+  +esc(r.preparer||"")+" / "+esc(r.approver||"")+"</td><td>"+esc(r.journalId||"")
+  +(r.reversalJournalId?"<br><small>"+(ar?"عكس ":"reversal ")+r.reversalJournalId+"</small>":"")+"</td><td>"
+  +'<span class="tag '+(r.status==="posted"?"ok":"bad")+'">'
+  +(r.status==="posted"?(ar?"مرحل":"Posted"):(ar?"معكوس":"Reversed"))+"</span></td><td>"
+  +(r.status==="posted"?'<button class="btn sm alt" data-deprreverse="'+r.id+'">↩ '
+    +(ar?"عكس التشغيل":"Reverse run")+"</button>":"")+"</td></tr>").join("");
+ const forecast=assetForecast(assets,addMonthsToMonth(monthF,1),policy,12);
+ const fcRows=forecast.map(x=>"<tr><td>"+x.month+'</td><td class="num">'+fmt(x.total)
+  +'</td><td class="num">'+fmt(x.cumulative)+"</td></tr>").join("");
+ const fully=fullyDepreciatedInUse(assets);
+ const disp=disposalRows(assets);
+ const moveRows=assets.flatMap(a=>(a.movements||[]).map(m=>({a,m})))
+  .sort((x,y)=>String(y.m.date).localeCompare(String(x.m.date))).slice(0,15)
+  .map(({a,m})=>"<tr><td>"+m.date+"</td><td>"+esc(a.code)+" "+esc(a.name)+"</td><td>"
+   +esc(brName(m.fromBranch))+" / "+esc(m.fromLocation||"")+" / "+esc(m.fromCustodian||"")
+   +" ← "+esc(brName(m.toBranch))+" / "+esc(m.toLocation||"")+" / "+esc(m.toCustodian||"")
+   +"</td><td>"+esc(m.by||"")+"<br><small>"+esc(m.note||"")+"</small></td></tr>").join("");
+ const assetOpts=active.map(a=>'<option value="'+a.id+'">'+esc(a.code)+" — "+esc(a.name)
+  +" · NBV "+fmt(assetNbv(a))+"</option>").join("");
+ return '<div class="card" style="margin-bottom:14px"><h2>🏭 '
+  +(ar?"المرحلة 13 — اصول ثابتة واهلاك واستبعاد (2026-12-28)":"Phase 13 — fixed assets, depreciation & disposal (2026-12-28)")+"</h2>"
+  +'<p class="sub">'+(ar?"سجل اصول يغذي جداول الاهلاك العامة: كل اصل بكود فريد وفئة وفرع ومكان وامين عهدة وتكلفة وخردة وعمر بالشهور. الشراء يرحل مدين 1050 اصول ثابتة ودائن موردين او خزينة او بنك، او يتسجل اصل افتتاحي بدون قيد ويتسمى كده، ومفيش ترحيل مزدوج. تشغيل الاهلاك الشهري معاينة الاول واعتماد باسم مختلف عن المعد، وقيد واحد مدين 5070 ودائن 1070، ونفس الشهر لا يتشغل مرتين والتصحيح بالعكس. الاستبعاد يحسب الربح او الخسارة من الصافي الدفتري ويرحل قيد متوازن. النقل بين فرع ومكان وامين عهدة بسجل حركة وبدون قيد."
+   :"An asset register feeding the generic depreciation schedules: unique code, category, branch, location, custodian, cost, salvage and life in months. Acquisition posts Dr 1050 Fixed Assets / Cr AP, cash or bank, or registers a labelled opening asset with no journal — never double-posted. The monthly depreciation run previews first, is approved by a name different from the preparer, posts one journal Dr 5070 / Cr 1070, and the same month cannot run twice; correct by reversal. Disposal computes gain/loss from NBV and posts a balanced journal. Transfers log movement with no journal.")+"</p>"
+  +'<div class="check'+((Math.abs(diffCost)>0.01||Math.abs(diffAccum)>0.01)?" bad":"")+'">⚖️ '
+  +(ar?"مطابقة السجل مع الاستاذ: تكلفة السجل ":"Register vs ledger: register cost ")+fmt(totals.total.cost)
+  +" · 1050 "+fmt(glCost)+" · "+t("diff")+" "+fmt(diffCost)
+  +(ar?" | مجمع السجل ":" | register accumulated ")+fmt(totals.total.accum)
+  +" · 1070 "+fmt(glAccum)+" · "+t("diff")+" "+fmt(diffAccum)+"</div>"
+  +'<div class="grid kpis" style="margin:12px 0">'
+  +kpi(ar?"اصول شغالة":"Active assets",String(totals.total.count),S.currency)
+  +kpi(ar?"اجمالي التكلفة":"Total cost",fmt(totals.total.cost),S.currency)
+  +kpi(ar?"مجمع الاهلاك":"Accumulated",fmt(totals.total.accum),S.currency)
+  +kpi(ar?"صافي القيمة الدفترية":"Net book value",fmt(totals.total.nbv),S.currency)+"</div>"
+  +"<h3>"+(ar?"سجل الاصول":"Asset register")+"</h3>"
+  +tbl([[ar?"كود واصل وفئة وفرع ومكان وامين":"Code/asset/category/branch/location/custodian"],
+    [ar?"شراء وتشغيل ومورد":"Purchase/in-service/supplier"],[ar?"تكلفة":"Cost",1],
+    [ar?"مجمع":"Accum",1],[ar?"صافي دفتري":"NBV",1],[ar?"طريقة وعمر":"Method/life"],[t("status")]],
+    rows||'<tr><td colspan="7">'+(ar?"لا اصول بعد":"No assets yet")+"</td></tr>")
+  +"<h3>"+(ar?"اصل جديد":"New asset")+'</h3><form id="assetForm"><div class="f">'
+  +'<label>'+(ar?"كود فريد":"Unique code")+'<input name="code" required placeholder="FA-001"></label>'
+  +'<label>'+t("name")+'<input name="name" required></label>'
+  +'<label>'+(ar?"فئة":"Category")+'<input name="category" required placeholder="'+(ar?"معدات":"Equipment")+'"></label>'
+  +'<label>'+t("branch")+'<select name="branch">'+S.branches.map(b=>'<option value="'+b.id+'">'+esc(b.name)+"</option>").join("")+"</select></label>"
+  +'<label>'+(ar?"مكان":"Location")+'<input name="location"></label>'
+  +'<label>'+(ar?"امين عهدة":"Custodian")+'<input name="custodian"></label>'
+  +'<label>'+(ar?"تاريخ شراء":"Purchase date")+'<input type="date" name="purchaseDate" value="'+today()+'" required></label>'
+  +'<label>'+(ar?"تاريخ تشغيل":"In-service date")+'<input type="date" name="inServiceDate" value="'+today()+'" required></label>'
+  +'<label>'+(ar?"تكلفة":"Cost")+'<input type="number" name="cost" min="0.01" step="0.01" required></label>'
+  +'<label>'+(ar?"قيمة خردة":"Salvage")+'<input type="number" name="salvage" min="0" step="0.01" value="0"></label>'
+  +'<label>'+(ar?"عمر انتاجي شهور":"Useful life months")+'<input type="number" name="lifeMonths" min="1" max="600" value="60" required></label>'
+  +'<label>'+(ar?"طريقة اهلاك":"Method")+'<select name="method"><option value="straight">'
+  +(ar?"قسط ثابت":"Straight line")+'</option><option value="declining">'+(ar?"قسط متناقص نسبة سنوية":"Declining balance %/year")+"</option></select></label>"
+  +'<label>'+(ar?"نسبة متناقص سنوية %":"Declining %/year")+'<input type="number" name="decliningPct" min="0" max="100" step="0.01" value="0"></label>'
+  +'<label>'+(ar?"مجمع افتتاحي عند التسجيل":"Opening accumulated")+'<input type="number" name="openingAccum" min="0" step="0.01" value="0"></label>'
+  +'<label>'+t("supplier")+'<select name="supplier"><option value="">—</option>'
+  +S.suppliers.map(s=>'<option value="'+s.id+'">'+esc(s.name)+"</option>").join("")+"</select></label>"
+  +'<label>'+(ar?"مرجع فاتورة مورد":"Supplier invoice ref")+'<input name="invoiceRef"></label>'
+  +'<label>'+(ar?"ترحيل الشراء":"Acquisition posting")+'<select name="acqMode">'
+  +'<option value="journal">'+(ar?"ترحيل قيد شراء":"Post acquisition journal")+'</option>'
+  +'<option value="opening">'+(ar?"اصل افتتاحي بدون قيد":"Opening asset, no journal")+"</option></select></label>"
+  +'<label>'+(ar?"دائن الشراء":"Acquisition credit")+'<select name="creditAcc">'
+  +'<option value="2010">2010 '+(ar?"موردون":"AP")+'</option><option value="1010">1010 '+(ar?"خزينة":"Cash")
+  +'</option><option value="1020">1020 '+(ar?"بنك":"Bank")+"</option></select></label>"
+  +'<label>'+(ar?"ملحوظات":"Notes")+'<input name="notes"></label>'
+  +'</div><p class="sub">'+(ar?"قيد الشراء: مدين 1050 بالتكلفة، ودائن 1070 بالمجمع الافتتاحي لو موجود، ودائن المورد او الخزينة او البنك بالباقي. الاصل الافتتاحي بدون قيد يعني تكلفته ومجمعه موجودين اصلا في الارصدة الافتتاحية، وراجع مطابقة السجل مع الاستاذ فوق."
+   :"Acquisition journal: Dr 1050 at cost, Cr 1070 for any opening accumulated, Cr AP/cash/bank for the rest. Opening with no journal means cost and accumulated already sit in opening balances; check the register-vs-ledger line above.")
+  +'</p><p><button class="btn alt">➕ '+(ar?"اضافة اصل":"Add asset")+"</button></p></form>"
+  +"<h3>"+(ar?"سياسة اول شهر وتشغيل اهلاك شهري":"First-month policy & monthly depreciation run")+'</h3><form id="assetPolicyForm"><div class="f">'
+  +'<label>'+(ar?"اول شهر":"First month")+'<select name="firstMonthPolicy">'
+  +'<option value="prorata"'+(policy==="prorata"?" selected":"")+">"+(ar?"تناسبي بالايام من تاريخ التشغيل":"Pro-rata by days from in-service")+"</option>"
+  +'<option value="full"'+(policy==="full"?" selected":"")+">"+(ar?"شهر كامل":"Full month")+"</option></select></label>"
+  +'</div><p><button class="btn alt">💾 '+(ar?"حفظ السياسة":"Save policy")+"</button></p></form>"
+  +'<form id="deprRunForm"><div class="f">'
+  +'<label>'+t("month")+'<input type="month" name="month" value="'+monthF+'" required></label>'
+  +'<label>'+(ar?"معد التشغيل":"Prepared by")+'<input name="preparer" required></label>'
+  +'<label>'+(ar?"معتمد مختلف عن المعد":"Approver, differs from preparer")+'<input name="approver" required></label>'
+  +'</div><p class="row"><button class="btn amber" name="mode" value="preview">🧮 '
+  +(ar?"معاينة القسط لكل اصل":"Preview per asset")+'</button><button class="btn" name="mode" value="post">📌 '
+  +(ar?"اعتماد وترحيل قيد واحد":"Approve & post one journal")+"</button></p></form>"
+  +previewHtml
+  +"<h3>"+(ar?"تشغيلات اهلاك مرحلة":"Depreciation runs")+"</h3>"
+  +tbl([[ar?"تشغيل وشهر":"Run/month"],[ar?"اجمالي":"Total",1],[ar?"معد / معتمد":"Preparer/approver"],
+    [ar?"قيد":"Journal"],[t("status")],[""]],
+    runRows||'<tr><td colspan="6">—</td></tr>')
+  +"<h3>"+(ar?"استبعاد اصل":"Dispose asset")+'</h3><form id="disposalForm"><div class="f">'
+  +'<label>'+(ar?"اصل شغال":"Active asset")+'<select name="assetId">'+assetOpts+"</select></label>"
+  +'<label>'+(ar?"تاريخ استبعاد":"Disposal date")+'<input type="date" name="date" value="'+today()+'" required></label>'
+  +'<label>'+(ar?"متحصلات بيع صفر يعني تخريد":"Proceeds, 0 = scrap")+'<input type="number" name="proceeds" min="0" step="0.01" value="0"></label>'
+  +'<label>'+(ar?"مشتري":"Buyer")+'<input name="buyer"></label>'
+  +'<label>'+(ar?"مدين المتحصلات":"Proceeds debit")+'<select name="methodAcc">'
+  +'<option value="1020">1020 '+(ar?"بنك":"Bank")+'</option><option value="1010">1010 '+(ar?"خزينة":"Cash")
+  +'</option><option value="1030">1030 '+(ar?"عملاء مستحق":"Receivable")+"</option></select></label>"
+  +'</div><p class="sub">'+(ar?"الربح او الخسارة يساوي المتحصلات ناقص الصافي الدفتري. القيد يشيل التكلفة والمجمع ويثبت المتحصلات وربح 4050 او خسارة 5110، وبعدها مفيش اهلاك للاصل ده. اهلاك شهر الاستبعاد لا يتحسب لو التشغيل اتعمل بعد الاستبعاد."
+   :"Gain/loss is proceeds minus NBV. The journal removes cost and accumulated, records proceeds and gain 4050 or loss 5110, and the asset depreciates no further. No charge for the disposal month if the run happens after disposal.")
+  +'</p><p><button class="btn amber">📌 '+(ar?"تنفيذ استبعاد وترحيل":"Dispose & post")+"</button></p></form>"
+  +"<h3>"+(ar?"نقل اصل بين فرع ومكان وامين عهدة بدون قيد":"Transfer branch/location/custodian, no journal")+'</h3><form id="transferForm"><div class="f">'
+  +'<label>'+(ar?"اصل شغال":"Active asset")+'<select name="assetId">'+assetOpts+"</select></label>"
+  +'<label>'+(ar?"الى فرع":"To branch")+'<select name="toBranch">'+S.branches.map(b=>'<option value="'+b.id+'">'+esc(b.name)+"</option>").join("")+"</select></label>"
+  +'<label>'+(ar?"مكان جديد":"New location")+'<input name="toLocation"></label>'
+  +'<label>'+(ar?"امين عهدة جديد":"New custodian")+'<input name="toCustodian"></label>'
+  +'<label>'+t("date")+'<input type="date" name="date" value="'+today()+'" required></label>'
+  +'<label>'+(ar?"بواسطة":"By")+'<input name="by"></label>'
+  +'<label>'+(ar?"ملحوظة":"Note")+'<input name="note"></label>'
+  +'</div><p><button class="btn alt">🔀 '+(ar?"تسجيل نقل":"Log transfer")+"</button></p></form>"
+  +(moveRows?"<h3>"+(ar?"سجل حركة الاصول":"Asset movement log")+"</h3>"
+   +tbl([[t("date")],[ar?"اصل":"Asset"],[ar?"من ← الى":"From ← to"],[ar?"بواسطة":"By"]],moveRows):"")
+  +"<h3>"+(ar?"تقارير اصول: صافي دفتري بالفئة والفرع":"Asset reports: NBV by category and branch")+"</h3>"
+  +tbl([[ar?"فئة":"Category"],[ar?"عدد":"Count",1],[ar?"تكلفة":"Cost",1],[ar?"مجمع":"Accum",1],[ar?"صافي دفتري":"NBV",1]],
+    catRows||'<tr><td colspan="5">—</td></tr>')
+  +tbl([[t("branch")],[ar?"عدد":"Count",1],[ar?"تكلفة":"Cost",1],[ar?"مجمع":"Accum",1],[ar?"صافي دفتري":"NBV",1]],
+    brRows||'<tr><td colspan="5">—</td></tr>')
+  +"<h3>"+(ar?"توقع اهلاك 12 شهر جايين من بعد الشهر المختار":"Depreciation forecast, next 12 months after selected month")+"</h3>"
+  +tbl([[t("month")],[ar?"قسط متوقع":"Forecast charge",1],[ar?"تراكمي":"Cumulative",1]],fcRows)
+  +"<h3>"+(ar?"مهلكة بالكامل ولسه شغالة":"Fully depreciated, still in use")+" ("+fully.length+")</h3>"
+  +tbl([[ar?"كود واصل":"Code/asset"],[ar?"تكلفة":"Cost",1],[ar?"مجمع":"Accum",1],[ar?"صافي دفتري يساوي خردة":"NBV = salvage",1]],
+    fully.map(a=>"<tr><td>"+esc(a.code)+" "+esc(a.name)+'</td><td class="num">'+fmt(a.cost)
+     +'</td><td class="num">'+fmt(a.accumDep)+'</td><td class="num">'+fmt(assetNbv(a))+"</td></tr>").join("")
+     ||'<tr><td colspan="4">—</td></tr>')
+  +"<h3>"+(ar?"استبعادات وارباح وخسائر":"Disposals, gains and losses")+"</h3>"
+  +tbl([[t("date")],[ar?"اصل":"Asset"],[ar?"مشتري":"Buyer"],[ar?"متحصلات":"Proceeds",1],
+     [ar?"صافي دفتري":"NBV",1],[ar?"ربح او خسارة":"Gain/loss",1],[ar?"قيد":"Journal"]],
+    disp.map(d=>"<tr><td>"+d.date+"</td><td>"+esc(d.code)+" "+esc(d.name)+"</td><td>"+esc(d.buyer)
+     +'</td><td class="num">'+fmt(d.proceeds)+'</td><td class="num">'+fmt(d.nbv)
+     +'</td><td class="num"><b>'+fmt(d.gainLoss)+"</b></td><td>"+esc(d.journalId)+"</td></tr>").join("")
+     ||'<tr><td colspan="7">—</td></tr>')
+  +"</div>"}
+function bindPhase13(){const ar=lang==="ar";
+ const af=$("#assetForm");if(af)af.onsubmit=e=>{e.preventDefault();const f=new FormData(af);
+  const a={id:"FA-"+(S.seq.asset),code:String(f.get("code")||"").trim(),
+   name:String(f.get("name")||"").trim(),category:String(f.get("category")||"").trim(),
+   branch:f.get("branch"),location:String(f.get("location")||"").trim(),
+   custodian:String(f.get("custodian")||"").trim(),purchaseDate:f.get("purchaseDate"),
+   inServiceDate:f.get("inServiceDate"),cost:round2(+f.get("cost")||0),
+   salvage:round2(+f.get("salvage")||0),lifeMonths:Math.round(+f.get("lifeMonths")||0),
+   method:f.get("method"),decliningPct:+f.get("decliningPct")||0,status:"active",
+   supplier:f.get("supplier")||"",invoiceRef:String(f.get("invoiceRef")||"").trim(),
+   notes:String(f.get("notes")||"").trim(),openingAccum:round2(+f.get("openingAccum")||0),
+   accumDep:round2(+f.get("openingAccum")||0),movements:[],disposal:null,
+   acquisition:{mode:f.get("acqMode"),journalId:"",creditAcc:f.get("creditAcc")||"2010"}};
+  const errs=validateAsset(a,S.fixedAssets||[]);
+  if(errs.length)return toast("✗ "+errs.join(", "));
+  if(a.acquisition.mode==="journal"){
+   if(isPeriodLocked(S.periodLocks||[],a.purchaseDate))
+    return toast("🔒 "+(ar?"شهر الشراء مقفل":"Purchase month locked"));
+   const jid=post(a.purchaseDate,a.branch,(ar?"شراء اصل ثابت ":"Fixed asset purchase ")+a.code+" "+a.name,
+    acquisitionLines(a,a.acquisition.creditAcc));
+   if(!jid)return;a.acquisition.journalId=jid}
+  S.seq.asset++;S.fixedAssets.unshift(a);
+  audit("fixedAsset",a.code,"",a.acquisition.mode+" cost "+a.cost,a.invoiceRef);
+  save();toast("🏭 "+a.code);render()};
+ const pf=$("#assetPolicyForm");if(pf)pf.onsubmit=e=>{e.preventDefault();const f=new FormData(pf);
+  S.assetSettings={firstMonthPolicy:f.get("firstMonthPolicy")==="full"?"full":"prorata"};
+  deprRunPreview=null;audit("assetPolicy","firstMonth","",S.assetSettings.firstMonthPolicy,"");
+  save();toast("✓");render()};
+ const df=$("#deprRunForm");if(df)df.onsubmit=e=>{e.preventDefault();const f=new FormData(df);
+  const mode=(e.submitter&&e.submitter.value)||"preview";
+  const month=f.get("month"),policy=(S.assetSettings||{}).firstMonthPolicy||"prorata";
+  const preview=depreciationPreview(S.fixedAssets||[],month,policy,S.depreciationRuns||[]);
+  deprRunPreview=preview;
+  if(mode==="preview"){render();return}
+  const preparer=String(f.get("preparer")||"").trim(),approver=String(f.get("approver")||"").trim();
+  const errs=validateDepreciationRun(preview,preparer,approver);
+  if(errs.length){render();return toast("✗ "+errs.join(", "))}
+  const date=monthEndIso(month);
+  if(isPeriodLocked(S.periodLocks||[],date)){render();
+   return toast("🔒 "+(ar?"الشهر مقفل":"Period locked"))}
+  if(!confirm((ar?"ترحيل اهلاك شهر ":"Post depreciation for ")+month+" · "+fmt(preview.total)+" "+S.currency+"؟"))return;
+  const branch=branchF!=="all"?branchF:(S.branches[0]||{}).id||"b1";
+  const jid=post(date,branch,(ar?"اهلاك اصول ثابتة شهر ":"Fixed asset depreciation ")+month,
+   [["5070",preview.total,0],["1070",0,preview.total]]);
+  if(!jid)return;
+  preview.lines.forEach(l=>{const a=(S.fixedAssets||[]).find(x=>x.id===l.assetId);
+   if(a&&l.charge>0)a.accumDep=l.accumAfter});
+  const run={id:"DEP-"+(S.seq.deprun++),month,date,preparer,approver,status:"posted",
+   journalId:jid,reversalJournalId:"",total:preview.total,policy,lines:preview.lines};
+  S.depreciationRuns.unshift(run);deprRunPreview=null;
+  audit("depreciationRun",run.id,month,"posted "+preview.total,approver);
+  save();toast("📌 "+run.id);render()};
+ $$("[data-deprreverse]").forEach(b=>b.onclick=()=>{const r=(S.depreciationRuns||[])
+   .find(x=>x.id===b.dataset.deprreverse);if(!r||r.status!=="posted")return;
+  const disposed=(r.lines||[]).some(l=>{const a=(S.fixedAssets||[]).find(x=>x.id===l.assetId);
+   return l.charge>0&&(!a||a.status==="disposed")});
+  if(disposed)return toast("✗ "+(ar?"اصل من التشغيل اتستبعد بعدها، العكس هيبوظ مجمعه. صحح بقيد يدوي موثق."
+   :"An asset in this run was disposed later; reversal would corrupt its accumulated. Correct with a documented manual journal."));
+  const reason=prompt(ar?"سبب عكس تشغيل الاهلاك:":"Reason for reversing this depreciation run:","");
+  if(!reason)return;
+  if(isPeriodLocked(S.periodLocks||[],today()))return toast("🔒 "+(ar?"شهر النهاردة مقفل":"Current month locked"));
+  const branch=branchF!=="all"?branchF:(S.branches[0]||{}).id||"b1";
+  const jid=post(today(),branch,(ar?"عكس اهلاك اصول شهر ":"Reverse fixed asset depreciation ")+r.month+" — "+reason,
+   [["1070",r.total,0],["5070",0,r.total]]);
+  if(!jid)return;
+  (r.lines||[]).forEach(l=>{const a=(S.fixedAssets||[]).find(x=>x.id===l.assetId);
+   if(a&&l.charge>0)a.accumDep=round2(Math.max(0,(+a.accumDep||0)-l.charge))});
+  r.status="reversed";r.reversalJournalId=jid;r.reverseReason=reason;
+  audit("depreciationRunReverse",r.id,"posted","reversed "+jid,reason);
+  save();toast("↩ "+r.id);render()});
+ const xf=$("#disposalForm");if(xf)xf.onsubmit=e=>{e.preventDefault();const f=new FormData(xf);
+  const a=(S.fixedAssets||[]).find(x=>x.id===f.get("assetId"));
+  if(!a||a.status==="disposed")return toast("✗ asset");
+  const date=f.get("date"),proceeds=round2(+f.get("proceeds")||0);
+  if(date<a.inServiceDate)return toast("✗ "+(ar?"تاريخ الاستبعاد قبل التشغيل":"Disposal before in-service"));
+  if(isPeriodLocked(S.periodLocks||[],date))return toast("🔒 "+(ar?"الشهر مقفل":"Period locked"));
+  const plan=disposalPlan(a,proceeds,f.get("methodAcc"));
+  if(!confirm((ar?"استبعاد ":"Dispose ")+a.code+" · NBV "+fmt(plan.nbv)
+   +(ar?" · متحصلات ":" · proceeds ")+fmt(plan.proceeds)
+   +(plan.gainLoss>=0?(ar?" · ربح ":" · gain "):(ar?" · خسارة ":" · loss "))+fmt(Math.abs(plan.gainLoss))+"؟"))return;
+  const jid=post(date,a.branch,(ar?"استبعاد اصل ثابت ":"Fixed asset disposal ")+a.code+" "+a.name,plan.lines);
+  if(!jid)return;
+  a.status="disposed";
+  a.disposal={date,proceeds:plan.proceeds,buyer:String(f.get("buyer")||"").trim(),
+   methodAcc:f.get("methodAcc"),nbv:plan.nbv,gainLoss:plan.gainLoss,
+   accumAtDisposal:plan.accum,journalId:jid};
+  audit("assetDisposal",a.code,"active","disposed gainLoss "+plan.gainLoss,a.disposal.buyer);
+  save();toast("📌 "+a.code);render()};
+ const tf=$("#transferForm");if(tf)tf.onsubmit=e=>{e.preventDefault();const f=new FormData(tf);
+  const a=(S.fixedAssets||[]).find(x=>x.id===f.get("assetId"));
+  if(!a||a.status==="disposed")return toast("✗ asset");
+  const move={date:f.get("date"),fromBranch:a.branch,toBranch:f.get("toBranch")||a.branch,
+   fromLocation:a.location||"",toLocation:String(f.get("toLocation")||"").trim()||a.location||"",
+   fromCustodian:a.custodian||"",toCustodian:String(f.get("toCustodian")||"").trim()||a.custodian||"",
+   by:String(f.get("by")||"").trim(),note:String(f.get("note")||"").trim()};
+  a.branch=move.toBranch;a.location=move.toLocation;a.custodian=move.toCustodian;
+  a.movements=a.movements||[];a.movements.unshift(move);
+  audit("assetTransfer",a.code,move.fromBranch+" "+move.fromLocation,
+   move.toBranch+" "+move.toLocation,move.note);
+  save();toast("🔀 "+a.code);render()}}
 
 function audit(action,record,before,after,reason){S.auditLog=S.auditLog||[];
  S.auditLog.unshift({id:"AUD-"+(S.seq.audit++),at:new Date().toISOString(),actor:wsName(),action,record:String(record||""),
@@ -2153,7 +2428,7 @@ function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   S.branches.forEach(b=>{const p=pl({branch:b.id,month:monthF});
    out+='"'+b.name+'",'+(-bal("4010",{branch:b.id,month:monthF}))+","+p.exp+","+p.net+"\n"});
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+out],{type:"text/csv"}));
-  a.download="mizan-report-"+monthF+".csv";a.click()};bindPhase3();bindPhase4();bindPhase5();bindPhase6();bindPhase8();bindPhase9();bindPhase10();bindPhase11();bindPhase12();bindExtra()}
+  a.download="mizan-report-"+monthF+".csv";a.click()};bindPhase3();bindPhase4();bindPhase5();bindPhase6();bindPhase8();bindPhase9();bindPhase10();bindPhase11();bindPhase12();bindPhase13();bindExtra()}
 $("#menuBtn").onclick=()=>$("#sideNav").classList.toggle("open");
 $("#homeBtn").onclick=()=>go("home");
 $("#langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("mizan-lang",lang);render()};
@@ -3084,7 +3359,7 @@ function migratePhase12(st){st.accounts=st.accounts||[];
   d.earlyDiscountTaken=+d.earlyDiscountTaken||0;d.expectedDate=d.expectedDate||"";
   d.promiseDate=d.promiseDate||"";d.reminderStop=!!d.reminderStop});
  st.seq=st.seq||{};st.seq.pt=st.seq.pt||100;st.seq.prt=st.seq.prt||(st.purchaseReturns.length+1);
- st.seq.rem=st.seq.rem||(st.reminderLog.length+1);st.phase12=true;return st}
+ st.seq.rem=st.seq.rem||(st.reminderLog.length+1);st.phase12=true;return migratePhase13(st)}
 function validatePaymentTerm(term){const e=[];term=term||{};
  if(!String(term.name||"").trim())e.push("name");
  if(!["sales","purchase","both"].includes(term.side||"both"))e.push("side");
@@ -3176,6 +3451,142 @@ function canTransitionPurchaseReturn(from,to){const map={requested:["approved","
  rejected:[],cancelled:[],closed:[]};return (map[from]||[]).includes(to)}
 
 
+/* Phase 13 pure logic: fixed assets register, depreciation runs, disposal, transfers */
+function migratePhase13(st){st.accounts=st.accounts||[];
+ [["1050","الأصول الثابتة","asset"],["1070","مجمع الاهلاك","asset"],["5070","مصروف اهلاك","expense"],
+  ["4050","ربح استبعاد اصول ثابتة","income"],["5110","خسارة استبعاد اصول ثابتة","expense"]]
+ .forEach(a=>{if(!st.accounts.some(x=>x.code===a[0]))st.accounts.push({code:a[0],name:a[1],type:a[2]})});
+ st.fixedAssets=Array.isArray(st.fixedAssets)?st.fixedAssets:[];
+ st.depreciationRuns=Array.isArray(st.depreciationRuns)?st.depreciationRuns:[];
+ st.assetSettings=Object.assign({firstMonthPolicy:"prorata"},st.assetSettings||{});
+ if(!["prorata","full"].includes(st.assetSettings.firstMonthPolicy))st.assetSettings.firstMonthPolicy="prorata";
+ st.fixedAssets.forEach(a=>{a.cost=round2(a.cost||0);a.salvage=round2(a.salvage||0);
+  a.accumDep=round2(a.accumDep||0);a.openingAccum=round2(a.openingAccum||0);
+  a.lifeMonths=Math.max(1,Math.round(+a.lifeMonths||1));
+  a.method=a.method==="declining"?"declining":"straight";
+  a.decliningPct=+a.decliningPct||0;
+  a.status=a.status==="disposed"?"disposed":"active";
+  a.movements=Array.isArray(a.movements)?a.movements:[];
+  a.acquisition=a.acquisition||{mode:"opening",journalId:"",creditAcc:""};
+  a.disposal=a.disposal||null});
+ st.seq=st.seq||{};st.seq.asset=st.seq.asset||(st.fixedAssets.length+1);
+ st.seq.deprun=st.seq.deprun||(st.depreciationRuns.length+1);
+ st.phase13=true;return st}
+function assetNbv(a){return round2((+a.cost||0)-(+a.accumDep||0))}
+function assetDepreciable(a){return round2(Math.max(0,(+a.cost||0)-(+a.salvage||0)))}
+function assetStatus(a){
+ if(!a||a.status==="disposed")return"disposed";
+ if((+a.accumDep||0)>=assetDepreciable(a)-0.01)return"fullyDepreciated";
+ return"active"}
+function validateAsset(a,assets){const e=[];a=a||{};
+ if(!String(a.code||"").trim())e.push("code");
+ if((assets||[]).some(x=>x.id!==a.id&&String(x.code||"").trim().toLowerCase()===String(a.code||"").trim().toLowerCase()))e.push("codeUnique");
+ if(!String(a.name||"").trim())e.push("name");
+ if(!String(a.category||"").trim())e.push("category");
+ if(!String(a.branch||"").trim())e.push("branch");
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(a.purchaseDate||""))e.push("purchaseDate");
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(a.inServiceDate||""))e.push("inServiceDate");
+ if(a.purchaseDate&&a.inServiceDate&&a.inServiceDate<a.purchaseDate)e.push("inServiceBeforePurchase");
+ if(!( +a.cost>0))e.push("cost");
+ if(+a.salvage<0||+a.salvage>=+a.cost)e.push("salvage");
+ if(!(Math.round(+a.lifeMonths)>=1&&Math.round(+a.lifeMonths)<=600))e.push("lifeMonths");
+ if(!["straight","declining"].includes(a.method||"straight"))e.push("method");
+ if(a.method==="declining"&&!(+a.decliningPct>0&&+a.decliningPct<=100))e.push("decliningPct");
+ if(+a.openingAccum<0||+a.openingAccum>assetDepreciable(a)+0.01)e.push("openingAccum");
+ return e}
+function monthEndIso(month){const[y,m]=String(month).split("-").map(Number);
+ return new Date(Date.UTC(y,m,0)).toISOString().slice(0,10)}
+function addMonthsToMonth(month,n){const[y,m]=String(month).split("-").map(Number);
+ const d=new Date(Date.UTC(y,m-1+(+n||0),1));return d.toISOString().slice(0,7)}
+function monthsInclusive(fromMonth,toMonth){const[a,b]=String(fromMonth).split("-").map(Number);
+ const[c,d]=String(toMonth).split("-").map(Number);return(c-a)*12+(d-b)+1}
+function assetMonthlyCharge(a,month,policy,accumBefore){
+ if(!a||a.status==="disposed")return 0;
+ const inMonth=String(a.inServiceDate||"").slice(0,7);
+ if(!inMonth||month<inMonth)return 0;
+ const accum=accumBefore===undefined?(+a.accumDep||0):+accumBefore||0;
+ const capLeft=round2(assetDepreciable(a)-accum);
+ if(capLeft<=0.01)return 0;
+ const life=Math.max(1,Math.round(+a.lifeMonths||1));
+ const elapsed=monthsInclusive(inMonth,month);
+ let charge;
+ if(a.method==="declining"){
+  if(elapsed>=life)charge=capLeft;
+  else charge=(+a.cost-accum)*(+a.decliningPct||0)/100/12;
+ }else charge=assetDepreciable(a)/life;
+ if(month===inMonth&&policy!=="full"){
+  const day=+String(a.inServiceDate).slice(8,10)||1;
+  const dim=+monthEndIso(month).slice(8,10);
+  charge=charge*(dim-day+1)/dim;
+ }
+ return round2(Math.max(0,Math.min(charge,capLeft)))}
+function depreciationPreview(assets,month,policy,runs){
+ const duplicate=(runs||[]).some(r=>r.month===month&&r.status==="posted");
+ const lines=(assets||[]).filter(a=>a.status!=="disposed").map(a=>{
+  const charge=assetMonthlyCharge(a,month,policy);
+  const accumAfter=round2((+a.accumDep||0)+charge);
+  return{assetId:a.id,code:a.code,name:a.name,branch:a.branch,charge,
+   accumBefore:round2(a.accumDep||0),accumAfter,nbvAfter:round2((+a.cost||0)-accumAfter)}});
+ return{month,policy:policy||"prorata",duplicate,lines,
+  total:round2(lines.reduce((s,l)=>s+l.charge,0))}}
+function validateDepreciationRun(preview,preparer,approver){const e=[];
+ if(!preview||!/^\d{4}-\d{2}$/.test(preview.month||""))e.push("month");
+ if(preview&&preview.duplicate)e.push("duplicateRun");
+ if(!preview||!(preview.total>0))e.push("emptyRun");
+ if(!String(preparer||"").trim())e.push("preparer");
+ if(!String(approver||"").trim())e.push("approver");
+ if(String(preparer||"").trim()&&String(preparer||"").trim()===String(approver||"").trim())e.push("approverDiffers");
+ return e}
+function acquisitionLines(a,creditAcc){const cost=round2(a.cost||0),accum=round2(a.openingAccum||0);
+ const lines=[["1050",cost,0]];
+ if(accum>0)lines.push(["1070",0,accum]);
+ if(round2(cost-accum)>0)lines.push([creditAcc||"2010",0,round2(cost-accum)]);
+ return lines}
+function disposalPlan(a,proceeds,methodAcc){const cost=round2(a.cost||0),accum=round2(a.accumDep||0);
+ const nbv=round2(cost-accum),proc=round2(Math.max(0,+proceeds||0));
+ const gainLoss=round2(proc-nbv);const lines=[];
+ if(proc>0)lines.push([methodAcc||"1020",proc,0]);
+ if(accum>0)lines.push(["1070",accum,0]);
+ if(gainLoss<0)lines.push(["5110",round2(-gainLoss),0]);
+ lines.push(["1050",0,cost]);
+ if(gainLoss>0)lines.push(["4050",0,gainLoss]);
+ return{cost,accum,nbv,proceeds:proc,gainLoss,
+  gain:gainLoss>0?gainLoss:0,loss:gainLoss<0?round2(-gainLoss):0,lines,
+  debit:round2(lines.reduce((s,l)=>s+l[1],0)),credit:round2(lines.reduce((s,l)=>s+l[2],0))}}
+function assetRegisterTotals(assets){const byCategory={},byBranch={};
+ const add=(map,key,a)=>{map[key]=map[key]||{key,count:0,cost:0,accum:0,nbv:0};
+  map[key].count++;map[key].cost=round2(map[key].cost+(+a.cost||0));
+  map[key].accum=round2(map[key].accum+(+a.accumDep||0));
+  map[key].nbv=round2(map[key].nbv+assetNbv(a))};
+ (assets||[]).filter(a=>a.status!=="disposed").forEach(a=>{
+  add(byCategory,a.category||"",a);add(byBranch,a.branch||"",a)});
+ const cats=Object.values(byCategory),brs=Object.values(byBranch);
+ return{byCategory:cats,byBranch:brs,
+  total:{count:cats.reduce((s,x)=>s+x.count,0),
+   cost:round2(cats.reduce((s,x)=>s+x.cost,0)),
+   accum:round2(cats.reduce((s,x)=>s+x.accum,0)),
+   nbv:round2(cats.reduce((s,x)=>s+x.nbv,0))}}}
+function assetForecast(assets,fromMonth,policy,months){
+ const n=Math.max(1,Math.min(36,+months||12));
+ const sim=(assets||[]).filter(a=>a.status!=="disposed")
+  .map(a=>({a,accum:+a.accumDep||0}));
+ const rows=[];let cumulative=0;
+ for(let i=0;i<n;i++){const month=addMonthsToMonth(fromMonth,i);let total=0;
+  const lines=sim.map(s=>{const charge=assetMonthlyCharge(s.a,month,policy,s.accum);
+   s.accum=round2(s.accum+charge);total=round2(total+charge);
+   return{assetId:s.a.id,code:s.a.code,charge,accumAfter:s.accum,
+    nbvAfter:round2((+s.a.cost||0)-s.accum)}});
+  cumulative=round2(cumulative+total);
+  rows.push({month,total,cumulative,lines})}
+ return rows}
+function fullyDepreciatedInUse(assets){
+ return (assets||[]).filter(a=>assetStatus(a)==="fullyDepreciated")}
+function disposalRows(assets){return (assets||[]).filter(a=>a.status==="disposed"&&a.disposal)
+ .map(a=>({assetId:a.id,code:a.code,name:a.name,date:a.disposal.date,
+  buyer:a.disposal.buyer||"",proceeds:round2(a.disposal.proceeds||0),
+  nbv:round2(a.disposal.nbv||0),gainLoss:round2(a.disposal.gainLoss||0),
+  journalId:a.disposal.journalId||""}))}
+
 //PURE-END
 function today(){return new Date().toISOString().slice(0,10)}
 function wsKey(id){return "mizan-ws-data-"+id}
@@ -3193,7 +3604,7 @@ function emptyState(company,currency,branchNames){const s=seed();
  return{company:company||"شركتي",currency:currency||"EGP",vat:14,
  branches:(branchNames&&branchNames.length?branchNames:["الفرع الرئيسي"]).map((n,i)=>({id:"b"+(i+1),name:n})),
  accounts:s.accounts,journal:[],invoices:[],bills:[],customers:[],suppliers:[],items:[],employees:[],
- advances:[],deductions:{},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],schedules:[],dimensions:{channels:[],projects:[],costCenters:[]},phase2:true,phase3:true,phase4:true,purchaseOrders:[],goodsReceipts:[],matchSettings:{priceTolPct:2,priceTolAmt:500,qtyTol:0},salesOrders:[],deliveryNotes:[],quotations:[],supplierQuotes:[],priceLists:[],pricingRules:[],returns:[],creditSettings:{mode:"warn",includeOrders:true,overdueBlock:false,companyLimit:0,groupLimits:{}},paymentTerms:defaultPaymentTerms(),reminderSettings:{levels:[-5,0,3,14,30],enabled:true},reminderLog:[],purchaseReturns:[],phase12:true,seq:{inv:1000,bill:500,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:1,grn:1,so:1,dn:1,qt:1,sqt:1,pl:1,pr:1,rma:1,pt:100,prt:1,rem:1},lastBackup:""}}
+ advances:[],deductions:{},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],schedules:[],dimensions:{channels:[],projects:[],costCenters:[]},phase2:true,phase3:true,phase4:true,purchaseOrders:[],goodsReceipts:[],matchSettings:{priceTolPct:2,priceTolAmt:500,qtyTol:0},salesOrders:[],deliveryNotes:[],quotations:[],supplierQuotes:[],priceLists:[],pricingRules:[],returns:[],creditSettings:{mode:"warn",includeOrders:true,overdueBlock:false,companyLimit:0,groupLimits:{}},paymentTerms:defaultPaymentTerms(),reminderSettings:{levels:[-5,0,3,14,30],enabled:true},reminderLog:[],purchaseReturns:[],fixedAssets:[],depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},phase12:true,phase13:true,seq:{inv:1000,bill:500,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:1,grn:1,so:1,dn:1,qt:1,sqt:1,pl:1,pr:1,rma:1,pt:100,prt:1,rem:1,asset:1,deprun:1},lastBackup:""}}
 function unlocked(id){return sessionStorage.getItem("mizan-unlocked-"+id)==="1"}
 function switchWs(id){const w=WS.find(x=>x.id===id);if(!w)return;
  if(w.pin&&!unlocked(id)){const pin=prompt(lang==="ar"?"أدخل الرقم السري المحلي لهذه المساحة:":"Enter this workspace local PIN:");
@@ -3223,7 +3634,7 @@ function payAcc(){const el=$("#payMethod");return el?el.value:"1020"}
 function download(name,content,type){const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain;charset=utf-8"}));a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-function exportBackup(){const payload={app:"mizan-erp",version:12,exportedAt:new Date().toISOString(),
+function exportBackup(){const payload={app:"mizan-erp",version:13,exportedAt:new Date().toISOString(),
  workspace:WS.find(w=>w.id===activeWs),data:S};
  download("mizan-backup-"+wsName().replace(/[^\w؀-ۿ-]+/g,"-")+"-"+today()+".json",
   JSON.stringify(payload,null,2),"application/json");
@@ -3482,6 +3893,12 @@ function exportSheets(only){const o={branch:branchF,month:monthF},p=pl(o);
    const t=bill?purchaseReturnTotals(r,bill):{gross:0,grirPath:false};
    return[r.id,r.date,r.billId,supName(r.sup),brName(r.branch),(S.items.find(i=>i.id===r.item)||{}).name||r.item,
     r.qty,r.reason,r.action,t.grirPath?"yes":"no",t.gross,r.status,r.responsible||"",r.approver||"",r.noteId||"",r.replacementPoId||""]})},
+ {name:"Fixed Assets اصول ثابتة",head:["كود","اصل","فئة","فرع","مكان","امين عهدة","شراء","تشغيل","تكلفة","خردة","عمر شهور","طريقة","نسبة متناقص","مجمع","صافي دفتري","حالة","مورد","مرجع فاتورة","ترحيل شراء","قيد شراء","حركات نقل"],
+  rows:(S.fixedAssets||[]).map(a=>[a.code,a.name,a.category,brName(a.branch),a.location||"",a.custodian||"",a.purchaseDate,a.inServiceDate,a.cost,a.salvage,a.lifeMonths,a.method,a.decliningPct||0,a.accumDep,assetNbv(a),assetStatus(a),supName(a.supplier),a.invoiceRef||"",(a.acquisition||{}).mode||"",(a.acquisition||{}).journalId||"",(a.movements||[]).map(m=>m.date+" "+brName(m.fromBranch)+"/"+(m.fromLocation||"")+" -> "+brName(m.toBranch)+"/"+(m.toLocation||"")).join(" | ")])},
+ {name:"Depreciation Runs اهلاك",head:["تشغيل","شهر","تاريخ ترحيل","معد","معتمد","سياسة اول شهر","اجمالي","حالة","قيد","قيد عكس","كود اصل","قسط اصل","مجمع بعد","صافي دفتري بعد"],
+  rows:(S.depreciationRuns||[]).flatMap(r=>(r.lines||[]).map(l=>[r.id,r.month,r.date,r.preparer,r.approver,r.policy,r.total,r.status,r.journalId,r.reversalJournalId||"",l.code,l.charge,l.accumAfter,l.nbvAfter]))},
+ {name:"Disposals استبعادات",head:["تاريخ","كود","اصل","مشتري","متحصلات","صافي دفتري","ربح او خسارة","قيد"],
+  rows:disposalRows(S.fixedAssets||[]).map(d=>[d.date,d.code,d.name,d.buyer,d.proceeds,d.nbv,d.gainLoss,d.journalId])},
  {name:"Inventory المخزون",head:["الكود","الصنف","الوحدة","الكمية","التكلفة","القيمة","الحد الأدنى"],
   rows:S.items.map(i=>[i.code,i.name,i.unit,i.qty,i.cost,i.qty*i.cost,i.min])},
  {name:"Cust Aging أعمار عملاء",head:["الفئة Bucket","المبلغ Amount"],rows:agingRows(S.invoices)},

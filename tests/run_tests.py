@@ -79,7 +79,7 @@ for phrase in ["migratePhase2","docOpen","docPayStatus","allocateOldest","agingB
     check(f"phase2: {phrase}", phrase in html or phrase in readme)
 check("no silent delete of posted (guard)", 'doc.state!=="draft"' in html)
 check("draft delete only", "data-deldraft" in html and "حذف مسودة" in html)
-check("backup version 11 (old restores migrate)", 'version:11' in html)
+check("backup version 13 (old restores migrate)", 'version:13' in html)
 check("import creates allocations", html.count("allocations:[{docId:id,amount:paidAmt}]")==1)
 
 
@@ -170,12 +170,48 @@ for phrase in ["migratePhase11","creditLimitFor","customerExposure","creditCheck
                "returnableQty","returnTotals","validateReturn","canTransitionReturn","settlementPlan",
                "phase11SalesHtml","bindPhase11","creditGate","creditCheckForm","creditSettingsForm",
                "custCreditForm","returnForm","مرتجعات وحدود ائتمان","حجز ائتماني","رسوم اعادة تخزين",
-               "المرحلة 11","Phase 11","Returns مرتجعات","Credit Limits حدود ائتمان","version:11",
+               "المرحلة 11","Phase 11","Returns مرتجعات","Credit Limits حدود ائتمان",
                "data-rmaapprove","data-rmasettle","1046","5090","RMA-1"]:
     check(f"phase11: {phrase}", phrase in html or phrase in readme)
 check("return posts nothing before settlement guard", "لا يرحل قيدا ولا يحرك مخزونا قبل الاعتماد والاستلام والفحص" in html)
 check("approver differs from responsible", "المعتمد لازم يختلف عن مسؤول المتابعة" in html)
 check("hold allows drafts wording", "الحجز يحجب الاعتماد والترحيل ويسمح بالمسودة" in html)
+
+# --- phase 12: payment terms, installments, reminders, purchase returns ---
+for phrase in ["migratePhase12","defaultPaymentTerms","validatePaymentTerm","termDueDate","buildInstallments",
+               "installmentStatus","earlyDiscountPlan","reminderQueue","parseTermLines","purchaseReturnable",
+               "purchaseReturnTotals","validatePurchaseReturn","canTransitionPurchaseReturn",
+               "phase12SalesHtml","phase12PurchHtml","bindPhase12","paymentTermForm","termCheckForm",
+               "reminderSettingsForm","purchaseReturnForm","custTermForm","supTermForm",
+               "شروط سداد واقساط وتذكيرات","مرتجعات مشتريات","خصم تعجيل","طابور تذكير التحصيل",
+               "المرحلة 12","Phase 12","Payment Terms شروط سداد","Doc Installments اقساط مستندات",
+               "Reminders تذكيرات","Purchase Returns مرتجعات مشتريات","reminderLog",
+               "data-pttoggle","data-remlog","data-rempromise","data-earlydisc",
+               "data-pretapprove","data-pretsettle","4040","5100","PT-3070","PT-EARLY"]:
+    check(f"phase12: {phrase}", phrase in html or phrase in readme)
+check("reminder sends nothing itself wording", "لا يبعت بريد او واتساب بنفسه" in html)
+check("purchase return separates stock and liability", "يفصل خروج البضاعة عن تخفيض التزام المورد" in html)
+check("grir purchase return path", "قفل GRIR مرتجع مشتريات" in html)
+check("pct sum 100 guard", "pctSum100" in html)
+
+
+
+# --- phase 13: fixed assets register, depreciation runs, disposal, transfers ---
+for phrase in ["migratePhase13","fixedAssets","depreciationRuns","assetSettings","assetNbv",
+               "assetStatus","validateAsset","assetMonthlyCharge","depreciationPreview",
+               "validateDepreciationRun","acquisitionLines","disposalPlan","assetRegisterTotals",
+               "assetForecast","fullyDepreciatedInUse","disposalRows","phase13Html","bindPhase13",
+               "assetForm","deprRunForm","disposalForm","transferForm","assetPolicyForm",
+               "اصول ثابتة","تشغيل اهلاك","استبعاد اصل","امين عهدة","صافي القيمة الدفترية",
+               "المرحلة 13","Phase 13","Fixed Assets اصول ثابتة","Depreciation Runs اهلاك",
+               "Disposals استبعادات","version:13","data-deprreverse","4050","5110","FA-001"]:
+    check(f"phase13: {phrase}", phrase in html or phrase in readme)
+check("opening asset no journal labelled", "اصل افتتاحي بدون قيد" in html)
+check("duplicate run blocked wording", "نفس الشهر لا يتشغل مرتين" in html)
+check("approver differs from preparer wording", "معتمد مختلف عن المعد" in html)
+check("transfer no journal wording", "بدون قيد" in html and "سجل حركة الاصول" in html)
+check("register vs ledger check", "مطابقة السجل مع الاستاذ" in html)
+check("empty workspace assets empty", "fixedAssets:[],depreciationRuns:[]" in html)
 
 # --- logic checks via Node on pure functions ---
 import shutil, subprocess, tempfile, os
@@ -480,6 +516,128 @@ assert("outside window warning not silent", vLate.warnings.length===1&&vLate.err
 assert("return lifecycle transitions", canTransitionReturn("requested","approved")&&canTransitionReturn("inspected","settled")&&!canTransitionReturn("requested","settled"));
 const mig11=migratePhase11({customers:[{id:"c1"}],items:[{id:"i1"}],accounts:[],seq:{}});
 assert("phase11 migration defaults", mig11.phase11&&mig11.returns.length===0&&mig11.seq.rma===1&&mig11.creditSettings.mode==="warn"&&mig11.accounts.some(a=>a.code==="1046"));
+
+const term3070={id:"PT-T",name:"30/70",side:"both",lines:[{pct:30,basis:"invoiceDays",value:0,label:"مقدم"},{pct:70,basis:"invoiceDays",value:30,label:"باقي"}],earlyPct:0,earlyDays:0};
+assert("term validate ok", validatePaymentTerm(term3070).length===0);
+assert("term pct sum guard", validatePaymentTerm({...term3070,lines:[{pct:30,basis:"invoiceDays",value:0}]}).some(e=>e.startsWith("pctSum100")));
+const ins12=buildInstallments(100001,"2026-12-27",term3070);
+assert("installments 30/70 dates amounts", ins12[0].amount===30000.3&&ins12[0].due==="2026-12-27"&&ins12[1].amount===70000.7&&ins12[1].due==="2027-01-26");
+assert("installments sum exact last absorbs", ins12.reduce((s,x)=>s+x.amount,0)===100001);
+assert("eom days due", termDueDate("2026-12-10",{basis:"eomDays",value:10})==="2027-01-10");
+assert("eom months due", termDueDate("2026-12-10",{basis:"eomMonths",value:1})==="2027-01-31");
+assert("day next month due", termDueDate("2026-12-27",{basis:"dayNextMonth",value:10})==="2027-01-10");
+assert("parse term lines", parseTermLines("30:invoiceDays:0:مقدم, 70:eomMonths:1:باقي")[1].basis==="eomMonths");
+const doc12={id:"INV-12",cust:"c1",state:"posted",date:"2026-12-01",due:"2026-12-31",total:100000,paid:30000,returned:0,earlyDiscountTaken:0,
+ installments:buildInstallments(100000,"2026-12-01",term3070)};
+const st12=installmentStatus(doc12,"2027-01-15");
+assert("installment covered oldest first", st12[0].status==="paid"&&st12[1].open===70000&&st12[1].status==="overdue"&&st12[1].daysLate===15);
+const earlyTerm={id:"PT-E",name:"2/10",lines:[{pct:100,basis:"invoiceDays",value:30}],earlyPct:2,earlyDays:10};
+const earlyDoc={id:"INV-E",state:"posted",date:"2026-12-20",due:"2027-01-19",total:50000,paid:0,returned:0,earlyDiscountTaken:0};
+const ep=earlyDiscountPlan(earlyDoc,earlyTerm,"2026-12-27");
+assert("early discount eligible", ep.eligible&&ep.amount===1000&&ep.deadline==="2026-12-30"&&ep.netToPay===49000);
+assert("early discount window closed", !earlyDiscountPlan(earlyDoc,earlyTerm,"2026-12-31").eligible);
+assert("doc open subtracts early taken", docOpen({...earlyDoc,earlyDiscountTaken:1000,paid:49000})===0);
+const remInv=[{id:"INV-R1",cust:"c1",branch:"b1",state:"posted",date:"2026-11-27",due:"2026-12-27",total:10000,paid:0,returned:0,
+  installments:[{n:1,label:"",pct:100,due:"2026-12-27",amount:10000}]},
+ {id:"INV-R2",cust:"c1",branch:"b1",state:"posted",date:"2026-11-01",due:"2026-12-01",total:20000,paid:0,returned:0,promiseDate:"2027-01-05",
+  installments:[{n:1,label:"",pct:100,due:"2026-12-01",amount:20000}]},
+ {id:"INV-R3",cust:"c1",branch:"b1",state:"posted",date:"2026-12-01",due:"2026-12-20",total:5000,paid:5000,returned:0,
+  installments:[{n:1,label:"",pct:100,due:"2026-12-20",amount:5000}]},
+ {id:"INV-R4",cust:"c1",branch:"b1",state:"posted",date:"2026-12-01",due:"2026-12-20",total:7000,paid:0,returned:0,reminderStop:true,
+  installments:[{n:1,label:"",pct:100,due:"2026-12-20",amount:7000}]}];
+const rq12=reminderQueue(remInv,{levels:[-5,0,3,14,30],enabled:true},"2026-12-27",[]);
+assert("reminder queue due and snoozed only", rq12.length===2&&rq12.some(q=>q.docId==="INV-R1"&&q.level===0&&q.tone==="dueToday"));
+assert("reminder promise snoozes escalate", rq12.some(q=>q.docId==="INV-R2"&&q.snoozed&&q.level===14));
+assert("reminder disabled empty", reminderQueue(remInv,{levels:[0],enabled:false},"2026-12-27",[]).length===0);
+const bill12={id:"BILL-12",sup:"s1",state:"posted",date:"2026-12-05",due:"2027-01-04",total:22800,paid:0,returned:0,poId:"PO-1",
+ lines:[{item:"i1",qty:20,stockQty:20,price:1000,net:20000,discount:0,taxRate:14,tax:2800,total:22800,account:"1040"}]};
+const pret12={id:"PRT-T",billId:"BILL-12",item:"i1",qty:5,reason:"damaged",action:"replace",status:"requested"};
+const prq=purchaseReturnable(bill12,"i1",[{docId:"BILL-12",lines:[{item:"i1",returnedQty:2}]}],
+ [{id:"PRT-9",billId:"BILL-12",item:"i1",qty:3,status:"approved"}],"");
+assert("purchase returnable subtracts noted reserved", prq.invoiced===20&&prq.noted===2&&prq.reserved===3&&prq.remaining===15);
+const prt=purchaseReturnTotals(pret12,bill12);
+assert("purchase return gross stock grir", prt.gross===5700&&prt.stockOut===5&&prt.grirPath&&prt.createsReplacement);
+assert("price only no stock out", purchaseReturnTotals({...pret12,action:"priceOnly"},bill12).stockOut===0);
+assert("validate purchase return qty guard", validatePurchaseReturn({...pret12,qty:19},bill12,
+ [{docId:"BILL-12",lines:[{item:"i1",returnedQty:2}]}],[]).errors.includes("qtyAboveReturnable"));
+assert("purchase return lifecycle", canTransitionPurchaseReturn("approved","shipped")&&canTransitionPurchaseReturn("shipped","settled")&&!canTransitionPurchaseReturn("requested","settled"));
+const mig12=migratePhase12({customers:[{id:"c1",terms:30}],suppliers:[{id:"s1"}],invoices:[{id:"INV-1",date:"2026-12-01",due:"2026-12-31",total:1000,state:"posted"}],
+ bills:[],accounts:[],seq:{}});
+assert("phase12 migration defaults", mig12.phase12&&mig12.paymentTerms.length===8&&mig12.customers[0].paymentTermId==="PT-30"
+ &&mig12.invoices[0].installments[0].amount===1000&&mig12.seq.prt===1&&mig12.accounts.some(a=>a.code==="5100"));
+
+const fa1={id:"FA-T1",code:"FA-T1",name:"Machine",category:"معدات",branch:"b1",purchaseDate:"2026-11-20",
+ inServiceDate:"2026-12-01",cost:120000,salvage:12000,lifeMonths:60,method:"straight",decliningPct:0,
+ status:"active",accumDep:0,openingAccum:0};
+assert("straight monthly charge", assetMonthlyCharge(fa1,"2026-12","prorata")===1800);
+assert("straight before in-service zero", assetMonthlyCharge(fa1,"2026-11","prorata")===0);
+assert("straight cap at cost minus salvage", assetMonthlyCharge(fa1,"2031-11","prorata",107100)===900);
+assert("fully depreciated charge zero", assetMonthlyCharge(fa1,"2031-12","prorata",108000)===0
+ && assetStatus({...fa1,accumDep:108000})==="fullyDepreciated");
+assert("disposed no depreciation", assetMonthlyCharge({...fa1,status:"disposed"},"2026-12","prorata")===0);
+const faMid={...fa1,inServiceDate:"2026-12-16"};
+assert("first month pro-rata by days", assetMonthlyCharge(faMid,"2026-12","prorata")===929.03);
+assert("first month full policy", assetMonthlyCharge(faMid,"2026-12","full")===1800);
+assert("pro-rata only first month", assetMonthlyCharge(faMid,"2027-01","prorata")===1800);
+const faDec={id:"FA-T2",code:"FA-T2",name:"Fridge",category:"معدات",branch:"b3",purchaseDate:"2026-10-25",
+ inServiceDate:"2026-11-01",cost:100000,salvage:10000,lifeMonths:60,method:"declining",decliningPct:20,
+ status:"active",accumDep:0,openingAccum:0};
+assert("declining monthly on NBV", assetMonthlyCharge(faDec,"2026-11","prorata")===1666.67);
+assert("declining falls as NBV falls", assetMonthlyCharge(faDec,"2027-11","prorata",50000)===833.33);
+assert("declining final life month caps to salvage", assetMonthlyCharge(faDec,"2031-10","prorata",85000)===5000);
+assert("validate asset ok", validateAsset(fa1,[fa1]).length===0);
+assert("validate asset unique code", validateAsset({...fa1,id:"FA-X"},[fa1]).includes("codeUnique"));
+assert("validate salvage below cost", validateAsset({...fa1,salvage:120000},[]).includes("salvage"));
+assert("validate in-service after purchase", validateAsset({...fa1,inServiceDate:"2026-11-01"},[]).includes("inServiceBeforePurchase"));
+assert("validate declining pct", validateAsset({...faDec,decliningPct:0},[]).includes("decliningPct"));
+const acq=acquisitionLines({cost:50000,openingAccum:10000},"2010");
+assert("acquisition lines balanced with opening accum",
+ acq.reduce((s,l)=>s+l[1],0)===50000&&acq.reduce((s,l)=>s+l[2],0)===50000
+ &&acq.some(l=>l[0]==="1070"&&l[2]===10000)&&acq.some(l=>l[0]==="2010"&&l[2]===40000));
+assert("acquisition lines no accum two lines", acquisitionLines({cost:50000,openingAccum:0},"1020").length===2);
+const prev13=depreciationPreview([fa1,faDec],"2026-12","prorata",[]);
+assert("depreciation preview per asset total", prev13.lines.length===2&&prev13.total===3466.67
+ &&prev13.lines[0].nbvAfter===118200&&!prev13.duplicate);
+assert("duplicate run blocked in preview",
+ depreciationPreview([fa1],"2026-12","prorata",[{month:"2026-12",status:"posted"}]).duplicate);
+assert("reversed run allows rerun",
+ !depreciationPreview([fa1],"2026-12","prorata",[{month:"2026-12",status:"reversed"}]).duplicate);
+assert("validate run approver differs",
+ validateDepreciationRun(prev13,"Ahmed","Ahmed").includes("approverDiffers"));
+assert("validate run duplicate and empty",
+ validateDepreciationRun({...prev13,duplicate:true},"A","B").includes("duplicateRun")
+ &&validateDepreciationRun({month:"2026-12",total:0,duplicate:false},"A","B").includes("emptyRun"));
+assert("validate run ok", validateDepreciationRun(prev13,"A","B").length===0);
+const gain13=disposalPlan({cost:90000,accumDep:30000},75000,"1020");
+assert("disposal gain balanced", gain13.nbv===60000&&gain13.gain===15000&&gain13.loss===0
+ &&gain13.debit===gain13.credit&&gain13.lines.some(l=>l[0]==="4050"&&l[2]===15000)
+ &&gain13.lines.some(l=>l[0]==="1050"&&l[2]===90000)&&gain13.lines.some(l=>l[0]==="1070"&&l[1]===30000));
+const loss13=disposalPlan({cost:90000,accumDep:30000},45000,"1010");
+assert("disposal loss balanced", loss13.loss===15000&&loss13.debit===90000&&loss13.credit===90000
+ &&loss13.lines.some(l=>l[0]==="5110"&&l[1]===15000));
+const scrap13=disposalPlan({cost:90000,accumDep:30000},0,"1020");
+assert("disposal scrap no proceeds line", scrap13.loss===60000&&scrap13.debit===scrap13.credit
+ &&!scrap13.lines.some(l=>l[0]==="1020"));
+const even13=disposalPlan({cost:20000,accumDep:18000},2000,"1030");
+assert("disposal at NBV no gain loss", even13.gainLoss===0&&even13.debit===even13.credit);
+const reg13=assetRegisterTotals([fa1,faDec,{...fa1,id:"FA-D",code:"FA-D",status:"disposed"}]);
+assert("register totals exclude disposed", reg13.total.count===2&&reg13.total.cost===220000
+ &&reg13.byBranch.length===2&&reg13.byCategory[0].nbv===220000);
+assert("fully depreciated in use list", fullyDepreciatedInUse([fa1,{...fa1,id:"FA-F",accumDep:108000}]).length===1);
+const fc13=assetForecast([fa1],"2026-12","prorata",12);
+assert("forecast 12 months straight", fc13.length===12&&fc13[0].total===1800&&fc13[11].cumulative===21600);
+const fcCap=assetForecast([{...fa1,accumDep:107100}],"2026-12","prorata",12);
+assert("forecast caps at depreciable", fcCap[0].total===900&&fcCap[11].cumulative===900);
+assert("month helpers", monthEndIso("2027-02")==="2027-02-28"&&addMonthsToMonth("2026-12",1)==="2027-01");
+const mig13=migratePhase13({accounts:[],seq:{}});
+assert("phase13 migration defaults", mig13.phase13&&mig13.fixedAssets.length===0
+ &&mig13.depreciationRuns.length===0&&mig13.assetSettings.firstMonthPolicy==="prorata"
+ &&mig13.accounts.some(a=>a.code==="4050")&&mig13.accounts.some(a=>a.code==="5110")
+ &&mig13.accounts.some(a=>a.code==="1050")&&mig13.seq.asset===1);
+const migChain13=migratePhase12({customers:[],suppliers:[],invoices:[],bills:[],accounts:[],seq:{}});
+assert("phase12 backup migrates to phase13", migChain13.phase13&&migChain13.fixedAssets.length===0);
+assert("disposal rows gain loss", disposalRows([{id:"FA-D",code:"FA-D",name:"Old",status:"disposed",
+ disposal:{date:"2026-12-20",buyer:"Buyer",proceeds:75000,nbv:60000,gainLoss:15000,journalId:"JE-9"}}])[0].gainLoss===15000);
 assert("opening accounts BS only", openingAccounts([{code:"1010",type:"asset"},{code:"4010",type:"income"},{code:"3090",type:"equity"}]).length===1);
 """
     with tempfile.NamedTemporaryFile("w",suffix=".js",delete=False,encoding="utf-8") as f:

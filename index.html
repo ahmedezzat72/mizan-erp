@@ -15,7 +15,7 @@ a{color:var(--teal2)}button,input,select,textarea{font:inherit}input,select,text
 .brand b{font-size:19px;letter-spacing:.2px}.brand small{display:block;color:#bfe0e2;font-size:11px}
 .topbar .sp{flex:1}.topbar select,.topbar input[type=search]{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;padding:8px 10px;max-width:190px}
 .topbar select option{color:#111}.iconbtn{min-width:44px;min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.12);color:#fff;cursor:pointer;position:relative;font-size:17px}
-.badge{position:absolute;top:-6px;inset-inline-end:-6px;background:var(--amber);color:var(--ink);border-radius:99px;font-size:11px;font-weight:800;padding:1px 6px}
+.badge{position:absolute;top:-6px;inset-inline-end:-6px;background:var(--amber);color:var(--ink);border-radius:99px;font-size:12.5px;font-weight:800;padding:1px 6px}
 .layout{display:flex;align-items:stretch;min-height:calc(100dvh - 64px)}
 .side{width:228px;flex:0 0 228px;background:var(--ink);color:#d7ecec;padding:16px 12px;position:sticky;top:64px;height:calc(100dvh - 64px);overflow:auto}
 .side button{display:flex;gap:10px;align-items:center;width:100%;min-height:46px;padding:10px 12px;margin:2px 0;border:0;border-radius:12px;background:transparent;color:#d7ecec;cursor:pointer;text-align:start;font-weight:600}
@@ -68,6 +68,19 @@ footer{color:var(--mut);font-size:13px;padding:22px;text-align:center}
 .docbtns{display:flex;gap:6px;flex-wrap:wrap}
 @media print{.topbar,.side,.btn,.tabs,#menuBtn{display:none!important}.main{padding:0}.card{box-shadow:none}}
 
+.sheetwrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff;max-height:70dvh}
+table.sheet{min-width:640px;border-collapse:separate;border-spacing:0}
+table.sheet th,table.sheet td{border-bottom:1px solid var(--line);border-inline-end:1px solid var(--line);padding:0}
+table.sheet thead th{position:sticky;top:0;background:#e8f0ee;color:var(--teal);text-align:center;padding:8px 6px;z-index:2}
+table.sheet .rn{background:#f2f7f6;color:var(--mut);text-align:center;font-weight:700;padding:8px 6px;position:sticky;inset-inline-start:0;z-index:1}
+table.sheet td.lab{padding:8px 10px;white-space:normal;min-width:190px}
+table.sheet input{width:100%;min-height:44px;border:0;padding:8px 10px;text-align:end;font-variant-numeric:tabular-nums;background:transparent;color:var(--ink)}
+table.sheet input:focus{background:#fff8ea;outline:2px solid var(--amber);outline-offset:-2px}
+table.sheet tr.tot td{padding:10px;font-weight:800;background:#fdf6e9;text-align:end}
+.lesson{border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0;background:#fff}
+.lesson .ex{background:#f2f7f6;border-radius:10px;padding:10px 12px;margin:8px 0}
+.step{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}.step .ic2{font-size:20px;line-height:1.3}
 /* visual polish 2026-12-27 */
 .brand small{font-size:12.5px}
 .kpi .d,.tag{font-size:13px}
@@ -105,11 +118,11 @@ const fmt=n=>Math.round(n).toLocaleString("en-US");
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 let lang=localStorage.getItem("mizan-lang")||"ar";
 const T={
-ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",settings:"الإعدادات",import:"الاستيراد الذكي",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 4 — جداول متكررة ومقدمات ومؤجلات واهلاك وابعاد تحليلية، 2026-12-27) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وتقارير — كل عملية ترحّل قيودها فورًا وتتحرك القوائم لحظيًا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
-en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",settings:"Settings",import:"Smart Import",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 4 — recurring, prepaid, deferred, depreciation schedules & analytical dimensions, 2026-12-27) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll and reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
+ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",settings:"الإعدادات",import:"الاستيراد الذكي",setup:"الاعداد والتعليم",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 5 — اعداد موجه وارصدة افتتاحية بشيت شبه Excel وطبقة تعليم عربية، 2026-12-27) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وتقارير — كل عملية ترحّل قيودها فورًا وتتحرك القوائم لحظيًا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
+en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",settings:"Settings",import:"Smart Import",setup:"Setup & learn",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 5 — guided setup, Excel-like opening balances & Arabic learning layer, 2026-12-27) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll and reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
 const t=k=>(T[lang]&&T[lang][k])||k;
-const MODULES=[["dashboard","📊","#e3f0f2"],["accounting","📒","#fdf0da"],["sales","🧾","#e2f4ea"],["purchases","🛒","#fdeeda"],["inventory","📦","#e8e6f7"],["treasury","🏦","#e3eff7"],["hr","👥","#fbe7ef"],["reports","📈","#eef7e2"],["import","📥","#e2f4ea"],["settings","⚙️","#eceff1"]];
-const MOD_DESC={dashboard:["مؤشرات ورسوم حية","Live KPIs & charts"],accounting:["قيود وأستاذ وميزان وقوائم","Journals, ledger, statements"],sales:["فواتير وتحصيل وأعمار ديون","Invoices, collections, aging"],purchases:["فواتير موردين وسداد","Bills & supplier payments"],inventory:["أصناف وجرد وتنبيهات","Items, counts, alerts"],treasury:["خزينة وبنك وتسوية","Cash, bank, reconciliation"],hr:["موظفون وسلف ورواتب","Employees, advances, payroll"],reports:["أرباح فروع ومطابقات","Branch P&L & reconciliations"],import:["Excel وCSV بترتيب أعمدة ذكي","Excel/CSV with smart column mapping"],settings:["شركة وفروع وضريبة ونسخ احتياطي","Company, branches, VAT, backup"]};
+const MODULES=[["dashboard","📊","#e3f0f2"],["accounting","📒","#fdf0da"],["sales","🧾","#e2f4ea"],["purchases","🛒","#fdeeda"],["inventory","📦","#e8e6f7"],["treasury","🏦","#e3eff7"],["hr","👥","#fbe7ef"],["reports","📈","#eef7e2"],["import","📥","#e2f4ea"],["setup","🧭","#fdf0da"],["settings","⚙️","#eceff1"]];
+const MOD_DESC={dashboard:["مؤشرات ورسوم حية","Live KPIs & charts"],accounting:["قيود وأستاذ وميزان وقوائم","Journals, ledger, statements"],sales:["فواتير وتحصيل وأعمار ديون","Invoices, collections, aging"],purchases:["فواتير موردين وسداد","Bills & supplier payments"],inventory:["أصناف وجرد وتنبيهات","Items, counts, alerts"],treasury:["خزينة وبنك وتسوية","Cash, bank, reconciliation"],hr:["موظفون وسلف ورواتب","Employees, advances, payroll"],reports:["أرباح فروع ومطابقات","Branch P&L & reconciliations"],import:["Excel وCSV بترتيب أعمدة ذكي","Excel/CSV with smart column mapping"],setup:["اعداد موجه وارصدة افتتاحية وتعليم","Guided setup, opening balances, learning"],settings:["شركة وفروع وضريبة ونسخ احتياطي","Company, branches, VAT, backup"]};
 function seed(){
  const S={company:"شركة النور التجارية (تجريبي)",currency:"EGP",vat:14,
  branches:[{id:"b1",name:"الفرع الرئيسي — القاهرة"},{id:"b2",name:"فرع التجمع"},{id:"b3",name:"فرع مدينة نصر"}],
@@ -249,7 +262,15 @@ function migratePhase4(st){st.schedules=st.schedules||[];
  ["channels","projects","costCenters"].forEach(k=>st.dimensions[k]=st.dimensions[k]||[]);
  [["1060","مصروفات مدفوعة مقدما","asset"],["1070","مجمع الاهلاك","asset"],["2040","ايرادات مؤجلة","liab"],["2050","مصروفات مستحقة","liab"],["5070","مصروف اهلاك","expense"]]
  .forEach(a=>{if(!st.accounts.some(x=>x.code===a[0]))st.accounts.push({code:a[0],name:a[1],type:a[2]})});
- st.seq=st.seq||{};st.seq.sched=st.seq.sched||(st.schedules.length+1);st.seq.dim=st.seq.dim||1;st.phase4=true;return st}
+ st.seq=st.seq||{};st.seq.sched=st.seq.sched||(st.schedules.length+1);st.seq.dim=st.seq.dim||1;st.phase4=true;return migratePhase5(st)}
+function migratePhase5(st){
+ if(!st.accounts.some(x=>x.code==="3090"))st.accounts.push({code:"3090",name:"ارصدة افتتاحية (وسيط)",type:"equity"});
+ st.setup=st.setup||{};const su=st.setup;
+ su.businessType=su.businessType||"general";su.goLiveDate=su.goLiveDate||"";
+ su.manualChecks=su.manualChecks||{};su.learn=su.learn||{};su.quiz=su.quiz||{};
+ su.opening=su.opening||{date:"",branch:(st.branches[0]||{}).id||"b1",lines:{},status:"draft",journalId:"",postedAt:"",reversalId:""};
+ su.opening.lines=su.opening.lines||{};
+ st.phase5=true;return st}
 function audit(action,record,before,after,reason){S.auditLog=S.auditLog||[];
  S.auditLog.unshift({id:"AUD-"+(S.seq.audit++),at:new Date().toISOString(),actor:wsName(),action,record:String(record||""),
  before:String(before??""),after:String(after??""),reason:String(reason||"")});if(S.auditLog.length>500)S.auditLog.length=500}
@@ -642,7 +663,7 @@ function vSettings(){return "<h1>"+t("settings")+'</h1><div class="card"><form i
  +S.branches.map((b,i)=>'<label>'+t("branch")+" "+(i+1)+'<input name="br'+i+'" value="'+esc(b.name)+'"></label>').join("")
  +'</div><p class="row"><button class="btn">'+t("save")+'</button><button type="button" class="btn alt" id="resetBtn">↺ '+t("reset")+"</button></p></form>"
  +'</div>'+wsManagerHtml()}
-const VIEWS={home:vHome,dashboard:vDash,accounting:vAcc,sales:vSales,purchases:vPurch,inventory:vInv,treasury:vTreas,hr:vHR,reports:vReports,import:vImport,settings:vSettings};
+const VIEWS={home:vHome,dashboard:vDash,accounting:vAcc,sales:vSales,purchases:vPurch,inventory:vInv,treasury:vTreas,hr:vHR,reports:vReports,import:vImport,setup:vSetup,settings:vSettings};
 /* ===== Phase 4: schedules preview/approval + analytical dimensions ===== */
 function dimOptions(kind,sel){const list=(S.dimensions||{})[kind]||[];
  return '<option value="">— '+(lang==="ar"?"غير موسوم":"Untagged")+' —</option>'
@@ -924,7 +945,7 @@ function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   S.branches.forEach(b=>{const p=pl({branch:b.id,month:monthF});
    out+='"'+b.name+'",'+(-bal("4010",{branch:b.id,month:monthF}))+","+p.exp+","+p.net+"\n"});
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+out],{type:"text/csv"}));
-  a.download="mizan-report-"+monthF+".csv";a.click()};bindPhase3();bindPhase4();bindExtra()}
+  a.download="mizan-report-"+monthF+".csv";a.click()};bindPhase3();bindPhase4();bindPhase5();bindExtra()}
 $("#menuBtn").onclick=()=>$("#sideNav").classList.toggle("open");
 $("#homeBtn").onclick=()=>go("home");
 $("#langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("mizan-lang",lang);render()};
@@ -936,6 +957,185 @@ $("#bellBtn").onclick=()=>{const low=S.items.filter(i=>i.qty<i.min).map(i=>i.nam
 $("#globalSearch").oninput=e=>{const q=e.target.value.trim().toLowerCase();if(q.length<2)return;
  const hit=MODULES.find(m=>t(m[0]).toLowerCase().includes(q)||m[0].includes(q));
  if(hit)go(hit[0])};
+
+
+/* ===== Phase 5: guided setup + opening sheet + Arabic learning ===== */
+let setupTab="guide";
+const LESSONS=[
+ {id:"drCr",title:"مدين ودائن ببساطة",body:"كل قيد له طرفان متساويان. الاصل والمصروف يزيدان في المدين، والالتزام وحقوق الملكية والايراد يزيدون في الدائن. اسال نفسك: ايه اللي زاد وايه اللي قل؟",ex:"اشتريت بضاعة نقدا 5000: مدين مخزون 5000، دائن خزينة 5000. المخزون زاد والخزينة قلت.",q:"بعت بضاعة بالاجل 3000. العميل يكون؟",opts:["مدين 3000","دائن 3000","مش بيظهر"],ans:0,why:"حقك عند العميل زاد، والاصل يزيد مدينا. الطرف التاني ايراد مبيعات دائن."},
+ {id:"opening",title:"القيد الافتتاحي",body:"لما تبدا على نظام جديد وانت شغال من قبل، الارصدة الافتتاحية هي صورة المركز المالي في اليوم اللي قبل اول حركة: خزينة وبنك وعملاء ومخزون واصول في المدين، وموردون وقروض وراس مال في الدائن. تاريخ واحد لكل الارصدة.",ex:"خزينة 10000 ومخزون 20000 وموردون 5000، الفرق 25000 يروح حساب الارصدة الافتتاحية الوسيط ثم يقفل في راس المال.",q:"احسن تاريخ للارصدة الافتتاحية؟",opts:["تاريخ مختلف لكل حساب","اليوم اللي قبل اول حركة على النظام","اخر السنة الجاية"],ans:1,why:"تاريخ واحد قبل البداية يخلي المراجعة سهلة ومفيش حركات تتخلط."},
+ {id:"tb",title:"ميزان المراجعة",body:"ميزان المراجعة قائمة بكل حساب ورصيده مدين او دائن. مجموع المدين لازم يساوي مجموع الدائن. لو الفرق مش صفر، فيه قيد ناقص او مبلغ في الطرف الغلط.",ex:"مدين 120000 ودائن 120000 يعني الميزان متوازن. التوازن شرط مهم لكنه مش دليل ان كل حاجة صح، ممكن مبلغ يتصنف غلط والميزان يتوازن برضه.",q:"الميزان متوازن. ده معناه؟",opts:["كل حاجة صح اكيد","القيود متوازنة حسابيا، ولسه محتاج مراجعة تصنيف","مفيش ارباح"],ans:1,why:"التوازن يثبت تساوي الطرفين فقط."},
+ {id:"plBs",title:"قائمة الدخل والمركز المالي",body:"قائمة الدخل عن فترة: ايرادات ناقص مصروفات يساوي صافي ربح او خسارة. المركز المالي في لحظة: اصول تساوي التزامات زائد حقوق ملكية. الايراد والمصروف بيقفلوا اخر السنة، والاصول والالتزامات بتكمل.",ex:"مبيعات شهر 80000 ومصروفات 65000 يبقى ربح الشهر 15000 في قائمة الدخل. البنك والمخزون والموردون يظهروا في المركز المالي.",q:"الايجار الشهري يظهر فين؟",opts:["قائمة الدخل كمصروف","المركز المالي كاصل","مش بيظهر"],ans:0,why:"الايجار مصروف فترة."},
+ {id:"prepaid",title:"مقدمات ومستحقات واهلاك",body:"دفعت تامين سنة مقدما؟ ده اصل مدفوع مقدم بيتحول مصروف كل شهر. استلمت خدمة ولسه ما دفعتش؟ مصروف مستحق. الاهلاك بيوزع تكلفة الاصل على عمره الانتاجي، مش مصروف نقدي جديد.",ex:"تامين 12000 عن سنة: كل شهر مصروف 1000 من حساب المدفوع مقدما. في ميزان الجداول بمعاينة واعتماد قبل الترحيل.",q:"اصل تكلفته 60000 وعمره 5 سنين وخردة صفر. اهلاك السنة خط مستقيم؟",opts:["60000","12000","3000"],ans:1,why:"60000 على 5 يساوي 12000 في السنة."},
+ {id:"bank",title:"مطابقة البنك بالاستثناء",body:"قارن كشف البنك بدفاترك سطر بسطر. اللي مطابق يعدي، والباقي استثناءات: مصاريف بنكية، فوائد، شيكات معلقة، ايداعات بالطريق، او خطا. ما تعملش قيد تسوية قبل ما تفهم سبب الفرق.",ex:"الكشف اقل من الدفاتر 450 مصاريف بنكية: قيد مدين مصروفات بنكية ودائن بنك 450 بعد المراجعة.",q:"شيك اصدرته ولسه ما اتصرفش من البنك. ده؟",opts:["مصروف جديد","فرق توقيت شيك معلق","ايراد"],ans:1,why:"القيد اتسجل عند الاصدار، والبنك لسه ما خصمش."},
+ {id:"close",title:"اقفال الشهر",body:"قبل قفل الشهر: راجع قيود غير متوازنة، مستندات مسودة، استثناءات بنك، مخزون سالب، دفعات غير مخصصة، واعمار عملاء وموردين مقابل حساب الرقابة. القفل يمنع التعديل بالغلط، وفتحه لازم يكون بسبب موثق.",ex:"في ميزان فحوصات اقفال تلقائية في الخزينة والبنك، والقفل بيحذر لو فيه بنود مفتوحة.",q:"اكتشفت خطا في شهر مقفل. تعمل ايه؟",opts:["تعدل من غير ما حد يعرف","فتح موثق بسبب او قيد تصحيح في شهر مفتوح حسب السياسة","تمسح القيد"],ans:1,why:"التوثيق يحمي الدفاتر من التعديل الصامت."}];
+function vSetup(){const ar=lang==="ar";const su=S.setup||{};const op=su.opening||{lines:{},status:"draft"};
+ const tabs=[["guide",ar?"اعداد موجه":"Guided setup"],["opening",ar?"ارصدة افتتاحية (شيت)":"Opening balances (sheet)"],["learn",ar?"تعليم بالعربي":"Learn (Arabic)"]];
+ let body="";
+ if(setupTab==="guide"){
+  const prog=setupProgress(S);
+  const labels={company:ar?"بيانات الشركة والعملة والضريبة من الاعدادات":"Company, currency, VAT in Settings",
+   branches:ar?"اسماء الفروع مظبوطة":"Branch names set",chart:ar?"راجعت دليل الحسابات (تاكيد يدوي)":"Chart of accounts reviewed (manual confirm)",
+   customers:ar?"عندك عملاء على الاقل عميل واحد":"At least one customer",suppliers:ar?"عندك موردين":"At least one supplier",
+   items:ar?"عندك اصناف":"At least one item",employees:ar?"عندك موظفين":"At least one employee",
+   opening:ar?"رحلت الارصدة الافتتاحية":"Opening balances posted",
+   clearingZero:ar?"حساب الارصدة الافتتاحية الوسيط بقى صفر (اتقفل في راس المال)":"Opening clearing account is zero (closed to capital)",
+   firstDoc:ar?"اول فاتورة بيع او شراء":"First sales or purchase document",
+   bank:ar?"استوردت كشف بنك للمطابقة":"Bank statement imported for matching",
+   backup:ar?"نزلت نسخة احتياطية JSON":"JSON backup downloaded"};
+  const hints={opening:ar?"من تبويب الارصدة الافتتاحية هنا":"From the opening tab here",
+   clearingZero:ar?"زر الاقفال في تبويب الارصدة بعد الترحيل":"Close button in the opening tab after posting",
+   backup:ar?"من الاعدادات، وكررها بانتظام":"From Settings, repeat regularly"};
+  body='<div class="card"><h2>🧭 '+(ar?"المرحلة 5 — اعداد موجه (2026-12-27)":"Phase 5 — guided setup (2026-12-27)")+"</h2>"
+  +'<p class="sub">'+(ar?"الخطوات بتتحسب من بياناتك الفعلية مش علامات وهمية. امش بالترتيب: شركة وفروع، دليل حسابات، عملاء وموردون واصناف، ارصدة افتتاحية بتاريخ واحد قبل اول حركة، اقفل الوسيط في راس المال، وبعدين اول مستند ومطابقة بنك ونسخة احتياطية."
+   :"Steps are computed from your real data. Order: company and branches, chart, parties and items, opening balances on one date before the first transaction, close clearing to capital, then first document, bank matching and backup.")+"</p>"
+  +'<div class="bar" role="progressbar" aria-valuenow="'+prog.pct+'"><i style="width:'+prog.pct+'%"></i></div>'
+  +"<p><b>"+prog.done+" / "+prog.total+" · "+prog.pct+"%</b></p>"
+  +setupSteps(S).map(s=>'<div class="step"><span class="ic2">'+(s.done?"✅":"⬜")+'</span><div><b>'+labels[s.key]+"</b>"
+    +(hints[s.key]?'<div class="sub" style="margin:0">'+hints[s.key]+"</div>":"")
+    +(s.key==="chart"&&!s.done?' <button class="btn sm alt" id="chartConfirm">'+(ar?"راجعت الدليل":"I reviewed the chart")+"</button>":"")
+    +"</div></div>").join("")
+  +'<form id="setupForm" style="margin-top:14px"><div class="f">'
+  +'<label>'+(ar?"نوع النشاط (حسابات مقترحة)":"Business type (suggested accounts)")+'<select name="businessType">'
+  +[["general",ar?"عام":"General"],["trading",ar?"تجارة":"Trading"],["restaurant",ar?"مطعم":"Restaurant"],["services",ar?"خدمات":"Services"],["clinic",ar?"عيادة وصيدلية":"Clinic & pharmacy"],["construction",ar?"مقاولات":"Construction"]]
+    .map(x=>'<option value="'+x[0]+'"'+(su.businessType===x[0]?" selected":"")+">"+x[1]+"</option>").join("")+"</select></label>"
+  +'<label>'+(ar?"تاريخ بدء التشغيل على النظام":"Go-live date")+'<input type="date" name="goLiveDate" value="'+esc(su.goLiveDate||"")+'"></label>'
+  +"</div><p class=\"row\"><button class=\"btn\">"+(ar?"حفظ الاعداد":"Save setup")+'</button>'
+  +'<button type="button" class="btn alt" id="presetBtn">'+(ar?"ضيف الحسابات المقترحة للنشاط":"Add suggested accounts")+"</button></p>"
+  +'<p class="sub">'+(ar?"تاريخ الارصدة الافتتاحية بيبقى اليوم اللي قبل بدء التشغيل تلقائيا في تبويب الارصدة. الحسابات المقترحة بتتضاف بس لو مش موجودة، ومش بتمس حساباتك الحالية."
+   :"Opening date defaults to the day before go-live. Suggested accounts are added only if missing.")+"</p></form></div>";
+ }
+ if(setupTab==="opening"){
+  const accs=openingAccounts(S.accounts);const lines=op.lines||{};const tot=openingTotals(lines);
+  const posted=op.status==="posted";
+  const openCust=S.invoices.reduce((s,d)=>s+docOpen(d),0),openSup=S.bills.reduce((s,d)=>s+docOpen(d),0);
+  const stockVal=S.items.reduce((s,i)=>s+i.qty*i.cost,0);
+  const sheetRows=accs.map((a,i)=>{const x=lines[a.code]||{};
+   return '<tr><td class="rn">'+(i+2)+'</td><td class="lab"><b>'+a.code+"</b> "+esc(a.name)+' <small class="sub">'+a.type+"</small></td>"
+   +'<td><input class="opcell" data-code="'+a.code+'" data-side="debit" inputmode="decimal" value="'+(x.debit||"")+'" '+(posted?"disabled":"")+' aria-label="'+a.code+' debit"></td>'
+   +'<td><input class="opcell" data-code="'+a.code+'" data-side="credit" inputmode="decimal" value="'+(x.credit||"")+'" '+(posted?"disabled":"")+' aria-label="'+a.code+' credit"></td></tr>'}).join("");
+  const clearingBal=bal("3090");
+  body='<div class="card"><h2>🧾 '+(ar?"ارصدة افتتاحية — شيت شبه Excel":"Opening balances — Excel-like sheet")+"</h2>"
+  +'<p class="sub">'+(ar?"حسابات المركز المالي بس (اصول والتزامات وحقوق ملكية)، الايراد والمصروف مش هنا. اكتب مدين او دائن لكل حساب، والصق من Excel بترتيب: الكود ثم مدين ثم دائن (Tab بين الاعمدة)، وانزل بالانتر او السهم. الفرق بيروح حساب 3090 الوسيط في معاينة القيد، وبعد الترحيل اقفله في راس المال."
+   :"Balance-sheet accounts only. Debit or credit per account; paste from Excel as code, debit, credit; Enter/arrow moves down. Difference goes to 3090 clearing in the preview, then close it to capital after posting.")+"</p>"
+  +'<form id="openingMeta"><div class="f">'
+  +'<label>'+(ar?"تاريخ الارصدة الافتتاحية":"Opening date")+'<input type="date" name="date" value="'+esc(op.date||(su.goLiveDate?dayBefore(su.goLiveDate):""))+'" '+(posted?"disabled":"")+"></label>"
+  +'<label>'+t("branch")+'<select name="branch" '+(posted?"disabled":"")+">"+S.branches.map(b=>'<option value="'+b.id+'"'+(op.branch===b.id?" selected":"")+">"+esc(b.name)+"</option>").join("")+"</select></label>"
+  +'<label>'+(ar?"الحالة":"Status")+'<input value="'+(posted?(ar?"مرحلة":"Posted")+" "+esc(op.journalId||""):(ar?"مسودة":"Draft"))+'" disabled></label>'
+  +"</div></form>"
+  +'<div class="sheetwrap" style="margin-top:12px"><table class="sheet"><thead><tr><th></th><th>A · '+(ar?"الحساب":"Account")+'</th><th>B · '+(ar?"مدين":"Debit")+'</th><th>C · '+(ar?"دائن":"Credit")+"</th></tr></thead><tbody>"
+  +sheetRows
+  +'<tr class="tot"><td class="rn">'+(accs.length+2)+'</td><td style="text-align:start">=SUM · '+t("total")+'</td><td id="opTotD">'+fmt(tot.debit)+'</td><td id="opTotC">'+fmt(tot.credit)+"</td></tr>"
+  +"</tbody></table></div>"
+  +'<div class="check'+(Math.abs(tot.diff)>0.01?" bad":"")+'" id="opDiff">⚖️ '+(ar?"الفرق (مدين ناقص دائن): ":"Difference (debit minus credit): ")+fmt(tot.diff)
+  +(Math.abs(tot.diff)>0.01?(ar?" — هيظهر في المعاينة على حساب 3090 الوسيط بالطرف العكسي":" — preview puts it on 3090 clearing, opposite side"):" ✓")+"</div>"
+  +'<div class="grid cols2"><div class="card"><h3>'+(ar?"فحوصات قبل الترحيل":"Pre-post checks")+"</h3>"
+  +"<p>"+(ar?"عملاء مفتوح من المستندات: ":"Open customer documents: ")+fmt(openCust)+" · "+(ar?"المكتوب في الشيت 1030 مدين: ":"Sheet 1030 debit: ")+fmt((lines["1030"]||{}).debit||0)+"</p>"
+  +"<p>"+(ar?"موردون مفتوح من المستندات: ":"Open supplier documents: ")+fmt(openSup)+" · "+(ar?"المكتوب في الشيت 2010 دائن: ":"Sheet 2010 credit: ")+fmt((lines["2010"]||{}).credit||0)+"</p>"
+  +"<p>"+(ar?"قيمة المخزون من الاصناف: ":"Stock value from items: ")+fmt(stockVal)+" · "+(ar?"المكتوب في الشيت 1040 مدين: ":"Sheet 1040 debit: ")+fmt((lines["1040"]||{}).debit||0)+"</p>"
+  +'<p class="sub">'+(ar?"دي مقارنة للتنبيه بس: لو هتدخل فواتير مفتوحة كمستندات، ما تكررش نفس الرصيد هنا وهنا. اختار مكان واحد لكل رصيد."
+   :"Heads-up only: do not enter the same open balance both as documents and here. One place per balance.")+"</p></div>"
+  +'<div class="card"><h3>'+(ar?"معاينة القيد الافتتاحي":"Opening journal preview")+"</h3>"
+  +(openingJournalLines(lines).length?tbl([[t("account")],[t("debit"),1],[t("credit"),1]],
+     openingJournalLines(lines).map(l=>"<tr><td>"+accName(l[0])+'</td><td class="num">'+fmt(l[1])+'</td><td class="num">'+fmt(l[2])+"</td></tr>").join(""))
+    :'<p class="sub">'+(ar?"اكتب ارصدة الاول":"Enter balances first")+"</p>")
+  +"</div></div>"
+  +'<p class="row" style="margin-top:14px">'
+  +(!posted?'<button class="btn" id="openingPost">📌 '+(ar?"ترحيل القيد الافتتاحي":"Post opening journal")+"</button>"
+            +'<button class="btn alt" id="openingCsv">⬇ CSV</button>'
+            +'<label class="btn alt" style="display:inline-flex;align-items:center;cursor:pointer">'+(ar?"لصق/استيراد CSV":"Import CSV")+'<input type="file" id="openingFile" accept=".csv,.txt" hidden></label>'
+    :'<button class="btn amber" id="openingClose" '+(Math.abs(clearingBal)<=0.01?"disabled":"")+">"+(ar?"اقفل 3090 الوسيط في راس المال":"Close 3090 clearing to capital")+" ("+fmt(Math.abs(clearingBal))+")</button>"
+     +'<button class="btn alt" id="openingReverse">'+(ar?"عكس القيد الافتتاحي للتصحيح":"Reverse opening journal to correct")+"</button>")
+  +"</p>"
+  +'<p class="sub">'+(ar?"بعد الترحيل والاقفال، اقفل فترة شهر الافتتاح من الخزينة والبنك عشان ما تتعدلش بالغلط. التصحيح بعكس القيد، مش مسح صامت."
+   :"After posting and closing, lock the opening month in Treasury so it is not edited by mistake. Correct by reversal, never silent deletion.")+"</p></div>";
+ }
+ if(setupTab==="learn"){
+  const done=LESSONS.filter(l=>su.learn&&su.learn[l.id]).length;
+  body='<div class="card"><h2>🎓 '+(ar?"طبقة تعليم بالعربي":"Arabic learning layer")+"</h2>"
+  +'<p class="sub">'+(ar?"دروس قصيرة بامثلة ارقام وتمرين صغير، مكتوبة لميزان. خلصت "+done+" من "+LESSONS.length+". دي تعليم اساسيات، مش استشارة ضريبية ولا بديل عن محاسبك او المكتب الخارجي."
+   :"Short Arabic lessons with numeric examples and a small exercise. Basics only, not tax advice.")+"</p>"
+  +'<div class="bar"><i style="width:'+Math.round(done/LESSONS.length*100)+'%"></i></div>'
+  +LESSONS.map((l,i)=>{const q=su.quiz&&su.quiz[l.id];const isDone=su.learn&&su.learn[l.id];
+   return '<div class="lesson"><h3>'+(i+1)+". "+l.title+(isDone?' <span class="tag ok">✓</span>':"")+"</h3><p>"+l.body+'</p><div class="ex"><b>'+(ar?"مثال: ":"Example: ")+"</b>"+l.ex+"</div>"
+   +"<p><b>"+(ar?"تمرين: ":"Exercise: ")+"</b>"+l.q+"</p>"
+   +'<div class="row">'+l.opts.map((o,oi)=>'<button class="btn sm '+(q!==undefined&&q===oi?(oi===l.ans?"amber":"alt"):"alt")+'" data-quiz="'+l.id+":"+oi+'">'+o+"</button>").join("")+"</div>"
+   +(q!==undefined?'<p class="'+(q===l.ans?"":"")+'">'+(q===l.ans?"✅ ":"❌ ")+l.why+"</p>":"")
+   +'<p><button class="btn sm alt" data-lesson="'+l.id+'">'+(isDone?(ar?"اتعلمتها ✓ (اضغط للالغاء)":"Done ✓ (undo)"):(ar?"علم عليها اتعلمتها":"Mark as learned"))+"</button></p></div>"}).join("")
+  +"</div>";
+ }
+ return "<h1>"+t("setup")+'</h1><p class="sub">'+(ar?"المرحلة 5 · 2026-12-27 — اعداد موجه وارصدة افتتاحية وتعليم":"Phase 5 · 2026-12-27 — guided setup, opening balances, learning")
+  +'</p><div class="tabs">'+tabs.map(x=>'<button data-setuptab="'+x[0]+'" class="'+(setupTab===x[0]?"on":"")+'">'+x[1]+"</button>").join("")+"</div>"+body}
+function bindPhase5(){const ar=lang==="ar";
+ $$("[data-setuptab]").forEach(b=>b.onclick=()=>{setupTab=b.dataset.setuptab;render()});
+ const cc=$("#chartConfirm");if(cc)cc.onclick=()=>{S.setup.manualChecks.chart=true;audit("setupChart","chart","","reviewed","");save();render()};
+ const sf=$("#setupForm");if(sf)sf.onsubmit=e=>{e.preventDefault();const f=new FormData(sf);
+  S.setup.businessType=f.get("businessType");S.setup.goLiveDate=f.get("goLiveDate")||"";
+  if(S.setup.goLiveDate&&S.setup.opening.status!=="posted")S.setup.opening.date=dayBefore(S.setup.goLiveDate);
+  audit("setupSave",S.setup.businessType,"",S.setup.goLiveDate,"");save();toast("✓");render()};
+ const pb=$("#presetBtn");if(pb)pb.onclick=()=>{const type=sf?new FormData(sf).get("businessType"):S.setup.businessType;
+  let added=0;(BUSINESS_PRESETS[type]||[]).forEach(a=>{if(!S.accounts.some(x=>x.code===a[0])){S.accounts.push({code:a[0],name:a[1],type:a[2]});added++}});
+  S.setup.businessType=type;audit("setupPreset",type,"",added+" accounts","");save();
+  toast("✓ "+added+" "+(ar?"حساب اتضاف":"accounts added"));render()};
+ const cells=$$(".opcell");
+ const readSheet=()=>{const lines={};cells.forEach(c=>{const v=num(c.value);
+   lines[c.dataset.code]=lines[c.dataset.code]||{debit:0,credit:0};lines[c.dataset.code][c.dataset.side]=v>0?v:0});
+  S.setup.opening.lines=lines;return lines};
+ cells.forEach((c,idx)=>{c.onchange=()=>{readSheet();save();render()};
+  c.onkeydown=e=>{if(e.key==="Enter"||e.key==="ArrowDown"){e.preventDefault();const n=cells[idx+2];if(n)n.focus()}
+   if(e.key==="ArrowUp"){e.preventDefault();const n=cells[idx-2];if(n)n.focus()}};
+  c.onpaste=e=>{const text=(e.clipboardData||window.clipboardData).getData("text");
+   if(!/\t|\n/.test(text))return;e.preventDefault();
+   const r=parseOpeningPaste(text,S.accounts);
+   Object.assign(S.setup.opening.lines,r.lines);save();
+   toast((ar?"اتلصق ":"Pasted ")+r.applied+(r.errors.length?" · "+(ar?"اخطاء صفوف: ":"row errors: ")+r.errors.map(x=>x.row).join(","):" ✓"));
+   render()}});
+ const meta=$("#openingMeta");
+ const readMeta=()=>{if(!meta)return;const f=new FormData(meta);
+  S.setup.opening.date=f.get("date")||"";S.setup.opening.branch=f.get("branch")||S.branches[0].id};
+ if(meta)meta.onchange=()=>{readMeta();save()};
+ const oc=$("#openingCsv");if(oc)oc.onclick=()=>{readSheet();readMeta();save();
+  let out="code,account,debit,credit\n"+openingAccounts(S.accounts).map(a=>{const x=S.setup.opening.lines[a.code]||{};
+   return a.code+",\""+a.name+"\","+(x.debit||0)+","+(x.credit||0)}).join("\n");
+  download("mizan-opening-balances.csv","\ufeff"+out,"text/csv;charset=utf-8")};
+ const of=$("#openingFile");if(of)of.onchange=async()=>{const file=of.files[0];if(!file)return;
+  const text=await file.text();
+  const rows=text.split(/\r?\n/).filter(r=>r.trim()).map(r=>r.split(",").map(x=>x.trim().replace(/^"|"$/g,"")));
+  const bodyRows=rows.filter(r=>!/^(code|الكود)$/i.test(r[0]));
+  const asTsv=bodyRows.map(r=>[r[0],r[2]||r[1],r[3]||r[2]].join("\t")).join("\n");
+  const r=parseOpeningPaste(asTsv,S.accounts);Object.assign(S.setup.opening.lines,r.lines);
+  audit("openingImport","csv","",r.applied+" rows",r.errors.length+" errors");save();
+  toast((ar?"استوردت ":"Imported ")+r.applied+(r.errors.length?" · "+(ar?"اخطاء: ":"errors: ")+r.errors.map(x=>x.row).join(","):" ✓"));render()};
+ const opb=$("#openingPost");if(opb)opb.onclick=()=>{readSheet();readMeta();
+  const op=S.setup.opening;const errs=validateOpening(op.lines,op.date);
+  if(errs.length)return toast("✗ "+errs.join(", "));
+  if(isPeriodLocked(S.periodLocks,op.date))return toast("🔒 "+(ar?"شهر الافتتاح مقفل":"Opening month locked"));
+  const jid=post(op.date,op.branch||S.branches[0].id,ar?"قيد ارصدة افتتاحية":"Opening balances journal",openingJournalLines(op.lines));
+  if(!jid)return;
+  op.status="posted";op.journalId=jid;op.postedAt=new Date().toISOString();op.reversalId="";
+  audit("openingPost",jid,"draft","posted",op.date);save();toast("📌 "+jid);render()};
+ const ocl=$("#openingClose");if(ocl)ocl.onclick=()=>{const b=bal("3090");
+  if(Math.abs(b)<=0.01)return toast("✓ 0");
+  const date=S.setup.opening.date||today();
+  const lines=b<0?[["3090",-b],["3010",0,-b]]:[["3010",b],["3090",0,b]];
+  const jid=post(date,S.setup.opening.branch||S.branches[0].id,ar?"اقفال ارصدة افتتاحية في راس المال":"Close opening clearing to capital",lines);
+  if(!jid)return;audit("openingClose",jid,String(b),"0","");save();toast("✓ "+jid);render()};
+ const orv=$("#openingReverse");if(orv)orv.onclick=()=>{const op=S.setup.opening;
+  const orig=S.journal.find(j=>j.id===op.journalId);
+  if(!orig)return toast("✗ "+(ar?"القيد الاصلي مش موجود":"Original journal not found"));
+  if(!confirm(ar?"عكس القيد الافتتاحي بقيد عكسي وفتح الشيت للتعديل؟":"Reverse the opening journal and reopen the sheet?"))return;
+  const lines=orig.lines.map(l=>[l.acc,l.credit,l.debit]).filter(l=>l[1]||l[2]);
+  const jid=post(orig.date,orig.branch,(ar?"عكس قيد ارصدة افتتاحية ":"Reversal of opening journal ")+orig.id,lines);
+  if(!jid)return;
+  op.status="draft";op.reversalId=jid;op.journalId="";
+  audit("openingReverse",orig.id,"posted","reversed "+jid,"");save();toast("↩ "+jid);render()};
+ $$("[data-quiz]").forEach(b=>b.onclick=()=>{const[id,oi]=b.dataset.quiz.split(":");
+  S.setup.quiz[id]=+oi;const lesson=LESSONS.find(l=>l.id===id);
+  if(lesson&&+oi===lesson.ans)S.setup.learn[id]=true;
+  save();render()});
+ $$("[data-lesson]").forEach(b=>b.onclick=()=>{const id=b.dataset.lesson;
+  S.setup.learn[id]=!S.setup.learn[id];save();render()});
+}
 
 /* ===== Phase 1: local-first real use — workspaces, smart import, formatted Excel export, backup ===== */
 //PURE-START
@@ -1144,6 +1344,59 @@ function dimensionPL(journal,accounts,key,month,branches,dimensions){
   net:Math.round((r.income-r.expense)*100)/100})).sort((a,b)=>b.net-a.net)}
 function scheduleDue(schedules,asOf){return (schedules||[]).filter(s=>s.status!=="stopped")
  .flatMap(s=>scheduleInstallments(s).filter(x=>!x.posted&&x.date<=asOf).map(x=>({scheduleId:s.id,...x})))}
+
+/* Phase 5 pure logic: guided setup, opening balances sheet, learning */
+function openingAccounts(accounts){return (accounts||[]).filter(a=>["asset","liab","equity"].includes(a.type)&&a.code!=="3090")}
+function openingTotals(lines){let d=0,c=0,bad=[];
+ Object.entries(lines||{}).forEach(([code,x])=>{const dr=+x.debit||0,cr=+x.credit||0;
+  if(dr<0||cr<0)bad.push(code+":negative");if(dr>0&&cr>0)bad.push(code+":bothSides");d+=dr;c+=cr});
+ d=Math.round(d*100)/100;c=Math.round(c*100)/100;
+ return{debit:d,credit:c,diff:Math.round((d-c)*100)/100,bad}}
+function openingJournalLines(lines){const t=openingTotals(lines);const out=[];
+ Object.entries(lines||{}).forEach(([code,x])=>{const dr=+x.debit||0,cr=+x.credit||0;
+  if(dr>0)out.push([code,dr,0]);else if(cr>0)out.push([code,0,cr])});
+ if(Math.abs(t.diff)>0.01)out.push(t.diff>0?["3090",0,t.diff]:["3090",-t.diff,0]);
+ return out}
+function validateOpening(lines,date){const e=[];const t=openingTotals(lines);
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(date||""))e.push("date");
+ if(t.debit===0&&t.credit===0)e.push("empty");
+ t.bad.forEach(b=>e.push(b));return e}
+function dayBefore(dateStr){const d=new Date(dateStr+"T00:00:00Z");d.setUTCDate(d.getUTCDate()-1);return d.toISOString().slice(0,10)}
+function parseOpeningPaste(text,accounts){const codes=new Set((accounts||[]).map(a=>a.code));
+ const byName={};(accounts||[]).forEach(a=>byName[String(a.name).trim()]=a.code);
+ const lines={},errors=[];let applied=0;
+ String(text||"").split(/\r?\n/).forEach((row,i)=>{if(!row.trim())return;
+  const cells=row.split(/\t|;/).map(x=>x.trim());
+  if(/^(الكود|code|الحساب|account)$/i.test(cells[0]))return;
+  let code=cells[0];if(!codes.has(code))code=byName[code]||"";
+  if(!code){errors.push({row:i+1,error:"unknownAccount",value:cells[0]});return}
+  const dr=num(cells[1]),cr=num(cells[2]);
+  if(dr<0||cr<0||(dr>0&&cr>0)){errors.push({row:i+1,error:"badAmounts",value:row});return}
+  lines[code]={debit:dr,credit:cr};applied++});
+ return{lines,errors,applied}}
+function setupSteps(st){const su=st.setup||{};const op=su.opening||{};
+ const clearing=(st.journal||[]).reduce((s,j)=>(j.lines||[]).filter(l=>l.acc==="3090").reduce((x,l)=>x+(+l.debit||0)-(+l.credit||0),s),0);
+ return[
+  {key:"company",done:!!(st.company&&st.currency)},
+  {key:"branches",done:(st.branches||[]).length>0&&(st.branches||[]).every(b=>String(b.name||"").trim())},
+  {key:"chart",done:!!(su.manualChecks&&su.manualChecks.chart)},
+  {key:"customers",done:(st.customers||[]).length>0},
+  {key:"suppliers",done:(st.suppliers||[]).length>0},
+  {key:"items",done:(st.items||[]).length>0},
+  {key:"employees",done:(st.employees||[]).length>0},
+  {key:"opening",done:op.status==="posted"},
+  {key:"clearingZero",done:op.status==="posted"&&Math.abs(clearing)<=0.01},
+  {key:"firstDoc",done:(st.invoices||[]).length>0||(st.bills||[]).length>0},
+  {key:"bank",done:(st.bankStatements||[]).length>0},
+  {key:"backup",done:!!st.lastBackup}]}
+function setupProgress(st){const s=setupSteps(st);const done=s.filter(x=>x.done).length;
+ return{done,total:s.length,pct:Math.round(done/s.length*100)}}
+const BUSINESS_PRESETS={
+ general:[],trading:[["1080","بضاعة بالطريق","asset"],["2060","مصروفات شحن مستحقة","liab"],["5080","مصروفات نقل وشحن","expense"]],
+ restaurant:[["1080","مخزون خامات مطبخ","asset"],["4030","ايرادات توصيل","income"],["5080","تكلفة خامات مستهلكة","expense"],["5090","هالك وتالف","expense"]],
+ services:[["1080","اعمال تحت التنفيذ","asset"],["4030","ايرادات خدمات","income"],["5080","تكاليف مباشرة للخدمة","expense"]],
+ clinic:[["1080","مستحقات جهات تعاقد","asset"],["4030","ايرادات خدمات طبية","income"],["5080","مستلزمات طبية مستهلكة","expense"]],
+ construction:[["1080","اعمال تحت التنفيذ مقاولات","asset"],["2060","محتجزات مستحقة","liab"],["4030","ايرادات مقاولات","income"],["5080","تكاليف مواقع","expense"]]};
 //PURE-END
 function today(){return new Date().toISOString().slice(0,10)}
 function wsKey(id){return "mizan-ws-data-"+id}
@@ -1191,7 +1444,7 @@ function payAcc(){const el=$("#payMethod");return el?el.value:"1020"}
 function download(name,content,type){const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain;charset=utf-8"}));a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-function exportBackup(){const payload={app:"mizan-erp",version:4,exportedAt:new Date().toISOString(),
+function exportBackup(){const payload={app:"mizan-erp",version:5,exportedAt:new Date().toISOString(),
  workspace:WS.find(w=>w.id===activeWs),data:S};
  download("mizan-backup-"+wsName().replace(/[^\w؀-ۿ-]+/g,"-")+"-"+today()+".json",
   JSON.stringify(payload,null,2),"application/json");
@@ -1363,6 +1616,11 @@ function exportSheets(only){const o={branch:branchF,month:monthF},p=pl(o);
   rows:(S.schedules||[]).flatMap(sch=>scheduleInstallments(sch).map(x=>[sch.id+" "+sch.name,x.index+1,x.date,x.amount,(sch.posted&&sch.posted[x.index])?"مرحل":"معاينة", (sch.posted||{})[x.index]||""]))},
  {name:"Dimensions ابعاد",head:["البعد","القيمة","ايراد الشهر","مصروف الشهر","صافي"],
   rows:["branch","channel","project","costCenter"].flatMap(k=>dimensionPL(S.journal,S.accounts,k,monthF,S.branches,S.dimensions).map(r=>[k,r.label,r.income,r.expense,r.net]))},
+ {name:"Opening ارصدة افتتاحية",head:["الكود","الحساب","مدين","دائن","الحالة","تاريخ الافتتاح","قيد"],
+  rows:openingAccounts(S.accounts).map(a=>{const l=((S.setup||{}).opening||{}).lines||{};const x=l[a.code]||{};
+   return[a.code,a.name,+x.debit||0,+x.credit||0,((S.setup||{}).opening||{}).status||"draft",((S.setup||{}).opening||{}).date||"",((S.setup||{}).opening||{}).journalId||""]})},
+ {name:"Setup اعداد وتعليم",head:["البند","الحالة"],
+  rows:setupSteps(S).map(s=>[s.key,s.done?"done":"open"]).concat([["businessType",(S.setup||{}).businessType||"general"],["goLiveDate",(S.setup||{}).goLiveDate||""],["lessonsDone",Object.keys(((S.setup||{}).learn)||{}).filter(k=>S.setup.learn[k]).length]])},
  {name:"Inventory المخزون",head:["الكود","الصنف","الوحدة","الكمية","التكلفة","القيمة","الحد الأدنى"],
   rows:S.items.map(i=>[i.code,i.name,i.unit,i.qty,i.cost,i.qty*i.cost,i.min])},
  {name:"Cust Aging أعمار عملاء",head:["الفئة Bucket","المبلغ Amount"],rows:agingRows(S.invoices)},

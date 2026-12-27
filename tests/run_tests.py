@@ -77,7 +77,7 @@ for phrase in ["migratePhase2","docOpen","docPayStatus","allocateOldest","agingB
     check(f"phase2: {phrase}", phrase in html or phrase in readme)
 check("no silent delete of posted (guard)", 'doc.state!=="draft"' in html)
 check("draft delete only", "data-deldraft" in html and "حذف مسودة" in html)
-check("backup version 4 (old restores migrate)", 'version:4' in html)
+check("backup version 5 (old restores migrate)", 'version:5' in html)
 check("import creates allocations", html.count("allocations:[{docId:id,amount:paidAmt}]")==2)
 
 
@@ -102,6 +102,17 @@ for phrase in ["migratePhase4","scheduleInstallments","validateSchedule","parseS
     check(f"phase4: {phrase}", phrase in html or phrase in readme)
 check("approver differs from creator", "Approver must differ from creator" in html)
 check("posted schedule cannot delete", "Posted installments exist; stop instead of deleting" in html)
+
+
+# --- phase 5: guided setup, opening sheet, Arabic learning ---
+for phrase in ["migratePhase5","openingAccounts","openingTotals","openingJournalLines","validateOpening",
+               "parseOpeningPaste","setupSteps","setupProgress","BUSINESS_PRESETS","vSetup","bindPhase5",
+               "اعداد موجه","ارصدة افتتاحية","طبقة تعليم بالعربي","3090","Opening ارصدة افتتاحية",
+               "Setup اعداد وتعليم","data-setuptab","opcell","openingPost","openingClose","openingReverse",
+               "المرحلة 5","Phase 5"]:
+    check(f"phase5: {phrase}", phrase in html or phrase in readme)
+check("opening correction by reversal not delete", "openingReverse" in html and "عكس قيد ارصدة افتتاحية" in html)
+check("learning honest disclaimer", "مش استشارة ضريبية" in html)
 
 # --- logic checks via Node on pure functions ---
 import shutil, subprocess, tempfile, os
@@ -209,6 +220,20 @@ const dpl=dimensionPL(dj,dacc,"channel","2026-12",[{id:"b1",name:"Main"}],{chann
 assert("dimension PL untagged visible", dpl.find(r=>r.label==="Retail").net===600&&dpl.find(r=>r.id==="").net===-100);
 assert("dimension PL reconciles", dpl.reduce((s,r)=>s+r.net,0)===500);
 assert("schedule due only unposted active", scheduleDue([{...sch,posted:{0:"JE-1"}},{...sch,id:"S2",status:"stopped"}],"2027-03-01").length===1);
+
+const opLines={"1010":{debit:10000,credit:0},"1040":{debit:20000,credit:0},"2010":{debit:0,credit:5000}};
+assert("opening totals diff", openingTotals(opLines).diff===25000);
+const oj=openingJournalLines(opLines);
+assert("opening clearing line", oj.some(l=>l[0]==="3090"&&l[2]===25000));
+assert("opening journal balanced", oj.reduce((s,l)=>s+l[1],0)===oj.reduce((s,l)=>s+l[2],0));
+assert("opening both sides blocked", validateOpening({"1010":{debit:5,credit:5}},"2026-12-31").length>0);
+assert("opening empty blocked", validateOpening({},"2026-12-31").includes("empty"));
+assert("day before go-live", dayBefore("2027-01-01")==="2026-12-31");
+const paste=parseOpeningPaste("1010\\t7000\\t\\n2010\\t\\t2000\\n9999\\t5\\t",[{code:"1010",name:"Cash"},{code:"2010",name:"Suppliers"}]);
+assert("paste applied + numbered error", paste.applied===2&&paste.errors[0].row===3);
+const prog=setupProgress({company:"x",currency:"EGP",branches:[{name:"Main"}],customers:[{}],suppliers:[],items:[],employees:[],invoices:[],bills:[],bankStatements:[],journal:[],lastBackup:"",setup:{manualChecks:{},opening:{status:"draft"}}});
+assert("setup progress computed", prog.done===3&&prog.total===12);
+assert("opening accounts BS only", openingAccounts([{code:"1010",type:"asset"},{code:"4010",type:"income"},{code:"3090",type:"equity"}]).length===1);
 """
     with tempfile.NamedTemporaryFile("w",suffix=".js",delete=False,encoding="utf-8") as f:
         f.write(js); path=f.name

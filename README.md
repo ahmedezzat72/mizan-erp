@@ -13,6 +13,13 @@ An original, integrated, **local-first ERP web application usable for real work*
 
 > Designed by **Ahmed Ezzat Ahmed** (accountant — financial reporting, restaurant P&L, revenue reconciliation & Excel systems, Cairo & Remote). This is an original system: it is **not Odoo**, uses no Odoo code/branding/design, and makes **no claim of Odoo experience**. Built with AI assistance. The **Demo | تجريبي** workspace uses fully fictional SAMPLE data; create your own workspace for real data.
 
+## Phase 5 expansion (2026-12-27) | توسعة المرحلة الخامسة
+
+- **Guided setup اعداد موجه** — 12 steps computed from real data (company/branches, chart review confirm, customers, suppliers, items, employees, opening posted, clearing zero, first document, bank statement, backup) with progress bar. Business type (general/trading/restaurant/services/clinic/construction) suggests extra accounts added only if missing; go-live date sets the opening date to the day before.
+- **Opening balances sheet شيت ارصدة افتتاحية** — Excel-like grid (A/B/C columns, row numbers, sticky header, Enter/arrow-down navigation, paste from Excel as code/debit/credit with numbered row errors, CSV import/export). Balance-sheet accounts only, debit or credit per account, live totals and difference, journal preview before posting, difference on 3090 opening clearing then a close-to-capital action, correction by reversal journal never silent deletion, period lock respected. Pre-post checks compare open customer/supplier documents and stock value against the sheet and warn against entering the same balance in two places.
+- **Arabic learning layer طبقة تعليم عربية** — 7 short original lessons (debit/credit, opening journal, trial balance, P&L vs balance sheet, prepaid/accrual/depreciation, bank matching by exception, month close) each with a numeric example and an interactive exercise with instant explanation; progress saved per workspace. Basics only, not tax advice.
+- **Migration and export** — Phase 1-4 workspaces and older backups migrate automatically, existing data preserved. Backup format is now version 5. Excel export gained Opening and Setup sheets. Inside-inspected free sources logged in `research-mizan-phase5-inside-2026-12-27.md` (ideas only, original implementation).
+
 ## Phase 4 expansion (2026-12-27) | توسعة المرحلة الرابعة
 
 - **Schedules with preview and approval جداول بمعاينة واعتماد** — recurring journals, prepaid expenses, deferred revenue, accruals and straight-line depreciation (cost, salvage, installments, every 1/3/6/12 months). Basis is equal months or actual days; the last installment absorbs rounding so installments sum exactly to the allocable total. Nothing posts silently: each installment is previewed and approved by a name different from the creator, period lock blocks posting, stop/resume is supported, and schedules with posted installments cannot be deleted.
@@ -60,7 +67,8 @@ An original, integrated, **local-first ERP web application usable for real work*
 7. **HR & Payroll الموارد البشرية والرواتب** — employees, cross-branch advances, deductions, net pay, payslip.
 8. **Reports التقارير** — branch P&L, sales vs collections, expenses, formatted Excel/CSV export + print.
 9. **Smart Import الاستيراد الذكي** — see above.
-10. **Settings الإعدادات** — company, branches, currency, VAT, workspaces, backup/restore, cloud-coming-soon notice.
+10. **Setup & Learn الاعداد والتعليم** — guided setup, opening balances sheet, Arabic lessons.
+11. **Settings الإعدادات** — company, branches, currency, VAT, workspaces, backup/restore, cloud-coming-soon notice.
 
 ## Features
 

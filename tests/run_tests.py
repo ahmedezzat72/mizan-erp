@@ -79,7 +79,7 @@ for phrase in ["migratePhase2","docOpen","docPayStatus","allocateOldest","agingB
     check(f"phase2: {phrase}", phrase in html or phrase in readme)
 check("no silent delete of posted (guard)", 'doc.state!=="draft"' in html)
 check("draft delete only", "data-deldraft" in html and "حذف مسودة" in html)
-check("backup version 10 (old restores migrate)", 'version:10' in html)
+check("backup version 11 (old restores migrate)", 'version:11' in html)
 check("import creates allocations", html.count("allocations:[{docId:id,amount:paidAmt}]")==1)
 
 
@@ -158,11 +158,24 @@ for phrase in ["migratePhase10","priceLists","pricingRules","choosePriceList","i
                "validatePricingRule","pricingOverlapWarnings","phase10SalesHtml","bindPhase10",
                "pricingFields","maybePriceLines","قوائم اسعار وقواعد خصم","فاحص سعر",
                "المرحلة 10","Phase 10","Price Lists قوائم اسعار","Item Prices اسعار اصناف",
-               "Pricing Rules قواعد خصم","version:10","data-pltoggle","data-prtoggle",
+               "Pricing Rules قواعد خصم","data-pltoggle","data-prtoggle",
                "priceCheckForm","pricingRuleForm","SAMPLE10"]:
     check(f"phase10: {phrase}", phrase in html or phrase in readme)
 check("old docs not silently repriced", "المستندات القديمة لا يعاد تسعيرها صامتا" in html)
 check("checker explains trace", "trace.join" in html)
+
+
+# --- phase 11: returns/RMA + credit limits/holds ---
+for phrase in ["migratePhase11","creditLimitFor","customerExposure","creditCheck","validateCreditSettings",
+               "returnableQty","returnTotals","validateReturn","canTransitionReturn","settlementPlan",
+               "phase11SalesHtml","bindPhase11","creditGate","creditCheckForm","creditSettingsForm",
+               "custCreditForm","returnForm","مرتجعات وحدود ائتمان","حجز ائتماني","رسوم اعادة تخزين",
+               "المرحلة 11","Phase 11","Returns مرتجعات","Credit Limits حدود ائتمان","version:11",
+               "data-rmaapprove","data-rmasettle","1046","5090","RMA-1"]:
+    check(f"phase11: {phrase}", phrase in html or phrase in readme)
+check("return posts nothing before settlement guard", "لا يرحل قيدا ولا يحرك مخزونا قبل الاعتماد والاستلام والفحص" in html)
+check("approver differs from responsible", "المعتمد لازم يختلف عن مسؤول المتابعة" in html)
+check("hold allows drafts wording", "الحجز يحجب الاعتماد والترحيل ويسمح بالمسودة" in html)
 
 # --- logic checks via Node on pure functions ---
 import shutil, subprocess, tempfile, os
@@ -433,6 +446,40 @@ assert("overlap warning same priority", pricingOverlapWarnings([
  {id:"B",enabled:true,side:"selling",applyOn:"item",item:"i1",priority:5,validFrom:"2026-06-01"}]).length===1);
 const mig10=migratePhase10({customers:[{id:"c1"}],suppliers:[{}],items:[{id:"i1"}],seq:{}});
 assert("phase10 migration defaults", mig10.phase10&&mig10.priceLists.length===0&&mig10.pricingRules.length===0&&mig10.seq.pl===1&&mig10.customers[0].group==="");
+
+const cust11={id:"c1",group:"wholesale",creditLimit:120000,overdueLimit:40000};
+const cfg11={mode:"warn",includeOrders:true,overdueBlock:false,companyLimit:5000,groupLimits:{wholesale:200000,retail:50000}};
+assert("customer limit beats group/company", creditLimitFor(cust11,cfg11).limit===120000&&creditLimitFor(cust11,cfg11).source==="customer");
+assert("group limit fallback", creditLimitFor({id:"c9",group:"retail",creditLimit:0},cfg11).limit===50000);
+assert("company limit fallback", creditLimitFor({id:"c9",group:"x",creditLimit:0},cfg11).source==="company");
+const inv11=[{id:"INV-1",cust:"c1",state:"posted",date:"2026-12-01",due:"2026-12-10",total:96000,paid:40000,returned:0,
+ lines:[{item:"i1",qty:50,stockQty:50,price:480,net:24000,discount:0,taxRate:0,tax:0,total:24000,account:"4010"},
+        {item:"i2",qty:150,stockQty:150,price:480,net:72000,discount:0,taxRate:0,tax:0,total:72000,account:"4010"}]}];
+const so11=[{id:"SO-1",cust:"c1",status:"confirmed",lines:[{item:"i1",qty:50,price:480,discount:0,taxRate:14}]}];
+const exp11=customerExposure("c1",inv11,so11,cfg11,"2026-12-27","");
+assert("exposure open+overdue+orders", exp11.open===56000&&exp11.overdue===56000&&exp11.orderExposure===27360&&exp11.total===83360);
+const chk11=creditCheck({customer:cust11,settings:cfg11,invoices:inv11,orders:so11,amount:50000,asOf:"2026-12-27",stage:"invoice"});
+assert("credit warn over limit and overdue", chk11.decision==="warn"&&chk11.over===13360&&chk11.overdueOver===16000&&chk11.available===36640);
+const chkBlock=creditCheck({customer:{...cust11,creditHold:true,holdReason:"late"},settings:cfg11,invoices:inv11,orders:so11,amount:1,asOf:"2026-12-27",stage:"invoice"});
+assert("credit hold hard blocks", chkBlock.decision==="block"&&chkBlock.reasons.includes("hold"));
+const chkBypass=creditCheck({customer:{...cust11,bypassOrderCheck:true,overdueLimit:999999},settings:{...cfg11,mode:"block"},invoices:inv11,orders:so11,amount:50000,asOf:"2026-12-27",stage:"order"});
+assert("order bypass moves check to invoice", chkBypass.bypass&&chkBypass.decision==="ok");
+const notes11=[{docId:"INV-1",lines:[{item:"i1",returnedQty:5}]}];
+const rmas11=[{id:"RMA-9",invoiceId:"INV-1",item:"i1",qty:5,status:"requested"}];
+const rq11=returnableQty(inv11[0],"i1",notes11,rmas11,"");
+assert("returnable subtracts noted and reserved", rq11.invoiced===50&&rq11.noted===5&&rq11.reserved===5&&rq11.remaining===40);
+const rma11={id:"RMA-T",invoiceId:"INV-1",item:"i1",qty:5,reason:"damaged",action:"replace",disposition:"quarantine",restockingPct:10,status:"requested"};
+const rt11=returnTotals(rma11,inv11[0]);
+assert("return gross fee credit", rt11.gross===2400&&rt11.fee===240&&rt11.creditAmount===2160);
+const plan11=settlementPlan(rma11,inv11[0]);
+assert("settlement quarantine replacement no restock", plan11.quarantineQty===5&&plan11.restockQty===0&&plan11.createsCredit&&plan11.createsReplacement);
+const v11=validateReturn({...rma11,qty:41},inv11[0],notes11,rmas11,{returnWindowDays:30},"2026-12-27");
+assert("validate return qty above returnable", v11.errors.includes("qtyAboveReturnable"));
+const vLate=validateReturn(rma11,inv11[0],[],[],{returnWindowDays:10},"2026-12-27");
+assert("outside window warning not silent", vLate.warnings.length===1&&vLate.errors.length===0);
+assert("return lifecycle transitions", canTransitionReturn("requested","approved")&&canTransitionReturn("inspected","settled")&&!canTransitionReturn("requested","settled"));
+const mig11=migratePhase11({customers:[{id:"c1"}],items:[{id:"i1"}],accounts:[],seq:{}});
+assert("phase11 migration defaults", mig11.phase11&&mig11.returns.length===0&&mig11.seq.rma===1&&mig11.creditSettings.mode==="warn"&&mig11.accounts.some(a=>a.code==="1046"));
 assert("opening accounts BS only", openingAccounts([{code:"1010",type:"asset"},{code:"4010",type:"income"},{code:"3090",type:"equity"}]).length===1);
 """
     with tempfile.NamedTemporaryFile("w",suffix=".js",delete=False,encoding="utf-8") as f:

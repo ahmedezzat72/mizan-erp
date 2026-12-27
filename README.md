@@ -13,6 +13,13 @@ An original, integrated, **local-first ERP web application usable for real work*
 
 > Designed by **Ahmed Ezzat Ahmed** (accountant — financial reporting, restaurant P&L, revenue reconciliation & Excel systems, Cairo & Remote). This is an original system: it is **not Odoo**, uses no Odoo code/branding/design, and makes **no claim of Odoo experience**. Built with AI assistance. The **Demo | تجريبي** workspace uses fully fictional SAMPLE data; create your own workspace for real data.
 
+## Phase 6 expansion (2026-12-27) | توسعة المرحلة السادسة
+
+- **Three-way match مطابقة ثلاثية** — purchase order, goods receipt (accepted/rejected with condition note) and linked supplier bill are compared after unit conversion. Billed quantity cannot exceed accepted-not-yet-billed without an over-billed hold; price tolerance is the smaller of percent and cash cap; exceptions are held from suggested payment until released with a name and reason. Posted receipts debit Inventory / credit **2060 GRIR**; linked bills clear GRIR and put price difference on **5080**, without adding stock twice. Legacy bills without a PO keep the previous direct inventory posting.
+- **Unit conversion تحويل وحدات** — each item has stock unit, purchase unit and factor (stock units per purchase unit). Purchase documents keep their own unit/factor snapshot; stock moves in stock unit only, and implied stock price is purchase price divided by factor.
+- **FIFO and moving average** — valuation method per item, cost layers with date/reference, sales COGS and supplier returns/count shortages consume by method, moving average recalculates on receipt only, method locks after stock movement, layer quantity/value checks are visible. Backdated entries do not auto-repost old journals; correct by note or adjustment.
+- **Migration and export** — Phase 1-5 workspaces and older backups migrate automatically, existing data preserved. Backup format is now version 6. Excel export gained Purchase Orders, Goods Receipts, Three-Way and Stock Layers sheets. Inside-inspected free sources logged in `research-mizan-phase6-inside-2026-12-27.md` (ideas only, original implementation).
+
 ## Phase 5 expansion (2026-12-27) | توسعة المرحلة الخامسة
 
 - **Guided setup اعداد موجه** — 12 steps computed from real data (company/branches, chart review confirm, customers, suppliers, items, employees, opening posted, clearing zero, first document, bank statement, backup) with progress bar. Business type (general/trading/restaurant/services/clinic/construction) suggests extra accounts added only if missing; go-live date sets the opening date to the day before.

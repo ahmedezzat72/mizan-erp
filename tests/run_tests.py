@@ -64,6 +64,8 @@ check("import types complete", all(k in html for k in
       ["sales:{","purchases:{","journal:{","items:{","customers:{","suppliers:{","employees:{"]))
 check("export sheets complete", all(k in html for k in
       ["Summary","Trial Balance","Journal","Inventory","Cust Aging","Supp Aging","Payroll"]))
+for phrase in ["migratePhase6","threeWayMatch","purchaseOrders","goodsReceipts","2060","5080","convFactor","valuationMethod","المرحلة 6","Phase 6","version:6"]:
+    check(f"phase6: {phrase}", phrase in html)
 check("no fake cloud login", "signInWithPassword" not in html and "supabase.createClient" not in html)
 
 
@@ -77,7 +79,7 @@ for phrase in ["migratePhase2","docOpen","docPayStatus","allocateOldest","agingB
     check(f"phase2: {phrase}", phrase in html or phrase in readme)
 check("no silent delete of posted (guard)", 'doc.state!=="draft"' in html)
 check("draft delete only", "data-deldraft" in html and "حذف مسودة" in html)
-check("backup version 5 (old restores migrate)", 'version:5' in html)
+check("backup version 6 (old restores migrate)", 'version:6' in html)
 check("import creates allocations", html.count("allocations:[{docId:id,amount:paidAmt}]")==2)
 
 
@@ -233,6 +235,25 @@ const paste=parseOpeningPaste("1010\\t7000\\t\\n2010\\t\\t2000\\n9999\\t5\\t",[{
 assert("paste applied + numbered error", paste.applied===2&&paste.errors[0].row===3);
 const prog=setupProgress({company:"x",currency:"EGP",branches:[{name:"Main"}],customers:[{}],suppliers:[],items:[],employees:[],invoices:[],bills:[],bankStatements:[],journal:[],lastBackup:"",setup:{manualChecks:{},opening:{status:"draft"}}});
 assert("setup progress computed", prog.done===3&&prog.total===12);
+const po6={id:"PO-T",qty:10,purchaseUnit:"box",convFactor:20,unitPrice:1700,status:"confirmed"};
+const gr6=[{poId:"PO-T",status:"posted",accepted:9,rejected:1,convFactor:20,acceptedStockQty:180}];
+const bill6=[{poId:"PO-T",state:"posted",qty:9,convFactor:20,stockQty:180,net:15300,discount:0}];
+const m6=threeWayMatch(po6,gr6,bill6,{priceTolPct:2,priceTolAmt:500,qtyTol:0});
+assert("three-way matched converted", m6.ordered===200&&m6.received===180&&m6.rejected===20&&m6.billed===180&&m6.status==="matched"&&m6.grir===0&&m6.suggestedPayable===15300);
+const mOver=threeWayMatch(po6,gr6,[{poId:"PO-T",state:"posted",stockQty:200,net:17000}],{priceTolPct:2,priceTolAmt:500,qtyTol:0});
+assert("over-billed held", mOver.status==="overBilled"&&mOver.held&&mOver.suggestedPayable===0);
+const mPrice=threeWayMatch(po6,gr6,[{poId:"PO-T",state:"posted",stockQty:180,net:18000}],{priceTolPct:2,priceTolAmt:500,qtyTol:0});
+assert("price variance smaller tolerance held", mPrice.status==="priceVariance"&&mPrice.tolerance===306&&mPrice.held);
+assert("unit conversion", stockQtyOf(10,20)===200&&stockPriceOf(1700,20)===85);
+const fifo={qty:0,cost:0,avgRate:0,valuationMethod:"fifo",layers:[]};
+addStock(fifo,10,100,"2026-12-01","GRN-A");addStock(fifo,10,120,"2026-12-02","GRN-B");
+const fifoOut=consumeStock(fifo,15);
+assert("FIFO consumes oldest", fifoOut.amount===1600&&fifo.qty===5&&layerValue(fifo)===600&&layerQty(fifo)===5);
+const mov={qty:0,cost:0,avgRate:0,valuationMethod:"moving",layers:[]};
+addStock(mov,10,100,"2026-12-01","GRN-A");addStock(mov,10,120,"2026-12-02","GRN-B");
+assert("moving average receipt", mov.avgRate===110&&itemValue(mov)===2200);
+const movOut=consumeStock(mov,15);
+assert("moving average issue", movOut.amount===1650&&mov.qty===5&&mov.avgRate===110&&itemValue(mov)===550);
 assert("opening accounts BS only", openingAccounts([{code:"1010",type:"asset"},{code:"4010",type:"income"},{code:"3090",type:"equity"}]).length===1);
 """
     with tempfile.NamedTemporaryFile("w",suffix=".js",delete=False,encoding="utf-8") as f:

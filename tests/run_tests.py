@@ -79,7 +79,7 @@ for phrase in ["migratePhase2","docOpen","docPayStatus","allocateOldest","agingB
     check(f"phase2: {phrase}", phrase in html or phrase in readme)
 check("no silent delete of posted (guard)", 'doc.state!=="draft"' in html)
 check("draft delete only", "data-deldraft" in html and "حذف مسودة" in html)
-check("backup version 8 (old restores migrate)", 'version:8' in html)
+check("backup version 9 (old restores migrate)", 'version:9' in html)
 check("import creates allocations", html.count("allocations:[{docId:id,amount:paidAmt}]")==1)
 
 
@@ -133,10 +133,23 @@ for phrase in ["migratePhase8","salesOrders","deliveryNotes","soLineProgress","s
                "phase8InvHtml","bindPhase8","1045","بضاعة مسلمة غير مفوترة","اوامر بيع",
                "اذن تسليم","حجز مخزون","فوترة على المسلم","فوترة على المطلوب","قفل الرصيد",
                "المرحلة 8","Phase 8","Sales Orders اوامر بيع","Deliveries اذون تسليم",
-               "Reservations حجوزات","version:8","data-sodeliver","data-soinvoice"]:
+               "Reservations حجوزات","data-sodeliver","data-soinvoice"]:
     check(f"phase8: {phrase}", phrase in html or phrase in readme)
 check("direct invoice cannot take reserved", "كمية اكبر من المتاح غير المحجوز" in html)
 check("delivery clears via 1045 not stock twice", "stockMovedQty" in html and "deliveryCostBasis" in html)
+
+
+# --- phase 9: reorder planning + quotations ---
+for phrase in ["migratePhase9","quotations","supplierQuotes","reorderPlan","incomingQty","demandQty",
+               "quoteTotals","quoteStatus","canConvertQuote","supplierQuoteTotals","canConvertSupplierQuote",
+               "compareSupplierQuotes","phase9SalesHtml","phase9PurchHtml","phase9InvHtml","bindPhase9",
+               "تخطيط اعادة الطلب","عروض اسعار بيع","عروض موردين ومقارنة","التكلفة الواصلة قبل الضريبة",
+               "المرحلة 9","Phase 9","Reorder Plan خطة اعادة طلب","Sales Quotes عروض بيع",
+               "Supplier Quotes عروض موردين","Quote Compare مقارنة عروض","version:9",
+               "data-quoteconvert","data-squoteconvert","reorderDraftBtn","preferredSupplier"]:
+    check(f"phase9: {phrase}", phrase in html or phrase in readme)
+check("quotes post no journal guard", "العرض لا يحجز مخزونا ولا يرحل قيدا" in html)
+check("cheapest not auto selected", "الارخص لا يختار تلقائيا" in html)
 
 # --- logic checks via Node on pure functions ---
 import shutil, subprocess, tempfile, os
@@ -330,6 +343,38 @@ assert("phase8 migration account arrays", mig8.phase8&&mig8.accounts.some(a=>a.c
 const soDone={...so8,lines:[so8.lines[0]]};
 assert("so completed status", soStatus(soDone,[{soId:"SO-T",lines:[{lineKey:"SO-T-L1",qty:100,stockPortion:100,cost:8000}]}], [{soId:"SO-T",lines:[{soLineKey:"SO-T-L1",qty:100}]}])==="completed");
 assert("so closed releases status", soStatus({...so8,status:"closed"},[],[])==="closed");
+
+const rp9=reorderPlan(
+ [{id:"i3",qty:38,min:60,reorderMax:160,safetyStock:25,leadDays:4,avgDaily:8,packMultiple:10,preferredSupplier:"s2"},
+  {id:"i1",qty:420,min:100,reorderMax:600,safetyStock:60,leadDays:5,avgDaily:18,packMultiple:20,preferredSupplier:"s1"}],
+ [{id:"SO-9",date:"2026-12-27",status:"confirmed",policy:"delivered",lines:[{lineKey:"L1",item:"i1",qty:50,price:10}]}],
+ [],
+ [{id:"PO-9",item:"i3",qty:2,convFactor:1,stockQty:2,status:"confirmed"},
+  {id:"PO-X",item:"i3",qty:99,convFactor:1,stockQty:99,status:"cancelled"}],
+ [{poId:"PO-9",status:"posted",acceptedStockQty:0}],"2026-12-27");
+assert("reorder projected incoming demand", rp9[0].projected===40&&rp9[1].projected===370&&rp9[1].demand===50);
+assert("reorder threshold safety lead avg", rp9[0].reorderPoint===57&&rp9[0].threshold===60&&rp9[1].threshold===150);
+assert("reorder suggested to max pack rounded", rp9[0].suggested===120&&rp9[1].suggested===0&&rp9[0].priority==="order");
+assert("reorder days cover stockout", rp9[0].daysCover===4.8&&rp9[0].stockoutDate==="2026-12-31");
+const qt9={id:"QT-T",status:"open",validTill:"2027-01-10",lines:[
+ {item:"i1",qty:10,price:100,discount:0,taxRate:14},{item:"i2",qty:10,price:200,discount:0,taxRate:14,alternative:true}]};
+assert("quote alternative excluded", quoteTotals(qt9.lines).total===1140&&quoteTotals(qt9.lines).alternativeTotal===2280);
+assert("quote open converts expired not", canConvertQuote(qt9,"2026-12-27")&&quoteStatus(qt9,"2027-01-11")==="expired"&&!canConvertQuote(qt9,"2027-01-11"));
+assert("quote converted once guard", !canConvertQuote({...qt9,soId:"SO-1"},"2026-12-27"));
+const sq9=[
+ {id:"SQT-A",sup:"s2",date:"2026-12-26",validTill:"2027-01-05",deliveryDate:"2027-01-02",paymentDays:30,freight:300,status:"open",
+  lines:[{item:"i3",qty:12,price:215,discount:0,taxRate:14,convFactor:1,stockQty:12}]},
+ {id:"SQT-B",sup:"s1",date:"2026-12-26",validTill:"2027-01-03",deliveryDate:"2026-12-31",paymentDays:14,freight:0,status:"open",
+  lines:[{item:"i3",qty:12,price:228,discount:0,taxRate:14,convFactor:1,stockQty:12}]},
+ {id:"SQT-E",sup:"s1",date:"2026-12-01",validTill:"2026-12-10",deliveryDate:"2026-12-05",paymentDays:60,freight:0,status:"open",
+  lines:[{item:"i3",qty:12,price:100,discount:0,taxRate:14,convFactor:1,stockQty:12}]}];
+const cmp9=compareSupplierQuotes(sq9,"i3","2026-12-27");
+assert("supplier compare landed freight expired excluded", cmp9.length===2&&cmp9.some(r=>r.quoteId==="SQT-A"&&r.landedUnit===240));
+assert("supplier compare cheapest score flags", cmp9.some(r=>r.cheapest&&r.quoteId==="SQT-B")&&cmp9.some(r=>r.bestScore));
+assert("supplier quote total freight", supplierQuoteTotals(sq9[0]).total===3241.2);
+assert("supplier convert selected once", canConvertSupplierQuote({...sq9[0],status:"selected"},"2026-12-27")&&!canConvertSupplierQuote({...sq9[0],status:"selected",poIds:["PO-1"]},"2026-12-27"));
+const mig9=migratePhase9({items:[{id:"i1",qty:5,min:2}],seq:{}});
+assert("phase9 migration defaults", mig9.phase9&&mig9.quotations.length===0&&mig9.supplierQuotes.length===0&&mig9.seq.qt===1&&mig9.items[0].reorderMax===5);
 assert("opening accounts BS only", openingAccounts([{code:"1010",type:"asset"},{code:"4010",type:"income"},{code:"3090",type:"equity"}]).length===1);
 """
     with tempfile.NamedTemporaryFile("w",suffix=".js",delete=False,encoding="utf-8") as f:

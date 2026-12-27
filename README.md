@@ -13,6 +13,13 @@ An original, integrated, **local-first ERP web application usable for real work*
 
 > Designed by **Ahmed Ezzat Ahmed** (accountant — financial reporting, restaurant P&L, revenue reconciliation & Excel systems, Cairo & Remote). This is an original system: it is **not Odoo**, uses no Odoo code/branding/design, and makes **no claim of Odoo experience**. Built with AI assistance. The **Demo | تجريبي** workspace uses fully fictional SAMPLE data; create your own workspace for real data.
 
+## Phase 4 expansion (2026-12-27) | توسعة المرحلة الرابعة
+
+- **Schedules with preview and approval جداول بمعاينة واعتماد** — recurring journals, prepaid expenses, deferred revenue, accruals and straight-line depreciation (cost, salvage, installments, every 1/3/6/12 months). Basis is equal months or actual days; the last installment absorbs rounding so installments sum exactly to the allocable total. Nothing posts silently: each installment is previewed and approved by a name different from the creator, period lock blocks posting, stop/resume is supported, and schedules with posted installments cannot be deleted.
+- **Suggested accounts حسابات مقترحة** — prepaid Dr expense Cr 1060, deferred Dr 2040 Cr income, depreciation Dr 5070 Cr accumulated depreciation 1070, accrual Dr expense Cr 2050; accounts are selectable and migration adds them if missing.
+- **Analytical dimensions ابعاد تحليلية** — branch, channel, project and cost center tags on manual-journal and schedule lines without bloating the chart of accounts. Monthly P&L by each dimension shows untagged explicitly and reconciles to the month net with a zero check. Optional cost-center percentage split (for example Ops:60, Admin:40) must total 100 and splits exactly to the piastre.
+- **Migration and export** — Phase 1/2/3 workspaces and older backups migrate automatically, existing data preserved. Backup format is now version 4. Excel export gained Schedules, Installments and Dimensions sheets. SAMPLE schedules are preview-only and do not change SAMPLE totals until approved.
+
 ## Phase 3 expansion (2026-12-27) | توسعة المرحلة الثالثة
 
 - **Bank matching by exception مطابقة البنك بالاستثناء** — import a bank statement (`.xlsx`/`.xls`/`.csv`, Arabic/English headers), review column mapping (saved by header name for next time), preview valid lines and numbered row errors (invalid date, zero amount, duplicates skipped), then apply. Match proposals are ranked exact reference+amount, then amount within a 7-day window, then amount-only flagged for careful review; nothing matches until you approve each proposal. Manual matching only accepts the same amount.

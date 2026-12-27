@@ -77,7 +77,7 @@ for phrase in ["migratePhase2","docOpen","docPayStatus","allocateOldest","agingB
     check(f"phase2: {phrase}", phrase in html or phrase in readme)
 check("no silent delete of posted (guard)", 'doc.state!=="draft"' in html)
 check("draft delete only", "data-deldraft" in html and "حذف مسودة" in html)
-check("backup version 3 (old restores migrate)", 'version:3' in html)
+check("backup version 4 (old restores migrate)", 'version:4' in html)
 check("import creates allocations", html.count("allocations:[{docId:id,amount:paidAmt}]")==2)
 
 
@@ -92,6 +92,16 @@ for phrase in ["migratePhase3","bankSignedAmount","bankBookLines","matchBankLine
 check("rules propose only, never silent post", 'mode:"propose"' in html and "لا ترحل صامتة" in html)
 check("period lock guards post()", "isPeriodLocked(S.periodLocks||[],date)" in html)
 check("draft delete goes to trash", 'audit("trash",doc.id' in html)
+
+
+# --- phase 4: schedules preview/approval + dimensions ---
+for phrase in ["migratePhase4","scheduleInstallments","validateSchedule","parseSplit","splitAmount",
+               "dimensionPL","scheduleDue","phase4Html","dimensionsHtml","bindPhase4",
+               "جداول بمعاينة واعتماد","ابعاد تحليلية","مركز تكلفة","المرحلة 4","Phase 4",
+               "Schedules جداول","Installments اقساط","Dimensions ابعاد","data-schedpost","schedForm","dimForm"]:
+    check(f"phase4: {phrase}", phrase in html or phrase in readme)
+check("approver differs from creator", "Approver must differ from creator" in html)
+check("posted schedule cannot delete", "Posted installments exist; stop instead of deleting" in html)
 
 # --- logic checks via Node on pure functions ---
 import shutil, subprocess, tempfile, os
@@ -178,6 +188,27 @@ assert("close checks flag all", cc.filter(c=>!c.ok).length===7&&cc.find(c=>c.key
 assert("trash blockers posted+note+lock", trashBlockers({id:"INV-1",state:"posted",date:"2026-12-01"},
  [{docId:"INV-1"}],[],[{month:"2026-12",active:true}]).join(",")==="postedUseNote,linkedNote,periodLocked");
 assert("trash draft clean", trashBlockers({id:"INV-2",state:"draft",date:"2026-12-01"},[],[],[]).length===0);
+
+const sch={type:"prepaid",name:"rent",total:60000,start:"2027-01-31",count:12,freqMonths:1,basis:"months",debitAcc:"5030",creditAcc:"1060",posted:{}};
+const ins=scheduleInstallments(sch);
+assert("schedule equal months", ins.length===12&&ins[0].amount===5000&&ins.reduce((s,x)=>s+x.amount,0)===60000);
+assert("schedule month-end dates", ins[0].date==="2027-01-31"&&ins[1].date==="2027-02-28"&&ins[2].date==="2027-03-31");
+const dep=scheduleInstallments({type:"depreciation",total:180000,salvage:18000,start:"2027-01-31",count:60,freqMonths:1,basis:"months"});
+assert("depreciation salvage", dep[0].amount===2700&&dep.reduce((s,x)=>s+x.amount,0)===162000);
+const days=scheduleInstallments({type:"deferred",total:36500,start:"2027-01-31",count:12,freqMonths:1,basis:"days"});
+assert("days basis sums exact", Math.abs(days.reduce((s,x)=>s+x.amount,0)-36500)<0.01&&days[1].amount<days[0].amount);
+const round=scheduleInstallments({type:"recurring",total:100,start:"2027-01-15",count:3,freqMonths:1,basis:"months"});
+assert("rounding last absorbs", round[0].amount===33.33&&round[2].amount===33.34);
+assert("validate schedule ok", validateSchedule(sch).length===0);
+assert("validate split blocks", validateSchedule({...sch,splitText:"Ops:60,Admin:30"}).includes("split"));
+assert("split exact piastre", splitAmount(100.01,"تشغيل:60, ادارة:40").diff===0);
+assert("split sum100 guard", parseSplit("A:60,B:30").error==="sum100");
+const dj=[{date:"2026-12-10",branch:"b1",lines:[{acc:"4010",debit:0,credit:1000,dims:{channel:"ch1",project:"pr1",costCenter:"cc1"}},{acc:"5030",debit:400,credit:0,dims:{channel:"ch1",costCenter:"cc1"}},{acc:"5060",debit:100,credit:0,dims:{}}]}];
+const dacc=[{code:"4010",type:"income"},{code:"5030",type:"expense"},{code:"5060",type:"expense"}];
+const dpl=dimensionPL(dj,dacc,"channel","2026-12",[{id:"b1",name:"Main"}],{channels:[{id:"ch1",name:"Retail"}],projects:[],costCenters:[]});
+assert("dimension PL untagged visible", dpl.find(r=>r.label==="Retail").net===600&&dpl.find(r=>r.id==="").net===-100);
+assert("dimension PL reconciles", dpl.reduce((s,r)=>s+r.net,0)===500);
+assert("schedule due only unposted active", scheduleDue([{...sch,posted:{0:"JE-1"}},{...sch,id:"S2",status:"stopped"}],"2027-03-01").length===1);
 """
     with tempfile.NamedTemporaryFile("w",suffix=".js",delete=False,encoding="utf-8") as f:
         f.write(js); path=f.name

@@ -105,21 +105,21 @@ const fmt=n=>Math.round(n).toLocaleString("en-US");
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 let lang=localStorage.getItem("mizan-lang")||"ar";
 const T={
-ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",settings:"الإعدادات",import:"الاستيراد الذكي",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 3 — مطابقة بنك بالاستثناء وقفل فترة وسجل تدقيق، 2026-12-27) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وتقارير — كل عملية ترحّل قيودها فورًا وتتحرك القوائم لحظيًا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
-en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",settings:"Settings",import:"Smart Import",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 3 — bank matching by exception, period lock & audit log, 2026-12-27) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll and reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
+ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",settings:"الإعدادات",import:"الاستيراد الذكي",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 4 — جداول متكررة ومقدمات ومؤجلات واهلاك وابعاد تحليلية، 2026-12-27) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وتقارير — كل عملية ترحّل قيودها فورًا وتتحرك القوائم لحظيًا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
+en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",settings:"Settings",import:"Smart Import",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 4 — recurring, prepaid, deferred, depreciation schedules & analytical dimensions, 2026-12-27) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll and reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
 const t=k=>(T[lang]&&T[lang][k])||k;
 const MODULES=[["dashboard","📊","#e3f0f2"],["accounting","📒","#fdf0da"],["sales","🧾","#e2f4ea"],["purchases","🛒","#fdeeda"],["inventory","📦","#e8e6f7"],["treasury","🏦","#e3eff7"],["hr","👥","#fbe7ef"],["reports","📈","#eef7e2"],["import","📥","#e2f4ea"],["settings","⚙️","#eceff1"]];
 const MOD_DESC={dashboard:["مؤشرات ورسوم حية","Live KPIs & charts"],accounting:["قيود وأستاذ وميزان وقوائم","Journals, ledger, statements"],sales:["فواتير وتحصيل وأعمار ديون","Invoices, collections, aging"],purchases:["فواتير موردين وسداد","Bills & supplier payments"],inventory:["أصناف وجرد وتنبيهات","Items, counts, alerts"],treasury:["خزينة وبنك وتسوية","Cash, bank, reconciliation"],hr:["موظفون وسلف ورواتب","Employees, advances, payroll"],reports:["أرباح فروع ومطابقات","Branch P&L & reconciliations"],import:["Excel وCSV بترتيب أعمدة ذكي","Excel/CSV with smart column mapping"],settings:["شركة وفروع وضريبة ونسخ احتياطي","Company, branches, VAT, backup"]};
 function seed(){
  const S={company:"شركة النور التجارية (تجريبي)",currency:"EGP",vat:14,
  branches:[{id:"b1",name:"الفرع الرئيسي — القاهرة"},{id:"b2",name:"فرع التجمع"},{id:"b3",name:"فرع مدينة نصر"}],
- accounts:[["1010","الخزينة","asset"],["1020","البنك","asset"],["1030","العملاء","asset"],["1040","المخزون","asset"],["1050","الأصول الثابتة","asset"],["2010","الموردون","liab"],["2020","ضريبة قيمة مضافة مستحقة","liab"],["2030","رواتب مستحقة","liab"],["3010","رأس المال","equity"],["3020","أرباح مرحلة","equity"],["4010","إيرادات المبيعات","income"],["4020","إيرادات أخرى","income"],["5010","تكلفة المبيعات","expense"],["5020","رواتب وأجور","expense"],["5030","إيجارات","expense"],["5040","مرافق وخدمات","expense"],["5050","عمولات منصات توصيل","expense"],["5060","مصروفات أخرى","expense"]].map(a=>({code:a[0],name:a[1],type:a[2]})),
+ accounts:[["1010","الخزينة","asset"],["1020","البنك","asset"],["1030","العملاء","asset"],["1040","المخزون","asset"],["1050","الأصول الثابتة","asset"],["2010","الموردون","liab"],["2020","ضريبة قيمة مضافة مستحقة","liab"],["2030","رواتب مستحقة","liab"],["3010","رأس المال","equity"],["3020","أرباح مرحلة","equity"],["4010","إيرادات المبيعات","income"],["4020","إيرادات أخرى","income"],["5010","تكلفة المبيعات","expense"],["5020","رواتب وأجور","expense"],["5030","إيجارات","expense"],["5040","مرافق وخدمات","expense"],["5050","عمولات منصات توصيل","expense"],["5060","مصروفات أخرى","expense"],["1060","مصروفات مدفوعة مقدما","asset"],["1070","مجمع الاهلاك","asset"],["2040","ايرادات مؤجلة","liab"],["2050","مصروفات مستحقة","liab"],["5070","مصروف اهلاك","expense"]].map(a=>({code:a[0],name:a[1],type:a[2]})),
  journal:[],invoices:[],bills:[],customers:[{id:"c1",name:"عميل الجملة أ",terms:30},{id:"c2",name:"عميل التجزئة ب",terms:14},{id:"c3",name:"عميل الشركات ج",terms:45},{id:"c4",name:"عميل نقدي",terms:0}],
  suppliers:[{id:"s1",name:"مورد المواد الخام أ"},{id:"s2",name:"مورد التغليف ب"},{id:"s3",name:"مورد الخدمات ج"}],
  items:[{id:"i1",code:"SKU-001",name:"صنف رئيسي أ",unit:"قطعة",qty:420,cost:85,min:100},{id:"i2",code:"SKU-002",name:"صنف رئيسي ب",unit:"قطعة",qty:260,cost:140,min:80},{id:"i3",code:"SKU-003",name:"مواد تغليف",unit:"كرتونة",qty:38,cost:220,min:60},{id:"i4",code:"SKU-004",name:"مستلزمات تشغيل",unit:"وحدة",qty:150,cost:45,min:40},{id:"i5",code:"SKU-005",name:"منتج موسمي",unit:"قطعة",qty:12,cost:310,min:25}],
  employees:[{id:"e1",name:"موظف أ — محاسب",branch:"b1",salary:14000},{id:"e2",name:"موظف ب — مبيعات",branch:"b2",salary:11000},{id:"e3",name:"موظف ج — مخزن",branch:"b3",salary:9500},{id:"e4",name:"موظف د — تشغيل",branch:"b1",salary:8500},{id:"e5",name:"موظف هـ — كاشير",branch:"b2",salary:8000}],
  advances:[{id:"a1",emp:"e2",amount:2000,branch:"b1",date:"2026-12-05"},{id:"a2",emp:"e4",amount:1500,branch:"b3",date:"2026-12-08"}],
- deductions:{e1:200,e2:0,e3:150,e4:0,e5:100},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],phase3:true,seq:{inv:1004,bill:504,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1}};
+ deductions:{e1:200,e2:0,e3:150,e4:0,e5:100},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],schedules:[],dimensions:{channels:[{id:"ch1",name:"تجزئة"},{id:"ch2",name:"جملة"},{id:"ch3",name:"اونلاين وتوصيل"}],projects:[{id:"pr1",name:"مشروع تشغيل رئيسي"}],costCenters:[{id:"cc1",name:"تشغيل"},{id:"cc2",name:"ادارة"},{id:"cc3",name:"مبيعات وتسويق"}]},phase3:true,phase4:true,seq:{inv:1004,bill:504,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1}};
  const E=(date,branch,memo,lines)=>S.journal.push({id:"JE-"+(S.seq.je++),date,branch,memo,lines:lines.map(l=>({acc:l[0],debit:l[1]||0,credit:l[2]||0}))});
  E("2026-11-01","b1","قيد افتتاحي",[["1010",60000],["1020",240000],["1040",95000],["1050",180000],["2010",0,45000],["3010",0,450000],["3020",0,80000]]);
  const months=[["2026-11",0.88],["2026-12",1]];
@@ -149,6 +149,11 @@ function seed(){
  S.bills=[{id:"BILL-501",date:"2026-12-04",due:"2026-12-24",sup:"s1",branch:"b1",total:88000,paid:50000},
  {id:"BILL-502",date:"2026-11-20",due:"2026-12-10",sup:"s2",branch:"b2",total:34000,paid:0},
  {id:"BILL-503",date:"2026-12-07",due:"2026-12-21",sup:"s3",branch:"b3",total:19500,paid:19500}];
+ S.schedules=[
+ {id:"SCH-1",type:"prepaid",name:"ايجار مدفوع مقدما SAMPLE",total:60000,salvage:0,start:"2027-01-31",count:12,freqMonths:1,basis:"months",debitAcc:"5030",creditAcc:"1060",branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc1"},splitText:"",creator:"SAMPLE",status:"active",posted:{},note:"معاينة فقط حتى اعتماد كل قسط"},
+ {id:"SCH-2",type:"deferred",name:"عقد خدمة مؤجل SAMPLE",total:36000,salvage:0,start:"2027-01-31",count:12,freqMonths:1,basis:"months",debitAcc:"2040",creditAcc:"4020",branch:"b2",dims:{channel:"ch3",project:"pr1",costCenter:"cc3"},splitText:"",creator:"SAMPLE",status:"active",posted:{},note:""},
+ {id:"SCH-3",type:"depreciation",name:"اهلاك معدات SAMPLE",total:180000,salvage:18000,start:"2027-01-31",count:60,freqMonths:1,basis:"months",debitAcc:"5070",creditAcc:"1070",branch:"b1",dims:{channel:"",project:"",costCenter:"cc1"},splitText:"",creator:"SAMPLE",status:"active",posted:{},note:"خط مستقيم"}];
+ S.seq.sched=4;
  return S;
 }
 let WS=loadRegistry();let activeWs=localStorage.getItem("mizan-ws-active")||WS[0].id;
@@ -166,7 +171,7 @@ const empName=id=>(S.employees.find(x=>x.id===id)||{}).name||id;
 function post(date,branch,memo,lines){const d=lines.reduce((s,l)=>s+(+l[1]||0),0),c=lines.reduce((s,l)=>s+(+l[2]||0),0);
  if(Math.abs(d-c)>0.01||d===0)return false;
  if(typeof isPeriodLocked==="function"&&isPeriodLocked(S.periodLocks||[],date)){toast("🔒 "+(lang==="ar"?"الفترة مقفلة — افتح القفل بسبب موثق الاول":"Period locked — unlock with a documented reason first"));return false}
- const jid="JE-"+(S.seq.je++);S.journal.push({id:jid,date,branch,memo,lines:lines.map(l=>({acc:l[0],debit:+l[1]||0,credit:+l[2]||0}))});save();return jid}
+ const jid="JE-"+(S.seq.je++);S.journal.push({id:jid,date,branch,memo,lines:lines.map(l=>({acc:l[0],debit:+l[1]||0,credit:+l[2]||0,dims:l[3]||{}}))});save();return jid}
 function bal(code,opt={}){let s=0;S.journal.forEach(j=>{if(opt.branch&&opt.branch!=="all"&&j.branch!==opt.branch)return;
  if(opt.month&&!j.date.startsWith(opt.month))return;if(opt.until&&j.date>opt.until)return;
  j.lines.forEach(l=>{if(l.acc===code)s+=l.debit-l.credit})});return s}
@@ -202,13 +207,13 @@ function checks(){let td=0,tc=0;S.journal.forEach(j=>j.lines.forEach(l=>{td+=l.d
  const bsDiff=assets-(liab+eq+ret);
  return '<div class="check'+(Math.abs(td-tc)>0.01?" bad":"")+'">⚖️ '+(lang==="ar"?"ميزان المراجعة: ":"Trial balance: ")+fmt(td)+" = "+fmt(tc)+" · "+(Math.abs(td-tc)<0.01?t("balanced"):t("unbalanced"))+"</div>"
  +'<div class="check'+(Math.abs(bsDiff)>0.01?" bad":"")+'">🏛️ '+(lang==="ar"?"الميزانية العمومية: أصول ":"Balance sheet: assets ")+fmt(assets)+" · "+(lang==="ar"?"خصوم وحقوق وأرباح ":"liab+equity+profit ")+fmt(liab+eq+ret)+" · "+t("diff")+" "+fmt(bsDiff)+"</div>"}
-function vAcc(){const tabs=[["coa",lang==="ar"?"دليل الحسابات":"Chart of accounts"],["journal",lang==="ar"?"القيود":"Journals"],["ledger",lang==="ar"?"دفتر الأستاذ":"Ledger"],["tb",lang==="ar"?"ميزان المراجعة":"Trial balance"],["pl","P&L"],["bs",lang==="ar"?"الميزانية":"Balance sheet"]];
+function vAcc(){const tabs=[["coa",lang==="ar"?"دليل الحسابات":"Chart of accounts"],["journal",lang==="ar"?"القيود":"Journals"],["ledger",lang==="ar"?"دفتر الأستاذ":"Ledger"],["tb",lang==="ar"?"ميزان المراجعة":"Trial balance"],["pl","P&L"],["bs",lang==="ar"?"الميزانية":"Balance sheet"],["schedules",lang==="ar"?"جداول ومتكررات":"Schedules"],["dimensions",lang==="ar"?"ابعاد تحليلية":"Dimensions"]];
  let body="";
  if(accTab==="coa")body=tbl([[t("account")],["النوع / Type"],["الرصيد / Balance",1]],S.accounts.map(a=>"<tr><td>"+a.code+" — "+esc(a.name)+"</td><td>"+a.type+'</td><td class="num">'+fmt(bal(a.code))+"</td></tr>").join(""));
  if(accTab==="journal"){body='<div class="card" style="margin-bottom:14px"><h2>'+(lang==="ar"?"قيد يدوي جديد (لازم يتوازن)":"New journal entry (must balance)")+'</h2><form id="jeForm"><div class="f">'
   +'<label>'+t("date")+'<input type="date" name="date" value="2026-12-26" required></label><label>'+t("branch")+'<select name="branch">'+S.branches.map(b=>'<option value="'+b.id+'">'+esc(b.name)+"</option>").join("")+"</select></label>"
   +'<label>'+t("memo")+'<input name="memo" required placeholder="…"></label><label>'+t("amount")+'<input type="number" name="amount" min="1" required></label>'
-  +'<label>'+t("debit")+'<select name="dacc">'+S.accounts.map(a=>'<option value="'+a.code+'">'+a.code+" "+esc(a.name)+"</option>").join("")+'</select></label><label>'+t("credit")+'<select name="cacc">'+S.accounts.map(a=>'<option value="'+a.code+'">'+a.code+" "+esc(a.name)+"</option>").join("")+'</select></label>'
+  +'<label>'+t("debit")+'<select name="dacc">'+S.accounts.map(a=>'<option value="'+a.code+'">'+a.code+" "+esc(a.name)+"</option>").join("")+'</select></label><label>'+t("credit")+'<select name="cacc">'+S.accounts.map(a=>'<option value="'+a.code+'">'+a.code+" "+esc(a.name)+"</option>").join("")+'</select></label>'+dimFields({})
   +'</div><p><button class="btn">'+t("save")+"</button></p></form></div>"
   +tbl([["#"],[t("date")],[t("branch")],[t("memo")],[t("debit"),1],[t("credit"),1]],[...S.journal].reverse().slice(0,40).map(j=>"<tr><td>"+j.id+"</td><td>"+j.date+"</td><td>"+esc(brName(j.branch))+"</td><td>"+esc(j.memo)+'<br><small>'+j.lines.map(l=>l.acc+" "+(l.debit?"Dr "+fmt(l.debit):"Cr "+fmt(l.credit))).join(" · ")+'</small></td><td class="num">'+fmt(j.lines.reduce((s,l)=>s+l.debit,0))+'</td><td class="num">'+fmt(j.lines.reduce((s,l)=>s+l.credit,0))+"</td></tr>").join(""))}
  if(accTab==="ledger"){let run=0;const rows=[];S.journal.forEach(j=>j.lines.forEach(l=>{if(l.acc===ledgerAcc){run+=l.debit-l.credit;rows.push("<tr><td>"+j.date+"</td><td>"+j.id+"</td><td>"+esc(j.memo)+'</td><td class="num">'+fmt(l.debit)+'</td><td class="num">'+fmt(l.credit)+'</td><td class="num">'+fmt(run)+"</td></tr>")}}));
@@ -220,6 +225,8 @@ function vAcc(){const tabs=[["coa",lang==="ar"?"دليل الحسابات":"Char
   body='<p class="sub">'+monthF+" · "+(branchF==="all"?t("allBranches"):brName(branchF))+"</p>"+tbl([[t("account")],[t("amount"),1]],rows+'<tr class="tot"><td>'+t("profitK")+'</td><td class="num">'+fmt(pl(o).net)+"</td></tr>")}
  if(accTab==="bs"){const sec=(title,type,sign)=>"<h3>"+title+"</h3>"+tbl([[t("account")],[t("amount"),1]],S.accounts.filter(a=>a.type===type).map(a=>"<tr><td>"+esc(a.name)+'</td><td class="num">'+fmt(sign*bal(a.code))+"</td></tr>").join(""));
   body='<div class="grid cols2"><div class="card">'+sec(lang==="ar"?"الأصول":"Assets","asset",1)+'</div><div class="card">'+sec(lang==="ar"?"الخصوم":"Liabilities","liab",-1)+sec(lang==="ar"?"حقوق الملكية + أرباح الفترة":"Equity + period profit","equity",-1)+"<p><b>"+(lang==="ar"?"أرباح مرحلة الفترة: ":"Period profit: ")+fmt(pl({}).net)+"</b></p></div></div>"+checks()}
+ if(accTab==="schedules")body=phase4Html();
+ if(accTab==="dimensions")body=dimensionsHtml();
  return "<h1>"+t("accounting")+'</h1><div class="tabs">'+tabs.map(x=>'<button data-acctab="'+x[0]+'" class="'+(accTab===x[0]?"on":"")+'">'+x[1]+"</button>").join("")+"</div>"+body}
 /* ===== Phase 2: document lifecycle, allocation, statements, aging=GL ===== */
 function migratePhase2(st){st.payments=st.payments||[];st.notes=st.notes||[];
@@ -236,7 +243,13 @@ function migratePhase3(st){st.bankStatements=st.bankStatements||[];st.bankRules=
  st.bankMapping=st.bankMapping||{};if(st.bankStatementBalance===undefined)st.bankStatementBalance=null;
  st.periodLocks=st.periodLocks||[];st.auditLog=st.auditLog||[];st.trash=st.trash||[];st.bankRec=st.bankRec||{};
  st.seq=st.seq||{};st.seq.bank=st.seq.bank||(st.bankStatements.length+1);st.seq.rule=st.seq.rule||1;
- st.seq.audit=st.seq.audit||1;st.seq.trash=st.seq.trash||1;st.seq.lock=st.seq.lock||1;st.phase3=true;return st}
+ st.seq.audit=st.seq.audit||1;st.seq.trash=st.seq.trash||1;st.seq.lock=st.seq.lock||1;st.phase3=true;return migratePhase4(st)}
+function migratePhase4(st){st.schedules=st.schedules||[];
+ st.dimensions=st.dimensions||{channels:[],projects:[],costCenters:[]};
+ ["channels","projects","costCenters"].forEach(k=>st.dimensions[k]=st.dimensions[k]||[]);
+ [["1060","مصروفات مدفوعة مقدما","asset"],["1070","مجمع الاهلاك","asset"],["2040","ايرادات مؤجلة","liab"],["2050","مصروفات مستحقة","liab"],["5070","مصروف اهلاك","expense"]]
+ .forEach(a=>{if(!st.accounts.some(x=>x.code===a[0]))st.accounts.push({code:a[0],name:a[1],type:a[2]})});
+ st.seq=st.seq||{};st.seq.sched=st.seq.sched||(st.schedules.length+1);st.seq.dim=st.seq.dim||1;st.phase4=true;return st}
 function audit(action,record,before,after,reason){S.auditLog=S.auditLog||[];
  S.auditLog.unshift({id:"AUD-"+(S.seq.audit++),at:new Date().toISOString(),actor:wsName(),action,record:String(record||""),
  before:String(before??""),after:String(after??""),reason:String(reason||"")});if(S.auditLog.length>500)S.auditLog.length=500}
@@ -630,6 +643,124 @@ function vSettings(){return "<h1>"+t("settings")+'</h1><div class="card"><form i
  +'</div><p class="row"><button class="btn">'+t("save")+'</button><button type="button" class="btn alt" id="resetBtn">↺ '+t("reset")+"</button></p></form>"
  +'</div>'+wsManagerHtml()}
 const VIEWS={home:vHome,dashboard:vDash,accounting:vAcc,sales:vSales,purchases:vPurch,inventory:vInv,treasury:vTreas,hr:vHR,reports:vReports,import:vImport,settings:vSettings};
+/* ===== Phase 4: schedules preview/approval + analytical dimensions ===== */
+function dimOptions(kind,sel){const list=(S.dimensions||{})[kind]||[];
+ return '<option value="">— '+(lang==="ar"?"غير موسوم":"Untagged")+' —</option>'
+ +list.map(x=>'<option value="'+x.id+'"'+(x.id===sel?" selected":"")+">"+esc(x.name)+"</option>").join("")}
+function dimFields(d){d=d||{};const ar=lang==="ar";
+ return '<label>'+(ar?"قناة":"Channel")+'<select name="dimChannel">'+dimOptions("channels",d.channel)+"</select></label>"
+ +'<label>'+(ar?"مشروع":"Project")+'<select name="dimProject">'+dimOptions("projects",d.project)+"</select></label>"
+ +'<label>'+(ar?"مركز تكلفة":"Cost center")+'<select name="dimCostCenter">'+dimOptions("costCenters",d.costCenter)+"</select></label>"}
+function dimLabel(key,id){if(!id)return lang==="ar"?"غير موسوم":"Untagged";
+ if(key==="branch")return brName(id);
+ const list=key==="channel"?S.dimensions.channels:key==="project"?S.dimensions.projects:S.dimensions.costCenters;
+ const x=(list||[]).find(v=>v.id===id);return x?x.name:id}
+function phase4Html(){const ar=lang==="ar";
+ const typeL={recurring:ar?"قيد متكرر":"Recurring",prepaid:ar?"مصروف مقدم":"Prepaid",deferred:ar?"ايراد مؤجل":"Deferred revenue",depreciation:ar?"اهلاك":"Depreciation",accrual:ar?"مصروف مستحق":"Accrual"};
+ const accOpts=sel=>S.accounts.map(a=>'<option value="'+a.code+'"'+(a.code===sel?" selected":"")+">"+a.code+" "+esc(a.name)+"</option>").join("");
+ let h='<div class="card"><h2>🗓️ '+(ar?"المرحلة 4 — جداول بمعاينة واعتماد (2026-12-27)":"Phase 4 — schedules with preview & approval (2026-12-27)")+"</h2>"
+ +'<p class="sub">'+(ar?"متكرر ومقدم ومؤجل ومستحق واهلاك خط مستقيم. المعاينة اولا، ولا قسط يرحل صامتا: الاعتماد باسم مختلف عن المنشئ، والقفل يمنع الترحيل داخل فترة مقفلة. الاساس شهور متساوية او ايام فعلية، واخر قسط ياخذ فرق التقريب حتى يبقى المجموع مضبوطا."
+ :"Recurring, prepaid, deferred, accrual and straight-line depreciation. Preview first; no installment posts silently — approval by a name different from the creator, and period lock blocks posting. Equal months or actual days; last installment absorbs rounding.")+"</p>"
+ +'<form id="schedForm"><div class="f">'
+ +'<label>'+(ar?"النوع":"Type")+'<select name="type">'+Object.entries(typeL).map(([k,v])=>'<option value="'+k+'">'+v+"</option>").join("")+"</select></label>"
+ +'<label>'+(ar?"الاسم":"Name")+'<input name="name" required placeholder="'+(ar?"مثال: تامين سنوي":"e.g. annual insurance")+'"></label>'
+ +'<label>'+(ar?"الاجمالي او تكلفة الاصل":"Total / asset cost")+'<input type="number" name="total" min="1" step="any" required></label>'
+ +'<label>'+(ar?"قيمة تخريدية للاهلاك":"Salvage (depreciation)")+'<input type="number" name="salvage" min="0" step="any" value="0"></label>'
+ +'<label>'+(ar?"تاريخ اول قسط":"First installment")+'<input type="date" name="start" value="'+today()+'" required></label>'
+ +'<label>'+(ar?"عدد الاقساط":"Installments")+'<input type="number" name="count" min="1" max="360" value="12" required></label>'
+ +'<label>'+(ar?"كل كام شهر":"Every months")+'<select name="freqMonths"><option value="1">1</option><option value="3">3</option><option value="6">6</option><option value="12">12</option></select></label>'
+ +'<label>'+(ar?"اساس التوزيع":"Basis")+'<select name="basis"><option value="months">'+(ar?"شهور متساوية":"Equal months")+'</option><option value="days">'+(ar?"ايام فعلية":"Actual days")+"</option></select></label>"
+ +'<label>'+t("debit")+'<select name="debitAcc">'+accOpts("5030")+"</select></label>"
+ +'<label>'+t("credit")+'<select name="creditAcc">'+accOpts("1060")+"</select></label>"
+ +'<label>'+t("branch")+'<select name="branch">'+S.branches.map(b=>'<option value="'+b.id+'">'+esc(b.name)+"</option>").join("")+"</select></label>"
+ +dimFields({})
+ +'<label>'+(ar?"المنشئ":"Creator")+'<input name="creator" required placeholder="'+(ar?"اسمك":"Your name")+'"></label>'
+ +'<label>'+(ar?"تقسيم مركز تكلفة اختياري":"Optional cost-center split")+'<input name="splitText" placeholder="'+(ar?"تشغيل:60, ادارة:40":"Ops:60, Admin:40")+'"></label>'
+ +'<label>'+(ar?"ملحوظة":"Note")+'<input name="note"></label>'
+ +'</div><p class="sub">'+(ar?"حسابات مقترحة: مقدم مدين مصروف ودائن 1060، مؤجل مدين 2040 ودائن ايراد، اهلاك مدين 5070 ودائن 1070، مستحق مدين مصروف ودائن 2050. راجعها قبل الحفظ."
+ :"Suggested: prepaid Dr expense Cr 1060; deferred Dr 2040 Cr income; depreciation Dr 5070 Cr 1070; accrual Dr expense Cr 2050. Review before saving.")+'</p>'
+ +'<p><button class="btn">➕ '+(ar?"حفظ الجدول ومعاينة الاقساط":"Save schedule & preview")+"</button></p></form></div>";
+ const due=scheduleDue(S.schedules||[],today());
+ h+='<div class="check'+(due.length?" bad":"")+'">⏰ '+(ar?"اقساط مستحقة بانتظار اعتماد: ":"Installments due awaiting approval: ")+due.length+" · "+fmt(due.reduce((s,x)=>s+x.amount,0))+" "+S.currency+"</div>";
+ (S.schedules||[]).forEach(sch=>{const ins=scheduleInstallments(sch);
+  const posted=ins.filter(x=>sch.posted&&sch.posted[x.index]);
+  const postedAmt=posted.reduce((s,x)=>s+x.amount,0),rem=Math.round((scheduleTotal(sch)-postedAmt)*100)/100;
+  h+='<div class="card" style="margin-top:14px"><h2>'+esc(sch.name)+' <span class="tag '+(sch.status==="stopped"?"bad":"info")+'">'+(typeL[sch.type]||sch.type)+" · "+(sch.status==="stopped"?(ar?"موقوف":"Stopped"):(ar?"نشط":"Active"))+"</span></h2>"
+  +'<p class="sub">'+sch.id+" · "+(ar?"اجمالي قابل للتوزيع ":"Allocable ")+fmt(scheduleTotal(sch))+" · "+(ar?"مرحل ":"Posted ")+fmt(postedAmt)+" · "+(ar?"متبقي ":"Remaining ")+fmt(rem)
+  +" · "+esc(accName(sch.debitAcc))+" / "+esc(accName(sch.creditAcc))+" · "+esc(brName(sch.branch))
+  +" · "+esc(dimLabel("channel",sch.dims&&sch.dims.channel))+" · "+esc(dimLabel("project",sch.dims&&sch.dims.project))+" · "+esc(dimLabel("costCenter",sch.dims&&sch.dims.costCenter))
+  +(sch.splitText?" · "+esc(sch.splitText):"")+(sch.note?" · "+esc(sch.note):"")+"</p>"
+  +'<div class="row"><button class="btn sm alt" data-schedstop="'+sch.id+'">'+(sch.status==="stopped"?(ar?"استئناف":"Resume"):(ar?"ايقاف":"Stop"))+"</button>"
+  +(posted.length?"":'<button class="btn sm alt" data-scheddel="'+sch.id+'">🗑 '+(ar?"حذف جدول بلا ترحيل":"Delete unposted schedule")+"</button>")+"</div>"
+  +tbl([[ar?"قسط":"#"],[t("date")],[t("amount"),1],[ar?"الحالة":"Status"],[ar?"اعتماد وترحيل":"Approve & post"]],
+   ins.slice(0,24).map(x=>{const jid=sch.posted&&sch.posted[x.index];
+    return "<tr><td>"+(x.index+1)+"</td><td>"+x.date+'</td><td class="num">'+fmt(x.amount)+"</td><td>"
+    +(jid?'<span class="tag ok">'+(ar?"مرحل":"Posted")+" "+jid+"</span>":x.date<=today()?'<span class="tag warn">'+(ar?"مستحق للمعاينة":"Due for preview")+"</span>":'<span class="tag info">'+(ar?"معاينة مستقبلية":"Future preview")+"</span>")
+    +"</td><td>"+(jid||sch.status==="stopped"?"":'<button class="btn sm" data-schedpost="'+sch.id+":"+x.index+'">✔ '+(ar?"اعتماد وترحيل":"Approve & post")+"</button>")+"</td></tr>"}).join(""))
+  +(ins.length>24?'<p class="sub">'+(ar?"معروض اول 24 قسطا، والباقي في تصدير Excel.":"First 24 shown; rest in Excel export.")+"</p>":"")
+  +'<div class="check'+(Math.abs(ins.reduce((s,x)=>s+x.amount,0)-scheduleTotal(sch))>0.01?" bad":"")+'">⚖️ '+(ar?"مجموع الاقساط ناقص الاجمالي = ":"Installments minus total = ")+fmt(ins.reduce((s,x)=>s+x.amount,0)-scheduleTotal(sch))+"</div></div>"});
+ if(!(S.schedules||[]).length)h+=emptyMsg();
+ return h}
+function dimensionsHtml(){const ar=lang==="ar";
+ const groups=[["channels",ar?"قنوات":"Channels"],["projects",ar?"مشاريع":"Projects"],["costCenters",ar?"مراكز تكلفة":"Cost centers"]];
+ let h='<div class="card"><h2>🧭 '+(ar?"ابعاد تحليلية — فرع وقناة ومشروع ومركز تكلفة":"Analytical dimensions — branch, channel, project, cost center")+"</h2>"
+ +'<p class="sub">'+(ar?"الوسم على سطر القيد من غير تضخيم دليل الحسابات. غير الموسوم يظهر صريحا ولا يختفي. التقسيم النسبي اختياري في الجداول ومجموعه لازم 100."
+ :"Tag journal lines without bloating the chart. Untagged stays visible. Optional percentage split in schedules must total 100.")+"</p>"
+ +'<form id="dimForm"><div class="f"><label>'+(ar?"البعد":"Dimension")+'<select name="kind">'
+ +groups.map(g=>'<option value="'+g[0]+'">'+g[1]+"</option>").join("")+'</select></label>'
+ +'<label>'+(ar?"قيمة جديدة":"New value")+'<input name="name" required></label></div>'
+ +'<p><button class="btn">➕ '+(ar?"اضافة قيمة":"Add value")+"</button></p></form>"
+ +groups.map(g=>"<h3>"+g[1]+"</h3><p>"+((S.dimensions[g[0]]||[]).map(x=>'<span class="tag info">'+esc(x.name)+"</span>").join(" ")||"—")+"</p>").join("")+"</div>";
+ [["branch",t("branch")],["channel",ar?"قناة":"Channel"],["project",ar?"مشروع":"Project"],["costCenter",ar?"مركز تكلفة":"Cost center"]].forEach(([key,label])=>{
+  const rows=dimensionPL(S.journal,S.accounts,key,monthF,S.branches,S.dimensions);
+  const tot=rows.reduce((s,r)=>s+r.net,0);
+  h+='<div class="card" style="margin-top:14px"><h2>'+label+" — P&L "+monthF+"</h2>"
+  +tbl([[label],[ar?"ايراد":"Income",1],[ar?"مصروف":"Expense",1],[ar?"صافي":"Net",1]],
+   rows.map(r=>"<tr><td>"+esc(r.label)+'</td><td class="num">'+fmt(r.income)+'</td><td class="num">'+fmt(r.expense)+'</td><td class="num">'+fmt(r.net)+"</td></tr>").join("")
+   +'<tr class="tot"><td>'+t("total")+'</td><td class="num">'+fmt(rows.reduce((s,r)=>s+r.income,0))+'</td><td class="num">'+fmt(rows.reduce((s,r)=>s+r.expense,0))+'</td><td class="num">'+fmt(tot)+"</td></tr>")
+  +'<div class="check'+(Math.abs(tot-pl({month:monthF}).net)>0.01?" bad":"")+'">⚖️ '+(ar?"صافي البعد ناقص صافي الشهر = ":"Dimension net minus month net = ")+fmt(tot-pl({month:monthF}).net)+"</div></div>"});
+ return h}
+function bindPhase4(){const sf=$("#schedForm");
+ if(sf)sf.onsubmit=e=>{e.preventDefault();const f=new FormData(sf);
+  const sch={id:"SCH-"+(S.seq.sched++),type:f.get("type"),name:String(f.get("name")).trim(),
+   total:+f.get("total"),salvage:+f.get("salvage")||0,start:f.get("start"),count:+f.get("count"),
+   freqMonths:+f.get("freqMonths"),basis:f.get("basis"),debitAcc:f.get("debitAcc"),creditAcc:f.get("creditAcc"),
+   branch:f.get("branch"),dims:{channel:f.get("dimChannel")||"",project:f.get("dimProject")||"",costCenter:f.get("dimCostCenter")||""},
+   splitText:String(f.get("splitText")||"").trim(),creator:String(f.get("creator")).trim(),status:"active",posted:{},note:String(f.get("note")||"")};
+  const errs=validateSchedule(sch);
+  if(errs.length)return toast("✗ "+(lang==="ar"?"راجع: ":"Check: ")+errs.join(", "));
+  S.schedules.unshift(sch);audit("scheduleCreate",sch.id,"","preview "+sch.count+" installments",sch.creator);
+  save();toast("🗓️ "+sch.id);render()};
+ const df=$("#dimForm");
+ if(df)df.onsubmit=e=>{e.preventDefault();const f=new FormData(df);const kind=f.get("kind"),name=String(f.get("name")).trim();
+  if((S.dimensions[kind]||[]).some(x=>x.name===name))return toast("✗ "+(lang==="ar"?"موجودة بالفعل":"Already exists"));
+  S.dimensions[kind].push({id:"dim"+(S.seq.dim++),name});audit("dimensionAdd",kind,"",name,"");save();render()};
+ $$("[data-schedstop]").forEach(b=>b.onclick=()=>{const sch=S.schedules.find(x=>x.id===b.dataset.schedstop);if(!sch)return;
+  sch.status=sch.status==="stopped"?"active":"stopped";audit("schedule"+sch.status,sch.id,"",sch.status,"");save();render()});
+ $$("[data-scheddel]").forEach(b=>b.onclick=()=>{const sch=S.schedules.find(x=>x.id===b.dataset.scheddel);if(!sch)return;
+  if(Object.keys(sch.posted||{}).length)return toast("✗ "+(lang==="ar"?"فيه اقساط مرحلة، اوقف الجدول بدل حذفه":"Posted installments exist; stop instead of deleting"));
+  if(!confirm((lang==="ar"?"حذف الجدول؟ ":"Delete schedule? ")+sch.id))return;
+  S.schedules=S.schedules.filter(x=>x.id!==sch.id);audit("scheduleDelete",sch.id,"preview","deleted","");save();render()});
+ $$("[data-schedpost]").forEach(b=>b.onclick=()=>{const[id,idxS]=b.dataset.schedpost.split(":");const idx=+idxS;
+  const sch=S.schedules.find(x=>x.id===id);if(!sch||sch.status==="stopped")return;
+  const ins=scheduleInstallments(sch)[idx];if(!ins||(sch.posted&&sch.posted[idx]))return;
+  const approver=prompt(lang==="ar"?"اسم المعتمد (لازم يختلف عن المنشئ "+sch.creator+"):":"Approver name (must differ from creator "+sch.creator+"):");
+  if(!approver||approver.trim().toLowerCase()===String(sch.creator||"").trim().toLowerCase())
+   return toast("✗ "+(lang==="ar"?"الاعتماد لازم يكون باسم مختلف عن المنشئ":"Approver must differ from creator"));
+  if(!confirm((lang==="ar"?"معاينة القسط: ":"Preview installment: ")+sch.name+" · "+ins.date+" · "+fmt(ins.amount)+" "+S.currency+"\n"+accName(sch.debitAcc)+" / "+accName(sch.creditAcc)))return;
+  let lines;
+  if(sch.splitText){const sp=splitAmount(ins.amount,sch.splitText);
+   if(sp.error||Math.abs(sp.diff)>0.01)return toast("✗ split "+(sp.error||sp.diff));
+   lines=sp.rows.map(r=>{let cc=(S.dimensions.costCenters||[]).find(x=>x.name===r.label);
+    if(!cc){cc={id:"dim"+(S.seq.dim++),name:r.label};S.dimensions.costCenters.push(cc)}
+    return[sch.debitAcc,r.amount,0,{...(sch.dims||{}),costCenter:cc.id}]});
+   lines.push([sch.creditAcc,0,ins.amount,sch.dims||{}]);
+  }else lines=[[sch.debitAcc,ins.amount,0,sch.dims||{}],[sch.creditAcc,0,ins.amount,sch.dims||{}]];
+  const jid=post(ins.date,sch.branch,sch.name+" — قسط "+(idx+1)+" "+sch.id,lines);
+  if(!jid)return;
+  sch.posted=sch.posted||{};sch.posted[idx]=jid;
+  audit("schedulePost",sch.id+"#"+(idx+1),"preview","posted "+jid,"approver "+approver.trim());
+  save();toast("✔ "+jid);render()})}
 function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  $("#langBtn").textContent=lang==="ar"?"EN":"عربي";$("#coNameTop").textContent=wsName()+" · "+S.company;$("#wsSel").innerHTML=WS.map(w=>'<option value="'+w.id+'"'+(w.id===activeWs?" selected":"")+">"+esc(w.name)+(w.pin?" 🔒":"")+"</option>").join("");
  $("#globalSearch").placeholder=t("search");
@@ -759,7 +890,7 @@ function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   $("#payslip").scrollIntoView({behavior:"smooth"})});
  const je=$("#jeForm");if(je)je.onsubmit=e=>{e.preventDefault();const f=new FormData(je);
   if(f.get("dacc")===f.get("cacc"))return toast("✗ "+(lang==="ar"?"الحسابان لا يمكن أن يكونا نفسه":"Debit and credit accounts must differ"));
-  post(f.get("date"),f.get("branch"),f.get("memo"),[[f.get("dacc"),+f.get("amount")],[f.get("cacc"),0,+f.get("amount")]]);
+  const jd={channel:f.get("dimChannel")||"",project:f.get("dimProject")||"",costCenter:f.get("dimCostCenter")||""};post(f.get("date"),f.get("branch"),f.get("memo"),[[f.get("dacc"),+f.get("amount"),0,jd],[f.get("cacc"),0,+f.get("amount"),jd]]);
   toast("✓ "+t("balanced"));render()};
  const inv=$("#invForm");if(inv)inv.onsubmit=e=>{e.preventDefault();const f=new FormData(inv);
   const mode=(e.submitter&&e.submitter.value)||"draft";
@@ -793,7 +924,7 @@ function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   S.branches.forEach(b=>{const p=pl({branch:b.id,month:monthF});
    out+='"'+b.name+'",'+(-bal("4010",{branch:b.id,month:monthF}))+","+p.exp+","+p.net+"\n"});
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+out],{type:"text/csv"}));
-  a.download="mizan-report-"+monthF+".csv";a.click()};bindPhase3();bindExtra()}
+  a.download="mizan-report-"+monthF+".csv";a.click()};bindPhase3();bindPhase4();bindExtra()}
 $("#menuBtn").onclick=()=>$("#sideNav").classList.toggle("open");
 $("#homeBtn").onclick=()=>go("home");
 $("#langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("mizan-lang",lang);render()};
@@ -961,6 +1092,58 @@ function trashBlockers(doc,notes,payments,locks){const blockers=[];
  if((payments||[]).some(p=>(p.allocations||[]).some(a=>a.docId===doc.id)))blockers.push("linkedPayment");
  if(isPeriodLocked(locks,doc.date))blockers.push("periodLocked");
  return blockers}
+/* Phase 4 pure logic: schedules, split, dimensions */
+function addMonths(dateStr,months){const d=new Date(dateStr+"T00:00:00Z");const day=d.getUTCDate();
+ d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+months);
+ const last=new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();
+ d.setUTCDate(Math.min(day,last));return d.toISOString().slice(0,10)}
+function scheduleTotal(sch){const t=+sch.total||0;return Math.round((sch.type==="depreciation"?Math.max(0,t-(+sch.salvage||0)):t)*100)/100}
+function scheduleInstallments(sch){const total=scheduleTotal(sch),count=Math.max(1,Math.min(360,+sch.count||1)),freq=Math.max(1,+sch.freqMonths||1);
+ const dates=[];for(let i=0;i<count;i++)dates.push(addMonths(sch.start,i*freq));
+ let weights=dates.map(()=>1);
+ if(sch.basis==="days"){weights=dates.map((d,i)=>{const prev=i===0?addMonths(sch.start,-freq):dates[i-1];
+   return Math.max(1,Math.round((new Date(d)-new Date(prev))/864e5))})}
+ const wsum=weights.reduce((a,b)=>a+b,0);let done=0;
+ return dates.map((date,i)=>{const amount=i===count-1?Math.round((total-done)*100)/100:Math.round(total*weights[i]/wsum*100)/100;
+  done=Math.round((done+amount)*100)/100;return{index:i,date,amount,posted:!!(sch.posted&&sch.posted[i])}})}
+function validateSchedule(sch){const e=[];
+ if(!sch.name||!String(sch.name).trim())e.push("name");
+ if(!["recurring","prepaid","deferred","depreciation","accrual"].includes(sch.type))e.push("type");
+ if(scheduleTotal(sch)<=0)e.push("total");
+ if(sch.type==="depreciation"&&(+sch.salvage||0)>=(+sch.total||0))e.push("salvage");
+ if(!/^\d{4}-\d{2}-\d{2}$/.test(sch.start||""))e.push("start");
+ if(!(+sch.count>=1&&+sch.count<=360))e.push("count");
+ if(![1,3,6,12].includes(+sch.freqMonths))e.push("freq");
+ if(!sch.debitAcc||!sch.creditAcc||sch.debitAcc===sch.creditAcc)e.push("accounts");
+ if(sch.splitText){const s=parseSplit(sch.splitText);if(s.error)e.push("split")}
+ return e}
+function parseSplit(text){const parts=String(text||"").split(",").map(x=>x.trim()).filter(Boolean);
+ if(!parts.length)return{rows:[],total:0};
+ const rows=parts.map(p=>{const m=p.match(/^(.+?)[:=]\s*([\d.]+)%?$/);return m?{label:m[1].trim(),pct:+m[2]}:null});
+ if(rows.some(r=>!r||!r.label||!(r.pct>0)))return{error:"format",rows:[]};
+ const total=Math.round(rows.reduce((s,r)=>s+r.pct,0)*100)/100;
+ if(Math.abs(total-100)>0.01)return{error:"sum100",rows,total};
+ return{rows,total}}
+function splitAmount(amount,text){const s=parseSplit(text);if(s.error||!s.rows.length)return{error:s.error||"empty",rows:[]};
+ let done=0;const rows=s.rows.map((r,i)=>{const a=i===s.rows.length-1?Math.round((amount-done)*100)/100:Math.round(amount*r.pct/100*100)/100;
+  done=Math.round((done+a)*100)/100;return{...r,amount:a}});
+ return{rows,total:Math.round(done*100)/100,diff:Math.round((amount-done)*100)/100}}
+function dimensionPL(journal,accounts,key,month,branches,dimensions){
+ const typeOf={};(accounts||[]).forEach(a=>typeOf[a.code]=a.type);
+ const labelOf=id=>{if(!id)return"غير موسوم Untagged";
+  if(key==="branch"){const b=(branches||[]).find(x=>x.id===id);return b?b.name:id}
+  const list=key==="channel"?(dimensions||{}).channels:key==="project"?(dimensions||{}).projects:(dimensions||{}).costCenters;
+  const x=(list||[]).find(v=>v.id===id);return x?x.name:id};
+ const map={};
+ (journal||[]).forEach(j=>{if(month&&!String(j.date).startsWith(month))return;
+  (j.lines||[]).forEach(l=>{const ty=typeOf[l.acc];if(ty!=="income"&&ty!=="expense")return;
+   const id=key==="branch"?j.branch:((l.dims||{})[key]||"");
+   const r=map[id]=map[id]||{id,label:labelOf(id),income:0,expense:0,net:0};
+   if(ty==="income")r.income+= (+l.credit||0)-(+l.debit||0);else r.expense+=(+l.debit||0)-(+l.credit||0)})});
+ return Object.values(map).map(r=>({...r,income:Math.round(r.income*100)/100,expense:Math.round(r.expense*100)/100,
+  net:Math.round((r.income-r.expense)*100)/100})).sort((a,b)=>b.net-a.net)}
+function scheduleDue(schedules,asOf){return (schedules||[]).filter(s=>s.status!=="stopped")
+ .flatMap(s=>scheduleInstallments(s).filter(x=>!x.posted&&x.date<=asOf).map(x=>({scheduleId:s.id,...x})))}
 //PURE-END
 function today(){return new Date().toISOString().slice(0,10)}
 function wsKey(id){return "mizan-ws-data-"+id}
@@ -978,7 +1161,7 @@ function emptyState(company,currency,branchNames){const s=seed();
  return{company:company||"شركتي",currency:currency||"EGP",vat:14,
  branches:(branchNames&&branchNames.length?branchNames:["الفرع الرئيسي"]).map((n,i)=>({id:"b"+(i+1),name:n})),
  accounts:s.accounts,journal:[],invoices:[],bills:[],customers:[],suppliers:[],items:[],employees:[],
- advances:[],deductions:{},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],phase2:true,phase3:true,seq:{inv:1000,bill:500,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1},lastBackup:""}}
+ advances:[],deductions:{},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],schedules:[],dimensions:{channels:[],projects:[],costCenters:[]},phase2:true,phase3:true,phase4:true,seq:{inv:1000,bill:500,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1},lastBackup:""}}
 function unlocked(id){return sessionStorage.getItem("mizan-unlocked-"+id)==="1"}
 function switchWs(id){const w=WS.find(x=>x.id===id);if(!w)return;
  if(w.pin&&!unlocked(id)){const pin=prompt(lang==="ar"?"أدخل الرقم السري المحلي لهذه المساحة:":"Enter this workspace local PIN:");
@@ -1008,7 +1191,7 @@ function payAcc(){const el=$("#payMethod");return el?el.value:"1020"}
 function download(name,content,type){const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain;charset=utf-8"}));a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-function exportBackup(){const payload={app:"mizan-erp",version:3,exportedAt:new Date().toISOString(),
+function exportBackup(){const payload={app:"mizan-erp",version:4,exportedAt:new Date().toISOString(),
  workspace:WS.find(w=>w.id===activeWs),data:S};
  download("mizan-backup-"+wsName().replace(/[^\w؀-ۿ-]+/g,"-")+"-"+today()+".json",
   JSON.stringify(payload,null,2),"application/json");
@@ -1173,6 +1356,13 @@ function exportSheets(only){const o={branch:branchF,month:monthF},p=pl(o);
  {name:"Period Locks قفل فترات",head:["الفترة","نشط","قفل في","سبب القفل","فتح في","سبب الفتح"],
    rows:(S.periodLocks||[]).map(l=>[l.month,l.active?"yes":"no",l.lockedAt,l.reason,l.unlockedAt||"",l.unlockReason||""])},
  {name:"Trash سلة",head:["العنصر","النوع","حذف في","السبب"],rows:(S.trash||[]).map(x=>[x.label,x.kind,x.deletedAt,x.reason||""])},
+ {name:"Schedules جداول",head:["رقم","النوع","الاسم","الاجمالي","تخريدية","البداية","اقساط","تكرار شهور","اساس","مدين","دائن","الفرع","الحالة","مرحل","متبقي"],
+  rows:(S.schedules||[]).map(sch=>{const ins=scheduleInstallments(sch);const posted=ins.filter(x=>sch.posted&&sch.posted[x.index]).reduce((a,x)=>a+x.amount,0);
+   return[sch.id,sch.type,sch.name,sch.total,sch.salvage||0,sch.start,sch.count,sch.freqMonths,sch.basis,accName(sch.debitAcc),accName(sch.creditAcc),brName(sch.branch),sch.status,posted,Math.round((scheduleTotal(sch)-posted)*100)/100]})},
+ {name:"Installments اقساط",head:["جدول","قسط","التاريخ","المبلغ","الحالة","قيد"],
+  rows:(S.schedules||[]).flatMap(sch=>scheduleInstallments(sch).map(x=>[sch.id+" "+sch.name,x.index+1,x.date,x.amount,(sch.posted&&sch.posted[x.index])?"مرحل":"معاينة", (sch.posted||{})[x.index]||""]))},
+ {name:"Dimensions ابعاد",head:["البعد","القيمة","ايراد الشهر","مصروف الشهر","صافي"],
+  rows:["branch","channel","project","costCenter"].flatMap(k=>dimensionPL(S.journal,S.accounts,k,monthF,S.branches,S.dimensions).map(r=>[k,r.label,r.income,r.expense,r.net]))},
  {name:"Inventory المخزون",head:["الكود","الصنف","الوحدة","الكمية","التكلفة","القيمة","الحد الأدنى"],
   rows:S.items.map(i=>[i.code,i.name,i.unit,i.qty,i.cost,i.qty*i.cost,i.min])},
  {name:"Cust Aging أعمار عملاء",head:["الفئة Bucket","المبلغ Amount"],rows:agingRows(S.invoices)},

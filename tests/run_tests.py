@@ -55,7 +55,7 @@ for phrase in ["mizan-ws-registry-v1","mizan-ws-data-","loadRegistry","switchWs"
                "الاستيراد الذكي","IMPORT_TYPES","mapColumns","parseCSV","runImport","exportExcel",
                "ExcelJS","SpreadsheetML","exportBackup","restoreFile","backupBanner","dataWarningBanner",
                "البيانات غير مضمونة بالكامل","data is not fully guaranteed",
-               "الحسابات السحابية قريبًا","Cloud accounts (coming soon)","Supabase",
+               "الحسابات السحابية قريبا","Cloud accounts (coming soon)","Supabase",
                "ابدأ بإدخال بياناتك","payMethodSel","wsManagerHtml"]:
     check(f"phase1: {phrase}", phrase in html or phrase in readme)
 check("workspace isolation keys", 'wsKey(id){return "mizan-ws-data-"+id}' in html)
@@ -73,13 +73,13 @@ check("no fake cloud login", "signInWithPassword" not in html and "supabase.crea
 for phrase in ["migratePhase2","docOpen","docPayStatus","allocateOldest","agingBuckets",
                "reconcileControl","buildStatement","noteLimit","postDocument","createNote",
                "شوف القيد","إشعار دائن","إشعار مدين","كشف حساب","مطابقة الأعمار مع حساب الرقابة",
-               "المستند المرحّل لا يُحذف","للأقدم استحقاقًا أولًا","data-confirm","data-postdoc",
+               "المستند المرحل لا يُحذف","للأقدم استحقاقا أولا","data-confirm","data-postdoc",
                "data-note","data-journal","allocConfirm","stmtForm","Payments دفعات وتخصيص",
                "Notes إشعارات مرتجع","Aging Recon مطابقة أعمار","المرحلة 2","Phase 2"]:
     check(f"phase2: {phrase}", phrase in html or phrase in readme)
 check("no silent delete of posted (guard)", 'doc.state!=="draft"' in html)
 check("draft delete only", "data-deldraft" in html and "حذف مسودة" in html)
-check("backup version 18 (old restores migrate)", 'version:18' in html)
+check("backup version 19 (old restores migrate)", 'version:19' in html)
 check("import creates allocations", html.count("allocations:[{docId:id,amount:paidAmt}]")==1)
 
 
@@ -87,7 +87,7 @@ check("import creates allocations", html.count("allocations:[{docId:id,amount:pa
 for phrase in ["migratePhase3","bankSignedAmount","bankBookLines","matchBankLines","ruleMatches",
                "proposeBankRule","adjustedBank","isPeriodLocked","monthCloseChecks","trashBlockers",
                "phase3Html","bindPhase3","parseBankImport","مطابقة البنك بالاستثناء","قواعد مقترحة للمراجعة فقط",
-               "فحوصات اقفال الشهر","سجل التدقيق","سلة المحذوفات والعوائق","المرحلة 3","Phase 3",
+               "فحوصات إقفال الشهر","سجل التدقيق","سلة المحذوفات والعوائق","المرحلة 3","Phase 3",
                "Bank Statement كشف بنك","Audit Log سجل تدقيق","data-bankaccept","data-bankjournal",
                "bankImportApply","lockForm","unlockForm","data-trashrestore"]:
     check(f"phase3: {phrase}", phrase in html or phrase in readme)
@@ -99,8 +99,8 @@ check("draft delete goes to trash", 'audit("trash",doc.id' in html)
 # --- phase 4: schedules preview/approval + dimensions ---
 for phrase in ["migratePhase4","scheduleInstallments","validateSchedule","parseSplit","splitAmount",
                "dimensionPL","scheduleDue","phase4Html","dimensionsHtml","bindPhase4",
-               "جداول بمعاينة واعتماد","ابعاد تحليلية","مركز تكلفة","المرحلة 4","Phase 4",
-               "Schedules جداول","Installments اقساط","Dimensions ابعاد","data-schedpost","schedForm","dimForm"]:
+               "جداول بمعاينة واعتماد","أبعاد تحليلية","مركز تكلفة","المرحلة 4","Phase 4",
+               "Schedules جداول","Installments أقساط","Dimensions أبعاد","data-schedpost","schedForm","dimForm"]:
     check(f"phase4: {phrase}", phrase in html or phrase in readme)
 check("approver differs from creator", "Approver must differ from creator" in html)
 check("posted schedule cannot delete", "Posted installments exist; stop instead of deleting" in html)
@@ -109,19 +109,19 @@ check("posted schedule cannot delete", "Posted installments exist; stop instead 
 # --- phase 5: guided setup, opening sheet, Arabic learning ---
 for phrase in ["migratePhase5","openingAccounts","openingTotals","openingJournalLines","validateOpening",
                "parseOpeningPaste","setupSteps","setupProgress","BUSINESS_PRESETS","vSetup","bindPhase5",
-               "اعداد موجه","ارصدة افتتاحية","طبقة تعليم بالعربي","3090","Opening ارصدة افتتاحية",
-               "Setup اعداد وتعليم","data-setuptab","opcell","openingPost","openingClose","openingReverse",
+               "إعداد موجه","أرصدة افتتاحية","طبقة تعليم بالعربي","3090","Opening أرصدة افتتاحية",
+               "Setup إعداد وتعليم","data-setuptab","opcell","openingPost","openingClose","openingReverse",
                "المرحلة 5","Phase 5"]:
     check(f"phase5: {phrase}", phrase in html or phrase in readme)
-check("opening correction by reversal not delete", "openingReverse" in html and "عكس قيد ارصدة افتتاحية" in html)
+check("opening correction by reversal not delete", "openingReverse" in html and "عكس قيد أرصدة افتتاحية" in html)
 check("learning honest disclaimer", "مش استشارة ضريبية" in html)
 
 # --- phase 7: multi-line documents + legacy migration ---
 for phrase in ["migratePhase7","calcDocLine","docLineTotals","legacyDocLine","syncDocFromLines",
                "validateDocLines","aggregateLineStock","billMatchTotals","groupDocImportRows",
                "docLinesHtml","collectDocLines","bindDocLines","docModal","data-addline","data-dupline",
-               "اسطر المستند","Sales Lines اسطر مبيعات",
-               "Purchase Lines اسطر مشتريات"]:
+               "أسطر المستند","Sales Lines أسطر مبيعات",
+               "Purchase Lines أسطر مشتريات"]:
     check(f"phase7: {phrase}", phrase in html or phrase in readme)
 check("legacy totals preserved marker", "legacy:true" in html)
 check("import groups same ref lines", "runDocImport" in html and "groupDocImportRows(parsed)" in html)
@@ -130,9 +130,9 @@ check("import groups same ref lines", "runDocImport" in html and "groupDocImport
 # --- phase 8: sales orders, delivery, invoicing policy, reservation ---
 for phrase in ["migratePhase8","salesOrders","deliveryNotes","soLineProgress","soProgress","soStatus",
                "reservationPlan","availableQty","invoiceableQty","deliverySplit","phase8SalesHtml",
-               "phase8InvHtml","bindPhase8","1045","بضاعة مسلمة غير مفوترة","اوامر بيع",
+               "phase8InvHtml","bindPhase8","1045","بضاعة مسلمة غير مفوترة","أوأمر بيع",
                "اذن تسليم","حجز مخزون","فوترة على المسلم","فوترة على المطلوب","قفل الرصيد",
-               "المرحلة 8","Phase 8","Sales Orders اوامر بيع","Deliveries اذون تسليم",
+               "المرحلة 8","Phase 8","Sales Orders أوأمر بيع","Deliveries أذون تسليم",
                "Reservations حجوزات","data-sodeliver","data-soinvoice"]:
     check(f"phase8: {phrase}", phrase in html or phrase in readme)
 check("direct invoice cannot take reserved", "كمية اكبر من المتاح غير المحجوز" in html)
@@ -143,7 +143,7 @@ check("delivery clears via 1045 not stock twice", "stockMovedQty" in html and "d
 for phrase in ["migratePhase9","quotations","supplierQuotes","reorderPlan","incomingQty","demandQty",
                "quoteTotals","quoteStatus","canConvertQuote","supplierQuoteTotals","canConvertSupplierQuote",
                "compareSupplierQuotes","phase9SalesHtml","phase9PurchHtml","phase9InvHtml","bindPhase9",
-               "تخطيط اعادة الطلب","عروض اسعار بيع","عروض موردين ومقارنة","التكلفة الواصلة قبل الضريبة",
+               "تخطيط اعادة الطلب","عروض أسعار بيع","عروض موردين ومقارنة","التكلفة الواصلة قبل الضريبة",
                "المرحلة 9","Phase 9","Reorder Plan خطة اعادة طلب","Sales Quotes عروض بيع",
                "Supplier Quotes عروض موردين","Quote Compare مقارنة عروض",
                "data-quoteconvert","data-squoteconvert","reorderDraftBtn","preferredSupplier"]:
@@ -156,8 +156,8 @@ check("cheapest not auto selected", "الارخص لا يختار تلقائيا
 for phrase in ["migratePhase10","priceLists","pricingRules","choosePriceList","itemPriceFromList",
                "pricingRuleMatches","resolvePrice","applyPricingToLines","validatePriceList",
                "validatePricingRule","pricingOverlapWarnings","phase10SalesHtml","bindPhase10",
-               "pricingFields","maybePriceLines","قوائم اسعار وقواعد خصم","فاحص سعر",
-               "المرحلة 10","Phase 10","Price Lists قوائم اسعار","Item Prices اسعار اصناف",
+               "pricingFields","maybePriceLines","قوائم أسعار وقواعد خصم","فاحص سعر",
+               "المرحلة 10","Phase 10","Price Lists قوائم أسعار","Item Prices أسعار أصناف",
                "Pricing Rules قواعد خصم","data-pltoggle","data-prtoggle",
                "priceCheckForm","pricingRuleForm","SAMPLE10"]:
     check(f"phase10: {phrase}", phrase in html or phrase in readme)
@@ -183,15 +183,16 @@ for phrase in ["migratePhase12","defaultPaymentTerms","validatePaymentTerm","ter
                "purchaseReturnTotals","validatePurchaseReturn","canTransitionPurchaseReturn",
                "phase12SalesHtml","phase12PurchHtml","bindPhase12","paymentTermForm","termCheckForm",
                "reminderSettingsForm","purchaseReturnForm","custTermForm","supTermForm",
-               "شروط سداد واقساط وتذكيرات","مرتجعات مشتريات","خصم تعجيل","طابور تذكير التحصيل",
-               "المرحلة 12","Phase 12","Payment Terms شروط سداد","Doc Installments اقساط مستندات",
+               "شروط سداد وأقساط وتذكيرات","مرتجعات مشتريات","خصم تعجيل","طابور تذكير التحصيل",
+               "المرحلة 12","Phase 12","Payment Terms شروط سداد","Doc Installments أقساط مستندات",
                "Reminders تذكيرات","Purchase Returns مرتجعات مشتريات","reminderLog",
                "data-pttoggle","data-remlog","data-rempromise","data-earlydisc",
                "data-pretapprove","data-pretsettle","4040","5100","PT-3070","PT-EARLY"]:
     check(f"phase12: {phrase}", phrase in html or phrase in readme)
 check("reminder sends nothing itself wording", "لا يبعت بريد او واتساب بنفسه" in html)
 check("purchase return separates stock and liability", "يفصل خروج البضاعة عن تخفيض التزام المورد" in html)
-check("grir purchase return path", "قفل GRIR مرتجع مشتريات" in html)
+check("grir purchase return path plain wording",
+      "قفل حساب بضاعة مستلمة لم تفوتر" in html)
 check("pct sum 100 guard", "pctSum100" in html)
 
 
@@ -202,14 +203,14 @@ for phrase in ["migratePhase13","fixedAssets","depreciationRuns","assetSettings"
                "validateDepreciationRun","acquisitionLines","disposalPlan","assetRegisterTotals",
                "assetForecast","fullyDepreciatedInUse","disposalRows","phase13Html","bindPhase13",
                "assetForm","deprRunForm","disposalForm","transferForm","assetPolicyForm",
-               "اصول ثابتة","تشغيل اهلاك","استبعاد اصل","امين عهدة","صافي القيمة الدفترية",
-               "المرحلة 13","Phase 13","Fixed Assets اصول ثابتة","Depreciation Runs اهلاك",
+               "أصول ثابتة","تشغيل إهلاك","استبعاد اصل","امين عهدة","صافي القيمة الدفترية",
+               "المرحلة 13","Phase 13","Fixed Assets أصول ثابتة","Depreciation Runs إهلاك",
                "Disposals استبعادات","data-deprreverse","4050","5110","FA-001"]:
     check(f"phase13: {phrase}", phrase in html or phrase in readme)
 check("opening asset no journal labelled", "اصل افتتاحي بدون قيد" in html)
 check("duplicate run blocked wording", "نفس الشهر لا يتشغل مرتين" in html)
 check("approver differs from preparer wording", "معتمد مختلف عن المعد" in html)
-check("transfer no journal wording", "بدون قيد" in html and "سجل حركة الاصول" in html)
+check("transfer no journal wording", "بدون قيد" in html and "سجل حركة الأصول" in html)
 check("register vs ledger check", "مطابقة السجل مع الاستاذ" in html)
 check("empty workspace assets empty", "fixedAssets:[],depreciationRuns:[]" in html)
 
@@ -234,7 +235,7 @@ _p14readme = re.search(r"## Phase 14 expansion(.*?)## Phase 13 expansion", readm
 check("phase14 sections found", bool(_p14ui and _p14pure and _p14readme))
 if _p14ui and _p14pure and _p14readme:
     _p14all = _p14ui.group(1) + _p14pure.group(1) + _p14readme.group(1)
-    check("phase14 arabic has no shadda", "ّ" not in _p14all)
+    check("phase14 arabic has no shadda", chr(0x651) not in _p14all)
     check("phase14 no salary/place/hours claims",
           all(x not in _p14all for x in ["Shebin", "salary", "5 hours", "شبين"]))
 
@@ -268,7 +269,7 @@ _p15readme = re.search(r"## Phase 15 expansion(.*?)## Phase 14 expansion", readm
 check("phase15 sections found", bool(_p15ui and _p15pure and _p15readme))
 if _p15ui and _p15pure and _p15readme:
     _p15all = _p15ui.group(1) + _p15pure.group(1) + _p15readme.group(1)
-    check("phase15 arabic has no shadda", "ّ" not in _p15all)
+    check("phase15 arabic has no shadda", chr(0x651) not in _p15all)
     check("phase15 no salary/place/hours claims",
           all(x not in _p15all for x in ["Shebin", "salary", "5 hours", "شبين"]))
 
@@ -292,7 +293,7 @@ check("fx module in launcher/sidebar/views", '["fx","💱"' in html
 check("empty workspace fx preset currencies no rates",
       "currencies:defaultCurrencies(),fxRates:[],fxRevaluations:[]" in html)
 check("fx sheet name fits Excel 31", len("FX عملات اجنبية") <= 31)
-check("no live feed wording", "لا توجد تغذية اسعار مباشرة" in html
+check("no live feed wording", "لا توجد تغذية أسعار مباشرة" in html
       and "no live rate feed" in readme)
 check("user enters rates wording", "كل سعر صرف يدخله المستخدم بنفسه" in html)
 check("seed sample rates labelled", html.count("SAMPLE fictional rate, not live") == 2)
@@ -309,7 +310,7 @@ _p16readme = re.search(r"## Phase 16 expansion(.*?)## Phase 15 expansion", readm
 check("phase16 sections found", bool(_p16ui and _p16pure and _p16readme))
 if _p16ui and _p16pure and _p16readme:
     _p16all = _p16ui.group(1) + _p16pure.group(1) + _p16readme.group(1)
-    check("phase16 arabic has no shadda", "ّ" not in _p16all)
+    check("phase16 arabic has no shadda", chr(0x651) not in _p16all)
     check("phase16 no salary/place/hours claims",
           all(x not in _p16all for x in ["Shebin", "salary", "5 hours", "شبين"]))
 
@@ -320,30 +321,30 @@ for phrase in ["migratePhase17","dimensionPLReport","dimensionPLYtd","dimTopExpe
                "dimPLSheetRows","dimBudgetSheetRows","DIM_PL_EXPORT_HEAD",
                "DIM_BUDGET_EXPORT_HEAD","phase17Html","bindPhase17","dimBudgetForm",
                "data-dimbudgetedit","data-dimbudgetdel","dimXlsxBtn","dimBudgets",
-               "Dimension P&L ابعاد مفصلة","Dimension Budget موازنة ابعاد",
+               "Dimension P&L أبعاد مفصلة","Dimension Budget موازنة أبعاد",
                "المرحلة 17","Phase 17","version:17","dimBudgetCreate","dimBudgetEdit",
-               "dimBudgetDelete","موازنة الابعاد والفعلي","اكبر مصروفات كل قيمة",
+               "dimBudgetDelete","موازنة الأبعاد والفعلي","اكبر مصروفات كل قيمة",
                "قائمة دخل مفصلة","DBUD-"]:
     check(f"phase17: {phrase}", phrase in html or phrase in readme)
 check("empty workspace dim budgets empty", "dimBudgets:[],phase12:true" in html
       and "phase17:true" in html)
 check("seed SAMPLE dim budgets dec 2026", '"costCenter","cc1",0,240000' in html
       and '"project","pr1",460000,380000' in html and '"channel","ch3",110000,80000' in html)
-check("dim sheets fit Excel 31", len("Dimension P&L ابعاد مفصلة") <= 31
-      and len("Dimension Budget موازنة ابعاد") <= 31)
+check("dim sheets fit Excel 31", len("Dimension P&L أبعاد مفصلة") <= 31
+      and len("Dimension Budget موازنة أبعاد") <= 31)
 check("dim budget no double count wording", "لا تتجمع مع موازنة الحسابات" in html
       and "never added to account budgets" in readme)
 check("export both paths share sheets", "exportSheets(only)" in html
       and "ExcelJS" in html and "SpreadsheetML fallback" in html
-      and html.count("Dimension P&L ابعاد مفصلة") == 1
-      and html.count("Dimension Budget موازنة ابعاد") == 1)
+      and html.count("Dimension P&L أبعاد مفصلة") == 1
+      and html.count("Dimension Budget موازنة أبعاد") == 1)
 _p17ui = re.search(r"Phase 17: cost center(.*?)function render\(\)", html, re.S)
 _p17pure = re.search(r"Phase 17 pure logic(.*?)//PURE-END", html, re.S)
 _p17readme = re.search(r"## Phase 17 expansion(.*?)## Phase 16 expansion", readme, re.S)
 check("phase17 sections found", bool(_p17ui and _p17pure and _p17readme))
 if _p17ui and _p17pure and _p17readme:
     _p17all = _p17ui.group(1) + _p17pure.group(1) + _p17readme.group(1)
-    check("phase17 arabic has no shadda", "ّ" not in _p17all)
+    check("phase17 arabic has no shadda", chr(0x651) not in _p17all)
     check("phase17 no salary/place/hours claims",
           all(x not in _p17all for x in ["Shebin", "salary", "5 hours", "شبين"]))
 check("phase17 hero", "Phase 17" in html and "المرحلة 17" in html)
@@ -362,9 +363,9 @@ for phrase in ["migratePhase18","dimBudgetYtd","fillDimBudgetYear","copyDimBudge
                "dimViewModeSel","dimViewMonthInput","dimViewBranchSel",
                "dimViewThresholdInput","dimViewReset","dimViewSave","dimViewApply",
                "dimViewDelete","dimBudgetBulk","dimBudgetCopy","DVIEW-",
-               "Dimension YTD موازنة ابعاد سنة","Dimension Views عروض ابعاد",
-               "المرحلة 18","Phase 18","version:18","حزمة طباعة الابعاد",
-               "عروض ابعاد محفوظة","موازنة الابعاد من اول السنة"]:
+               "Dimension YTD موازنة أبعاد سنة","Dimension Views عروض أبعاد",
+               "المرحلة 18","Phase 18","version 18","حزمة طباعة الأبعاد",
+               "عروض أبعاد محفوظة","موازنة الأبعاد من اول السنة"]:
     check(f"phase18: {phrase}", phrase in html or phrase in readme)
 check("empty workspace dim views empty",
       "phase18:true,dimReportViews:[],dimCurrentView:null" in html
@@ -375,16 +376,16 @@ check("seed SAMPLE saved views labelled",
 check("seed dim budgets span budMonths",
       "budMonths.forEach(m=>S.dimBudgets.push(" in html)
 check("dim ytd/views sheets fit Excel 31",
-      len("Dimension YTD موازنة ابعاد سنة") <= 31
-      and len("Dimension Views عروض ابعاد") <= 31)
+      len("Dimension YTD موازنة أبعاد سنة") <= 31
+      and len("Dimension Views عروض أبعاد") <= 31)
 check("export dim sheets once each, shared paths",
-      html.count("Dimension YTD موازنة ابعاد سنة") == 1
-      and html.count("Dimension Views عروض ابعاد") == 1
+      html.count("Dimension YTD موازنة أبعاد سنة") == 1
+      and html.count("Dimension Views عروض أبعاد") == 1
       and "exportSheets(only)" in html)
 check("dim sheets no misleading grand total", "noTotal:true" in html
       and "!sh.noTotal" in html)
 check("per-kind totals wording, no cross-kind sum",
-      "الاجماليات لكل بعد لوحده" in html
+      "الإجماليات لكل بعد لوحده" in html
       and "Totals are shown per dimension kind only" in readme)
 check("branch filter honesty wording",
       "ليست مقسمة بالفرع الا بعد الفرع نفسه" in html
@@ -397,9 +398,57 @@ _p18readme = re.search(r"## Phase 18 expansion(.*?)## Phase 17 expansion", readm
 check("phase18 sections found", bool(_p18ui and _p18readme))
 if _p18ui and _p18readme:
     _p18all = _p18ui.group(1) + _p18readme.group(1)
-    check("phase18 arabic has no shadda", "ّ" not in _p18all)
+    check("phase18 arabic has no shadda", chr(0x651) not in _p18all)
     check("phase18 no salary/place/hours claims",
           all(x not in _p18all for x in ["Shebin", "salary", "5 hours", "شبين"]))
+
+# --- phase 19: drill-down, annual phasing, plain wording/dates, round trip ---
+for phrase in ["migratePhase19","dimDrilldown","cleanDimDrill","dimLineValueId",
+               "phaseSplit","applyAccountPhasing","applyDimPhasing",
+               "accountPhaseExisting","dimPhaseExisting","dimDrillSheetRows",
+               "budgetPhasingSheetRows","DIM_DRILL_EXPORT_HEAD",
+               "BUDGET_PHASE_EXPORT_HEAD","dimDrillPanelHtml","dimDrillBtn",
+               "accountPhaseCardHtml","dimPhaseFormHtml","bindPhase19",
+               "data-dimdrill","dimDrillClear","accPhaseForm","accPhaseApply",
+               "dimPhaseForm","dimPhaseApply","budgetPhasing","dimBudgetPhasing",
+               "Dimension Drill تفاصيل أبعاد","Budget Phasing توزيع موازنة",
+               "المرحلة 19","Phase 19","version:19","أسطر القيود وراء الرقم",
+               "توزيع موازنة السنة على الشهور","معاينة قبل التطبيق",
+               "fmtDate","fmtMonth","displayDates","excelDateCell","csvCell",
+               "splitHeaderRows","validYmd","dd/mm/yyyy","#,##0.00",
+               "27/12/2026","يوم/شهر/سنة","كود الصنف","الكمية الموجودة",
+               "أقل كمية للتنبيه","كمية الجرد الفعلي","الوارد اولا يصرف اولا",
+               "بضاعة مستلمة ولم تصل فاتورتها بعد","قناة بيع",
+               "المبلغ قبل الضريبة","تاريخ الاستحقاق"]:
+    check(f"phase19: {phrase}", phrase in html or phrase in readme)
+check("empty workspace drill empty phase19",
+      "dimCurrentView:null,phase19:true,dimDrill:null" in html)
+check("drill/phasing sheets fit Excel 31",
+      len("Dimension Drill تفاصيل أبعاد") <= 31
+      and len("Budget Phasing توزيع موازنة") <= 31)
+check("export drill/phasing sheets once each, shared paths",
+      html.count("Dimension Drill تفاصيل أبعاد") == 1
+      and html.count("Budget Phasing توزيع موازنة") == 1
+      and "exportSheets(only)" in html
+      and "ss:Type=\"DateTime\"" in html)
+check("smart import reads raw excel cells",
+      html.count("sheet_to_json(ws,{header:1,raw:true") == 2)
+check("render shows plain dates", "displayDates(dataWarningBanner()" in html
+      and "fmtMonth(m)" in html)
+check("inventory heads not mixed abbreviations",
+      "الحد الأدنى / Min" not in html and 'tbl([["SKU"]' not in html)
+check("phase19 hero", "Phase 19" in html and "المرحلة 19" in html)
+_p19ui = re.search(r"Phase 19: dimension drill-down(.*?)function phase17Html",
+                   html, re.S)
+_p19pure = re.search(r"Phase 19 pure logic(.*?)//PURE-END", html, re.S)
+_p19readme = re.search(r"## Phase 19 expansion(.*?)## Phase 18 expansion",
+                       readme, re.S)
+check("phase19 sections found", bool(_p19ui and _p19pure and _p19readme))
+if _p19ui and _p19pure and _p19readme:
+    _p19all = _p19ui.group(1) + _p19pure.group(1) + _p19readme.group(1)
+    check("phase19 arabic has no shadda", chr(0x651) not in _p19all)
+    check("phase19 no salary/place/hours claims",
+          all(x not in _p19all for x in ["Shebin", "salary", "5 hours", "شبين"]))
 
 # --- logic checks via Node on pure functions ---
 import shutil, subprocess, tempfile, os
@@ -1544,6 +1593,150 @@ const sPr1Nov=sNov.rows.find(r=>r.kind==="project"&&r.valueId==="pr1");
 assert("phase18 SAMPLE november forecast shows remaining budget",
  sPr1Nov.ytdNetActual===36394&&sPr1Nov.fullYearNetBudget===160000
  &&sPr1Nov.netForecast===116394&&sNov.remainingMonths===1);
+
+/* Phase 19 + plain dates/wording/import fixes */
+assert("fmtDate day month year",fmtDate("2026-12-27")==="27/12/2026"
+ &&fmtDate("2026-12")==="12/2026"&&fmtMonth("2026-12")==="12/2026"
+ &&fmtDate("")==="");
+assert("displayDates text only, attributes kept",
+ displayDates('<td>2026-12-27</td><input value="2026-12-27">'
+  +'<button data-from="2026-12-01">2026-12</button>'
+  +'<td>2026-12-29T10:44:11</td>')
+ =='<td>27/12/2026</td><input value="2026-12-27">'
+  +'<button data-from="2026-12-01">12/2026</button>'
+  +'<td>29/12/2026 10:44</td>');
+assert("parseDate rejects impossible dates",
+ parseDate("31/02/2026")===""&&parseDate("2026-02-31")===""
+ &&parseDate("29/02/2024")==="2024-02-29"
+ &&parseDate("27/12/2026")==="2026-12-27");
+assert("excelDateCell iso only",
+ excelDateCell("2026-12-27").date.toISOString().slice(0,10)==="2026-12-27"
+ &&excelDateCell("27/12/2026")===null&&excelDateCell(5)===null);
+assert("csvCell quoting",csvCell('a,"b"').length===9&&csvCell("x")==="x");
+const split19=splitHeaderRows(
+ [["ميزان ERP · عنوان"],[""],
+  ["رقم القيد","التاريخ","الفرع","البيان","الحساب","مدين","دائن"],
+  ["JE-1",46327,"فرع","بيان","4010 — مبيعات",0,100],
+  ["الإجمالي Total","","","","",0,100]],
+ ["date","ref","account","debit","credit","memo","branch"]);
+assert("splitHeaderRows finds headings skips total",
+ split19.headerIndex===1&&split19.rows.length===1
+ &&split19.headers[1]==="التاريخ");
+const salesMap19=mapColumns(
+ ["رقم الفاتورة","تاريخ الفاتورة","تاريخ الاستحقاق","حالة السداد","العميل",
+  "الفرع","المبلغ قبل الضريبة","الخصم","ضريبة القيمة المضافة",
+  "إجمالي الفاتورة","المحصل من العميل","قيمة المرتجع","المبلغ المفتوح",
+  "العملة","سعر الصرف"],
+ ["date","due","customer","item","qty","price","amount","tax","discount",
+  "collected","branch","ref"]);
+assert("sales export heads map amount before tax not total, fx not price",
+ salesMap19.amount===6&&salesMap19.due===2&&salesMap19.price===-1
+ &&salesMap19.collected===10&&salesMap19.ref===0);
+const itemsMap19=mapColumns(
+ ["كود الصنف","اسم الصنف","الوحدة","الكمية الموجودة","تكلفة الوحدة",
+  "قيمة المخزون","أقل كمية للتنبيه"],
+ ["code","item","unit","qty","cost","min"]);
+assert("inventory export heads map incl alert level",
+ itemsMap19.code===0&&itemsMap19.qty===3&&itemsMap19.min===6);
+const rep19=dimensionPLReport(jS,accS,"costCenter","2026-12",brS,dimsS);
+const cc1Row19=rep19.rows.find(r=>r.id==="cc1");
+const drill19=dimDrilldown(jS,accS,brS,dimsS,{kind:"costCenter",
+ valueId:"cc1",fromMonth:"2026-12",toMonth:"2026-12",branch:"all",
+ expectedIncome:cc1Row19.income,expectedExpense:cc1Row19.expense});
+assert("phase19 drill cc1 december ties zero diff",
+ drill19.totals.expense===258100&&drill19.totals.income===0
+ &&drill19.zeroDiff&&drill19.rows.length===3
+ &&drill19.rows.every(x=>x.costCenter==="cc1"&&x.account==="5010"));
+const untag19=dimDrilldown(jS,accS,brS,dimsS,{kind:"costCenter",valueId:"",
+ fromMonth:"2026-12",toMonth:"2026-12",branch:"all",
+ expectedIncome:0,expectedExpense:9500});
+assert("phase19 drill untagged bucket",
+ untag19.totals.expense===9500&&untag19.zeroDiff
+ &&untag19.label.includes("Untagged"));
+const accDrill19=dimDrilldown(jS,accS,brS,dimsS,{kind:"channel",
+ valueId:"ch3",account:"5050",fromMonth:"2026-12",toMonth:"2026-12",
+ branch:"b3",expectedIncome:0,
+ expectedExpense:Math.round(118000*0.045)+Math.round(185000*0.045)
+  +Math.round(142000*0.045)-Math.round(185000*0.045)
+  -Math.round(142000*0.045)});
+assert("phase19 drill account within value branch filter",
+ accDrill19.rows.length===1&&accDrill19.totals.expense===5310
+ &&accDrill19.zeroDiff);
+const ytdRep19=dimensionPLYtd(jS,accS,"project","2026-12",brS,dimsS);
+const pr1Row19=ytdRep19.rows.find(r=>r.id==="pr1");
+const ytdDrill19=dimDrilldown(jS,accS,brS,dimsS,{kind:"project",
+ valueId:"pr1",fromMonth:"2026-01",toMonth:"2026-12",branch:"all",
+ expectedIncome:pr1Row19.income,expectedExpense:pr1Row19.expense});
+assert("phase19 drill ytd ties zero diff",
+ ytdDrill19.zeroDiff&&ytdDrill19.totals.income===836600
+ &&ytdDrill19.totals.net===92069);
+const emptyDrill19=dimDrilldown(jS,accS,brS,dimsS,{kind:"project",
+ valueId:"pr1",fromMonth:"2026-01",toMonth:"2026-01",branch:"all",
+ expectedIncome:0,expectedExpense:0});
+assert("phase19 drill empty scope zero",
+ emptyDrill19.rows.length===0&&emptyDrill19.zeroDiff);
+const eq19=phaseSplit(120000,"equal");
+assert("phase19 phasing equal exact",
+ eq19.amounts.length===12&&eq19.amounts.every(a=>a===10000)
+ &&eq19.sum===120000&&!eq19.errors.length);
+const w19=phaseSplit(100000.01,"weights",
+ [5,5,5,5,5,5,10,10,10,10,10,20]);
+assert("phase19 phasing weights piastre last month exact",
+ w19.sum===100000.01&&w19.amounts[11]===20000.01
+ &&w19.amounts[0]===5000);
+assert("phase19 phasing weights must total 100",
+ phaseSplit(1000,"weights",Array(12).fill(8)).errors
+  .some(e=>e.startsWith("weights100:96")));
+const tiny19=phaseSplit(0.06,"weights",
+ [9,9,9,9,9,9,9,9,9,9,9,1]);
+assert("phase19 phasing tiny total never negative exact",
+ tiny19.sum===0.06&&tiny19.amounts.every(a=>a>=0));
+const accBud19=[{id:"BUD-1",account:"5010",branch:"all",
+ month:"2027-01",amount:999,note:"old"}];
+const accExist19=accountPhaseExisting(accBud19,"5010","all","2027");
+const accApply19=applyAccountPhasing(accBud19,
+ {account:"5010",branch:"all",year:"2027",
+  amounts:phaseSplit(120000,"equal").amounts,note:"plan"},
+ (()=>{let n=2;return()=>"BUD-"+(n++)})());
+assert("phase19 account phasing overwrites no duplicates combined kept",
+ accExist19.filter(x=>x.amount!==null).length===1
+ &&accApply19.created===11&&accApply19.updated===1
+ &&accBud19.length===12
+ &&budgetForMonth(accBud19,"5010","all","2027-01")===10000
+ &&budgetForMonth(accBud19,"5010","b1","2027-01")===0);
+const dimBud19=[{id:"DBUD-1",month:"2027-03",kind:"costCenter",
+ valueId:"cc1",incomeBudget:1,expenseBudget:2,note:"old"}];
+const dimApply19=applyDimPhasing(dimBud19,
+ {kind:"costCenter",valueId:"cc1",year:"2027",
+  incomeAmounts:phaseSplit(240000,"equal").amounts,
+  expenseAmounts:phaseSplit(120000,"weights",
+   [5,5,5,5,5,5,10,10,10,10,10,20]).amounts,note:"plan"},
+ (()=>{let n=2;return()=>"DBUD-"+(n++)})());
+assert("phase19 dim phasing income expense no duplicates",
+ dimApply19.created===11&&dimApply19.updated===1&&dimBud19.length===12
+ &&dimBud19.find(b=>b.month==="2027-12").expenseBudget===24000
+ &&dimBud19.reduce((s,b)=>s+b.incomeBudget,0)===240000);
+const mig19=migratePhase19({accounts:[{code:"2060",
+ name:"مستلم غير مفوتر GRIR",type:"liab"}],dimDrill:{kind:"bad"}});
+assert("phase19 migration defaults rename drops invalid drill",
+ mig19.phase19&&mig19.dimDrill===null
+ &&mig19.accounts[0].name==="بضاعة مستلمة ولم تصل فاتورتها بعد");
+const mig19b=migratePhase19({accounts:[],dimDrill:{kind:"channel",
+ valueId:"ch3",account:"5050",fromMonth:"2026-12",toMonth:"2026-12",
+ branch:"all",expectedIncome:0,expectedExpense:10}});
+assert("phase19 migration keeps valid drill",
+ mig19b.dimDrill.valueId==="ch3"&&mig19b.dimDrill.account==="5050");
+const drillSheet19=dimDrillSheetRows(jS,accS,brS,dimsS,"2026-12","all");
+const sub19=drillSheet19.filter(r=>String(r[0]).startsWith("Subtotal"));
+assert("phase19 drill sheet subtotal diffs all zero",
+ sub19.length>0&&sub19.every(r=>r[18]===0&&r[19]===0&&r[20]===0)
+ &&drillSheet19.some(r=>String(r[0]).startsWith("Line")));
+const phaseSheet19=budgetPhasingSheetRows(accBud19,dimBud19,accS,brS,dimsS);
+assert("phase19 phasing sheet year totals",
+ phaseSheet19.length===3
+ &&phaseSheet19[0][16]===120000
+ &&phaseSheet19.some(r=>r[16]===240000)
+ &&phaseSheet19.some(r=>r[16]===120000));
 assert("opening accounts BS only", openingAccounts([{code:"1010",type:"asset"},{code:"4010",type:"income"},{code:"3090",type:"equity"}]).length===1);
 """
     with tempfile.NamedTemporaryFile("w",suffix=".js",delete=False,encoding="utf-8") as f:

@@ -13,6 +13,13 @@ An original, integrated, **local-first ERP web application usable for real work*
 
 > Designed by **Ahmed Ezzat Ahmed** (accountant — financial reporting, restaurant P&L, revenue reconciliation & Excel systems, Cairo & Remote). This is an original system: it is **not Odoo**, uses no Odoo code/branding/design, and makes **no claim of Odoo experience**. Built with AI assistance. The **Demo | تجريبي** workspace uses fully fictional SAMPLE data; create your own workspace for real data.
 
+## Phase 17 expansion (2026-12-29) | توسعة المرحلة السابعة عشرة
+
+- **Dimension reporting تقارير الابعاد** — inside Accounting, Analytical dimensions now deepens into a detailed profit and loss per branch, channel, project and cost center for the selected month and year to date: income, expense, net, net margin percent on income, and each value share of total income and total expense. Every known value appears even at zero, untagged lines stay explicit in their own unassigned row, and each dimension total is checked against the total profit and loss for the same period with a zero-difference line, month and year to date alike.
+- **Dimension budget vs actual موازنة ابعاد وفعلي** — monthly budget lines per dimension kind and value (branch, channel, project or cost center, including an untagged line) with an income budget and an expense budget, add, edit and delete. Writing the same month, kind and value again updates the existing line instead of duplicating it. Actuals come live from journal line tags, variance is actual minus budget in EGP and percent, income over budget is favorable and expense over budget is unfavorable, and alerts fire at the same configurable budget alert threshold (default 10%) or whenever expense actual passes its budget. Dimension budgets are a comparison plan only: they post no journals and are never added to account budgets, so nothing is double-counted.
+- **Top expenses اكبر المصروفات** — for each dimension value in the month, the top expense accounts with amount and share of that value expense, shown on screen and in the export.
+- **Seed, migration and export** — the Demo workspace tags its SAMPLE December 2026 sales, cost of sales, delivery commission, rent, payroll and other expenses by channel, project and cost center (utilities stay untagged on purpose so the unassigned bucket is visible) and seeds SAMPLE dimension budgets for December 2026 across cost centers cc1/cc2/cc3, project pr1, the three channels, the three branches and the untagged bucket, so variance and alerts show real numbers. An empty workspace starts with no dimension budgets. Phase 1-16 workspaces and older backups (version 16 and earlier) migrate automatically with empty dimension budgets, existing data preserved. Backup format is now version 17 and includes dimension budgets. Excel export gained Dimension P&L and Dimension Budget sheets, and the Dimensions sheet gained margin and share columns, in both the ExcelJS workbook and the offline SpreadsheetML fallback, since both paths share the same sheet list.
+
 ## Phase 16 expansion (2026-12-29) | توسعة المرحلة السادسة عشرة
 
 - **Multi-currency عملات اجنبية** — a new Foreign Currency & FX module in the launcher and sidebar, with EGP as the base currency. The currency list carries code, name, symbol and active or inactive status, preset with EGP, USD, EUR and SAR and no rates in an empty workspace. Currencies can be added, edited and deactivated; EGP stays active as the base.
@@ -152,14 +159,14 @@ An original, integrated, **local-first ERP web application usable for real work*
 ## Modules | الوحدات
 
 1. **Dashboard لوحة القيادة** — KPIs, SVG charts, branch + month filters.
-2. **Accounting المحاسبة** — chart of accounts, balanced journal entries, ledger, trial balance, P&L, balance sheet, live from the journal.
+2. **Accounting المحاسبة** — chart of accounts, balanced journal entries, ledger, trial balance, P&L, balance sheet, live from the journal, plus analytical dimensions with detailed P&L by branch/channel/project/cost center, dimension budgets vs actual and top expenses per value.
 3. **Sales & Customers المبيعات والعملاء** — list + kanban by lifecycle state, draft/confirm/post, view journal, allocation oldest-first, credit notes, party statement, aging reconciled to AR control.
 4. **Purchases & Suppliers المشتريات والموردون** — bills with VAT/discount, draft/confirm/post, view journal, payment allocation, debit notes, supplier statement, aging reconciled to AP control.
 5. **Inventory المخزون** — items, values, low-stock alerts, count-variance posting.
 6. **Treasury & Bank الخزينة والبنك** — balances from journal, quick receipt/payment/deposit, bank statement import with saved mapping, match proposals by exception, proposal-only rules, adjusted-balance zero check, month-close checks, period lock, audit log and trash.
 7. **HR & Payroll الموارد البشرية والرواتب** — employees, cross-branch advances, deductions, net pay, payslip.
 8. **Reports التقارير** — branch P&L, sales vs collections, expenses, formatted Excel/CSV export + print.
-9. **Budget vs Actual الموازنة والفعلي** — monthly budgets by account and branch, live journal actuals, variance and alerts, YTD and year-end forecasts.
+9. **Budget vs Actual الموازنة والفعلي** — monthly budgets by account and branch, live journal actuals, variance and alerts, YTD and year-end forecasts; dimension budgets by cost center/project/channel live in Accounting dimensions and are a comparison plan that never double-counts with account budgets.
 10. **Recurring & Approval قيود متكررة واعتماد** — monthly/quarterly journal templates, period draft generation with duplicate block, approval by a different name, rejection with reason, period-lock-aware posting.
 11. **Foreign Currency & FX عملات اجنبية وفروق عملة** — EGP base, user-entered rates with source and no live feed, foreign invoices and bills, settlement with realized gain or loss, month-end revaluation with separate approval, and a currency exposure report.
 12. **Smart Import الاستيراد الذكي** — see above.
@@ -169,6 +176,7 @@ An original, integrated, **local-first ERP web application usable for real work*
 ## Features
 
 - Arabic RTL first with English toggle.
+- Dimension reporting: month and YTD P&L per branch/channel/project/cost center with margin, income and expense shares, explicit untagged bucket, zero-difference check, dimension budgets with favorable/unfavorable variance and alerts, and top expense accounts per value.
 - App-launcher home, top bar (workspace/company/branch/month switchers, import/export, search, notifications), sidebar navigation.
 - Fully responsive: phone, tablet/iPad, laptop, desktop — no horizontal overflow, internal table scroll, 44px targets, 16px inputs, safe-area.
 - Single `index.html`; SheetJS + ExcelJS load from CDN for xlsx import/export styling, with offline CSV import and `.xls` export fallbacks.

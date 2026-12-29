@@ -79,7 +79,7 @@ for phrase in ["migratePhase2","docOpen","docPayStatus","allocateOldest","agingB
     check(f"phase2: {phrase}", phrase in html or phrase in readme)
 check("no silent delete of posted (guard)", 'doc.state!=="draft"' in html)
 check("draft delete only", "data-deldraft" in html and "حذف مسودة" in html)
-check("backup version 16 (old restores migrate)", 'version:16' in html)
+check("backup version 17 (old restores migrate)", 'version:17' in html)
 check("import creates allocations", html.count("allocations:[{docId:id,amount:paidAmt}]")==1)
 
 
@@ -283,7 +283,7 @@ for phrase in ["migratePhase16","defaultCurrencies","validateCurrency","validate
                "fxCurrencyForm","fxRateForm","fxSettleForm","fxRevalPreviewForm",
                "fxRevalPostForm","fxXlsxBtn","data-fxtoggle","data-fxedit","data-fxratedel",
                "fxDocFields","fxDocBadge","عملات اجنبية وفروق عملة","المرحلة 16","Phase 16",
-               "FX عملات اجنبية","version:16","fxCurrencyCreate","fxRateCreate",
+               "FX عملات اجنبية","fxCurrencyCreate","fxRateCreate",
                "fxSettlement","fxRevaluation","INV-1003","BILL-502",
                "SAMPLE fictional rate, not live","4030","5090","fxRevalAdj"]:
     check(f"phase16: {phrase}", phrase in html or phrase in readme)
@@ -312,6 +312,41 @@ if _p16ui and _p16pure and _p16readme:
     check("phase16 arabic has no shadda", "ّ" not in _p16all)
     check("phase16 no salary/place/hours claims",
           all(x not in _p16all for x in ["Shebin", "salary", "5 hours", "شبين"]))
+
+
+# --- phase 17: cost center / project / channel reporting + dimension budgets ---
+for phrase in ["migratePhase17","dimensionPLReport","dimensionPLYtd","dimTopExpenses",
+               "validateDimBudget","upsertDimBudget","removeDimBudget","dimBudgetRows",
+               "dimPLSheetRows","dimBudgetSheetRows","DIM_PL_EXPORT_HEAD",
+               "DIM_BUDGET_EXPORT_HEAD","phase17Html","bindPhase17","dimBudgetForm",
+               "data-dimbudgetedit","data-dimbudgetdel","dimXlsxBtn","dimBudgets",
+               "Dimension P&L ابعاد مفصلة","Dimension Budget موازنة ابعاد",
+               "المرحلة 17","Phase 17","version:17","dimBudgetCreate","dimBudgetEdit",
+               "dimBudgetDelete","موازنة الابعاد والفعلي","اكبر مصروفات كل قيمة",
+               "قائمة دخل مفصلة","DBUD-"]:
+    check(f"phase17: {phrase}", phrase in html or phrase in readme)
+check("empty workspace dim budgets empty", "dimBudgets:[],phase12:true" in html
+      and "phase17:true" in html)
+check("seed SAMPLE dim budgets dec 2026", '"costCenter","cc1",0,240000' in html
+      and '"project","pr1",460000,380000' in html and '"channel","ch3",110000,80000' in html)
+check("dim sheets fit Excel 31", len("Dimension P&L ابعاد مفصلة") <= 31
+      and len("Dimension Budget موازنة ابعاد") <= 31)
+check("dim budget no double count wording", "لا تتجمع مع موازنة الحسابات" in html
+      and "never added to account budgets" in readme)
+check("export both paths share sheets", "exportSheets(only)" in html
+      and "ExcelJS" in html and "SpreadsheetML fallback" in html
+      and html.count("Dimension P&L ابعاد مفصلة") == 1
+      and html.count("Dimension Budget موازنة ابعاد") == 1)
+_p17ui = re.search(r"Phase 17: cost center(.*?)function render\(\)", html, re.S)
+_p17pure = re.search(r"Phase 17 pure logic(.*?)//PURE-END", html, re.S)
+_p17readme = re.search(r"## Phase 17 expansion(.*?)## Phase 16 expansion", readme, re.S)
+check("phase17 sections found", bool(_p17ui and _p17pure and _p17readme))
+if _p17ui and _p17pure and _p17readme:
+    _p17all = _p17ui.group(1) + _p17pure.group(1) + _p17readme.group(1)
+    check("phase17 arabic has no shadda", "ّ" not in _p17all)
+    check("phase17 no salary/place/hours claims",
+          all(x not in _p17all for x in ["Shebin", "salary", "5 hours", "شبين"]))
+check("phase17 hero", "Phase 17" in html and "المرحلة 17" in html)
 
 # --- logic checks via Node on pure functions ---
 import shutil, subprocess, tempfile, os
@@ -1155,6 +1190,119 @@ const stmtFx16=buildStatement(
    allocations:[{docId:"INV-FX",amount:24000}],fxSettlement:true,amountFx:500,currency:"USD"}],
  [],"","");
 assert("statement fx settlement credits carrying not cash", stmtFx16.closing===48000);
+
+
+const acc17=[{code:"4010",name:"Sales",type:"income"},{code:"5010",name:"COGS",type:"expense"},
+ {code:"5030",name:"Rent",type:"expense"},{code:"5060",name:"Other",type:"expense"}];
+const br17=[{id:"b1",name:"Main"},{id:"b2",name:"Second"}];
+const dims17={channels:[{id:"ch1",name:"Retail"},{id:"ch2",name:"Wholesale"}],
+ projects:[{id:"pr1",name:"Main project"}],
+ costCenters:[{id:"cc1",name:"Ops"},{id:"cc2",name:"Admin"},{id:"cc3",name:"Sales"}]};
+const j17=[
+ {date:"2026-11-10",branch:"b1",lines:[
+  {acc:"4010",debit:0,credit:800,dims:{channel:"ch1",project:"pr1",costCenter:"cc3"}},
+  {acc:"5010",debit:400,credit:0,dims:{channel:"ch1",project:"pr1",costCenter:"cc1"}}]},
+ {date:"2026-12-10",branch:"b1",lines:[
+  {acc:"4010",debit:0,credit:1000,dims:{channel:"ch1",project:"pr1",costCenter:"cc3"}},
+  {acc:"5010",debit:600,credit:0,dims:{channel:"ch1",project:"pr1",costCenter:"cc1"}},
+  {acc:"5030",debit:200,credit:0,dims:{channel:"",project:"pr1",costCenter:"cc2"}},
+  {acc:"5060",debit:50,credit:0,dims:{}}]},
+ {date:"2026-12-12",branch:"b2",lines:[
+  {acc:"4010",debit:0,credit:500,dims:{channel:"ch2",project:"pr1",costCenter:"cc3"}},
+  {acc:"5010",debit:100,credit:0,dims:{channel:"ch2",project:"pr1",costCenter:"cc1"}}]}];
+const repCc=dimensionPLReport(j17,acc17,"costCenter","2026-12",br17,dims17);
+assert("phase17 dim PL sums to total zero diff incl unassigned",
+ repCc.totals.income===1500&&repCc.totals.expense===950&&repCc.totals.net===550
+ &&repCc.diffNet===0&&repCc.rows.find(r=>r.id==="").net===-50
+ &&repCc.rows.find(r=>r.id==="").unassigned===true);
+assert("phase17 margin and share math",
+ repCc.rows.find(r=>r.id==="cc3").marginPct===100
+ &&repCc.rows.find(r=>r.id==="cc3").incomeSharePct===100
+ &&repCc.rows.find(r=>r.id==="cc1").expenseSharePct===73.68
+ &&repCc.totals.marginPct===36.67);
+const repCh=dimensionPLReport(j17,acc17,"channel","2026-12",br17,dims17);
+assert("phase17 channel margin share untagged",
+ repCh.rows.find(r=>r.id==="ch1").net===400
+ &&repCh.rows.find(r=>r.id==="ch1").marginPct===40
+ &&repCh.rows.find(r=>r.id==="ch1").incomeSharePct===66.67
+ &&repCh.rows.find(r=>r.id==="").expense===250&&repCh.diffNet===0);
+const repBr=dimensionPLReport(j17,acc17,"branch","2026-12",br17,dims17);
+assert("phase17 branch report zero diff",
+ repBr.rows.find(r=>r.id==="b1").net===150
+ &&repBr.rows.find(r=>r.id==="b2").net===400&&repBr.diffNet===0);
+const ytd17=dimensionPLYtd(j17,acc17,"costCenter","2026-12",br17,dims17);
+assert("phase17 YTD report zero diff",
+ ytd17.totals.income===2300&&ytd17.totals.expense===1350&&ytd17.diffNet===0
+ &&ytd17.rows.find(r=>r.id==="cc1").expense===1100);
+const db17=[];
+const up1=upsertDimBudget(db17,{id:"DBUD-1",month:"2026-12",kind:"costCenter",
+ valueId:"cc1",incomeBudget:0,expenseBudget:500,note:"SAMPLE"});
+const up2=upsertDimBudget(db17,{id:"DBUD-2",month:"2026-12",kind:"costCenter",
+ valueId:"cc1",incomeBudget:0,expenseBudget:650,note:"SAMPLE"});
+assert("phase17 dim budget upsert no duplicate",
+ up1.created&&!up2.created&&db17.length===1&&db17[0].expenseBudget===650
+ &&db17[0].id==="DBUD-1");
+upsertDimBudget(db17,{id:"DBUD-3",month:"2026-12",kind:"channel",valueId:"ch1",
+ incomeBudget:900,expenseBudget:700,note:"SAMPLE"});
+upsertDimBudget(db17,{id:"DBUD-4",month:"2026-12",kind:"costCenter",valueId:"",
+ incomeBudget:0,expenseBudget:40,note:"SAMPLE"});
+assert("phase17 validate dim budget",
+ validateDimBudget({month:"2026-12",kind:"project",valueId:"pr1",
+  incomeBudget:1,expenseBudget:1},dims17,br17).length===0
+ &&validateDimBudget({month:"2026-13",kind:"nope",valueId:"zz",
+  incomeBudget:-1,expenseBudget:0},dims17,br17).length>=3);
+const dbRows=dimBudgetRows(db17,j17,acc17,br17,dims17,"2026-12",10);
+const cc1Row=dbRows.find(r=>r.kind==="costCenter"&&r.valueId==="cc1");
+const ch1Row=dbRows.find(r=>r.kind==="channel"&&r.valueId==="ch1");
+const unRow=dbRows.find(r=>r.kind==="costCenter"&&r.valueId==="");
+assert("phase17 expense over budget unfavorable alert",
+ cc1Row.expenseActual===700&&cc1Row.expenseVariance===50
+ &&cc1Row.expenseStatus==="unfavorable"&&cc1Row.expenseFavorable===false
+ &&cc1Row.alert&&cc1Row.alertReasons.includes("exceeded"));
+assert("phase17 income over budget favorable alert threshold",
+ ch1Row.incomeActual===1000&&ch1Row.incomeVariance===100
+ &&ch1Row.incomeVariancePct===11.11&&ch1Row.incomeStatus==="favorable"
+ &&ch1Row.alert&&ch1Row.alertReasons.includes("incomePct")
+ &&ch1Row.expenseStatus==="favorable");
+assert("phase17 unassigned budget actual live",
+ unRow.expenseActual===50&&unRow.expenseVariance===10&&unRow.alert);
+assert("phase17 alert threshold respected",
+ dimBudgetRows([{id:"X",month:"2026-12",kind:"channel",valueId:"ch1",
+  incomeBudget:950,expenseBudget:620}],j17,acc17,br17,dims17,"2026-12",10)[0].alert===false);
+assert("phase17 remove dim budget",
+ removeDimBudget(db17,"DBUD-3")&&db17.length===2&&!removeDimBudget(db17,"nope"));
+const top17=dimTopExpenses(j17,acc17,"costCenter","2026-12",br17,dims17,3);
+assert("phase17 top expenses ordering share",
+ top17[0].id==="cc1"&&top17[0].items[0].account==="5010"
+ &&top17[0].items[0].amount===700&&top17[0].items[0].sharePct===100
+ &&top17.find(v=>v.id==="cc2").items[0].account==="5030"
+ &&top17.find(v=>v.id==="").items[0].amount===50);
+const topCh=dimTopExpenses(j17,acc17,"channel","2026-12",br17,dims17,2);
+assert("phase17 top expenses per channel limit",
+ topCh.find(v=>v.id==="").items.length===2
+ &&topCh.find(v=>v.id==="").items[0].account==="5030"
+ &&topCh.find(v=>v.id==="").items[0].sharePct===80);
+const mig17=migratePhase16({accounts:[],seq:{},invoices:[],bills:[]});
+assert("phase17 v16 migration empty dimBudgets",
+ mig17.phase16&&mig17.phase17&&Array.isArray(mig17.dimBudgets)
+ &&mig17.dimBudgets.length===0&&mig17.seq.dimBudget===1);
+const mig17b=migratePhase17({seq:{},dimBudgets:[
+ {id:"A",month:"2026-12",kind:"costCenter",valueId:"cc1",incomeBudget:10,expenseBudget:20},
+ {id:"B",month:"2026-12",kind:"costCenter",valueId:"cc1",incomeBudget:5,expenseBudget:5},
+ {id:"C",month:"bad",kind:"costCenter",valueId:"cc1",incomeBudget:1,expenseBudget:1},
+ {id:"D",month:"2026-12",kind:"nope",valueId:"x",incomeBudget:1,expenseBudget:1}]});
+assert("phase17 migration dedupes and drops invalid",
+ mig17b.dimBudgets.length===1&&mig17b.dimBudgets[0].incomeBudget===15
+ &&mig17b.dimBudgets[0].expenseBudget===25&&mig17b.phase17);
+const plSheet17=dimPLSheetRows(j17,acc17,br17,dims17,"2026-12");
+const budSheet17=dimBudgetSheetRows(db17,j17,acc17,br17,dims17,"2026-12",10);
+assert("phase17 export sheet rows shape both sheets",
+ DIM_PL_EXPORT_HEAD.length===14&&plSheet17.length>0
+ &&plSheet17.every(r=>r.length===DIM_PL_EXPORT_HEAD.length)
+ &&plSheet17.some(r=>String(r[0]).includes("TopExpense"))
+ &&plSheet17.some(r=>String(r[1]).includes("ytd"))
+ &&DIM_BUDGET_EXPORT_HEAD.length===17&&budSheet17.length===2
+ &&budSheet17.every(r=>r.length===DIM_BUDGET_EXPORT_HEAD.length));
 
 assert("opening accounts BS only", openingAccounts([{code:"1010",type:"asset"},{code:"4010",type:"income"},{code:"3090",type:"equity"}]).length===1);
 """

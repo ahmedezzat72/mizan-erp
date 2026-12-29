@@ -79,7 +79,7 @@ for phrase in ["migratePhase2","docOpen","docPayStatus","allocateOldest","agingB
     check(f"phase2: {phrase}", phrase in html or phrase in readme)
 check("no silent delete of posted (guard)", 'doc.state!=="draft"' in html)
 check("draft delete only", "data-deldraft" in html and "حذف مسودة" in html)
-check("backup version 17 (old restores migrate)", 'version:17' in html)
+check("backup version 18 (old restores migrate)", 'version:18' in html)
 check("import creates allocations", html.count("allocations:[{docId:id,amount:paidAmt}]")==1)
 
 
@@ -347,6 +347,59 @@ if _p17ui and _p17pure and _p17readme:
     check("phase17 no salary/place/hours claims",
           all(x not in _p17all for x in ["Shebin", "salary", "5 hours", "شبين"]))
 check("phase17 hero", "Phase 17" in html and "المرحلة 17" in html)
+
+
+# --- phase 18: dim budget YTD/forecast, copy/bulk, saved views, print pack ---
+for phrase in ["migratePhase18","dimBudgetYtd","fillDimBudgetYear","copyDimBudgetMonth",
+               "dimJournalForBranch","cleanDimReportView","validateDimReportView",
+               "upsertDimReportView","removeDimReportView","applyDimReportView",
+               "dimPrintPackData","dimPrintPackHtml","dimBudgetYtdSheetRows",
+               "dimReportViewSheetRows","DIM_BUDGET_YTD_EXPORT_HEAD",
+               "DIM_VIEWS_EXPORT_HEAD","dimReportViews","dimCurrentView",
+               "dimViewSaveForm","dimBudgetBulkForm","dimBudgetCopyForm",
+               "dimPrintPackBtn","dimPrintPack","printing-dim-pack",
+               "data-dimviewapply","data-dimviewdel","dimViewKindSel",
+               "dimViewModeSel","dimViewMonthInput","dimViewBranchSel",
+               "dimViewThresholdInput","dimViewReset","dimViewSave","dimViewApply",
+               "dimViewDelete","dimBudgetBulk","dimBudgetCopy","DVIEW-",
+               "Dimension YTD موازنة ابعاد سنة","Dimension Views عروض ابعاد",
+               "المرحلة 18","Phase 18","version:18","حزمة طباعة الابعاد",
+               "عروض ابعاد محفوظة","موازنة الابعاد من اول السنة"]:
+    check(f"phase18: {phrase}", phrase in html or phrase in readme)
+check("empty workspace dim views empty",
+      "phase18:true,dimReportViews:[],dimCurrentView:null" in html
+      and "dimView:1},lastBackup" in html)
+check("seed SAMPLE saved views labelled",
+      "مراكز تكلفة من اول السنة SAMPLE" in html
+      and "قنوات شهرية SAMPLE" in html and "dimView:3" in html)
+check("seed dim budgets span budMonths",
+      "budMonths.forEach(m=>S.dimBudgets.push(" in html)
+check("dim ytd/views sheets fit Excel 31",
+      len("Dimension YTD موازنة ابعاد سنة") <= 31
+      and len("Dimension Views عروض ابعاد") <= 31)
+check("export dim sheets once each, shared paths",
+      html.count("Dimension YTD موازنة ابعاد سنة") == 1
+      and html.count("Dimension Views عروض ابعاد") == 1
+      and "exportSheets(only)" in html)
+check("dim sheets no misleading grand total", "noTotal:true" in html
+      and "!sh.noTotal" in html)
+check("per-kind totals wording, no cross-kind sum",
+      "الاجماليات لكل بعد لوحده" in html
+      and "Totals are shown per dimension kind only" in readme)
+check("branch filter honesty wording",
+      "ليست مقسمة بالفرع الا بعد الفرع نفسه" in html
+      and "not split by branch except for the branch dimension" in readme)
+check("print pack css hides rest", "body.printing-dim-pack" in html
+      and "#dimPrintPack{display:none}" in html)
+check("phase18 hero", "Phase 18" in html and "المرحلة 18" in html)
+_p18ui = re.search(r"Phase 18 pure logic(.*?)//PURE-END", html, re.S)
+_p18readme = re.search(r"## Phase 18 expansion(.*?)## Phase 17 expansion", readme, re.S)
+check("phase18 sections found", bool(_p18ui and _p18readme))
+if _p18ui and _p18readme:
+    _p18all = _p18ui.group(1) + _p18readme.group(1)
+    check("phase18 arabic has no shadda", "ّ" not in _p18all)
+    check("phase18 no salary/place/hours claims",
+          all(x not in _p18all for x in ["Shebin", "salary", "5 hours", "شبين"]))
 
 # --- logic checks via Node on pure functions ---
 import shutil, subprocess, tempfile, os
@@ -1304,6 +1357,193 @@ assert("phase17 export sheet rows shape both sheets",
  &&DIM_BUDGET_EXPORT_HEAD.length===17&&budSheet17.length===2
  &&budSheet17.every(r=>r.length===DIM_BUDGET_EXPORT_HEAD.length));
 
+const acc18=[{code:"4010",name:"Sales",type:"income"},
+ {code:"5010",name:"COGS",type:"expense"},{code:"5030",name:"Rent",type:"expense"}];
+const br18=[{id:"b1",name:"Main"},{id:"b2",name:"Second"}];
+const dims18={channels:[{id:"ch1",name:"Retail"}],projects:[{id:"pr1",name:"Main project"}],
+ costCenters:[{id:"cc1",name:"Operations"},{id:"cc2",name:"Admin"}]};
+const je18=(date,branch,lines)=>({id:"JE-"+date+branch+Math.random(),date,branch,
+ lines:lines.map(l=>({acc:l[0],debit:l[1]||0,credit:l[2]||0,branch,
+  dims:l[3]||{channel:"",project:"",costCenter:""}}))});
+const j18=[
+ je18("2026-11-10","b1",[["4010",0,1000,{channel:"ch1",project:"pr1",costCenter:"cc2"}],
+  ["5010",600,0,{channel:"ch1",project:"pr1",costCenter:"cc1"}],
+  ["5030",300,0,{channel:"",project:"pr1",costCenter:"cc2"}]]),
+ je18("2026-12-10","b1",[["4010",0,1200,{channel:"ch1",project:"pr1",costCenter:"cc2"}],
+  ["5010",700,0,{channel:"ch1",project:"pr1",costCenter:"cc1"}],
+  ["5030",300,0,{channel:"",project:"pr1",costCenter:"cc2"}]]),
+ je18("2026-12-11","b2",[["4010",0,500,{channel:"ch1",project:"pr1",costCenter:"cc2"}],
+  ["5010",200,0,{channel:"ch1",project:"pr1",costCenter:"cc1"}]])];
+const db18=[
+ {id:"D1",month:"2026-11",kind:"costCenter",valueId:"cc1",incomeBudget:0,expenseBudget:650,note:""},
+ {id:"D2",month:"2026-12",kind:"costCenter",valueId:"cc1",incomeBudget:0,expenseBudget:650,note:""},
+ {id:"D3",month:"2026-11",kind:"channel",valueId:"ch1",incomeBudget:900,expenseBudget:0,note:""},
+ {id:"D4",month:"2026-12",kind:"channel",valueId:"ch1",incomeBudget:1100,expenseBudget:0,note:""}];
+const ytdNov=dimBudgetYtd(db18,j18,acc18,br18,dims18,"2026-11",10,"all");
+const cc1Nov=ytdNov.rows.find(r=>r.kind==="costCenter"&&r.valueId==="cc1");
+const ch1Nov=ytdNov.rows.find(r=>r.kind==="channel"&&r.valueId==="ch1");
+assert("phase18 ytd elapsed remaining",ytdNov.elapsedMonths===11&&ytdNov.remainingMonths===1);
+assert("phase18 ytd expense budget actual variance",
+ cc1Nov.ytdExpenseBudget===650&&cc1Nov.ytdExpenseActual===600
+ &&cc1Nov.expenseVariance===-50&&cc1Nov.expenseVariancePct===-7.69
+ &&cc1Nov.expenseStatus==="favorable"&&!cc1Nov.alert);
+assert("phase18 ytd full year and forecast",
+ cc1Nov.fullYearExpenseBudget===1300&&cc1Nov.expenseForecast===1250
+ &&cc1Nov.remainingExpenseBudget===650);
+assert("phase18 ytd run rate",cc1Nov.expenseRunRate===654.55);
+assert("phase18 ytd income favorable alert threshold",
+ ch1Nov.ytdIncomeBudget===900&&ch1Nov.ytdIncomeActual===1000
+ &&ch1Nov.incomeVariance===100&&ch1Nov.incomeVariancePct===11.11
+ &&ch1Nov.incomeStatus==="favorable"&&ch1Nov.alert
+ &&ch1Nov.alertReasons.includes("incomePct")
+ &&ch1Nov.fullYearIncomeBudget===2000&&ch1Nov.incomeForecast===2100);
+const ytdDec=dimBudgetYtd(db18,j18,acc18,br18,dims18,"2026-12",10,"all");
+const cc1Dec=ytdDec.rows.find(r=>r.kind==="costCenter"&&r.valueId==="cc1");
+assert("phase18 ytd december forecast equals actual",
+ ytdDec.remainingMonths===0&&cc1Dec.ytdExpenseBudget===1300
+ &&cc1Dec.ytdExpenseActual===1500&&cc1Dec.expenseVariance===200
+ &&cc1Dec.expenseStatus==="unfavorable"&&cc1Dec.alert
+ &&cc1Dec.alertReasons.includes("exceeded")&&cc1Dec.expenseForecast===1500);
+assert("phase18 ytd actual-only value appears",
+ ytdDec.rows.some(r=>r.kind==="costCenter"&&r.valueId==="cc2"
+  &&r.ytdExpenseBudget===0&&r.ytdExpenseActual===600
+  &&r.expenseVariancePct===null));
+assert("phase18 ytd totals per kind only",
+ ytdDec.totalsByKind.costCenter.ytdExpenseActual===2100
+ &&ytdDec.totalsByKind.channel.ytdIncomeActual===2700
+ &&ytdDec.totalsByKind.branch.ytdIncomeActual===2700);
+const ytdB2=dimBudgetYtd(db18,j18,acc18,br18,dims18,"2026-12",10,"b2");
+assert("phase18 branch filter actuals only",
+ ytdB2.rows.find(r=>r.kind==="channel"&&r.valueId==="ch1").ytdIncomeActual===500
+ &&ytdB2.rows.find(r=>r.kind==="costCenter"&&r.valueId==="cc1").ytdExpenseBudget===1300);
+assert("phase18 dim journal branch filter",
+ dimJournalForBranch(j18,"b2").length===1
+ &&dimJournalForBranch(j18,"all").length===3);
+const dbCopy=db18.map(b=>({...b}));let seq18=100;
+const cp1=copyDimBudgetMonth(dbCopy,"2026-11","2026-12",()=>"DBUD-"+(seq18++));
+assert("phase18 copy month overwrites no duplicates",
+ cp1.copied===2&&cp1.created===0&&cp1.updated===2&&dbCopy.length===4
+ &&dbCopy.find(b=>b.month==="2026-12"&&b.valueId==="cc1").expenseBudget===650
+ &&dbCopy.find(b=>b.month==="2026-12"&&b.valueId==="ch1").incomeBudget===900);
+const cp2=copyDimBudgetMonth(dbCopy,"2026-11","2027-01",()=>"DBUD-"+(seq18++));
+assert("phase18 copy month creates target",
+ cp2.copied===2&&cp2.created===2&&dbCopy.length===6
+ &&dbCopy.filter(b=>b.month==="2027-01").length===2);
+const dbBulk=[];let seqB=1;
+const bf1=fillDimBudgetYear(dbBulk,{kind:"costCenter",valueId:"cc2",year:"2027",
+ incomeBudget:100,expenseBudget:300,note:"SAMPLE"},()=>"DBUD-"+(seqB++));
+const bf2=fillDimBudgetYear(dbBulk,{kind:"costCenter",valueId:"cc2",year:"2027",
+ incomeBudget:120,expenseBudget:320,note:""},()=>"DBUD-"+(seqB++));
+assert("phase18 bulk fill 12 then update no duplicates",
+ bf1.created===12&&bf1.total===12&&bf2.created===0&&bf2.updated===12
+ &&dbBulk.length===12&&dbBulk.every(b=>b.incomeBudget===120&&b.expenseBudget===320)
+ &&dbBulk[0].month==="2027-01"&&dbBulk[11].month==="2027-12");
+const views18=[];
+const v1=upsertDimReportView(views18,{id:"DVIEW-1",name:"CC YTD",kind:"costCenter",
+ mode:"ytd",month:"2026-12",branch:"all",threshold:10});
+const v2=upsertDimReportView(views18,{id:"DVIEW-2",name:"cc ytd",kind:"channel",
+ mode:"month",month:"2026-11",branch:"b1",threshold:15});
+assert("phase18 saved view upsert by name",
+ v1.created&&!v2.created&&views18.length===1&&views18[0].id==="DVIEW-1"
+ &&views18[0].kind==="channel"&&views18[0].threshold===15);
+assert("phase18 saved view apply round trip",
+ JSON.stringify(applyDimReportView(views18[0]))
+ ===JSON.stringify({kind:"channel",mode:"month",month:"2026-11",branch:"b1",threshold:15}));
+assert("phase18 saved view validate",
+ validateDimReportView({name:"",kind:"nope",mode:"x",month:"bad",branch:"zz",
+  threshold:-1},br18).length===6
+ &&validateDimReportView(views18[0],br18).length===0);
+assert("phase18 saved view delete",
+ removeDimReportView(views18,"DVIEW-1")&&views18.length===0
+ &&!removeDimReportView(views18,"DVIEW-1"));
+const mig18=migratePhase17({seq:{},dimBudgets:[
+ {id:"A",month:"2026-12",kind:"costCenter",valueId:"cc1",incomeBudget:0,expenseBudget:20}]});
+assert("phase18 v17 migration defaults empty views",
+ mig18.phase17&&mig18.phase18&&Array.isArray(mig18.dimReportViews)
+ &&mig18.dimReportViews.length===0&&mig18.dimCurrentView===null
+ &&mig18.dimBudgets.length===1&&mig18.seq.dimView===1);
+const mig18b=migratePhase18({seq:{},dimReportViews:[
+ {id:"V1",name:"Keep",kind:"channel",mode:"month",month:"2026-12",branch:"all",threshold:15},
+ {id:"V2",name:"keep",kind:"project",mode:"ytd",month:"2026-11",branch:"b1",threshold:5},
+ {id:"V3",name:"",kind:"channel",mode:"month",month:"2026-12",branch:"all",threshold:10},
+ {id:"V4",name:"Bad kind",kind:"nope",mode:"month",month:"2026-12",branch:"all",threshold:10}],
+ dimCurrentView:{kind:"costCenter",mode:"ytd",month:"2026-12",branch:"all",threshold:12}});
+assert("phase18 migration dedupes drops invalid keeps current",
+ mig18b.dimReportViews.length===1&&mig18b.dimReportViews[0].kind==="project"
+ &&mig18b.dimCurrentView.kind==="costCenter"&&mig18b.dimCurrentView.threshold===12
+ &&mig18b.phase18);
+const ytdSheet18=dimBudgetYtdSheetRows(db18,j18,acc18,br18,dims18,"2026-12",10,"all");
+const viewSheet18=dimReportViewSheetRows(
+ [{id:"V1",name:"CC YTD",kind:"costCenter",mode:"ytd",month:"2026-12",branch:"b1",threshold:10}],br18);
+assert("phase18 export sheet rows shape",
+ DIM_BUDGET_YTD_EXPORT_HEAD.length===24&&ytdSheet18.length>0
+ &&ytdSheet18.every(r=>r.length===DIM_BUDGET_YTD_EXPORT_HEAD.length)
+ &&ytdSheet18.some(r=>String(r[2]).startsWith("Total"))
+ &&DIM_VIEWS_EXPORT_HEAD.length===6&&viewSheet18.length===1
+ &&viewSheet18[0].length===6&&viewSheet18[0][4]==="Main");
+const pack18=dimPrintPackData(db18,j18,acc18,br18,dims18,"2026-12",10,"all","all");
+assert("phase18 print pack data sections zero diff",
+ pack18.sections.length===4
+ &&pack18.sections.every(s=>Math.abs(s.plMonth.diffNet)<=0.01
+  &&Math.abs(s.plYtd.diffNet)<=0.01)
+ &&pack18.sections.find(s=>s.kind==="costCenter").budgetYtd.length>=2
+ &&pack18.ytdMeta.elapsedMonths===12);
+const pack18cc=dimPrintPackData(db18,j18,acc18,br18,dims18,"2026-12",10,"b1","costCenter");
+assert("phase18 print pack kind and branch filter",
+ pack18cc.sections.length===1&&pack18cc.sections[0].kind==="costCenter"
+ &&pack18cc.sections[0].plYtd.totals.income===2200);
+/* SAMPLE seed totals: same plan and journal parameters as the Demo seed */
+const samplePlan=[["costCenter","cc1",0,240000],["costCenter","cc2",0,120000],
+ ["costCenter","cc3",420000,18000],["costCenter","",0,8000],
+ ["project","pr1",460000,380000],["project","",0,8000],
+ ["channel","ch1",170000,100000],["channel","ch2",150000,85000],
+ ["channel","ch3",110000,80000],["branch","b1",190000,190000],
+ ["branch","b2",135000,120000],["branch","b3",125000,95000]];
+const sampleDb=[];let sSeq=1;
+["2026-11","2026-12"].forEach(m=>samplePlan.forEach(([kind,valueId,inc,exp])=>
+ sampleDb.push({id:"DBUD-"+(sSeq++),month:m,kind,valueId,incomeBudget:inc,
+  expenseBudget:exp,note:"SAMPLE"})));
+const accS=[{code:"4010",name:"Sales",type:"income"},
+ {code:"5010",name:"COGS",type:"expense"},{code:"5020",name:"Payroll",type:"expense"},
+ {code:"5030",name:"Rent",type:"expense"},{code:"5040",name:"Utilities",type:"expense"},
+ {code:"5050",name:"Delivery",type:"expense"},{code:"5060",name:"Other",type:"expense"}];
+const brS=[{id:"b1",name:"Main"},{id:"b2",name:"Second"},{id:"b3",name:"Third"}];
+const dimsS={channels:[{id:"ch1",name:"Retail"},{id:"ch2",name:"Wholesale"},
+ {id:"ch3",name:"Online"}],projects:[{id:"pr1",name:"Main project"}],
+ costCenters:[{id:"cc1",name:"Operations"},{id:"cc2",name:"Admin"},
+ {id:"cc3",name:"Sales and marketing"}]};
+const jS=[];
+[["2026-11",0.88],["2026-12",1]].forEach(([m,f])=>{
+ [["b1",185000,"ch1"],["b2",142000,"ch2"],["b3",118000,"ch3"]].forEach(([b,amt,ch])=>{
+  const a=Math.round(amt*f);
+  jS.push(je18(m+"-10",b,[["4010",0,a,{channel:ch,project:"pr1",costCenter:"cc3"}],
+   ["5010",Math.round(a*0.58),0,{channel:ch,project:"pr1",costCenter:"cc1"}],
+   ["5050",Math.round(a*0.045),0,{channel:"ch3",project:"pr1",costCenter:"cc3"}]]))});
+ [["b1",22000],["b2",17000],["b3",15000]].forEach(([b,r])=>
+  jS.push(je18(m+"-02",b,[["5030",r,0,{channel:"",project:"pr1",costCenter:"cc2"}]])));
+ jS.push(je18(m+"-12","b1",[["5040",Math.round(9500*f),0,{channel:"",project:"",costCenter:""}]]));
+ jS.push(je18(m+"-28","b1",[["5020",51000,0,{channel:"",project:"pr1",costCenter:"cc2"}]]));
+ jS.push(je18(m+"-26","b2",[["5060",Math.round(6200*f),0,{channel:"",project:"pr1",costCenter:"cc2"}]]))});
+const sYtd=dimBudgetYtd(sampleDb,jS,accS,brS,dimsS,"2026-12",10,"all");
+const sCc1=sYtd.rows.find(r=>r.kind==="costCenter"&&r.valueId==="cc1");
+const sPr1=sYtd.rows.find(r=>r.kind==="project"&&r.valueId==="pr1");
+assert("phase18 SAMPLE cc1 ytd totals alert",
+ sCc1.ytdExpenseBudget===480000&&sCc1.ytdExpenseActual===485228
+ &&sCc1.expenseVariance===5228&&sCc1.alert
+ &&sCc1.alertReasons.includes("exceeded"));
+assert("phase18 SAMPLE project ytd totals",
+ sPr1.ytdIncomeBudget===920000&&sPr1.ytdIncomeActual===836600
+ &&sPr1.ytdExpenseBudget===760000&&sPr1.ytdExpenseActual===744531
+ &&sPr1.ytdNetActual===92069);
+assert("phase18 SAMPLE per kind income totals agree",
+ sYtd.totalsByKind.branch.ytdIncomeActual===836600
+ &&sYtd.totalsByKind.channel.ytdIncomeActual===836600
+ &&sYtd.totalsByKind.costCenter.ytdIncomeActual===836600);
+const sNov=dimBudgetYtd(sampleDb,jS,accS,brS,dimsS,"2026-11",10,"all");
+const sPr1Nov=sNov.rows.find(r=>r.kind==="project"&&r.valueId==="pr1");
+assert("phase18 SAMPLE november forecast shows remaining budget",
+ sPr1Nov.ytdNetActual===36394&&sPr1Nov.fullYearNetBudget===160000
+ &&sPr1Nov.netForecast===116394&&sNov.remainingMonths===1);
 assert("opening accounts BS only", openingAccounts([{code:"1010",type:"asset"},{code:"4010",type:"income"},{code:"3090",type:"equity"}]).length===1);
 """
     with tempfile.NamedTemporaryFile("w",suffix=".js",delete=False,encoding="utf-8") as f:

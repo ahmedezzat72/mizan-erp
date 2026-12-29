@@ -67,6 +67,8 @@ footer{color:var(--mut);font-size:13px;padding:22px;text-align:center}
 .allocgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:12px}
 .docbtns{display:flex;gap:6px;flex-wrap:wrap}
 @media print{.topbar,.side,.btn,.tabs,#menuBtn{display:none!important}.main{padding:0}.card{box-shadow:none}}
+#dimPrintPack{display:none}
+@media print{body.printing-dim-pack *{visibility:hidden}body.printing-dim-pack #dimPrintPack,body.printing-dim-pack #dimPrintPack *{visibility:visible}body.printing-dim-pack #dimPrintPack{display:block;position:absolute;top:0;inset-inline:0;padding:10px;color:#000;background:#fff}#dimPrintPack h1{font-size:20px}#dimPrintPack h2{font-size:15px;margin-top:12px}#dimPrintPack h3{font-size:13px}#dimPrintPack .tblwrap{overflow:visible;border:0;border-radius:0}#dimPrintPack table{min-width:0;width:100%;font-size:11px}#dimPrintPack th,#dimPrintPack td{white-space:normal;padding:4px 6px;overflow-wrap:anywhere}#dimPrintPack .pp-sec{page-break-inside:avoid;margin-bottom:12px}#dimPrintPack .check{font-size:11px;padding:6px 8px}}
 
 .sheetwrap{overflow:auto;border:1px solid var(--line);border-radius:12px;background:#fff;max-height:70dvh}
 table.sheet{min-width:640px;border-collapse:separate;border-spacing:0}
@@ -118,8 +120,8 @@ const fmt=n=>Math.round(n).toLocaleString("en-US");
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 let lang=localStorage.getItem("mizan-lang")||"ar";
 const T={
-ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",budget:"الموازنة والفعلي",recurring:"قيود متكررة واعتماد",fx:"عملات اجنبية وفروق عملة",settings:"الإعدادات",import:"الاستيراد الذكي",setup:"الاعداد والتعليم",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 17 — تقارير مراكز التكلفة والمشاريع وموازنة الابعاد، 2026-12-29) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وموازنة وقيود متكررة وعملات اجنبية وتقارير ابعاد — كل عملية ترحل قيودها فورا وتتحرك القوائم لحظيا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
-en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",budget:"Budget vs Actual",recurring:"Recurring & Approval",fx:"Foreign Currency & FX",settings:"Settings",import:"Smart Import",setup:"Setup & learn",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 17 — cost center and project reporting with dimension budgets, 2026-12-29) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll, budgets, recurring journals, foreign currency and dimension reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
+ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",budget:"الموازنة والفعلي",recurring:"قيود متكررة واعتماد",fx:"عملات اجنبية وفروق عملة",settings:"الإعدادات",import:"الاستيراد الذكي",setup:"الاعداد والتعليم",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 18 — موازنة ابعاد من اول السنة وعروض محفوظة وحزمة طباعة، 2026-12-29) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وموازنة وقيود متكررة وعملات اجنبية وتقارير ابعاد — كل عملية ترحل قيودها فورا وتتحرك القوائم لحظيا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
+en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",budget:"Budget vs Actual",recurring:"Recurring & Approval",fx:"Foreign Currency & FX",settings:"Settings",import:"Smart Import",setup:"Setup & learn",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 18 — dimension budget YTD, saved views and print pack, 2026-12-29) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll, budgets, recurring journals, foreign currency and dimension reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
 const t=k=>(T[lang]&&T[lang][k])||k;
 const MODULES=[["dashboard","📊","#e3f0f2"],["accounting","📒","#fdf0da"],["sales","🧾","#e2f4ea"],["purchases","🛒","#fdeeda"],["inventory","📦","#e8e6f7"],["treasury","🏦","#e3eff7"],["hr","👥","#fbe7ef"],["reports","📈","#eef7e2"],["budget","🎯","#fdf0da"],["recurring","🔁","#e8e6f7"],["fx","💱","#e3f0f2"],["import","📥","#e2f4ea"],["setup","🧭","#fdf0da"],["settings","⚙️","#eceff1"]];
 const MOD_DESC={dashboard:["مؤشرات ورسوم حية","Live KPIs & charts"],accounting:["قيود وأستاذ وميزان وقوائم","Journals, ledger, statements"],sales:["فواتير وتحصيل وأعمار ديون","Invoices, collections, aging"],purchases:["فواتير موردين وسداد","Bills & supplier payments"],inventory:["أصناف وجرد وتنبيهات","Items, counts, alerts"],treasury:["خزينة وبنك وتسوية","Cash, bank, reconciliation"],hr:["موظفون وسلف ورواتب","Employees, advances, payroll"],reports:["أرباح فروع ومطابقات","Branch P&L & reconciliations"],budget:["موازنة وفعلي وفروق وتنبيهات","Budget, actuals, variance & alerts"],recurring:["قوالب قيود ومسودات واعتماد","Journal templates, drafts & approval"],fx:["عملات واسعار يدوية وتسوية وتقييم","Currencies, manual rates, settlement & revaluation"],import:["Excel وCSV بترتيب أعمدة ذكي","Excel/CSV with smart column mapping"],setup:["اعداد موجه وارصدة افتتاحية وتعليم","Guided setup, opening balances, learning"],settings:["شركة وفروع وضريبة ونسخ احتياطي","Company, branches, VAT, backup"]};
@@ -139,7 +141,7 @@ priceLists:[{id:"PL-1",name:"تجزئة SAMPLE",type:"selling",currency:"EGP",en
  {id:"FA-2",code:"FA-002",name:"اثاث مكتبي SAMPLE",category:"اثاث",branch:"b1",location:"مكتب الادارة",custodian:"ادارة SAMPLE",purchaseDate:"2026-10-20",inServiceDate:"2026-11-01",cost:40000,salvage:4000,lifeMonths:60,method:"straight",decliningPct:0,status:"active",supplier:"s3",invoiceRef:"SAMPLE-FA-2",notes:"اصل افتتاحي ضمن قيد الافتتاح SAMPLE",openingAccum:0,accumDep:0,movements:[],disposal:null,acquisition:{mode:"opening",journalId:"",creditAcc:""}},
  {id:"FA-3",code:"FA-003",name:"اجهزة كمبيوتر SAMPLE",category:"اجهزة",branch:"b2",location:"مكتب الفرع",custodian:"موظف مبيعات SAMPLE",purchaseDate:"2026-10-25",inServiceDate:"2026-11-01",cost:30000,salvage:3000,lifeMonths:36,method:"straight",decliningPct:0,status:"active",supplier:"s3",invoiceRef:"SAMPLE-FA-3",notes:"اصل افتتاحي ضمن قيد الافتتاح SAMPLE",openingAccum:0,accumDep:0,movements:[],disposal:null,acquisition:{mode:"opening",journalId:"",creditAcc:""}},
  {id:"FA-4",code:"FA-004",name:"ثلاجة عرض SAMPLE",category:"معدات",branch:"b3",location:"صالة العرض",custodian:"مسؤول فرع SAMPLE",purchaseDate:"2026-11-10",inServiceDate:"2026-11-15",cost:20000,salvage:2000,lifeMonths:48,method:"declining",decliningPct:20,status:"active",supplier:"s3",invoiceRef:"SAMPLE-FA-4",notes:"اصل افتتاحي ضمن قيد الافتتاح SAMPLE، قسط متناقص للتجربة",openingAccum:0,accumDep:0,movements:[],disposal:null,acquisition:{mode:"opening",journalId:"",creditAcc:""}}],
- depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},phase13:true,budgets:[],budgetSettings:{alertPct:10},phase14:true,recurringTemplates:[{id:"RT-1",name:"استحقاق ايجار شهري SAMPLE",description:"قالب تجريبي SAMPLE لاستحقاق ايجار كل شهر",schedule:"monthly",startMonth:"2027-01",active:true,createdBy:"SAMPLE",lines:[{account:"5030",debit:22000,credit:0,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc1"},description:"ايجار الشهر SAMPLE"},{account:"2050",debit:0,credit:22000,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc1"},description:"ايجار مستحق SAMPLE"}]},{id:"RT-2",name:"اطفاء تامين ربع سنوي SAMPLE",description:"قالب تجريبي SAMPLE لاطفاء تامين مدفوع مقدما كل ربع سنة من شهر البداية",schedule:"quarterly",startMonth:"2027-01",active:true,createdBy:"SAMPLE",lines:[{account:"5060",debit:6000,credit:0,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc2"},description:"مصروف تامين الفترة SAMPLE"},{account:"1060",debit:0,credit:6000,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc2"},description:"تامين مدفوع مقدما SAMPLE"}]}],recurringDrafts:[],recurringGeneratedKeys:[],phase15:true,currencies:[{code:"EGP",name:"جنيه مصري Egyptian pound",symbol:"ج.م",active:true,base:true},{code:"USD",name:"دولار امريكي US dollar",symbol:"$",active:true},{code:"EUR",name:"يورو Euro",symbol:"€",active:true},{code:"SAR",name:"ريال سعودي Saudi riyal",symbol:"ر.س",active:true}],fxRates:[{id:"FXR-1",code:"USD",date:"2026-11-18",rate:48,source:"SAMPLE fictional rate, not live سعر تجريبي SAMPLE ليس سعرا مباشرا",enteredBy:"SAMPLE"},{id:"FXR-2",code:"EUR",date:"2026-11-20",rate:34,source:"SAMPLE fictional rate, not live سعر تجريبي SAMPLE ليس سعرا مباشرا",enteredBy:"SAMPLE"}],fxRevaluations:[],phase16:true,phase17:true,dimBudgets:[],seq:{inv:1004,bill:504,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:2,grn:2,so:2,dn:1,qt:2,sqt:3,pl:3,pr:5,rma:2,asset:5,deprun:1,budget:1,rt:3,rdraft:1,fxRate:3,fxReval:1,dimBudget:1}};
+ depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},phase13:true,budgets:[],budgetSettings:{alertPct:10},phase14:true,recurringTemplates:[{id:"RT-1",name:"استحقاق ايجار شهري SAMPLE",description:"قالب تجريبي SAMPLE لاستحقاق ايجار كل شهر",schedule:"monthly",startMonth:"2027-01",active:true,createdBy:"SAMPLE",lines:[{account:"5030",debit:22000,credit:0,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc1"},description:"ايجار الشهر SAMPLE"},{account:"2050",debit:0,credit:22000,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc1"},description:"ايجار مستحق SAMPLE"}]},{id:"RT-2",name:"اطفاء تامين ربع سنوي SAMPLE",description:"قالب تجريبي SAMPLE لاطفاء تامين مدفوع مقدما كل ربع سنة من شهر البداية",schedule:"quarterly",startMonth:"2027-01",active:true,createdBy:"SAMPLE",lines:[{account:"5060",debit:6000,credit:0,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc2"},description:"مصروف تامين الفترة SAMPLE"},{account:"1060",debit:0,credit:6000,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc2"},description:"تامين مدفوع مقدما SAMPLE"}]}],recurringDrafts:[],recurringGeneratedKeys:[],phase15:true,currencies:[{code:"EGP",name:"جنيه مصري Egyptian pound",symbol:"ج.م",active:true,base:true},{code:"USD",name:"دولار امريكي US dollar",symbol:"$",active:true},{code:"EUR",name:"يورو Euro",symbol:"€",active:true},{code:"SAR",name:"ريال سعودي Saudi riyal",symbol:"ر.س",active:true}],fxRates:[{id:"FXR-1",code:"USD",date:"2026-11-18",rate:48,source:"SAMPLE fictional rate, not live سعر تجريبي SAMPLE ليس سعرا مباشرا",enteredBy:"SAMPLE"},{id:"FXR-2",code:"EUR",date:"2026-11-20",rate:34,source:"SAMPLE fictional rate, not live سعر تجريبي SAMPLE ليس سعرا مباشرا",enteredBy:"SAMPLE"}],fxRevaluations:[],phase16:true,phase17:true,phase18:true,dimBudgets:[],dimReportViews:[{id:"DVIEW-1",name:"مراكز تكلفة من اول السنة SAMPLE",kind:"costCenter",mode:"ytd",month:"2026-12",branch:"all",threshold:10},{id:"DVIEW-2",name:"قنوات شهرية SAMPLE",kind:"channel",mode:"month",month:"2026-12",branch:"all",threshold:15}],dimCurrentView:null,seq:{inv:1004,bill:504,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:2,grn:2,so:2,dn:1,qt:2,sqt:3,pl:3,pr:5,rma:2,asset:5,deprun:1,budget:1,rt:3,rdraft:1,fxRate:3,fxReval:1,dimBudget:1,dimView:3}};
  const E=(date,branch,memo,lines)=>S.journal.push({id:"JE-"+(S.seq.je++),date,branch,memo,lines:lines.map(l=>({acc:l[0],debit:l[1]||0,credit:l[2]||0,dims:l[3]||{channel:"",project:"",costCenter:""}}))});
  E("2026-11-01","b1","قيد افتتاحي",[["1010",60000],["1020",240000],["1040",95000],["1050",180000],["2010",0,45000],["3010",0,450000],["3020",0,80000]]);
  const months=[["2026-11",0.88],["2026-12",1]];
@@ -186,8 +188,9 @@ priceLists:[{id:"PL-1",name:"تجزئة SAMPLE",type:"selling",currency:"EGP",en
   ["costCenter","",0,8000],["project","pr1",460000,380000],["project","",0,8000],
   ["channel","ch1",170000,100000],["channel","ch2",150000,85000],["channel","ch3",110000,80000],
   ["branch","b1",190000,190000],["branch","b2",135000,120000],["branch","b3",125000,95000]]
- .forEach(([kind,valueId,inc,exp])=>S.dimBudgets.push({id:"DBUD-"+(S.seq.dimBudget++),
-  month:"2026-12",kind,valueId,incomeBudget:inc,expenseBudget:exp,note:"SAMPLE"}));
+ .forEach(([kind,valueId,inc,exp])=>budMonths.forEach(m=>S.dimBudgets.push(
+  {id:"DBUD-"+(S.seq.dimBudget++),month:m,kind,valueId,incomeBudget:inc,
+   expenseBudget:exp,note:"SAMPLE"})));
  return S; }
 let WS=loadRegistry();let activeWs=localStorage.getItem("mizan-ws-active")||WS[0].id;
 if(!WS.find(w=>w.id===activeWs))activeWs=WS[0].id;
@@ -3102,24 +3105,194 @@ function bindPhase4(){const sf=$("#schedForm");
  bindPhase17()}
 /* ===== Phase 17: cost center / project / channel reporting + dimension budgets ===== */
 let dimBudgetEditId="";
+let dimViewKind="all",dimViewMode="both",dimViewMonth="",dimViewBranch="all",
+ dimViewThreshold=null;
+if(S.dimCurrentView){dimViewKind=S.dimCurrentView.kind||"all";
+ dimViewMode=S.dimCurrentView.mode||"both";
+ dimViewMonth=S.dimCurrentView.month||"";
+ dimViewBranch=S.dimCurrentView.branch||"all";
+ dimViewThreshold=S.dimCurrentView.threshold===undefined
+  ?null:S.dimCurrentView.threshold}
+function dimEffMonth(){return dimViewMonth||monthF}
+function dimEffThreshold(){return dimViewThreshold===null
+ ||dimViewThreshold===undefined
+ ?((S.budgetSettings||{}).alertPct??10):dimViewThreshold}
+function dimPersistCurrent(){S.dimCurrentView={kind:dimViewKind,mode:dimViewMode,
+ month:dimViewMonth,branch:dimViewBranch,threshold:dimEffThreshold()};save()}
 function dimKindLabel(kind,ar){return kind==="branch"?(ar?"فرع":"Branch")
  :kind==="channel"?(ar?"قناة":"Channel"):kind==="project"?(ar?"مشروع":"Project")
+ :kind==="all"?(ar?"كل الابعاد":"All dimensions")
  :(ar?"مركز تكلفة":"Cost center")}
-function phase17Html(){const ar=lang==="ar";
- const kinds=["branch","channel","project","costCenter"];
- const threshold=(S.budgetSettings||{}).alertPct??10;
+function dimModeLabel(mode,ar){return mode==="month"?(ar?"الشهر فقط":"Month only")
+ :mode==="ytd"?(ar?"من اول السنة فقط":"Year to date only")
+ :(ar?"الشهر ومن اول السنة":"Month and year to date")}
+function dimPrintPackHtml(ar,month,threshold,journal){
+ const data=dimPrintPackData(S.dimBudgets||[],S.journal,S.accounts,S.branches,
+  S.dimensions,month,threshold,dimViewBranch,dimViewKind);
  const pct=v=>v===null||v===undefined?"—":(Math.round(v*10)/10)+"%";
- let h='<div class="card" style="margin-top:14px"><h2>🎯 '+(ar
-  ?"المرحلة 17 — تقارير مراكز التكلفة والمشاريع وموازنة الابعاد"
-  :"Phase 17 — cost center, project and channel reporting with dimension budgets")+"</h2>"
+ const brLabel=dimViewBranch==="all"?(ar?"كل الفروع":"All branches")
+  :brName(dimViewBranch);
+ let h='<h1>'+(ar?"حزمة طباعة الابعاد":"Dimension print pack")+" — "+month+"</h1>"
+  +'<p class="sub">'+esc(wsName())+" · "+esc(S.company)+" · "
+  +(activeWs==="demo"?t("sample")+" · ":"")
+  +(ar?"الفرع للفعلي: ":"Actuals branch: ")+esc(brLabel)+" · "
+  +(ar?"حد التنبيه ":"Alert threshold ")+threshold+"% · "+today()+" · "
+  +S.currency+"</p>"
   +'<p class="sub">'+(ar
-  ?"قائمة دخل لكل قيمة بعد في الشهر المختار ومن اول السنة: ايراد ومصروف وصافي وهامش الصافي من الايراد وحصة كل قيمة من اجمالي الايراد والمصروف. غير الموسوم يظهر صريحا في سطر لوحده، ومجموع كل بعد لازم يطابق قائمة دخل الشهر بفرق صفر. موازنة الابعاد خطة مقارنة بس: لا ترحل قيودا، ولا تتجمع مع موازنة الحسابات حتى لا يتكرر الرقم مرتين، والفعلي بييجي حي من وسوم اسطر القيود. ايراد فوق الموازنة مفضل ومصروف فوق الموازنة غير مفضل، والتنبيه عند نفس حد تنبيه الموازنة "+threshold+"%."
-  :"A profit and loss view per dimension value for the selected month and year to date: income, expense, net, net margin on income, and each value share of total income and expense. Untagged lines stay explicit in their own row, and every dimension total must match the month profit and loss with zero difference. Dimension budgets are a comparison plan only: they post no journals and are never added to account budgets, so nothing is double-counted; actuals come live from journal line tags. Income over budget is favorable, expense over budget is unfavorable, and alerts use the same budget alert threshold of "+threshold+"%.")+"</p>"
+   ?"قائمة دخل الابعاد وموازنة الابعاد للشهر ومن اول السنة. موازنة الابعاد خطة مقارنة بس: لا ترحل قيودا ولا تتجمع مع موازنة الحسابات، والاجماليات لكل بعد لوحده حتى لا يتكرر الرقم. توقع نهاية السنة يساوي فعلي من اول السنة زائد موازنة الشهور الباقية."
+   :"Dimension profit and loss and dimension budget, month and year to date. Dimension budgets are a comparison plan only: they post no journals and are never added to account budgets, and totals are per dimension kind so nothing is counted twice. Year-end forecast is actual YTD plus remaining months budget.")+"</p>";
+ data.sections.forEach(sec=>{
+  const label=dimKindLabel(sec.kind,ar);
+  const plRows=(rep,period)=>rep.rows.map(r=>"<tr><td>"+esc(r.label)
+   +"</td><td>"+period+'</td><td class="num">'+fmt(r.income)
+   +'</td><td class="num">'+fmt(r.expense)+'</td><td class="num"><b>'
+   +fmt(r.net)+'</b></td><td class="num">'+pct(r.marginPct)+"</td></tr>").join("")
+   +'<tr class="tot"><td>'+(ar?"الاجمالي":"Total")+"</td><td>"+period
+   +'</td><td class="num">'+fmt(rep.totals.income)+'</td><td class="num">'
+   +fmt(rep.totals.expense)+'</td><td class="num">'+fmt(rep.totals.net)
+   +'</td><td class="num">'+pct(rep.totals.marginPct)+"</td></tr>";
+  h+='<div class="pp-sec"><h2>'+label+" — "
+   +(ar?"قائمة دخل الابعاد":"Dimension P&L")+"</h2>"
+   +tbl([[label],[ar?"الفترة":"Period"],[ar?"ايراد":"Income",1],
+     [ar?"مصروف":"Expense",1],[ar?"صافي":"Net",1],[ar?"هامش %":"Margin %",1]],
+    plRows(sec.plMonth,ar?"الشهر":"Month")
+    +plRows(sec.plYtd,ar?"من اول السنة":"YTD"))
+   +'<div class="check'+(Math.abs(sec.plMonth.diffNet)>0.01
+     ||Math.abs(sec.plYtd.diffNet)>0.01?" bad":"")+'">⚖️ '
+   +(ar?"فرق مطابقة الشهر ":"Month zero-check diff ")+fmt(sec.plMonth.diffNet)
+   +" · "+(ar?"فرق مطابقة من اول السنة ":"YTD zero-check diff ")
+   +fmt(sec.plYtd.diffNet)+" "+S.currency+"</div></div>"
+   +'<div class="pp-sec"><h2>'+label+" — "
+   +(ar?"موازنة الابعاد والفعلي":"Dimension budget vs actual")+" "+month+"</h2>"
+   +(sec.budgetMonth.length?tbl([[label],
+      [ar?"موازنة ايراد":"Income budget",1],[ar?"فعلي ايراد":"Income actual",1],
+      [ar?"فرق ايراد":"Income variance",1],
+      [ar?"موازنة مصروف":"Expense budget",1],
+      [ar?"فعلي مصروف":"Expense actual",1],
+      [ar?"فرق مصروف":"Expense variance",1],
+      [ar?"صافي موازنة":"Net budget",1],[ar?"صافي فعلي":"Net actual",1]],
+     sec.budgetMonth.map(r=>"<tr><td>"+esc(r.label)+'</td><td class="num">'
+      +fmt(r.incomeBudget)+'</td><td class="num">'+fmt(r.incomeActual)
+      +'</td><td class="num '+(r.incomeStatus==="favorable"?"up"
+        :r.incomeStatus==="unfavorable"?"down":"")+'"><b>'
+      +fmt(r.incomeVariance)+'</b></td><td class="num">'+fmt(r.expenseBudget)
+      +'</td><td class="num">'+fmt(r.expenseActual)+'</td><td class="num '
+      +(r.expenseStatus==="favorable"?"up"
+        :r.expenseStatus==="unfavorable"?"down":"")+'"><b>'
+      +fmt(r.expenseVariance)+'</b></td><td class="num">'+fmt(r.netBudget)
+      +'</td><td class="num">'+fmt(r.netActual)+"</td></tr>").join(""))
+    :'<p class="sub">'+(ar?"لا اسطر موازنة ابعاد في الشهر ده لهذا البعد."
+      :"No dimension budget lines this month for this dimension.")+"</p>")
+   +"<h3>"+(ar?"من اول السنة وتوقع نهاية السنة ":"Year to date and forecast ")
+   +data.ytdMeta.year+"</h3>"
+   +(sec.budgetYtd.length?tbl([[label],
+      [ar?"موازنة ايراد من اول السنة":"YTD income budget",1],
+      [ar?"فعلي ايراد من اول السنة":"YTD income actual",1],
+      [ar?"فرق %":"Var %",1],
+      [ar?"موازنة مصروف من اول السنة":"YTD expense budget",1],
+      [ar?"فعلي مصروف من اول السنة":"YTD expense actual",1],
+      [ar?"فرق %":"Var %",1],
+      [ar?"صافي موازنة السنة":"Full-year net budget",1],
+      [ar?"توقع صافي نهاية السنة":"Net forecast",1]],
+     sec.budgetYtd.map(r=>"<tr><td>"+esc(r.label)+'</td><td class="num">'
+      +fmt(r.ytdIncomeBudget)+'</td><td class="num">'+fmt(r.ytdIncomeActual)
+      +'</td><td class="num '+(r.incomeStatus==="favorable"?"up"
+        :r.incomeStatus==="unfavorable"?"down":"")+'">'
+      +pct(r.incomeVariancePct)+'</td><td class="num">'+fmt(r.ytdExpenseBudget)
+      +'</td><td class="num">'+fmt(r.ytdExpenseActual)+'</td><td class="num '
+      +(r.expenseStatus==="favorable"?"up"
+        :r.expenseStatus==="unfavorable"?"down":"")+'">'
+      +pct(r.expenseVariancePct)+'</td><td class="num">'
+      +fmt(r.fullYearNetBudget)+'</td><td class="num"><b>'
+      +fmt(r.netForecast)+"</b></td></tr>").join("")
+     +'<tr class="tot"><td>'+(ar?"اجمالي البعد":"Dimension total")
+     +'</td><td class="num">'+fmt(sec.budgetYtdTotal.ytdIncomeBudget)
+     +'</td><td class="num">'+fmt(sec.budgetYtdTotal.ytdIncomeActual)
+     +"</td><td></td>"
+     +'<td class="num">'+fmt(sec.budgetYtdTotal.ytdExpenseBudget)
+     +'</td><td class="num">'+fmt(sec.budgetYtdTotal.ytdExpenseActual)
+     +"</td><td></td>"
+     +'<td class="num">'+fmt(sec.budgetYtdTotal.fullYearNetBudget)
+     +'</td><td class="num">'+fmt(sec.budgetYtdTotal.netForecast)
+     +"</td></tr>")
+    :'<p class="sub">'+(ar?"لا موازنة ولا فعلي من اول السنة لهذا البعد."
+      :"No YTD budget or actual for this dimension.")+"</p>")
+   +"</div>"});
+ return h}
+function phase17Html(){const ar=lang==="ar";
+ const kindsAll=["branch","channel","project","costCenter"];
+ const kinds=dimViewKind==="all"?kindsAll:[dimViewKind];
+ const month=dimEffMonth(),threshold=dimEffThreshold();
+ const journal=dimJournalForBranch(S.journal,dimViewBranch);
+ const pct=v=>v===null||v===undefined?"—":(Math.round(v*10)/10)+"%";
+ const savedViews=S.dimReportViews||[];
+ let h='<div class="card" style="margin-top:14px"><h2>🎯 '+(ar
+  ?"المرحلة 18 — موازنة ابعاد من اول السنة وعروض محفوظة وحزمة طباعة"
+  :"Phase 18 — dimension budget YTD, saved views and print pack")+"</h2>"
+  +'<p class="sub">'+(ar
+  ?"تكملة المرحلة 17: قائمة دخل لكل قيمة بعد في الشهر المختار ومن اول السنة: ايراد ومصروف وصافي وهامش الصافي من الايراد وحصة كل قيمة من اجمالي الايراد والمصروف. غير الموسوم يظهر صريحا في سطر لوحده، ومجموع كل بعد لازم يطابق قائمة الدخل بفرق صفر. موازنة الابعاد خطة مقارنة بس: لا ترحل قيودا، ولا تتجمع مع موازنة الحسابات حتى لا يتكرر الرقم مرتين، والفعلي بييجي حي من وسوم اسطر القيود. ايراد فوق الموازنة مفضل ومصروف فوق الموازنة غير مفضل، والتنبيه عند حد تنبيه العرض "+threshold+"%. من اول السنة لحد الشهر المختار، وتوقع نهاية السنة يساوي فعلي من اول السنة زائد موازنة الشهور الباقية، وتوقع معدل التشغيل يساوي فعلي من اول السنة على الشهور المنقضية في 12. الاجماليات لكل بعد لوحده، لان جمع الابعاد مع بعض يكرر نفس الرقم."
+  :"Continuing Phase 17: a profit and loss view per dimension value for the selected month and year to date: income, expense, net, net margin on income, and each value share of total income and expense. Untagged lines stay explicit in their own row, and every dimension total must match the profit and loss with zero difference. Dimension budgets are a comparison plan only: they post no journals and are never added to account budgets, so nothing is double-counted; actuals come live from journal line tags. Income over budget is favorable, expense over budget is unfavorable, and alerts use the view threshold of "+threshold+"%. Year to date runs through the selected month; year-end forecast is actual YTD plus remaining months budget, and run-rate forecast is actual YTD divided by elapsed months times 12. Totals are per dimension kind only, because adding kinds together would repeat the same money.")+"</p>"
+  +(dimViewBranch!=="all"?'<div class="banner">⚠️ '+(ar
+    ?"فلتر الفرع مطبق على الفعلي من اسطر القيود. اسطر موازنة الابعاد كما ادخلتها، وهي ليست مقسمة بالفرع الا بعد الفرع نفسه، فراجع الفرق على هذا الاساس."
+    :"The branch filter applies to actuals from journal lines. Dimension budget lines stay as entered and are not split by branch except for the branch dimension itself, so read the variance on that basis.")+"</div>":"")
   +'<p class="row"><button type="button" class="btn amber" id="dimXlsxBtn">📗 '
-  +(ar?"تصدير شيتات الابعاد Excel":"Export dimension sheets Excel")+"</button></p></div>";
+  +(ar?"تصدير شيتات الابعاد Excel":"Export dimension sheets Excel")+"</button>"
+  +'<button type="button" class="btn alt" id="dimPrintPackBtn">🖨 '
+  +(ar?"حزمة طباعة الابعاد":"Dimension print pack")+"</button></p>"
+  +'<p class="sub">'+(ar
+   ?"حزمة الطباعة فيها قائمة دخل الابعاد وموازنة الابعاد للشهر ومن اول السنة حسب العرض الحالي، والطباعة الافقية تناسب الجداول العريضة اكثر."
+   :"The print pack holds dimension P&L and dimension budget for the month and year to date under the current view; landscape printing fits the wide tables best.")+"</p></div>"
+  +'<div class="card" style="margin-top:14px"><h2>👁 '
+  +(ar?"عرض التقرير والعروض المحفوظة":"Report view and saved views")+"</h2>"
+  +'<div class="f">'
+  +'<label>'+(ar?"البعد":"Dimension")+'<select id="dimViewKindSel">'
+  +["all",...kindsAll].map(k=>'<option value="'+k+'"'
+   +(dimViewKind===k?" selected":"")+">"+esc(dimKindLabel(k,ar))+"</option>").join("")
+  +"</select></label>"
+  +'<label>'+(ar?"الوضع":"Mode")+'<select id="dimViewModeSel">'
+  +["both","month","ytd"].map(m=>'<option value="'+m+'"'
+   +(dimViewMode===m?" selected":"")+">"+esc(dimModeLabel(m,ar))+"</option>").join("")
+  +"</select></label>"
+  +'<label>'+(ar?"شهر العرض":"View month")
+  +'<input type="month" id="dimViewMonthInput" value="'+month+'"></label>'
+  +'<label>'+(ar?"الفرع للفعلي":"Branch for actuals")
+  +'<select id="dimViewBranchSel"><option value="all"'
+  +(dimViewBranch==="all"?" selected":"")+">"
+  +(ar?"كل الفروع":"All branches")+"</option>"
+  +S.branches.map(b=>'<option value="'+b.id+'"'
+   +(dimViewBranch===b.id?" selected":"")+">"+esc(b.name)+"</option>").join("")
+  +"</select></label>"
+  +'<label>'+(ar?"حد التنبيه %":"Alert threshold %")
+  +'<input type="number" id="dimViewThresholdInput" min="0" step="0.5" value="'
+  +threshold+'"></label></div>'
+  +'<p class="row"><button type="button" class="btn alt" id="dimViewReset">↺ '
+  +(ar?"اعادة ضبط العرض":"Reset view")+"</button></p>"
+  +'<form id="dimViewSaveForm"><div class="f"><label>'
+  +(ar?"اسم العرض المحفوظ":"Saved view name")
+  +'<input name="name" required placeholder="'
+  +(ar?"مثال: مراكز تكلفة من اول السنة":"Example: cost centers YTD")+'"></label></div>'
+  +'<p><button class="btn">💾 '+(ar?"حفظ العرض الحالي":"Save current view")
+  +"</button></p>"
+  +'<p class="sub">'+(ar
+   ?"العرض المحفوظ فيه البعد والوضع والشهر والفرع وحد التنبيه، وبيتحفظ في المساحة والنسخة الاحتياطية. حفظ نفس الاسم تاني يحدث العرض الموجود بدل ما يكرره."
+   :"A saved view holds dimension kind, mode, month, branch and threshold, and is kept in the workspace and its backup. Saving the same name again updates the existing view instead of duplicating it.")+"</p></form>"
+  +(savedViews.length?tbl([[ar?"العرض":"View"],[ar?"البعد":"Dimension"],
+     [ar?"الوضع":"Mode"],[ar?"الشهر":"Month"],[ar?"الفرع":"Branch"],
+     [ar?"حد التنبيه %":"Threshold %",1],[""]],
+    savedViews.map(v=>"<tr><td><b>"+esc(v.name)+"</b></td><td>"
+     +esc(dimKindLabel(v.kind,ar))+"</td><td>"+esc(dimModeLabel(v.mode,ar))
+     +"</td><td>"+esc(v.month||month)+"</td><td>"
+     +(v.branch==="all"?(ar?"كل الفروع":"All branches"):esc(brName(v.branch)))
+     +'</td><td class="num">'+v.threshold+"</td>"
+     +'<td><div class="row"><button class="btn sm" data-dimviewapply="'+v.id+'">👁 '
+     +(ar?"تطبيق":"Apply")+'</button><button class="btn sm alt" data-dimviewdel="'
+     +v.id+'">🗑 '+(ar?"حذف":"Delete")+"</button></div></td></tr>").join(""))
+   :'<p class="sub">'+(ar?"لا عروض محفوظة بعد. ظبط العرض فوق واحفظه باسم."
+     :"No saved views yet. Set the view above and save it under a name.")+"</p>")
+  +"</div>";
  kinds.forEach(kind=>{
-  const rep=dimensionPLReport(S.journal,S.accounts,kind,monthF,S.branches,S.dimensions);
-  const ytd=dimensionPLYtd(S.journal,S.accounts,kind,monthF,S.branches,S.dimensions);
+  const rep=dimensionPLReport(journal,S.accounts,kind,month,S.branches,S.dimensions);
+  const ytd=dimensionPLYtd(journal,S.accounts,kind,month,S.branches,S.dimensions);
   const label=dimKindLabel(kind,ar);
   const rowHtml=r=>"<tr><td>"+esc(r.label)+(r.unassigned?' <span class="tag warn">'
     +(ar?"غير موسوم":"Untagged")+"</span>":"")+'</td><td class="num">'+fmt(r.income)
@@ -3133,30 +3306,37 @@ function phase17Html(){const ar=lang==="ar";
    [ar?"هامش %":"Margin %",1],[ar?"حصة الايراد %":"Income share %",1],
    [ar?"حصة المصروف %":"Expense share %",1]];
   h+='<div class="card" style="margin-top:14px"><h2>'+label+" — "
-   +(ar?"قائمة دخل مفصلة":"Detailed P&L")+" "+monthF+"</h2>"
-   +tbl(head,rep.rows.map(rowHtml).join("")+totHtml(rep.totals))
+   +(ar?"قائمة دخل مفصلة":"Detailed P&L")+" "+month+"</h2>";
+  if(dimViewMode!=="ytd")h+=tbl(head,rep.rows.map(rowHtml).join("")+totHtml(rep.totals))
    +'<div class="check'+(Math.abs(rep.diffNet)>0.01?" bad":"")+'">⚖️ '
    +(ar?"مجموع البعد ناقص صافي قائمة دخل الشهر = ":"Dimension total minus month P&L net = ")
-   +fmt(rep.diffNet)+" "+S.currency+"</div>"
-   +"<h3>"+(ar?"من اول السنة حتى ":"Year to date to ")+monthF+"</h3>"
+   +fmt(rep.diffNet)+" "+S.currency+"</div>";
+  if(dimViewMode!=="month")h+="<h3>"+(ar?"من اول السنة حتى ":"Year to date to ")+month+"</h3>"
    +tbl(head,ytd.rows.map(rowHtml).join("")+totHtml(ytd.totals))
    +'<div class="check'+(Math.abs(ytd.diffNet)>0.01?" bad":"")+'">⚖️ '
    +(ar?"مجموع البعد من اول السنة ناقص صافي قائمة الدخل من اول السنة = "
       :"YTD dimension total minus YTD P&L net = ")+fmt(ytd.diffNet)+" "+S.currency+"</div>";
-  const tops=dimTopExpenses(S.journal,S.accounts,kind,monthF,S.branches,S.dimensions,3)
-   .filter(x=>x.items.length);
-  h+="<h3>"+(ar?"اكبر مصروفات كل قيمة في الشهر":"Top expenses per value this month")+"</h3>"
-   +(tops.length?tbl([[label],[ar?"اكبر حسابات مصروف (مبلغ وحصة من مصروف القيمة)"
-      :"Top expense accounts (amount and share of value expense)"]],
-     tops.map(x=>"<tr><td>"+esc(x.label)+'</td><td>'+x.items.map(i=>esc(i.account+" — "+i.name)
-      +" <b>"+fmt(i.amount)+"</b> ("+pct(i.sharePct)+")").join("<br>")+"</td></tr>").join(""))
-    :'<p class="sub">'+(ar?"لا مصروفات موسومة في الشهر ده.":"No expenses in this month.")+"</p>")
-   +"</div>"});
+  if(dimViewMode!=="ytd"){
+   const tops=dimTopExpenses(journal,S.accounts,kind,month,S.branches,S.dimensions,3)
+    .filter(x=>x.items.length);
+   h+="<h3>"+(ar?"اكبر مصروفات كل قيمة في الشهر":"Top expenses per value this month")+"</h3>"
+    +(tops.length?tbl([[label],[ar?"اكبر حسابات مصروف (مبلغ وحصة من مصروف القيمة)"
+       :"Top expense accounts (amount and share of value expense)"]],
+      tops.map(x=>"<tr><td>"+esc(x.label)+'</td><td>'+x.items.map(i=>esc(i.account+" — "+i.name)
+       +" <b>"+fmt(i.amount)+"</b> ("+pct(i.sharePct)+")").join("<br>")+"</td></tr>").join(""))
+     :'<p class="sub">'+(ar?"لا مصروفات موسومة في الشهر ده.":"No expenses in this month.")+"</p>")}
+  h+="</div>"});
  const dimBudgets=S.dimBudgets||[];
- const brows=dimBudgetRows(dimBudgets,S.journal,S.accounts,S.branches,S.dimensions,monthF,threshold);
+ const browsAll=dimBudgetRows(dimBudgets,journal,S.accounts,S.branches,S.dimensions,month,threshold);
+ const brows=dimViewKind==="all"?browsAll:browsAll.filter(r=>r.kind===dimViewKind);
  const alerts=brows.filter(r=>r.alert);
+ const ytdBud=dimBudgetYtd(dimBudgets,S.journal,S.accounts,S.branches,S.dimensions,
+  month,threshold,dimViewBranch);
+ const ytdRows=dimViewKind==="all"?ytdBud.rows
+  :ytdBud.rows.filter(r=>r.kind===dimViewKind);
+ const ytdAlerts=ytdRows.filter(r=>r.alert);
  const editLine=dimBudgets.find(b=>b.id===dimBudgetEditId)||null;
- const valOpts=sel=>kinds.map(kind=>'<optgroup label="'+esc(dimKindLabel(kind,ar))+'">'
+ const valOpts=sel=>kindsAll.map(kind=>'<optgroup label="'+esc(dimKindLabel(kind,ar))+'">'
   +'<option value="'+kind+'|"'+(sel===kind+"|"?" selected":"")+">"
   +esc(dimKindLabel(kind,ar))+" — "+(ar?"غير موسوم":"Untagged")+"</option>"
   +dimKnownValues(kind,S.branches,S.dimensions).map(v=>'<option value="'+kind+"|"+v.id+'"'
@@ -3164,19 +3344,23 @@ function phase17Html(){const ar=lang==="ar";
    +"</option>").join("")+"</optgroup>").join("");
  const statusCell=(st,alert)=>budgetStatusTag({status:st},ar)
   +(alert?' <span class="tag warn">⚠ '+(ar?"تنبيه":"Alert")+"</span>":"");
+ const varCell=(v,st)=>'<td class="num '+(st==="favorable"?"up"
+   :st==="unfavorable"?"down":"")+'"><b>'+fmt(v)+"</b></td>";
+ const reasonLabel=c=>c==="exceeded"?(ar?"مصروف فوق الموازنة":"Expense over budget")
+  :(ar?"فرق فوق حد التنبيه":"Variance over alert threshold");
  h+='<div class="card" style="margin-top:14px"><h2>🎯 '
-  +(ar?"موازنة الابعاد والفعلي":"Dimension budget vs actual")+" — "+monthF+"</h2>"
+  +(ar?"موازنة الابعاد والفعلي":"Dimension budget vs actual")+" — "+month+"</h2>"
   +'<p class="sub">'+(ar
   ?"سطر موازنة لكل شهر وبعد وقيمة، وكتابة نفس الشهر والبعد والقيمة تاني تحدث السطر الموجود بدل ما تكرره. القيمة غير الموسومة لها سطر موازنة لوحدها لو حبيت. دي خطة مقارنة بس ولا ترحل قيودا ولا تتجمع مع موازنة الحسابات."
   :"One budget line per month, dimension and value; writing the same month, dimension and value again updates the existing line instead of duplicating it. The untagged bucket can carry its own budget line. This is a comparison plan only: it posts no journals and is never added to account budgets.")+"</p>"
   +(dimBudgets.length?"":'<div class="empty">🎯 <b>'+(ar?"لا موازنات ابعاد بعد":"No dimension budgets yet")
-   +"</b><br>"+(ar?"ابدأ من النموذج تحت: اختار شهر وبعد وقيمة وموازنة ايراد ومصروف. الفعلي هيظهر لوحده من وسوم القيود."
-   :"Start with the form below: pick a month, dimension, value, and income and expense budgets. Actuals appear on their own from journal tags.")+"</div>")
-  +(alerts.length?"<h3>⚠ "+(ar?"تنبيهات الفرق":"Variance alerts")+" ("+alerts.length+")</h3>"
+   +"</b><br>"+(ar?"ابدأ من النموذج تحت: اختار شهر وبعد وقيمة وموازنة ايراد ومصروف، او استخدم التعبئة الجماعية لنفس القيمة في 12 شهر، وبعدها انسخ شهر لشهر تاني لو الخطة بتتكرر. الفعلي هيظهر لوحده من وسوم القيود."
+   :"Start with the form below: pick a month, dimension, value, and income and expense budgets, or bulk-fill the same value across 12 months, then copy a month forward when the plan repeats. Actuals appear on their own from journal tags.")+"</div>");
+ if(dimViewMode!=="ytd"){
+  h+=(alerts.length?"<h3>⚠ "+(ar?"تنبيهات فرق الشهر":"Month variance alerts")+" ("+alerts.length+")</h3>"
    +tbl([[ar?"البعد والقيمة":"Dimension / value"],[ar?"سبب التنبيه":"Alert reason"]],
     alerts.map(r=>"<tr><td>"+esc(dimKindLabel(r.kind,ar)+" — "+r.label)+"</td><td>"
-     +r.alertReasons.map(c=>c==="exceeded"?(ar?"مصروف فوق الموازنة":"Expense over budget")
-      :(ar?"فرق فوق حد التنبيه":"Variance over alert threshold")).join(" · ")+"</td></tr>").join("")):"")
+     +r.alertReasons.map(reasonLabel).join(" · ")+"</td></tr>").join("")):"")
   +(brows.length?tbl([[ar?"البعد والقيمة":"Dimension / value"],
      [ar?"موازنة ايراد":"Income budget",1],[ar?"فعلي ايراد":"Income actual",1],
      [ar?"فرق ايراد":"Income variance",1],[ar?"فرق %":"Var %",1],[ar?"اتجاه":"Direction"],
@@ -3185,20 +3369,95 @@ function phase17Html(){const ar=lang==="ar";
      [ar?"صافي موازنة":"Net budget",1],[ar?"صافي فعلي":"Net actual",1],[""]],
     brows.map(r=>"<tr><td><b>"+esc(dimKindLabel(r.kind,ar))+"</b> — "+esc(r.label)
      +(r.note?"<br><small>"+esc(r.note)+"</small>":"")+'</td><td class="num">'+fmt(r.incomeBudget)
-     +'</td><td class="num">'+fmt(r.incomeActual)+'</td><td class="num"><b>'+fmt(r.incomeVariance)
-     +'</b></td><td class="num">'+pct(r.incomeVariancePct)+"</td><td>"
+     +'</td><td class="num">'+fmt(r.incomeActual)+"</td>"
+     +varCell(r.incomeVariance,r.incomeStatus)
+     +'<td class="num">'+pct(r.incomeVariancePct)+"</td><td>"
      +statusCell(r.incomeStatus,false)+'</td><td class="num">'+fmt(r.expenseBudget)
-     +'</td><td class="num">'+fmt(r.expenseActual)+'</td><td class="num"><b>'+fmt(r.expenseVariance)
-     +'</b></td><td class="num">'+pct(r.expenseVariancePct)+"</td><td>"
+     +'</td><td class="num">'+fmt(r.expenseActual)+"</td>"
+     +varCell(r.expenseVariance,r.expenseStatus)
+     +'<td class="num">'+pct(r.expenseVariancePct)+"</td><td>"
      +statusCell(r.expenseStatus,r.alert)+'</td><td class="num">'+fmt(r.netBudget)
      +'</td><td class="num">'+fmt(r.netActual)+'</td><td><div class="row">'
      +'<button class="btn sm alt" data-dimbudgetedit="'+r.id+'">✏ '+(ar?"تعديل":"Edit")+"</button>"
      +'<button class="btn sm alt" data-dimbudgetdel="'+r.id+'">🗑 '+(ar?"حذف":"Delete")
      +"</button></div></td></tr>").join(""))
-   :'<p class="sub">'+(ar?"لا اسطر موازنة ابعاد في الشهر ده.":"No dimension budget lines in this month.")+"</p>")
-  +'<form id="dimBudgetForm"><div class="f">'
+   :'<p class="sub">'+(ar?"لا اسطر موازنة ابعاد في الشهر ده.":"No dimension budget lines in this month.")+"</p>")}
+ if(dimViewMode!=="month"){
+  const ytdTableRows=kinds.map(kind=>{
+   const list=ytdRows.filter(r=>r.kind===kind);if(!list.length)return"";
+   const t=ytdBud.totalsByKind[kind];
+   return list.map(r=>"<tr><td><b>"+esc(dimKindLabel(r.kind,ar))+"</b> — "
+     +esc(r.label)+'</td><td class="num">'+fmt(r.ytdIncomeBudget)
+     +'</td><td class="num">'+fmt(r.ytdIncomeActual)+"</td>"
+     +varCell(r.incomeVariance,r.incomeStatus)
+     +'<td class="num">'+pct(r.incomeVariancePct)+"</td><td>"
+     +statusCell(r.incomeStatus,false)+'</td><td class="num">'+fmt(r.ytdExpenseBudget)
+     +'</td><td class="num">'+fmt(r.ytdExpenseActual)+"</td>"
+     +varCell(r.expenseVariance,r.expenseStatus)
+     +'<td class="num">'+pct(r.expenseVariancePct)+"</td><td>"
+     +statusCell(r.expenseStatus,r.alert)+'</td><td class="num">'+fmt(r.ytdNetBudget)
+     +'</td><td class="num">'+fmt(r.ytdNetActual)+"</td></tr>").join("")
+    +'<tr class="tot"><td>'+(ar?"اجمالي ":"Total ")+esc(dimKindLabel(kind,ar))
+     +'</td><td class="num">'+fmt(t.ytdIncomeBudget)+'</td><td class="num">'
+     +fmt(t.ytdIncomeActual)+'</td><td class="num">'+fmt(t.incomeVariance)
+     +"</td><td></td><td></td>"
+     +'<td class="num">'+fmt(t.ytdExpenseBudget)+'</td><td class="num">'
+     +fmt(t.ytdExpenseActual)+'</td><td class="num">'+fmt(t.expenseVariance)
+     +"</td><td></td><td></td>"
+     +'<td class="num">'+fmt(t.ytdNetBudget)+'</td><td class="num">'
+     +fmt(t.ytdNetActual)+"</td></tr>"}).join("");
+  const fcTableRows=kinds.map(kind=>{
+   const list=ytdRows.filter(r=>r.kind===kind);if(!list.length)return"";
+   const t=ytdBud.totalsByKind[kind];
+   return list.map(r=>"<tr><td><b>"+esc(dimKindLabel(r.kind,ar))+"</b> — "
+     +esc(r.label)+'</td><td class="num">'+fmt(r.fullYearIncomeBudget)
+     +'</td><td class="num">'+fmt(r.incomeForecast)+'</td><td class="num">'
+     +fmt(r.fullYearExpenseBudget)+'</td><td class="num">'+fmt(r.expenseForecast)
+     +'</td><td class="num">'+fmt(r.fullYearNetBudget)+'</td><td class="num"><b>'
+     +fmt(r.netForecast)+'</b></td><td class="num">'+fmt(r.netRunRate)
+     +"</td></tr>").join("")
+    +'<tr class="tot"><td>'+(ar?"اجمالي ":"Total ")+esc(dimKindLabel(kind,ar))
+     +'</td><td class="num">'+fmt(t.fullYearIncomeBudget)+'</td><td class="num">'
+     +fmt(t.incomeForecast)+'</td><td class="num">'+fmt(t.fullYearExpenseBudget)
+     +'</td><td class="num">'+fmt(t.expenseForecast)+'</td><td class="num">'
+     +fmt(t.fullYearNetBudget)+'</td><td class="num">'+fmt(t.netForecast)
+     +'</td><td class="num">'+fmt(t.netRunRate)+"</td></tr>"}).join("");
+  h+="<h3>"+(ar?"موازنة الابعاد من اول السنة وتوقع نهاية السنة ":"Dimension budget year to date and year-end forecast ")
+   +ytdBud.year+"</h3>"
+   +'<p class="sub">'+(ar
+    ?"من اول السنة لحد الشهر المختار ("+ytdBud.elapsedMonths+" شهر)، والباقي "+ytdBud.remainingMonths+" شهر. القيم اللي ليها فعلي من اول السنة من غير موازنة بتظهر برضه حتى لا تختفي. دي حسابات تخطيط من ارقامك، مش وعد بنتيجة."
+    :"Year to date through the selected month ("+ytdBud.elapsedMonths+" months), "+ytdBud.remainingMonths+" remaining. Values with YTD actuals but no budget still appear so nothing hides. These are planning arithmetic from your numbers, not a promised outcome.")+"</p>"
+   +(ytdAlerts.length?"<h3>⚠ "+(ar?"تنبيهات فرق من اول السنة":"YTD variance alerts")
+     +" ("+ytdAlerts.length+")</h3>"
+     +tbl([[ar?"البعد والقيمة":"Dimension / value"],[ar?"سبب التنبيه":"Alert reason"]],
+      ytdAlerts.map(r=>"<tr><td>"+esc(dimKindLabel(r.kind,ar)+" — "+r.label)
+       +"</td><td>"+r.alertReasons.map(reasonLabel).join(" · ")
+       +"</td></tr>").join("")):"")
+   +(ytdRows.length?tbl([[ar?"البعد والقيمة":"Dimension / value"],
+      [ar?"موازنة ايراد من اول السنة":"YTD income budget",1],
+      [ar?"فعلي ايراد من اول السنة":"YTD income actual",1],
+      [ar?"فرق ايراد":"Income variance",1],[ar?"فرق %":"Var %",1],
+      [ar?"اتجاه":"Direction"],
+      [ar?"موازنة مصروف من اول السنة":"YTD expense budget",1],
+      [ar?"فعلي مصروف من اول السنة":"YTD expense actual",1],
+      [ar?"فرق مصروف":"Expense variance",1],[ar?"فرق %":"Var %",1],
+      [ar?"اتجاه":"Direction"],
+      [ar?"صافي موازنة من اول السنة":"YTD net budget",1],
+      [ar?"صافي فعلي من اول السنة":"YTD net actual",1]],ytdTableRows)
+     +"<h3>"+(ar?"موازنة السنة والتوقع":"Full-year budget and forecast")+"</h3>"
+     +tbl([[ar?"البعد والقيمة":"Dimension / value"],
+      [ar?"موازنة ايراد السنة":"Full-year income budget",1],
+      [ar?"توقع ايراد نهاية السنة":"Income forecast",1],
+      [ar?"موازنة مصروف السنة":"Full-year expense budget",1],
+      [ar?"توقع مصروف نهاية السنة":"Expense forecast",1],
+      [ar?"صافي موازنة السنة":"Full-year net budget",1],
+      [ar?"توقع صافي نهاية السنة":"Net forecast",1],
+      [ar?"توقع صافي بمعدل التشغيل":"Net run-rate",1]],fcTableRows)
+    :'<p class="sub">'+(ar?"لا موازنة ولا فعلي من اول السنة للعرض ده."
+      :"No YTD budget or actual for this view.")+"</p>")}
+ h+='<form id="dimBudgetForm"><div class="f">'
   +'<label>'+(ar?"الشهر":"Month")+'<input type="month" name="month" required value="'
-  +(editLine?editLine.month:monthF)+'"></label>'
+  +(editLine?editLine.month:month)+'"></label>'
   +'<label>'+(ar?"البعد والقيمة":"Dimension and value")+'<select name="dimValue">'
   +valOpts(editLine?editLine.kind+"|"+editLine.valueId:"costCenter|cc1")+"</select></label>"
   +'<label>'+(ar?"موازنة ايراد":"Income budget")+'<input type="number" name="incomeBudget" min="0" step="any" value="'
@@ -3209,10 +3468,85 @@ function phase17Html(){const ar=lang==="ar";
   +'</div><p class="row"><button class="btn">💾 '
   +(editLine?(ar?"حفظ التعديل":"Save edit"):(ar?"اضافة او تحديث سطر":"Add or update line"))+"</button>"
   +(editLine?'<button type="button" class="btn alt" id="dimBudgetEditCancel">'
-   +(ar?"الغاء التعديل":"Cancel edit")+"</button>":"")+"</p></form></div>";
+   +(ar?"الغاء التعديل":"Cancel edit")+"</button>":"")+"</p></form>"
+  +"<h3>"+(ar?"تعبئة جماعية: نفس القيمة 12 شهر":"Bulk fill: same value, 12 months")
+  +'</h3><form id="dimBudgetBulkForm"><div class="f">'
+  +'<label>'+(ar?"البعد والقيمة":"Dimension and value")+'<select name="dimValue">'
+  +valOpts("costCenter|cc1")+"</select></label>"
+  +'<label>'+(ar?"السنة":"Year")+'<input type="number" name="year" min="2000" max="2100" value="'
+  +month.slice(0,4)+'" required></label>'
+  +'<label>'+(ar?"موازنة ايراد كل شهر":"Income budget per month")
+  +'<input type="number" name="incomeBudget" min="0" step="any" value="0" required></label>'
+  +'<label>'+(ar?"موازنة مصروف كل شهر":"Expense budget per month")
+  +'<input type="number" name="expenseBudget" min="0" step="any" value="0" required></label>'
+  +'<label>'+(ar?"ملحوظة":"Note")+'<input name="note"></label>'
+  +'</div><p><button class="btn alt">🧮 '+(ar?"تعبئة 12 شهر":"Fill 12 months")
+  +"</button></p></form>"
+  +"<h3>"+(ar?"نسخ شهر لشهر تاني":"Copy a month to another month")
+  +'</h3><form id="dimBudgetCopyForm"><div class="f">'
+  +'<label>'+(ar?"من شهر":"From month")+'<input type="month" name="fromMonth" value="'
+  +month+'" required></label>'
+  +'<label>'+(ar?"الى شهر":"To month")+'<input type="month" name="toMonth" value="'
+  +addMonthsToMonth(month,1)+'" required></label>'
+  +'</div><p><button class="btn alt">📋 '
+  +(ar?"نسخ كل اسطر الشهر":"Copy all lines of the month")+"</button></p>"
+  +'<p class="sub">'+(ar
+   ?"النسخ بيكتب فوق نفس البعد والقيمة في شهر الهدف لو موجود، فلا تتكرر الاسطر."
+   :"Copying overwrites the same dimension and value in the target month when present, so lines never duplicate.")+"</p></form></div>"
+  +'<div id="dimPrintPack">'+dimPrintPackHtml(ar,month,threshold,journal)+"</div>";
  return h}
 function bindPhase17(){const ar=lang==="ar";
  const xb=$("#dimXlsxBtn");if(xb)xb.onclick=()=>exportExcel("Dimension");
+ const pp=$("#dimPrintPackBtn");if(pp)pp.onclick=()=>{
+  document.body.classList.add("printing-dim-pack");
+  const done=()=>{document.body.classList.remove("printing-dim-pack");
+   window.removeEventListener("afterprint",done)};
+  window.addEventListener("afterprint",done);window.print();
+  setTimeout(done,1000)};
+ const ks=$("#dimViewKindSel");if(ks)ks.onchange=()=>{
+  dimViewKind=ks.value;dimPersistCurrent();render()};
+ const ms=$("#dimViewModeSel");if(ms)ms.onchange=()=>{
+  dimViewMode=ms.value;dimPersistCurrent();render()};
+ const mi=$("#dimViewMonthInput");if(mi)mi.onchange=()=>{
+  dimViewMonth=mi.value||"";dimPersistCurrent();render()};
+ const bs=$("#dimViewBranchSel");if(bs)bs.onchange=()=>{
+  dimViewBranch=bs.value;dimPersistCurrent();render()};
+ const ti=$("#dimViewThresholdInput");if(ti)ti.onchange=()=>{
+  const v=+ti.value;if(!(v>=0)||!isFinite(v))
+   return toast("✗ "+(ar?"حد التنبيه لازم يكون صفر او اكثر"
+    :"Threshold must be zero or more"));
+  dimViewThreshold=round2(v);dimPersistCurrent();render()};
+ const vr=$("#dimViewReset");if(vr)vr.onclick=()=>{
+  dimViewKind="all";dimViewMode="both";dimViewMonth="";dimViewBranch="all";
+  dimViewThreshold=null;S.dimCurrentView=null;save();render()};
+ const vsf=$("#dimViewSaveForm");if(vsf)vsf.onsubmit=e=>{e.preventDefault();
+  const f=new FormData(vsf);
+  const view={name:String(f.get("name")||"").trim(),kind:dimViewKind,
+   mode:dimViewMode,month:dimEffMonth(),branch:dimViewBranch,
+   threshold:dimEffThreshold()};
+  const errs=validateDimReportView(view,S.branches);
+  if(errs.length)return toast("✗ "+errs.join(", "));
+  S.dimReportViews=S.dimReportViews||[];
+  S.seq.dimView=S.seq.dimView||(S.dimReportViews.length+1);
+  view.id="DVIEW-"+(S.seq.dimView++);
+  const r=upsertDimReportView(S.dimReportViews,view);
+  audit("dimViewSave",r.view.id,"",r.view.name+" "+r.view.kind+" "+r.view.mode
+   +" "+r.view.month+" "+r.view.branch+" "+r.view.threshold,"");
+  save();toast("👁 "+r.view.name);render()};
+ $$("[data-dimviewapply]").forEach(b=>b.onclick=()=>{
+  const view=(S.dimReportViews||[]).find(v=>v.id===b.dataset.dimviewapply);
+  if(!view)return;const s=applyDimReportView(view);
+  dimViewKind=s.kind;dimViewMode=s.mode;dimViewMonth=s.month;
+  dimViewBranch=s.branch;dimViewThreshold=s.threshold;
+  audit("dimViewApply",view.id,"",view.name,"");
+  dimPersistCurrent();toast("👁 "+view.name);render()});
+ $$("[data-dimviewdel]").forEach(b=>b.onclick=()=>{
+  const view=(S.dimReportViews||[]).find(v=>v.id===b.dataset.dimviewdel);
+  if(!view)return;
+  if(!confirm((ar?"حذف العرض المحفوظ؟ ":"Delete saved view? ")+view.name))return;
+  removeDimReportView(S.dimReportViews,view.id);
+  audit("dimViewDelete",view.id,view.name,"deleted","");
+  save();render()});
  const form=$("#dimBudgetForm");
  if(form)form.onsubmit=e=>{e.preventDefault();const f=new FormData(form);
   const parts=String(f.get("dimValue")||"").split("|");
@@ -3228,7 +3562,8 @@ function bindPhase17(){const ar=lang==="ar";
   audit(dimBudgetEditId?"dimBudgetEdit":"dimBudgetCreate",r.line.id,dimBudgetEditId||"",
    r.line.kind+" "+(r.line.valueId||"untagged")+" "+r.line.month+" inc "+r.line.incomeBudget
    +" exp "+r.line.expenseBudget,"");
-  dimBudgetEditId="";save();toast("🎯 "+r.line.id);render()};
+  dimBudgetEditId="";dimViewMonth=line.month;dimPersistCurrent();
+  toast("🎯 "+r.line.id);render()};
  const ec=$("#dimBudgetEditCancel");if(ec)ec.onclick=()=>{dimBudgetEditId="";render()};
  $$("[data-dimbudgetedit]").forEach(b=>b.onclick=()=>{dimBudgetEditId=b.dataset.dimbudgetedit;render()});
  $$("[data-dimbudgetdel]").forEach(b=>b.onclick=()=>{const line=(S.dimBudgets||[])
@@ -3236,7 +3571,48 @@ function bindPhase17(){const ar=lang==="ar";
   if(!confirm((ar?"حذف سطر موازنة البعد؟ ":"Delete dimension budget line? ")+line.id))return;
   removeDimBudget(S.dimBudgets,line.id);
   audit("dimBudgetDelete",line.id,line.kind+" "+(line.valueId||"untagged")+" "+line.month,"deleted","");
-  if(dimBudgetEditId===line.id)dimBudgetEditId="";save();render()})}
+  if(dimBudgetEditId===line.id)dimBudgetEditId="";save();render()});
+ const bulk=$("#dimBudgetBulkForm");if(bulk)bulk.onsubmit=e=>{e.preventDefault();
+  const f=new FormData(bulk);
+  const parts=String(f.get("dimValue")||"").split("|");
+  const plan={kind:parts[0]||"",valueId:parts[1]||"",
+   year:String(f.get("year")||""),
+   incomeBudget:round2(+f.get("incomeBudget")||0),
+   expenseBudget:round2(+f.get("expenseBudget")||0),
+   note:String(f.get("note")||"").trim()};
+  const errs=validateDimBudget({...plan,month:plan.year+"-01"},
+   S.dimensions,S.branches);
+  if(errs.length)return toast("✗ "+errs.join(", "));
+  const label=dimKindLabel(plan.kind,ar)+" — "
+   +dimValueLabel(plan.kind,plan.valueId,S.branches,S.dimensions);
+  if(!confirm((ar?"تعبئة ":"Fill ")+label+" "+plan.year+" · "
+   +(ar?"ايراد ":"income ")+fmt(plan.incomeBudget)+" · "
+   +(ar?"مصروف ":"expense ")+fmt(plan.expenseBudget)
+   +(ar?" في 12 شهر؟ الاسطر الموجودة لنفس البعد والقيمة هتتكتب فوقها."
+      :" across 12 months? Existing lines for the same dimension and value will be overwritten.")))return;
+  S.dimBudgets=S.dimBudgets||[];S.seq.dimBudget=S.seq.dimBudget||(S.dimBudgets.length+1);
+  const r=fillDimBudgetYear(S.dimBudgets,plan,()=>"DBUD-"+(S.seq.dimBudget++));
+  audit("dimBudgetBulk",plan.kind+" "+(plan.valueId||"untagged")+" "+plan.year,"",
+   "created "+r.created+" updated "+r.updated+" inc "+plan.incomeBudget
+   +" exp "+plan.expenseBudget,"");
+  dimViewMonth=plan.year+"-01";dimPersistCurrent();
+  toast("🎯 "+(ar?"اتعبى 12 شهر":"Filled 12 months"));render()};
+ const cp=$("#dimBudgetCopyForm");if(cp)cp.onsubmit=e=>{e.preventDefault();
+  const f=new FormData(cp);
+  const fromMonth=f.get("fromMonth"),toMonth=f.get("toMonth");
+  if(!fromMonth||!toMonth||fromMonth===toMonth)
+   return toast("✗ "+(ar?"اختار شهرين مختلفين":"Pick two different months"));
+  const count=(S.dimBudgets||[]).filter(b=>b.month===fromMonth).length;
+  if(!count)return toast("✗ "+(ar?"مفيش اسطر موازنة ابعاد في شهر المصدر"
+   :"No dimension budget lines in the source month"));
+  if(!confirm((ar?"نسخ ":"Copy ")+count+(ar?" سطر من ":" lines from ")+fromMonth
+   +(ar?" الى ":" to ")+toMonth+"؟"))return;
+  S.seq.dimBudget=S.seq.dimBudget||(S.dimBudgets.length+1);
+  const r=copyDimBudgetMonth(S.dimBudgets,fromMonth,toMonth,
+   ()=>"DBUD-"+(S.seq.dimBudget++));
+  audit("dimBudgetCopy",fromMonth+" -> "+toMonth,"",
+   "copied "+r.copied+" created "+r.created+" updated "+r.updated,"");
+  dimViewMonth=toMonth;dimPersistCurrent();toast("📋 "+r.copied);render()}}
 
 function render(){document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  $("#langBtn").textContent=lang==="ar"?"EN":"عربي";$("#coNameTop").textContent=wsName()+" · "+S.company;$("#wsSel").innerHTML=WS.map(w=>'<option value="'+w.id+'"'+(w.id===activeWs?" selected":"")+">"+esc(w.name)+(w.pin?" 🔒":"")+"</option>").join("");
@@ -5347,7 +5723,7 @@ function migratePhase17(st){
   else{seen[key]=line;clean.push(line)}});
  st.dimBudgets=clean;
  st.seq=st.seq||{};st.seq.dimBudget=st.seq.dimBudget||(st.dimBudgets.length+1);
- st.phase17=true;return st}
+ st.phase17=true;return migratePhase18(st)}
 const DIM_PL_EXPORT_HEAD=["النوع Kind","الفترة Period","البعد Dimension","القيمة Value",
  "ايراد Income","مصروف Expense","صافي Net","هامش % Margin %",
  "حصة الايراد % Income share %","حصة المصروف % Expense share %",
@@ -5389,6 +5765,234 @@ function dimBudgetSheetRows(dimBudgets,journal,accounts,branches,dimensions,mont
    r.expenseVariancePct===null?"":r.expenseVariancePct,dir(r.expenseStatus),
    r.netBudget,r.netActual,r.alert?r.alertReasons.join("|"):"",r.note])}
 
+
+/* Phase 18 pure logic: dimension budget YTD/forecast, copy-month, bulk-fill,
+   saved dimension report views and the dimension print pack data.
+   Same comparison-plan rule as Phase 17: no journals are posted here and
+   dimension budgets are never added to account budgets. Totals are kept per
+   dimension kind only, because summing branch + channel + project + cost
+   center would count the same money several times. */
+function dimJournalForBranch(journal,branch){
+ if(!branch||branch==="all")return journal||[];
+ return(journal||[]).map(j=>({...j,lines:(j.lines||[])
+  .filter(l=>(l.branch||j.branch)===branch)}))
+  .filter(j=>j.lines.length)}
+function dimBudgetAlertReasons(inc,exp,threshold){
+ const th=threshold===undefined||threshold===null?10:(+threshold||0);
+ const reasons=[];
+ if(inc.variancePct!==null&&Math.abs(inc.variancePct)>th)reasons.push("incomePct");
+ if(exp.variancePct!==null&&Math.abs(exp.variancePct)>th)reasons.push("expensePct");
+ if(exp.actual>exp.budget)reasons.push("exceeded");
+ return reasons}
+function dimBudgetYtd(dimBudgets,journal,accounts,branches,dimensions,month,threshold,branch){
+ const year=String(month||"").slice(0,4);
+ const elapsed=Math.max(1,Math.min(12,+String(month||"").slice(5,7)||1));
+ const months=budgetYearMonths(year);
+ const jrn=dimJournalForBranch(journal,branch||"all");
+ const keys={},order=[];
+ const addKey=(kind,valueId)=>{const k=kind+"|"+(valueId||"");
+  if(!keys[k]){keys[k]={kind,valueId:valueId||""};order.push(keys[k])}};
+ (dimBudgets||[]).forEach(b=>{
+  if(String(b.month||"").slice(0,4)===year&&dimKindList().includes(b.kind))
+   addKey(b.kind,b.valueId)});
+ const actualByKind={};
+ dimKindList().forEach(kind=>{
+  actualByKind[kind]=dimensionPLYtd(jrn,accounts,kind,month,branches,dimensions).rows;
+  actualByKind[kind].forEach(r=>{
+   if(r.income!==0||r.expense!==0)addKey(kind,r.id)})});
+ const sumBudget=(kind,valueId,monthList,field)=>round2((dimBudgets||[])
+  .filter(b=>b.kind===kind&&(b.valueId||"")===(valueId||"")
+   &&monthList.includes(b.month))
+  .reduce((s,b)=>s+(+b[field]||0),0));
+ const rows=order.map(({kind,valueId})=>{
+  const act=actualByKind[kind].find(r=>r.id===(valueId||""))
+   ||{income:0,expense:0,net:0};
+  const ytdIncB=sumBudget(kind,valueId,months.slice(0,elapsed),"incomeBudget");
+  const remIncB=sumBudget(kind,valueId,months.slice(elapsed),"incomeBudget");
+  const ytdExpB=sumBudget(kind,valueId,months.slice(0,elapsed),"expenseBudget");
+  const remExpB=sumBudget(kind,valueId,months.slice(elapsed),"expenseBudget");
+  const inc=budgetVariance(ytdIncB,act.income,"income");
+  const exp=budgetVariance(ytdExpB,act.expense,"expense");
+  const reasons=dimBudgetAlertReasons(inc,exp,threshold);
+  const fullIncB=round2(ytdIncB+remIncB),fullExpB=round2(ytdExpB+remExpB);
+  const fcInc=round2(inc.actual+remIncB),fcExp=round2(exp.actual+remExpB);
+  return{kind,valueId:valueId||"",
+   label:dimValueLabel(kind,valueId,branches,dimensions),
+   ytdIncomeBudget:inc.budget,ytdIncomeActual:inc.actual,
+   incomeVariance:inc.variance,incomeVariancePct:inc.variancePct,
+   incomeFavorable:inc.favorable,incomeStatus:inc.status,
+   ytdExpenseBudget:exp.budget,ytdExpenseActual:exp.actual,
+   expenseVariance:exp.variance,expenseVariancePct:exp.variancePct,
+   expenseFavorable:exp.favorable,expenseStatus:exp.status,
+   ytdNetBudget:round2(inc.budget-exp.budget),
+   ytdNetActual:round2(act.income-act.expense),
+   netVariance:round2((act.income-act.expense)-(inc.budget-exp.budget)),
+   remainingIncomeBudget:remIncB,remainingExpenseBudget:remExpB,
+   fullYearIncomeBudget:fullIncB,fullYearExpenseBudget:fullExpB,
+   fullYearNetBudget:round2(fullIncB-fullExpB),
+   incomeForecast:fcInc,expenseForecast:fcExp,
+   netForecast:round2(fcInc-fcExp),
+   incomeRunRate:round2(inc.actual/elapsed*12),
+   expenseRunRate:round2(exp.actual/elapsed*12),
+   netRunRate:round2((act.income-act.expense)/elapsed*12),
+   alert:reasons.length>0,alertReasons:reasons}})
+ .sort((a,b)=>dimKindList().indexOf(a.kind)-dimKindList().indexOf(b.kind)
+  ||String(a.label).localeCompare(String(b.label)));
+ const totalsByKind={};
+ dimKindList().forEach(kind=>{
+  const list=rows.filter(r=>r.kind===kind);
+  const sum=k=>round2(list.reduce((s,r)=>s+(+r[k]||0),0));
+  totalsByKind[kind]={kind,
+   ytdIncomeBudget:sum("ytdIncomeBudget"),ytdIncomeActual:sum("ytdIncomeActual"),
+   incomeVariance:sum("incomeVariance"),
+   ytdExpenseBudget:sum("ytdExpenseBudget"),ytdExpenseActual:sum("ytdExpenseActual"),
+   expenseVariance:sum("expenseVariance"),
+   ytdNetBudget:sum("ytdNetBudget"),ytdNetActual:sum("ytdNetActual"),
+   netVariance:sum("netVariance"),
+   fullYearIncomeBudget:sum("fullYearIncomeBudget"),
+   fullYearExpenseBudget:sum("fullYearExpenseBudget"),
+   fullYearNetBudget:sum("fullYearNetBudget"),
+   incomeForecast:sum("incomeForecast"),expenseForecast:sum("expenseForecast"),
+   netForecast:sum("netForecast"),netRunRate:sum("netRunRate"),
+   alerts:list.filter(r=>r.alert).length}});
+ return{year,month,elapsedMonths:elapsed,remainingMonths:12-elapsed,
+  branch:branch||"all",rows,totalsByKind}}
+function fillDimBudgetYear(list,plan,makeId){let created=0,updated=0;
+ budgetYearMonths(plan.year).forEach(month=>{
+  const r=upsertDimBudget(list,{id:makeId?makeId()
+    :"DBUD-"+Math.random().toString(36).slice(2,8),
+   month,kind:plan.kind,valueId:plan.valueId||"",
+   incomeBudget:plan.incomeBudget,expenseBudget:plan.expenseBudget,
+   note:plan.note||""});
+  if(r.created)created++;else updated++});
+ return{created,updated,total:12}}
+function copyDimBudgetMonth(list,fromMonth,toMonth,makeId){
+ const src=(list||[]).filter(b=>b.month===fromMonth).map(b=>({...b}));
+ let created=0,updated=0;
+ src.forEach(b=>{const r=upsertDimBudget(list,
+  {id:makeId?makeId():"DBUD-"+Math.random().toString(36).slice(2,8),
+   month:toMonth,kind:b.kind,valueId:b.valueId||"",
+   incomeBudget:b.incomeBudget,expenseBudget:b.expenseBudget,
+   note:b.note||""});
+  if(r.created)created++;else updated++});
+ return{copied:src.length,created,updated}}
+function dimReportViewModes(){return["month","ytd","both"]}
+function cleanDimReportView(view){view=view||{};
+ return{id:String(view.id||""),name:String(view.name||"").trim(),
+  kind:view.kind==="all"||dimKindList().includes(view.kind)?view.kind:"all",
+  mode:dimReportViewModes().includes(view.mode)?view.mode:"both",
+  month:/^\d{4}-(0[1-9]|1[0-2])$/.test(view.month||"")?view.month:"",
+  branch:String(view.branch||"all"),
+  threshold:Math.max(0,round2(view.threshold===undefined||view.threshold===null
+   ?10:view.threshold))}}
+function validateDimReportView(view,branches){const e=[];view=view||{};
+ if(!String(view.name||"").trim())e.push("name");
+ if(view.kind!=="all"&&!dimKindList().includes(view.kind))e.push("kind");
+ if(!dimReportViewModes().includes(view.mode))e.push("mode");
+ if(view.month&&!/^\d{4}-(0[1-9]|1[0-2])$/.test(view.month))e.push("month");
+ if(view.branch&&view.branch!=="all"
+  &&!(branches||[]).some(b=>b.id===view.branch))e.push("branch");
+ if(!(+view.threshold>=0)||!isFinite(+view.threshold))e.push("threshold");
+ return e}
+function upsertDimReportView(list,view){const rows=list||[];
+ const clean=cleanDimReportView(view);
+ const ex=rows.find(v=>String(v.name||"").trim().toLowerCase()
+  ===clean.name.toLowerCase());
+ if(ex){Object.assign(ex,{kind:clean.kind,mode:clean.mode,month:clean.month,
+   branch:clean.branch,threshold:clean.threshold});
+  return{view:ex,created:false}}
+ rows.push(clean);return{view:clean,created:true}}
+function removeDimReportView(list,id){const rows=list||[];
+ const i=rows.findIndex(v=>v.id===id);if(i<0)return false;
+ rows.splice(i,1);return true}
+function applyDimReportView(view){const v=cleanDimReportView(view);
+ return{kind:v.kind,mode:v.mode,month:v.month,branch:v.branch,
+  threshold:v.threshold}}
+function migratePhase18(st){/* backup version:17 and older restore through this chain */
+ st.dimReportViews=Array.isArray(st.dimReportViews)?st.dimReportViews:[];
+ const seen={},clean=[];
+ st.dimReportViews.forEach((v,i)=>{
+  if(!v||!String(v.name||"").trim())return;
+  if(v.kind&&v.kind!=="all"&&!dimKindList().includes(v.kind))return;
+  const view=cleanDimReportView({...v,id:v.id||("DVIEW-M"+(i+1))});
+  const key=view.name.toLowerCase();
+  if(seen[key])Object.assign(seen[key],{kind:view.kind,mode:view.mode,
+   month:view.month,branch:view.branch,threshold:view.threshold});
+  else{seen[key]=view;clean.push(view)}});
+ st.dimReportViews=clean;
+ st.dimCurrentView=st.dimCurrentView&&typeof st.dimCurrentView==="object"
+  ?cleanDimReportView({...st.dimCurrentView,name:st.dimCurrentView.name||"current"})
+  :null;
+ if(st.dimCurrentView)delete st.dimCurrentView.id,delete st.dimCurrentView.name;
+ st.seq=st.seq||{};st.seq.dimView=st.seq.dimView||(st.dimReportViews.length+1);
+ st.phase18=true;return st}
+const DIM_BUDGET_YTD_EXPORT_HEAD=["الشهر Month","البعد Dimension","القيمة Value",
+ "موازنة ايراد من اول السنة YTD income budget",
+ "فعلي ايراد من اول السنة YTD income actual",
+ "فرق ايراد Income variance","فرق ايراد % Income variance %",
+ "اتجاه ايراد Income direction",
+ "موازنة مصروف من اول السنة YTD expense budget",
+ "فعلي مصروف من اول السنة YTD expense actual",
+ "فرق مصروف Expense variance","فرق مصروف % Expense variance %",
+ "اتجاه مصروف Expense direction",
+ "صافي موازنة من اول السنة YTD net budget",
+ "صافي فعلي من اول السنة YTD net actual","فرق صافي Net variance",
+ "موازنة ايراد السنة Full-year income budget",
+ "موازنة مصروف السنة Full-year expense budget",
+ "صافي موازنة السنة Full-year net budget",
+ "توقع ايراد نهاية السنة Income forecast",
+ "توقع مصروف نهاية السنة Expense forecast",
+ "توقع صافي نهاية السنة Net forecast",
+ "توقع صافي بمعدل التشغيل Net run-rate","تنبيه Alert"];
+function dimBudgetYtdSheetRows(dimBudgets,journal,accounts,branches,dimensions,month,threshold,branch){
+ const dir=st=>st==="favorable"?"مفضل Favorable"
+  :st==="unfavorable"?"غير مفضل Unfavorable":"على الموازنة On target";
+ const ytd=dimBudgetYtd(dimBudgets,journal,accounts,branches,dimensions,
+  month,threshold,branch);
+ const rows=[];
+ dimKindList().forEach(kind=>{
+  ytd.rows.filter(r=>r.kind===kind).forEach(r=>rows.push([month,r.kind,r.label,
+   r.ytdIncomeBudget,r.ytdIncomeActual,r.incomeVariance,
+   r.incomeVariancePct===null?"":r.incomeVariancePct,dir(r.incomeStatus),
+   r.ytdExpenseBudget,r.ytdExpenseActual,r.expenseVariance,
+   r.expenseVariancePct===null?"":r.expenseVariancePct,dir(r.expenseStatus),
+   r.ytdNetBudget,r.ytdNetActual,r.netVariance,
+   r.fullYearIncomeBudget,r.fullYearExpenseBudget,r.fullYearNetBudget,
+   r.incomeForecast,r.expenseForecast,r.netForecast,r.netRunRate,
+   r.alert?r.alertReasons.join("|"):""]));
+  const t=ytd.totalsByKind[kind];
+  if(ytd.rows.some(r=>r.kind===kind))rows.push([month,kind,"Total اجمالي "+kind,
+   t.ytdIncomeBudget,t.ytdIncomeActual,t.incomeVariance,"","",
+   t.ytdExpenseBudget,t.ytdExpenseActual,t.expenseVariance,"","",
+   t.ytdNetBudget,t.ytdNetActual,t.netVariance,
+   t.fullYearIncomeBudget,t.fullYearExpenseBudget,t.fullYearNetBudget,
+   t.incomeForecast,t.expenseForecast,t.netForecast,t.netRunRate,
+   t.alerts?"alerts "+t.alerts:""])});
+ return rows}
+const DIM_VIEWS_EXPORT_HEAD=["العرض View","البعد Dimension","الوضع Mode",
+ "الشهر Month","الفرع Branch","حد التنبيه % Alert threshold %"];
+function dimReportViewSheetRows(views,branches){
+ return(views||[]).map(v=>{const x=cleanDimReportView(v);
+  const br=x.branch==="all"?"كل الفروع All branches"
+   :(((branches||[]).find(b=>b.id===x.branch)||{}).name||x.branch);
+  return[x.name,x.kind,x.mode,x.month,br,x.threshold]})}
+function dimPrintPackData(dimBudgets,journal,accounts,branches,dimensions,month,threshold,branch,kindFilter){
+ const jrn=dimJournalForBranch(journal,branch||"all");
+ const kinds=!kindFilter||kindFilter==="all"?dimKindList():[kindFilter];
+ const ytd=dimBudgetYtd(dimBudgets,journal,accounts,branches,dimensions,
+  month,threshold,branch);
+ const monthRows=dimBudgetRows(dimBudgets,jrn,accounts,branches,dimensions,
+  month,threshold);
+ return{month,branch:branch||"all",threshold,
+  sections:kinds.map(kind=>({kind,
+   plMonth:dimensionPLReport(jrn,accounts,kind,month,branches,dimensions),
+   plYtd:dimensionPLYtd(jrn,accounts,kind,month,branches,dimensions),
+   budgetMonth:monthRows.filter(r=>r.kind===kind),
+   budgetYtd:ytd.rows.filter(r=>r.kind===kind),
+   budgetYtdTotal:ytd.totalsByKind[kind]})),
+  ytdMeta:{year:ytd.year,elapsedMonths:ytd.elapsedMonths,
+   remainingMonths:ytd.remainingMonths}}}
+
 //PURE-END
 function today(){return new Date().toISOString().slice(0,10)}
 function wsKey(id){return "mizan-ws-data-"+id}
@@ -5406,7 +6010,7 @@ function emptyState(company,currency,branchNames){const s=seed();
  return{company:company||"شركتي",currency:currency||"EGP",vat:14,
  branches:(branchNames&&branchNames.length?branchNames:["الفرع الرئيسي"]).map((n,i)=>({id:"b"+(i+1),name:n})),
  accounts:s.accounts,journal:[],invoices:[],bills:[],customers:[],suppliers:[],items:[],employees:[],
- advances:[],deductions:{},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],schedules:[],dimensions:{channels:[],projects:[],costCenters:[]},phase2:true,phase3:true,phase4:true,purchaseOrders:[],goodsReceipts:[],matchSettings:{priceTolPct:2,priceTolAmt:500,qtyTol:0},salesOrders:[],deliveryNotes:[],quotations:[],supplierQuotes:[],priceLists:[],pricingRules:[],returns:[],creditSettings:{mode:"warn",includeOrders:true,overdueBlock:false,companyLimit:0,groupLimits:{}},paymentTerms:defaultPaymentTerms(),reminderSettings:{levels:[-5,0,3,14,30],enabled:true},reminderLog:[],purchaseReturns:[],fixedAssets:[],depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},budgets:[],budgetSettings:{alertPct:10},recurringTemplates:[],recurringDrafts:[],recurringGeneratedKeys:[],currencies:defaultCurrencies(),fxRates:[],fxRevaluations:[],dimBudgets:[],phase12:true,phase13:true,phase14:true,phase15:true,phase16:true,phase17:true,seq:{inv:1000,bill:500,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:1,grn:1,so:1,dn:1,qt:1,sqt:1,pl:1,pr:1,rma:1,pt:100,prt:1,rem:1,asset:1,deprun:1,budget:1,rt:1,rdraft:1,fxRate:1,fxReval:1,dimBudget:1},lastBackup:""}}
+ advances:[],deductions:{},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],schedules:[],dimensions:{channels:[],projects:[],costCenters:[]},phase2:true,phase3:true,phase4:true,purchaseOrders:[],goodsReceipts:[],matchSettings:{priceTolPct:2,priceTolAmt:500,qtyTol:0},salesOrders:[],deliveryNotes:[],quotations:[],supplierQuotes:[],priceLists:[],pricingRules:[],returns:[],creditSettings:{mode:"warn",includeOrders:true,overdueBlock:false,companyLimit:0,groupLimits:{}},paymentTerms:defaultPaymentTerms(),reminderSettings:{levels:[-5,0,3,14,30],enabled:true},reminderLog:[],purchaseReturns:[],fixedAssets:[],depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},budgets:[],budgetSettings:{alertPct:10},recurringTemplates:[],recurringDrafts:[],recurringGeneratedKeys:[],currencies:defaultCurrencies(),fxRates:[],fxRevaluations:[],dimBudgets:[],phase12:true,phase13:true,phase14:true,phase15:true,phase16:true,phase17:true,phase18:true,dimReportViews:[],dimCurrentView:null,seq:{inv:1000,bill:500,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:1,grn:1,so:1,dn:1,qt:1,sqt:1,pl:1,pr:1,rma:1,pt:100,prt:1,rem:1,asset:1,deprun:1,budget:1,rt:1,rdraft:1,fxRate:1,fxReval:1,dimBudget:1,dimView:1},lastBackup:""}}
 function unlocked(id){return sessionStorage.getItem("mizan-unlocked-"+id)==="1"}
 function switchWs(id){const w=WS.find(x=>x.id===id);if(!w)return;
  if(w.pin&&!unlocked(id)){const pin=prompt(lang==="ar"?"أدخل الرقم السري المحلي لهذه المساحة:":"Enter this workspace local PIN:");
@@ -5436,7 +6040,7 @@ function payAcc(){const el=$("#payMethod");return el?el.value:"1020"}
 function download(name,content,type){const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain;charset=utf-8"}));a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-function exportBackup(){const payload={app:"mizan-erp",version:17,exportedAt:new Date().toISOString(),
+function exportBackup(){const payload={app:"mizan-erp",version:18,exportedAt:new Date().toISOString(),
  workspace:WS.find(w=>w.id===activeWs),data:S};
  download("mizan-backup-"+wsName().replace(/[^\w؀-ۿ-]+/g,"-")+"-"+today()+".json",
   JSON.stringify(payload,null,2),"application/json");
@@ -5638,12 +6242,16 @@ function exportSheets(only){const o={branch:branchF,month:monthF},p=pl(o);
    return[sch.id,sch.type,sch.name,sch.total,sch.salvage||0,sch.start,sch.count,sch.freqMonths,sch.basis,accName(sch.debitAcc),accName(sch.creditAcc),brName(sch.branch),sch.status,posted,Math.round((scheduleTotal(sch)-posted)*100)/100]})},
  {name:"Installments اقساط",head:["جدول","قسط","التاريخ","المبلغ","الحالة","قيد"],
   rows:(S.schedules||[]).flatMap(sch=>scheduleInstallments(sch).map(x=>[sch.id+" "+sch.name,x.index+1,x.date,x.amount,(sch.posted&&sch.posted[x.index])?"مرحل":"معاينة", (sch.posted||{})[x.index]||""]))},
- {name:"Dimensions ابعاد",head:["البعد","القيمة","ايراد الشهر","مصروف الشهر","صافي","هامش %","حصة الايراد %","حصة المصروف %"],
-  rows:["branch","channel","project","costCenter"].flatMap(k=>dimensionPLReport(S.journal,S.accounts,k,monthF,S.branches,S.dimensions).rows.map(r=>[k,r.label,r.income,r.expense,r.net,r.marginPct===null?"":r.marginPct,r.incomeSharePct===null?"":r.incomeSharePct,r.expenseSharePct===null?"":r.expenseSharePct]))},
- {name:"Dimension P&L ابعاد مفصلة",head:DIM_PL_EXPORT_HEAD,
-  rows:dimPLSheetRows(S.journal,S.accounts,S.branches,S.dimensions,monthF)},
- {name:"Dimension Budget موازنة ابعاد",head:DIM_BUDGET_EXPORT_HEAD,
-  rows:dimBudgetSheetRows(S.dimBudgets||[],S.journal,S.accounts,S.branches,S.dimensions,monthF,(S.budgetSettings||{}).alertPct)},
+ {name:"Dimensions ابعاد",noTotal:true,head:["البعد","القيمة","ايراد الشهر","مصروف الشهر","صافي","هامش %","حصة الايراد %","حصة المصروف %"],
+  rows:["branch","channel","project","costCenter"].flatMap(k=>dimensionPLReport(dimJournalForBranch(S.journal,dimViewBranch),S.accounts,k,dimEffMonth(),S.branches,S.dimensions).rows.map(r=>[k,r.label,r.income,r.expense,r.net,r.marginPct===null?"":r.marginPct,r.incomeSharePct===null?"":r.incomeSharePct,r.expenseSharePct===null?"":r.expenseSharePct]))},
+ {name:"Dimension P&L ابعاد مفصلة",noTotal:true,head:DIM_PL_EXPORT_HEAD,
+  rows:dimPLSheetRows(dimJournalForBranch(S.journal,dimViewBranch),S.accounts,S.branches,S.dimensions,dimEffMonth())},
+ {name:"Dimension Budget موازنة ابعاد",noTotal:true,head:DIM_BUDGET_EXPORT_HEAD,
+  rows:dimBudgetSheetRows(S.dimBudgets||[],dimJournalForBranch(S.journal,dimViewBranch),S.accounts,S.branches,S.dimensions,dimEffMonth(),dimEffThreshold())},
+ {name:"Dimension YTD موازنة ابعاد سنة",noTotal:true,head:DIM_BUDGET_YTD_EXPORT_HEAD,
+  rows:dimBudgetYtdSheetRows(S.dimBudgets||[],S.journal,S.accounts,S.branches,S.dimensions,dimEffMonth(),dimEffThreshold(),dimViewBranch)},
+ {name:"Dimension Views عروض ابعاد",noTotal:true,head:DIM_VIEWS_EXPORT_HEAD,
+  rows:dimReportViewSheetRows(S.dimReportViews||[],S.branches)},
  {name:"Opening ارصدة افتتاحية",head:["الكود","الحساب","مدين","دائن","الحالة","تاريخ الافتتاح","قيد"],
   rows:openingAccounts(S.accounts).map(a=>{const l=((S.setup||{}).opening||{}).lines||{};const x=l[a.code]||{};
    return[a.code,a.name,+x.debit||0,+x.credit||0,((S.setup||{}).opening||{}).status||"draft",((S.setup||{}).opening||{}).date||"",((S.setup||{}).opening||{}).journalId||""]})},
@@ -5739,7 +6347,7 @@ async function exportExcel(only){const sheets=exportSheets(only);
      if(typeof c.value==="number")c.numFmt='#,##0';
      if(i%2===1)c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"F2F7F6"}}})});
    const numCols=sh.head.map((_,i)=>i).filter(i=>sh.rows.some(r=>typeof r[i]==="number"));
-   if(sh.rows.length>1&&numCols.length){const tot=ws.addRow(sh.head.map((_,i)=>
+   if(!sh.noTotal&&sh.rows.length>1&&numCols.length){const tot=ws.addRow(sh.head.map((_,i)=>
      i===0?"الإجمالي Total":(numCols.includes(i)?sh.rows.reduce((s,r)=>s+(typeof r[i]==="number"?r[i]:0),0):"")));
     tot.eachCell(c=>{c.font={bold:true};c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FDF0DA"}};
      if(typeof c.value==="number")c.numFmt='#,##0'})}

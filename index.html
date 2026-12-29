@@ -118,11 +118,11 @@ const fmt=n=>Math.round(n).toLocaleString("en-US");
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 let lang=localStorage.getItem("mizan-lang")||"ar";
 const T={
-ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",settings:"الإعدادات",import:"الاستيراد الذكي",setup:"الاعداد والتعليم",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 13 — اصول ثابتة واهلاك واستبعاد، 2026-12-28) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وتقارير — كل عملية ترحّل قيودها فورًا وتتحرك القوائم لحظيًا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
-en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",settings:"Settings",import:"Smart Import",setup:"Setup & learn",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 13 — fixed assets, depreciation runs & disposal, 2026-12-28) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll and reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
+ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",budget:"الموازنة والفعلي",settings:"الإعدادات",import:"الاستيراد الذكي",setup:"الاعداد والتعليم",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 14 — موازنة مقابل فعلي بالحساب والفرع، 2026-12-29) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وموازنة وتقارير — كل عملية ترحل قيودها فورا وتتحرك القوائم لحظيا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
+en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",budget:"Budget vs Actual",settings:"Settings",import:"Smart Import",setup:"Setup & learn",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 14 — budget vs actual by account and branch, 2026-12-29) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll, budgets and reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
 const t=k=>(T[lang]&&T[lang][k])||k;
-const MODULES=[["dashboard","📊","#e3f0f2"],["accounting","📒","#fdf0da"],["sales","🧾","#e2f4ea"],["purchases","🛒","#fdeeda"],["inventory","📦","#e8e6f7"],["treasury","🏦","#e3eff7"],["hr","👥","#fbe7ef"],["reports","📈","#eef7e2"],["import","📥","#e2f4ea"],["setup","🧭","#fdf0da"],["settings","⚙️","#eceff1"]];
-const MOD_DESC={dashboard:["مؤشرات ورسوم حية","Live KPIs & charts"],accounting:["قيود وأستاذ وميزان وقوائم","Journals, ledger, statements"],sales:["فواتير وتحصيل وأعمار ديون","Invoices, collections, aging"],purchases:["فواتير موردين وسداد","Bills & supplier payments"],inventory:["أصناف وجرد وتنبيهات","Items, counts, alerts"],treasury:["خزينة وبنك وتسوية","Cash, bank, reconciliation"],hr:["موظفون وسلف ورواتب","Employees, advances, payroll"],reports:["أرباح فروع ومطابقات","Branch P&L & reconciliations"],import:["Excel وCSV بترتيب أعمدة ذكي","Excel/CSV with smart column mapping"],setup:["اعداد موجه وارصدة افتتاحية وتعليم","Guided setup, opening balances, learning"],settings:["شركة وفروع وضريبة ونسخ احتياطي","Company, branches, VAT, backup"]};
+const MODULES=[["dashboard","📊","#e3f0f2"],["accounting","📒","#fdf0da"],["sales","🧾","#e2f4ea"],["purchases","🛒","#fdeeda"],["inventory","📦","#e8e6f7"],["treasury","🏦","#e3eff7"],["hr","👥","#fbe7ef"],["reports","📈","#eef7e2"],["budget","🎯","#fdf0da"],["import","📥","#e2f4ea"],["setup","🧭","#fdf0da"],["settings","⚙️","#eceff1"]];
+const MOD_DESC={dashboard:["مؤشرات ورسوم حية","Live KPIs & charts"],accounting:["قيود وأستاذ وميزان وقوائم","Journals, ledger, statements"],sales:["فواتير وتحصيل وأعمار ديون","Invoices, collections, aging"],purchases:["فواتير موردين وسداد","Bills & supplier payments"],inventory:["أصناف وجرد وتنبيهات","Items, counts, alerts"],treasury:["خزينة وبنك وتسوية","Cash, bank, reconciliation"],hr:["موظفون وسلف ورواتب","Employees, advances, payroll"],reports:["أرباح فروع ومطابقات","Branch P&L & reconciliations"],budget:["موازنة وفعلي وفروق وتنبيهات","Budget, actuals, variance & alerts"],import:["Excel وCSV بترتيب أعمدة ذكي","Excel/CSV with smart column mapping"],setup:["اعداد موجه وارصدة افتتاحية وتعليم","Guided setup, opening balances, learning"],settings:["شركة وفروع وضريبة ونسخ احتياطي","Company, branches, VAT, backup"]};
 function seed(){
  const S={company:"شركة النور التجارية (تجريبي)",currency:"EGP",vat:14,
  branches:[{id:"b1",name:"الفرع الرئيسي — القاهرة"},{id:"b2",name:"فرع التجمع"},{id:"b3",name:"فرع مدينة نصر"}],
@@ -139,7 +139,7 @@ priceLists:[{id:"PL-1",name:"تجزئة SAMPLE",type:"selling",currency:"EGP",en
  {id:"FA-2",code:"FA-002",name:"اثاث مكتبي SAMPLE",category:"اثاث",branch:"b1",location:"مكتب الادارة",custodian:"ادارة SAMPLE",purchaseDate:"2026-10-20",inServiceDate:"2026-11-01",cost:40000,salvage:4000,lifeMonths:60,method:"straight",decliningPct:0,status:"active",supplier:"s3",invoiceRef:"SAMPLE-FA-2",notes:"اصل افتتاحي ضمن قيد الافتتاح SAMPLE",openingAccum:0,accumDep:0,movements:[],disposal:null,acquisition:{mode:"opening",journalId:"",creditAcc:""}},
  {id:"FA-3",code:"FA-003",name:"اجهزة كمبيوتر SAMPLE",category:"اجهزة",branch:"b2",location:"مكتب الفرع",custodian:"موظف مبيعات SAMPLE",purchaseDate:"2026-10-25",inServiceDate:"2026-11-01",cost:30000,salvage:3000,lifeMonths:36,method:"straight",decliningPct:0,status:"active",supplier:"s3",invoiceRef:"SAMPLE-FA-3",notes:"اصل افتتاحي ضمن قيد الافتتاح SAMPLE",openingAccum:0,accumDep:0,movements:[],disposal:null,acquisition:{mode:"opening",journalId:"",creditAcc:""}},
  {id:"FA-4",code:"FA-004",name:"ثلاجة عرض SAMPLE",category:"معدات",branch:"b3",location:"صالة العرض",custodian:"مسؤول فرع SAMPLE",purchaseDate:"2026-11-10",inServiceDate:"2026-11-15",cost:20000,salvage:2000,lifeMonths:48,method:"declining",decliningPct:20,status:"active",supplier:"s3",invoiceRef:"SAMPLE-FA-4",notes:"اصل افتتاحي ضمن قيد الافتتاح SAMPLE، قسط متناقص للتجربة",openingAccum:0,accumDep:0,movements:[],disposal:null,acquisition:{mode:"opening",journalId:"",creditAcc:""}}],
- depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},phase13:true,seq:{inv:1004,bill:504,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:2,grn:2,so:2,dn:1,qt:2,sqt:3,pl:3,pr:5,rma:2,asset:5,deprun:1}};
+ depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},phase13:true,budgets:[],budgetSettings:{alertPct:10},phase14:true,seq:{inv:1004,bill:504,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:2,grn:2,so:2,dn:1,qt:2,sqt:3,pl:3,pr:5,rma:2,asset:5,deprun:1,budget:1}};
  const E=(date,branch,memo,lines)=>S.journal.push({id:"JE-"+(S.seq.je++),date,branch,memo,lines:lines.map(l=>({acc:l[0],debit:l[1]||0,credit:l[2]||0}))});
  E("2026-11-01","b1","قيد افتتاحي",[["1010",60000],["1020",240000],["1040",95000],["1050",180000],["2010",0,45000],["3010",0,450000],["3020",0,80000]]);
  const months=[["2026-11",0.88],["2026-12",1]];
@@ -174,6 +174,14 @@ priceLists:[{id:"PL-1",name:"تجزئة SAMPLE",type:"selling",currency:"EGP",en
  {id:"SCH-2",type:"deferred",name:"عقد خدمة مؤجل SAMPLE",total:36000,salvage:0,start:"2027-01-31",count:12,freqMonths:1,basis:"months",debitAcc:"2040",creditAcc:"4020",branch:"b2",dims:{channel:"ch3",project:"pr1",costCenter:"cc3"},splitText:"",creator:"SAMPLE",status:"active",posted:{},note:""},
  {id:"SCH-3",type:"depreciation",name:"اهلاك معدات SAMPLE",total:180000,salvage:18000,start:"2027-01-31",count:60,freqMonths:1,basis:"months",debitAcc:"5070",creditAcc:"1070",branch:"b1",dims:{channel:"",project:"",costCenter:"cc1"},splitText:"",creator:"SAMPLE",status:"active",posted:{},note:"خط مستقيم"}];
  S.seq.sched=4;
+ const budMonths=["2026-11","2026-12","2027-01","2027-02","2027-03","2027-04","2027-05","2027-06","2027-07","2027-08","2027-09","2027-10"];
+ const budPlan=[["4010","b1",175000],["4010","b2",135000],["4010","b3",125000],
+  ["4020","all",3000],
+  ["5010","b1",102000],["5010","b2",78000],["5010","b3",70000],
+  ["5020","b1",50000],["5030","b1",22000],["5030","b2",16000],["5030","b3",15000],
+  ["5040","b1",8000],["5050","b1",8000],["5050","b2",6000],["5050","b3",5000],["5060","b2",5000]];
+ budMonths.forEach(m=>budPlan.forEach(([acc,br,amt])=>S.budgets.push(
+  {id:"BUD-"+(S.seq.budget++),account:acc,branch:br,month:m,amount:amt,note:"SAMPLE"})));
  return S;
 }
 let WS=loadRegistry();let activeWs=localStorage.getItem("mizan-ws-active")||WS[0].id;
@@ -1671,6 +1679,233 @@ function bindPhase13(){const ar=lang==="ar";
    move.toBranch+" "+move.toLocation,move.note);
   save();toast("🔀 "+a.code);render()}}
 
+/* ===== Phase 14: budget vs actual by account and branch ===== */
+let budgetMonthSel="",budgetEditId="";
+function budgetEffMonth(){return budgetMonthSel||monthF}
+function budgetScopeLabel(ar){return branchF==="all"
+ ?(ar?"كل الفروع مجمعة":"All branches combined"):brName(branchF)}
+function budgetStatusTag(r,ar){
+ if(r.status==="favorable")return '<span class="tag ok">'+(ar?"مفضل":"Favorable")+"</span>";
+ if(r.status==="unfavorable")return '<span class="tag bad">'+(ar?"غير مفضل":"Unfavorable")+"</span>";
+ return '<span class="tag info">'+(ar?"على الموازنة":"On target")+"</span>"}
+function budgetReasonLabel(code,ar){return code==="exceeded"
+ ?(ar?"مصروف فوق الموازنة":"Expense over budget")
+ :(ar?"فرق فوق حد التنبيه":"Variance over alert threshold")}
+function budgetChart(rows,ar){
+ const data=rows.slice().sort((a,b)=>Math.max(b.budget,b.actual)-Math.max(a.budget,a.actual)).slice(0,8);
+ if(!data.length)return "";
+ const max=Math.max(...data.flatMap(d=>[d.budget,d.actual,0]),1);
+ const w=560,h=220,gw=w/data.length,bw=Math.max(8,gw/2-8);
+ const bars=data.map((d,i)=>{const x=i*gw+gw/2;
+  const bh1=Math.max(0,d.budget)/max*(h-60),bh2=Math.max(0,d.actual)/max*(h-60);
+  return '<rect x="'+(x-bw-2)+'" y="'+(h-32-bh1)+'" width="'+bw+'" height="'+bh1+'" rx="5" fill="#e8a13a"/>'
+   +'<rect x="'+(x+2)+'" y="'+(h-32-bh2)+'" width="'+bw+'" height="'+bh2+'" rx="5" fill="#12707c"/>'
+   +'<text x="'+(x-bw/2-2)+'" y="'+(h-40-bh1)+'" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e35">'+fmt(d.budget)+"</text>"
+   +'<text x="'+(x+bw/2+2)+'" y="'+(h-40-bh2)+'" text-anchor="middle" font-size="11" font-weight="bold" fill="#0b2e35">'+fmt(d.actual)+"</text>"
+   +'<text x="'+x+'" y="'+(h-12)+'" text-anchor="middle" font-size="12" fill="#5c7175">'+esc(d.account)+"</text>"}).join("");
+ return '<p class="sub"><span style="color:#e8a13a">■</span> '+(ar?"موازنة":"Budget")
+  +' &nbsp;<span style="color:#12707c">■</span> '+(ar?"فعلي":"Actual")
+  +(rows.length>8?(ar?" — اكبر 8 حسابات في الرسم، والجدول فيه الكل":" — largest 8 accounts charted; table has all"):"")
+  +'</p><svg viewBox="0 0 '+w+" "+h+'" width="100%" role="img">'+bars+"</svg>"}
+function vBudget(){const ar=lang==="ar";const month=budgetEffMonth();
+ const budgets=S.budgets||[];const threshold=(S.budgetSettings||{}).alertPct??10;
+ const rows=budgetRows(budgets,S.journal,S.accounts,branchF,month,threshold);
+ const tot=budgetTotals(rows);
+ const ytd=budgetYtd(budgets,S.journal,S.accounts,branchF,month,threshold);
+ const alerts=rows.filter(r=>r.alert);
+ const editLine=budgets.find(b=>b.id===budgetEditId)||null;
+ const pct=r=>r.variancePct===null?"—":r.variancePct+"%";
+ const typeLabel=ty=>ty==="income"?(ar?"ايراد":"Income"):(ar?"مصروف":"Expense");
+ const accOpts=sel=>budgetAccounts(S.accounts).map(a=>'<option value="'+a.code+'"'
+  +(sel===a.code?" selected":"")+">"+esc(a.code+" — "+a.name)+" ("+typeLabel(a.type)+")</option>").join("");
+ const brOpts=sel=>'<option value="all"'+(sel==="all"?" selected":"")+">"
+  +(ar?"كل الفروع مجمعة":"All branches combined")+"</option>"
+  +S.branches.map(b=>'<option value="'+b.id+'"'+(sel===b.id?" selected":"")+">"+esc(b.name)+"</option>").join("");
+ const monthRows=rows.map(r=>"<tr><td><b>"+esc(r.account)+"</b> "+esc(r.name)+"<br><small>"
+   +typeLabel(r.type)+'</small></td><td class="num">'+fmt(r.budget)+'</td><td class="num">'+fmt(r.actual)
+   +'</td><td class="num '+(r.status==="favorable"?"up":r.status==="unfavorable"?"down":"")+'"><b>'
+   +fmt(r.variance)+'</b></td><td class="num">'+pct(r)+"</td><td>"+budgetStatusTag(r,ar)
+   +(r.alert?' <span class="tag warn">⚠ '+(ar?"تنبيه":"Alert")+"</span>":"")+"</td></tr>").join("");
+ const alertRows=alerts.map(r=>"<tr><td><b>"+esc(r.account)+"</b> "+esc(r.name)
+   +'</td><td class="num">'+fmt(r.budget)+'</td><td class="num">'+fmt(r.actual)
+   +'</td><td class="num">'+fmt(r.variance)+'</td><td class="num">'+pct(r)+"</td><td>"
+   +budgetStatusTag(r,ar)+"<br><small>"+r.alertReasons.map(c=>budgetReasonLabel(c,ar)).join(" · ")
+   +"</small></td></tr>").join("");
+ const ytdRows=ytd.rows.map(r=>"<tr><td><b>"+esc(r.account)+"</b> "+esc(r.name)+"<br><small>"
+   +typeLabel(r.type)+'</small></td><td class="num">'+fmt(r.ytdBudget)+'</td><td class="num">'
+   +fmt(r.ytdActual)+'</td><td class="num '+(r.status==="favorable"?"up":r.status==="unfavorable"?"down":"")
+   +'"><b>'+fmt(r.variance)+'</b></td><td class="num">'+pct(r)+'</td><td class="num">'
+   +fmt(r.fullYearBudget)+'</td><td class="num">'+fmt(r.forecast)+'</td><td class="num">'
+   +fmt(r.runRate)+"</td><td>"+budgetStatusTag(r,ar)+"</td></tr>").join("");
+ const ytdTot=(label,k)=>'<tr class="tot"><td>'+label+'</td><td class="num">'+fmt(ytd.totals.ytdBudget[k])
+   +'</td><td class="num">'+fmt(ytd.totals.ytdActual[k])+'</td><td class="num">'
+   +fmt(ytd.totals.ytdActual[k]-ytd.totals.ytdBudget[k])+'</td><td></td><td class="num">'
+   +fmt(ytd.totals.fullYearBudget[k])+'</td><td class="num">'+fmt(ytd.totals.forecast[k])
+   +'</td><td class="num">'+fmt(ytd.totals.runRate[k])+"</td><td></td></tr>";
+ const lineRows=budgets.filter(b=>b.month===month&&(branchF==="all"||b.branch===branchF||b.branch==="all"))
+  .slice().sort((a,b)=>a.account.localeCompare(b.account)||a.branch.localeCompare(b.branch))
+  .map(b=>"<tr><td><b>"+esc(b.account)+"</b> "+esc(accName(b.account).split(" — ")[1]||"")
+   +"</td><td>"+(b.branch==="all"?(ar?"كل الفروع مجمعة":"All branches combined"):esc(brName(b.branch)))
+   +"</td><td>"+b.month+'</td><td class="num">'+fmt(b.amount)+"</td><td>"+esc(b.note||"")
+   +'</td><td><div class="row"><button class="btn sm alt" data-budgetedit="'+b.id+'">✏ '
+   +(ar?"تعديل":"Edit")+'</button><button class="btn sm alt" data-budgetdel="'+b.id+'">🗑 '
+   +(ar?"حذف":"Delete")+"</button></div></td></tr>").join("");
+ return "<h1>🎯 "+t("budget")+" — "+month+" · "+esc(budgetScopeLabel(ar))+"</h1>"
+  +'<p class="sub">'+(ar
+   ?"المرحلة 14 — موازنة شهرية لكل حساب ايراد او مصروف ولكل فرع او لكل الفروع مجمعة، والفعلي بييجي حي من قيود اليومية للشهر والفرع المختارين. ايراد فوق الموازنة مفضل، ومصروف فوق الموازنة غير مفضل. سطر كل الفروع المجمعة لو موجود لحساب وشهر بيبقى هو موازنة العرض المجمع بدل جمع اسطر الفروع، وعرض فرع واحد بيحسب اسطر الفرع ده بس. الموازنة لا ترحل قيودا، هي خطة للمقارنة بس."
+   :"Phase 14 — monthly budgets per income/expense account and per branch or all branches combined; actuals come live from journal postings for the selected month and branch. Revenue over budget is favorable, expense over budget is unfavorable. A combined all-branches line, when present for an account and month, is the combined-view budget instead of the sum of branch lines; a single-branch view counts that branch lines only. Budgets post no journals; they are a comparison plan only.")+"</p>"
+  +'<div class="card" style="margin-bottom:14px"><div class="f">'
+  +'<label>'+(ar?"شهر العرض":"View month")+'<input type="month" id="budgetMonthInput" value="'+month+'"></label>'
+  +'<label>'+(ar?"الفرع من المحدد فوق":"Branch from the top selector")+'<input value="'+esc(budgetScopeLabel(ar))+'" disabled></label>'
+  +"</div>"
+  +'<form id="budgetSettingsForm"><div class="f"><label>'
+  +(ar?"حد التنبيه: فرق اكبر من %":"Alert threshold: variance over %")
+  +'<input type="number" name="alertPct" min="0" step="0.5" value="'+threshold+'"></label></div>'
+  +'<p class="row"><button class="btn alt">💾 '+(ar?"حفظ حد التنبيه":"Save threshold")+"</button>"
+  +(budgetMonthSel?'<button type="button" class="btn alt" id="budgetFollowMonth">'
+   +(ar?"ارجع لشهر المحدد فوق":"Follow top month selector")+"</button>":"")
+  +'<button type="button" class="btn amber" id="budgetXlsxBtn">📗 '
+  +(ar?"تصدير شيت الموازنة Excel":"Export budget sheet Excel")+"</button></p></form></div>"
+  +(budgets.length?"":'<div class="empty">🎯 <b>'+(ar?"لا موازنات بعد":"No budgets yet")+"</b><br>"
+   +(ar?"ابدأ من نموذج سطر الموازنة تحت: اختار حساب ايراد او مصروف وفرع او كل الفروع مجمعة وشهر ومبلغ. او استخدم التعبئة الجماعية لنفس المبلغ في 12 شهر، وبعدها انسخ شهر لشهر تاني لو الخطة بتتكرر. الفعلي هيظهر لوحده من القيود اول ما يترحل قيد على الحساب."
+       :"Start with the budget line form below: pick an income or expense account, a branch or all branches combined, a month and an amount. Or bulk-fill the same amount across 12 months, then copy a month forward when the plan repeats. Actuals appear on their own from journal postings.")+"</div>")
+  +'<div class="grid kpis" style="margin-bottom:14px">'
+  +kpi(ar?"ايراد فعلي / موازنة":"Income actual / budget",fmt(tot.incomeActual),
+    (ar?"موازنة ":"Budget ")+fmt(tot.incomeBudget)+" "+S.currency,tot.incomeActual>=tot.incomeBudget?"up":"down")
+  +kpi(ar?"مصروف فعلي / موازنة":"Expense actual / budget",fmt(tot.expenseActual),
+    (ar?"موازنة ":"Budget ")+fmt(tot.expenseBudget)+" "+S.currency,tot.expenseActual<=tot.expenseBudget?"up":"down")
+  +kpi(ar?"صافي فعلي / موازنة":"Net actual / budget",fmt(tot.netActual),
+    (ar?"موازنة ":"Budget ")+fmt(tot.netBudget)+" "+S.currency,tot.netVariance>=0?"up":"down")
+  +kpi(ar?"تنبيهات الشهر":"Month alerts",String(tot.alerts),
+    (ar?"حد التنبيه ":"Threshold ")+threshold+"%",tot.alerts?"down":"up")+"</div>"
+  +'<div class="card" style="margin-bottom:14px"><h2>⚠ '+(ar?"تنبيهات الفرق":"Variance alerts")+"</h2>"
+  +(alerts.length?tbl([[t("account")],[ar?"موازنة":"Budget",1],[ar?"فعلي":"Actual",1],
+     [ar?"فرق":"Variance",1],[ar?"فرق %":"Variance %",1],[ar?"اتجاه وسبب":"Direction / reason"]],alertRows)
+    :'<div class="check">✓ '+(ar?"لا تنبيهات: مفيش فرق فوق الحد ولا مصروف فوق الموازنة في الشهر ده."
+     :"No alerts: no variance over the threshold and no expense over budget this month.")+"</div>")
+  +"</div>"
+  +'<div class="card" style="margin-bottom:14px"><h2>'+(ar?"موازنة مقابل فعلي — ":"Budget vs actual — ")
+  +month+"</h2>"+budgetChart(rows,ar)
+  +tbl([[t("account")],[ar?"موازنة":"Budget",1],[ar?"فعلي":"Actual",1],[ar?"فرق":"Variance",1],
+    [ar?"فرق %":"Variance %",1],[ar?"اتجاه":"Direction"]],
+   monthRows
+   +'<tr class="tot"><td>'+(ar?"اجمالي الايراد":"Total income")+'</td><td class="num">'+fmt(tot.incomeBudget)
+   +'</td><td class="num">'+fmt(tot.incomeActual)+'</td><td class="num">'+fmt(tot.incomeActual-tot.incomeBudget)
+   +"</td><td></td><td></td></tr>"
+   +'<tr class="tot"><td>'+(ar?"اجمالي المصروف":"Total expense")+'</td><td class="num">'+fmt(tot.expenseBudget)
+   +'</td><td class="num">'+fmt(tot.expenseActual)+'</td><td class="num">'+fmt(tot.expenseActual-tot.expenseBudget)
+   +"</td><td></td><td></td></tr>"
+   +'<tr class="tot"><td>'+(ar?"الصافي":"Net")+'</td><td class="num">'+fmt(tot.netBudget)
+   +'</td><td class="num">'+fmt(tot.netActual)+'</td><td class="num">'+fmt(tot.netVariance)
+   +"</td><td></td><td></td></tr>")
+  +(rows.length?"":'<p class="sub">'+(ar?"مفيش موازنة ولا فعلي للشهر والنطاق دول. غير الشهر او ضيف سطر موازنة تحت."
+    :"No budget or actual for this month and scope. Change the month or add a budget line below.")+"</p>")
+  +"</div>"
+  +'<div class="card" style="margin-bottom:14px"><h2>'+(ar?"من اول السنة وتوقع نهاية السنة ":"Year to date & year-end forecast ")
+  +ytd.year+"</h2>"
+  +'<p class="sub">'+(ar
+   ?"من اول السنة لحد الشهر المختار ("+ytd.elapsedMonths+" شهر)، والباقي "+ytd.remainingMonths+" شهر. توقع نهاية السنة يساوي فعلي من اول السنة زائد موازنة الشهور الباقية. توقع معدل التشغيل يساوي فعلي من اول السنة على الشهور المنقضية في 12. دي حسابات تخطيط من ارقامك، مش وعد بنتيجة."
+   :"Year to date through the selected month ("+ytd.elapsedMonths+" months), "+ytd.remainingMonths+" remaining. Year-end forecast is actual YTD plus remaining months budget. Run-rate forecast is actual YTD divided by elapsed months times 12. These are planning arithmetic from your numbers, not a promised outcome.")+"</p>"
+  +tbl([[t("account")],[ar?"موازنة من اول السنة":"YTD budget",1],[ar?"فعلي من اول السنة":"YTD actual",1],
+    [ar?"فرق":"Variance",1],[ar?"فرق %":"Variance %",1],[ar?"موازنة السنة":"Full-year budget",1],
+    [ar?"توقع نهاية السنة":"Forecast",1],[ar?"توقع معدل التشغيل":"Run-rate",1],[ar?"اتجاه":"Direction"]],
+   ytdRows+ytdTot(ar?"اجمالي الايراد":"Total income","income")
+   +ytdTot(ar?"اجمالي المصروف":"Total expense","expense")+ytdTot(ar?"الصافي":"Net","net"))
+  +"</div>"
+  +'<div class="card" style="margin-bottom:14px"><h2>'+(editLine?(ar?"تعديل سطر موازنة":"Edit budget line")
+    :(ar?"سطر موازنة جديد":"New budget line"))+'</h2><form id="budgetForm"><div class="f">'
+  +'<label>'+t("account")+'<select name="account">'+accOpts(editLine?editLine.account:"")+"</select></label>"
+  +'<label>'+t("branch")+'<select name="branch">'+brOpts(editLine?editLine.branch:(branchF==="all"?"all":branchF))+"</select></label>"
+  +'<label>'+t("month")+'<input type="month" name="month" value="'+(editLine?editLine.month:month)+'" required></label>'
+  +'<label>'+t("amount")+" ("+S.currency+')<input type="number" name="amount" min="0" step="0.01" value="'
+  +(editLine?editLine.amount:"")+'" required></label>'
+  +'<label>'+(ar?"ملحوظة":"Note")+'<input name="note" value="'+esc(editLine?editLine.note||"":"")+'"></label>'
+  +'</div><p class="row"><button class="btn">💾 '+(editLine?(ar?"حفظ التعديل":"Save edit")
+    :(ar?"اضافة سطر موازنة":"Add budget line"))+"</button>"
+  +(editLine?'<button type="button" class="btn alt" id="budgetEditCancel">'
+    +(ar?"الغاء التعديل":"Cancel edit")+"</button>":"")
+  +'</p><p class="sub">'+(ar?"نفس الحساب والفرع والشهر لو اتكتب تاني بيعدل السطر الموجود بدل ما يكرره."
+    :"Writing the same account, branch and month again updates the existing line instead of duplicating it.")+"</p></form>"
+  +"<h3>"+(ar?"تعبئة جماعية: نفس المبلغ 12 شهر":"Bulk fill: same amount, 12 months")
+  +'</h3><form id="budgetBulkForm"><div class="f">'
+  +'<label>'+t("account")+'<select name="account">'+accOpts("")+"</select></label>"
+  +'<label>'+t("branch")+'<select name="branch">'+brOpts(branchF==="all"?"all":branchF)+"</select></label>"
+  +'<label>'+(ar?"السنة":"Year")+'<input type="number" name="year" min="2000" max="2100" value="'
+  +month.slice(0,4)+'" required></label>'
+  +'<label>'+t("amount")+" ("+S.currency+')<input type="number" name="amount" min="0" step="0.01" required></label>'
+  +'</div><p><button class="btn alt">🧮 '+(ar?"تعبئة 12 شهر":"Fill 12 months")+"</button></p></form>"
+  +"<h3>"+(ar?"نسخ شهر لشهر تاني":"Copy a month to another month")
+  +'</h3><form id="budgetCopyForm"><div class="f">'
+  +'<label>'+(ar?"من شهر":"From month")+'<input type="month" name="fromMonth" value="'+month+'" required></label>'
+  +'<label>'+(ar?"الى شهر":"To month")+'<input type="month" name="toMonth" value="'+addMonthsToMonth(month,1)+'" required></label>'
+  +'</div><p><button class="btn alt">📋 '+(ar?"نسخ كل اسطر الشهر":"Copy all lines of the month")+"</button></p>"
+  +'<p class="sub">'+(ar?"النسخ بيكتب فوق نفس الحساب والفرع في شهر الهدف لو موجود."
+    :"Copying overwrites the same account and branch in the target month when present.")+"</p></form></div>"
+  +'<div class="card"><h2>'+(ar?"اسطر موازنة الشهر":"Budget lines for the month")+" — "+month+"</h2>"
+  +'<p class="sub">'+(ar?"اجمالي اسطر الموازنة في المساحة ":"Total budget lines in this workspace ")
+  +budgets.length+(ar?" سطر. الجدول بيعرض اسطر شهر العرض في النطاق الحالي بس."
+    :" lines. The table shows only the view month lines in the current scope.")+"</p>"
+  +tbl([[t("account")],[t("branch")],[t("month")],[t("amount"),1],[ar?"ملحوظة":"Note"],[""]],
+   lineRows||'<tr><td colspan="6">'+(ar?"لا اسطر موازنة للشهر ده في النطاق الحالي."
+    :"No budget lines for this month in the current scope.")+"</td></tr>")
+  +"</div>"}
+function bindPhase14(){const ar=lang==="ar";
+ const mi=$("#budgetMonthInput");if(mi)mi.onchange=()=>{budgetMonthSel=mi.value||"";render()};
+ const fm=$("#budgetFollowMonth");if(fm)fm.onclick=()=>{budgetMonthSel="";render()};
+ const xb=$("#budgetXlsxBtn");if(xb)xb.onclick=()=>exportExcel("Budget");
+ const sf=$("#budgetSettingsForm");if(sf)sf.onsubmit=e=>{e.preventDefault();const f=new FormData(sf);
+  const pct=Math.max(0,+f.get("alertPct")||0);
+  S.budgetSettings={alertPct:round2(pct)};
+  audit("budgetSettings","alertPct","",String(S.budgetSettings.alertPct),"");
+  save();toast("✓");render()};
+ const bf=$("#budgetForm");if(bf)bf.onsubmit=e=>{e.preventDefault();const f=new FormData(bf);
+  const line={account:f.get("account"),branch:f.get("branch"),month:f.get("month"),
+   amount:round2(+f.get("amount")||0),note:String(f.get("note")||"").trim()};
+  const errs=validateBudgetLine(line,S.accounts,S.branches);
+  if(errs.length)return toast("✗ "+errs.join(", "));
+  S.budgets=S.budgets||[];S.seq.budget=S.seq.budget||(S.budgets.length+1);
+  if(budgetEditId)removeBudget(S.budgets,budgetEditId);
+  line.id="BUD-"+(S.seq.budget++);
+  const r=upsertBudget(S.budgets,line);
+  audit("budget",r.line.id,budgetEditId||"",r.line.account+" "+r.line.branch+" "+r.line.month+" "+r.line.amount,"");
+  budgetEditId="";budgetMonthSel=line.month;save();toast("🎯 "+r.line.id);render()};
+ const ec=$("#budgetEditCancel");if(ec)ec.onclick=()=>{budgetEditId="";render()};
+ $$("[data-budgetedit]").forEach(b=>b.onclick=()=>{budgetEditId=b.dataset.budgetedit;render();
+  const el=$("#budgetForm");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})});
+ $$("[data-budgetdel]").forEach(b=>b.onclick=()=>{const line=(S.budgets||[])
+   .find(x=>x.id===b.dataset.budgetdel);if(!line)return;
+  if(!confirm((ar?"حذف سطر موازنة ":"Delete budget line ")+line.account+" "+line.month+" · "+fmt(line.amount)+"؟"))return;
+  removeBudget(S.budgets,line.id);if(budgetEditId===line.id)budgetEditId="";
+  audit("budgetDelete",line.id,line.account+" "+line.branch+" "+line.month+" "+line.amount,"","");
+  save();toast("🗑 "+line.id);render()});
+ const bulk=$("#budgetBulkForm");if(bulk)bulk.onsubmit=e=>{e.preventDefault();const f=new FormData(bulk);
+  const plan={account:f.get("account"),branch:f.get("branch"),year:String(f.get("year")||""),
+   amount:round2(+f.get("amount")||0),note:""};
+  const errs=validateBudgetLine({...plan,month:plan.year+"-01"},S.accounts,S.branches);
+  if(errs.length)return toast("✗ "+errs.join(", "));
+  if(!confirm((ar?"تعبئة ":"Fill ")+plan.account+" "+plan.year+" · "+fmt(plan.amount)
+   +(ar?" في 12 شهر؟ الاسطر الموجودة لنفس الحساب والفرع هتتكتب فوقها."
+      :" across 12 months? Existing lines for the same account and branch will be overwritten.")))return;
+  S.budgets=S.budgets||[];S.seq.budget=S.seq.budget||(S.budgets.length+1);
+  const r=fillBudgetYear(S.budgets,plan,()=>"BUD-"+(S.seq.budget++));
+  audit("budgetBulk",plan.account+" "+plan.branch+" "+plan.year,"",
+   "created "+r.created+" updated "+r.updated+" amount "+plan.amount,"");
+  budgetMonthSel=plan.year+"-01";save();
+  toast("🎯 "+(ar?"اتعبى 12 شهر":"Filled 12 months"));render()};
+ const cp=$("#budgetCopyForm");if(cp)cp.onsubmit=e=>{e.preventDefault();const f=new FormData(cp);
+  const fromMonth=f.get("fromMonth"),toMonth=f.get("toMonth");
+  if(!fromMonth||!toMonth||fromMonth===toMonth)
+   return toast("✗ "+(ar?"اختار شهرين مختلفين":"Pick two different months"));
+  const count=(S.budgets||[]).filter(b=>b.month===fromMonth).length;
+  if(!count)return toast("✗ "+(ar?"مفيش اسطر موازنة في شهر المصدر":"No budget lines in the source month"));
+  if(!confirm((ar?"نسخ ":"Copy ")+count+(ar?" سطر من ":" lines from ")+fromMonth
+   +(ar?" الى ":" to ")+toMonth+"؟"))return;
+  S.seq.budget=S.seq.budget||(S.budgets.length+1);
+  const r=copyBudgetMonth(S.budgets,fromMonth,toMonth,()=>"BUD-"+(S.seq.budget++));
+  audit("budgetCopy",fromMonth+" -> "+toMonth,"","copied "+r.copied,"");
+  budgetMonthSel=toMonth;save();toast("📋 "+r.copied);render()}}
+
+
 function audit(action,record,before,after,reason){S.auditLog=S.auditLog||[];
  S.auditLog.unshift({id:"AUD-"+(S.seq.audit++),at:new Date().toISOString(),actor:wsName(),action,record:String(record||""),
  before:String(before??""),after:String(after??""),reason:String(reason||"")});if(S.auditLog.length>500)S.auditLog.length=500}
@@ -2058,7 +2293,7 @@ function vSettings(){return "<h1>"+t("settings")+'</h1><div class="card"><form i
  +S.branches.map((b,i)=>'<label>'+t("branch")+" "+(i+1)+'<input name="br'+i+'" value="'+esc(b.name)+'"></label>').join("")
  +'</div><p class="row"><button class="btn">'+t("save")+'</button><button type="button" class="btn alt" id="resetBtn">↺ '+t("reset")+"</button></p></form>"
  +'</div>'+wsManagerHtml()}
-const VIEWS={home:vHome,dashboard:vDash,accounting:vAcc,sales:vSales,purchases:vPurch,inventory:vInv,treasury:vTreas,hr:vHR,reports:vReports,import:vImport,setup:vSetup,settings:vSettings};
+const VIEWS={home:vHome,dashboard:vDash,accounting:vAcc,sales:vSales,purchases:vPurch,inventory:vInv,treasury:vTreas,hr:vHR,reports:vReports,budget:vBudget,import:vImport,setup:vSetup,settings:vSettings};
 /* ===== Phase 4: schedules preview/approval + analytical dimensions ===== */
 function dimOptions(kind,sel){const list=(S.dimensions||{})[kind]||[];
  return '<option value="">— '+(lang==="ar"?"غير موسوم":"Untagged")+' —</option>'
@@ -2428,7 +2663,7 @@ function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   S.branches.forEach(b=>{const p=pl({branch:b.id,month:monthF});
    out+='"'+b.name+'",'+(-bal("4010",{branch:b.id,month:monthF}))+","+p.exp+","+p.net+"\n"});
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+out],{type:"text/csv"}));
-  a.download="mizan-report-"+monthF+".csv";a.click()};bindPhase3();bindPhase4();bindPhase5();bindPhase6();bindPhase8();bindPhase9();bindPhase10();bindPhase11();bindPhase12();bindPhase13();bindExtra()}
+  a.download="mizan-report-"+monthF+".csv";a.click()};bindPhase3();bindPhase4();bindPhase5();bindPhase6();bindPhase8();bindPhase9();bindPhase10();bindPhase11();bindPhase12();bindPhase13();bindPhase14();bindExtra()}
 $("#menuBtn").onclick=()=>$("#sideNav").classList.toggle("open");
 $("#homeBtn").onclick=()=>go("home");
 $("#langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("mizan-lang",lang);render()};
@@ -3471,7 +3706,7 @@ function migratePhase13(st){st.accounts=st.accounts||[];
   a.disposal=a.disposal||null});
  st.seq=st.seq||{};st.seq.asset=st.seq.asset||(st.fixedAssets.length+1);
  st.seq.deprun=st.seq.deprun||(st.depreciationRuns.length+1);
- st.phase13=true;return st}
+ st.phase13=true;return migratePhase14(st)}
 function assetNbv(a){return round2((+a.cost||0)-(+a.accumDep||0))}
 function assetDepreciable(a){return round2(Math.max(0,(+a.cost||0)-(+a.salvage||0)))}
 function assetStatus(a){
@@ -3587,6 +3822,142 @@ function disposalRows(assets){return (assets||[]).filter(a=>a.status==="disposed
   nbv:round2(a.disposal.nbv||0),gainLoss:round2(a.disposal.gainLoss||0),
   journalId:a.disposal.journalId||""}))}
 
+/* Phase 14 pure logic: budget vs actual by account and branch */
+function migratePhase14(st){st.accounts=st.accounts||[];
+ st.budgets=Array.isArray(st.budgets)?st.budgets:[];
+ const seen={},clean=[];
+ st.budgets.forEach((b,i)=>{if(!b||!String(b.account||"").trim())return;
+  const month=String(b.month||"");if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month))return;
+  const line={id:b.id||("BUD-M"+(i+1)),account:String(b.account),branch:b.branch||"all",
+   month,amount:Math.max(0,round2(b.amount||0)),note:String(b.note||"")};
+  const key=line.account+"|"+line.branch+"|"+line.month;
+  if(seen[key])seen[key].amount=round2(seen[key].amount+line.amount);
+  else{seen[key]=line;clean.push(line)}});
+ st.budgets=clean;
+ st.budgetSettings=Object.assign({alertPct:10},st.budgetSettings||{});
+ if(!(+st.budgetSettings.alertPct>=0))st.budgetSettings.alertPct=10;
+ st.budgetSettings.alertPct=round2(st.budgetSettings.alertPct);
+ st.seq=st.seq||{};st.seq.budget=st.seq.budget||(st.budgets.length+1);
+ st.phase14=true;return st}
+function budgetAccounts(accounts){return (accounts||[]).filter(a=>a.type==="income"||a.type==="expense")}
+function validateBudgetLine(line,accounts,branches){const e=[];line=line||{};
+ const acc=(accounts||[]).find(a=>a.code===line.account);
+ if(!acc||(acc.type!=="income"&&acc.type!=="expense"))e.push("account");
+ if(line.branch!=="all"&&!(branches||[]).some(b=>b.id===line.branch))e.push("branch");
+ if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(line.month||""))e.push("month");
+ if(!(+line.amount>=0)||!isFinite(+line.amount))e.push("amount");
+ return e}
+function upsertBudget(budgets,line){const list=budgets||[];
+ const ex=list.find(b=>b.account===line.account&&b.branch===line.branch&&b.month===line.month);
+ if(ex){ex.amount=round2(line.amount);if(line.note!==undefined)ex.note=line.note||"";
+  return{line:ex,created:false}}
+ const nl={id:line.id,account:line.account,branch:line.branch,month:line.month,
+  amount:round2(line.amount),note:line.note||""};
+ list.push(nl);return{line:nl,created:true}}
+function removeBudget(budgets,id){const list=budgets||[];
+ const i=list.findIndex(b=>b.id===id);if(i<0)return false;list.splice(i,1);return true}
+function budgetForMonth(budgets,account,branch,month){
+ const lines=(budgets||[]).filter(b=>b.account===account&&b.month===month);
+ if(branch&&branch!=="all")
+  return round2(lines.filter(b=>b.branch===branch).reduce((s,b)=>s+(+b.amount||0),0));
+ const combined=lines.filter(b=>b.branch==="all");
+ const use=combined.length?combined:lines;
+ return round2(use.reduce((s,b)=>s+(+b.amount||0),0))}
+function budgetActual(journal,account,type,branch,fromMonth,toMonth){let s=0;
+ (journal||[]).forEach(j=>{const m=String(j.date||"").slice(0,7);
+  if(fromMonth&&m<fromMonth)return;if(toMonth&&m>toMonth)return;
+  if(branch&&branch!=="all"&&j.branch!==branch)return;
+  (j.lines||[]).forEach(l=>{if(l.acc===account)
+   s+=(type==="income"?(+l.credit||0)-(+l.debit||0):(+l.debit||0)-(+l.credit||0))})});
+ return round2(s)}
+function budgetVariance(budget,actual,type){const b=round2(budget),a=round2(actual);
+ const variance=round2(a-b);
+ const variancePct=b>0?round2(variance/b*100):null;
+ const favorable=variance===0?null:(type==="income"?variance>0:variance<0);
+ return{budget:b,actual:a,variance,variancePct,favorable,
+  status:variance===0?"onTarget":(favorable?"favorable":"unfavorable")}}
+function budgetAlert(row,threshold){const th=threshold===undefined||threshold===null?10:(+threshold||0);
+ const reasons=[];
+ if(row.variancePct!==null&&row.variancePct!==undefined&&Math.abs(row.variancePct)>th)reasons.push("pct");
+ if(row.type==="expense"&&row.actual>row.budget)reasons.push("exceeded");
+ return{alert:reasons.length>0,reasons}}
+function budgetRows(budgets,journal,accounts,branch,month,threshold){
+ return budgetAccounts(accounts).map(a=>{
+  const budget=budgetForMonth(budgets,a.code,branch,month);
+  const actual=budgetActual(journal,a.code,a.type,branch,month,month);
+  const v=budgetVariance(budget,actual,a.type);
+  const row={account:a.code,name:a.name,type:a.type,budget:v.budget,actual:v.actual,
+   variance:v.variance,variancePct:v.variancePct,favorable:v.favorable,status:v.status};
+  const al=budgetAlert(row,threshold);row.alert=al.alert;row.alertReasons=al.reasons;return row})
+ .filter(r=>r.budget!==0||r.actual!==0)}
+function budgetTotals(rows){const sum=(type,k)=>round2((rows||[])
+  .filter(r=>r.type===type).reduce((s,r)=>s+(+r[k]||0),0));
+ const incB=sum("income","budget"),incA=sum("income","actual");
+ const expB=sum("expense","budget"),expA=sum("expense","actual");
+ return{incomeBudget:incB,incomeActual:incA,expenseBudget:expB,expenseActual:expA,
+  netBudget:round2(incB-expB),netActual:round2(incA-expA),
+  netVariance:round2((incA-expA)-(incB-expB)),
+  alerts:(rows||[]).filter(r=>r.alert).length}}
+function budgetYearMonths(year){return Array.from({length:12},
+ (_,i)=>String(year)+"-"+String(i+1).padStart(2,"0"))}
+function budgetYtd(budgets,journal,accounts,branch,month,threshold){
+ const year=String(month).slice(0,4);
+ const elapsed=Math.max(1,Math.min(12,+String(month).slice(5,7)||1));
+ const months=budgetYearMonths(year);
+ const rows=budgetAccounts(accounts).map(a=>{
+  const monthBudget=m=>budgetForMonth(budgets,a.code,branch,m);
+  const ytdBudget=round2(months.slice(0,elapsed).reduce((s,m)=>s+monthBudget(m),0));
+  const remainingBudget=round2(months.slice(elapsed).reduce((s,m)=>s+monthBudget(m),0));
+  const ytdActual=budgetActual(journal,a.code,a.type,branch,year+"-01",month);
+  const v=budgetVariance(ytdBudget,ytdActual,a.type);
+  const row={account:a.code,name:a.name,type:a.type,ytdBudget,ytdActual,
+   variance:v.variance,variancePct:v.variancePct,favorable:v.favorable,status:v.status,
+   remainingBudget,fullYearBudget:round2(ytdBudget+remainingBudget),
+   forecast:round2(ytdActual+remainingBudget),
+   runRate:round2(ytdActual/elapsed*12)};
+  const al=budgetAlert({type:a.type,budget:ytdBudget,actual:ytdActual,
+   variancePct:v.variancePct},threshold);
+  row.alert=al.alert;row.alertReasons=al.reasons;return row})
+ .filter(r=>r.fullYearBudget!==0||r.ytdActual!==0);
+ const sum=(type,k)=>round2(rows.filter(r=>r.type===type).reduce((s,r)=>s+(+r[k]||0),0));
+ const tot=k=>({income:sum("income",k),expense:sum("expense",k),
+  net:round2(sum("income",k)-sum("expense",k))});
+ return{year,elapsedMonths:elapsed,remainingMonths:12-elapsed,rows,
+  totals:{ytdBudget:tot("ytdBudget"),ytdActual:tot("ytdActual"),
+   fullYearBudget:tot("fullYearBudget"),forecast:tot("forecast"),runRate:tot("runRate")}}}
+function fillBudgetYear(budgets,plan,makeId){let created=0,updated=0;
+ budgetYearMonths(plan.year).forEach(month=>{
+  const r=upsertBudget(budgets,{id:makeId?makeId():"BUD-"+Math.random().toString(36).slice(2,8),
+   account:plan.account,branch:plan.branch,month,amount:plan.amount,note:plan.note||""});
+  if(r.created)created++;else updated++});
+ return{created,updated,total:12}}
+function copyBudgetMonth(budgets,fromMonth,toMonth,makeId){
+ const src=(budgets||[]).filter(b=>b.month===fromMonth).map(b=>({...b}));
+ let created=0,updated=0;
+ src.forEach(b=>{const r=upsertBudget(budgets,
+  {id:makeId?makeId():"BUD-"+Math.random().toString(36).slice(2,8),
+   account:b.account,branch:b.branch,month:toMonth,amount:b.amount,note:b.note||""});
+  if(r.created)created++;else updated++});
+ return{copied:src.length,created,updated}}
+const BUDGET_EXPORT_HEAD=["الحساب Account","الاسم Name","النوع Type","النطاق Scope","الشهر Month",
+ "موازنة Budget","فعلي Actual","فرق Variance","فرق % Variance %","اتجاه Direction","تنبيه Alert",
+ "موازنة من اول السنة YTD budget","فعلي من اول السنة YTD actual","موازنة السنة Full-year budget",
+ "توقع نهاية السنة Forecast","توقع بمعدل التشغيل Run-rate"];
+function budgetSheetRows(budgets,journal,accounts,branch,month,threshold,scopeLabel){
+ const rows=budgetRows(budgets,journal,accounts,branch,month,threshold);
+ const ytd=budgetYtd(budgets,journal,accounts,branch,month,threshold);
+ const byAcc={};ytd.rows.forEach(r=>byAcc[r.account]=r);
+ const seen=new Set(rows.map(r=>r.account));
+ const extra=ytd.rows.filter(r=>!seen.has(r.account)).map(r=>({account:r.account,name:r.name,
+  type:r.type,budget:0,actual:0,variance:0,variancePct:null,status:"onTarget",
+  alert:false,alertReasons:[]}));
+ return rows.concat(extra).map(r=>{
+  const y=byAcc[r.account]||{ytdBudget:0,ytdActual:0,fullYearBudget:0,forecast:0,runRate:0};
+  return[r.account,r.name,r.type,scopeLabel||branch||"all",month,r.budget,r.actual,r.variance,
+   r.variancePct===null?"":r.variancePct,
+   r.status==="favorable"?"مفضل Favorable":r.status==="unfavorable"?"غير مفضل Unfavorable":"على الموازنة On target",
+   r.alert?r.alertReasons.join("|"):"",y.ytdBudget,y.ytdActual,y.fullYearBudget,y.forecast,y.runRate]})}
+
 //PURE-END
 function today(){return new Date().toISOString().slice(0,10)}
 function wsKey(id){return "mizan-ws-data-"+id}
@@ -3604,7 +3975,7 @@ function emptyState(company,currency,branchNames){const s=seed();
  return{company:company||"شركتي",currency:currency||"EGP",vat:14,
  branches:(branchNames&&branchNames.length?branchNames:["الفرع الرئيسي"]).map((n,i)=>({id:"b"+(i+1),name:n})),
  accounts:s.accounts,journal:[],invoices:[],bills:[],customers:[],suppliers:[],items:[],employees:[],
- advances:[],deductions:{},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],schedules:[],dimensions:{channels:[],projects:[],costCenters:[]},phase2:true,phase3:true,phase4:true,purchaseOrders:[],goodsReceipts:[],matchSettings:{priceTolPct:2,priceTolAmt:500,qtyTol:0},salesOrders:[],deliveryNotes:[],quotations:[],supplierQuotes:[],priceLists:[],pricingRules:[],returns:[],creditSettings:{mode:"warn",includeOrders:true,overdueBlock:false,companyLimit:0,groupLimits:{}},paymentTerms:defaultPaymentTerms(),reminderSettings:{levels:[-5,0,3,14,30],enabled:true},reminderLog:[],purchaseReturns:[],fixedAssets:[],depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},phase12:true,phase13:true,seq:{inv:1000,bill:500,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:1,grn:1,so:1,dn:1,qt:1,sqt:1,pl:1,pr:1,rma:1,pt:100,prt:1,rem:1,asset:1,deprun:1},lastBackup:""}}
+ advances:[],deductions:{},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],schedules:[],dimensions:{channels:[],projects:[],costCenters:[]},phase2:true,phase3:true,phase4:true,purchaseOrders:[],goodsReceipts:[],matchSettings:{priceTolPct:2,priceTolAmt:500,qtyTol:0},salesOrders:[],deliveryNotes:[],quotations:[],supplierQuotes:[],priceLists:[],pricingRules:[],returns:[],creditSettings:{mode:"warn",includeOrders:true,overdueBlock:false,companyLimit:0,groupLimits:{}},paymentTerms:defaultPaymentTerms(),reminderSettings:{levels:[-5,0,3,14,30],enabled:true},reminderLog:[],purchaseReturns:[],fixedAssets:[],depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},budgets:[],budgetSettings:{alertPct:10},phase12:true,phase13:true,phase14:true,seq:{inv:1000,bill:500,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:1,grn:1,so:1,dn:1,qt:1,sqt:1,pl:1,pr:1,rma:1,pt:100,prt:1,rem:1,asset:1,deprun:1,budget:1},lastBackup:""}}
 function unlocked(id){return sessionStorage.getItem("mizan-unlocked-"+id)==="1"}
 function switchWs(id){const w=WS.find(x=>x.id===id);if(!w)return;
  if(w.pin&&!unlocked(id)){const pin=prompt(lang==="ar"?"أدخل الرقم السري المحلي لهذه المساحة:":"Enter this workspace local PIN:");
@@ -3634,7 +4005,7 @@ function payAcc(){const el=$("#payMethod");return el?el.value:"1020"}
 function download(name,content,type){const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain;charset=utf-8"}));a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-function exportBackup(){const payload={app:"mizan-erp",version:13,exportedAt:new Date().toISOString(),
+function exportBackup(){const payload={app:"mizan-erp",version:14,exportedAt:new Date().toISOString(),
  workspace:WS.find(w=>w.id===activeWs),data:S};
  download("mizan-backup-"+wsName().replace(/[^\w؀-ۿ-]+/g,"-")+"-"+today()+".json",
   JSON.stringify(payload,null,2),"application/json");
@@ -3899,6 +4270,9 @@ function exportSheets(only){const o={branch:branchF,month:monthF},p=pl(o);
   rows:(S.depreciationRuns||[]).flatMap(r=>(r.lines||[]).map(l=>[r.id,r.month,r.date,r.preparer,r.approver,r.policy,r.total,r.status,r.journalId,r.reversalJournalId||"",l.code,l.charge,l.accumAfter,l.nbvAfter]))},
  {name:"Disposals استبعادات",head:["تاريخ","كود","اصل","مشتري","متحصلات","صافي دفتري","ربح او خسارة","قيد"],
   rows:disposalRows(S.fixedAssets||[]).map(d=>[d.date,d.code,d.name,d.buyer,d.proceeds,d.nbv,d.gainLoss,d.journalId])},
+ {name:"Budget vs Actual موازنة وفعلي",head:BUDGET_EXPORT_HEAD,
+   rows:budgetSheetRows(S.budgets||[],S.journal,S.accounts,branchF,budgetEffMonth(),
+    (S.budgetSettings||{}).alertPct,branchF==="all"?"كل الفروع مجمعة All branches combined":brName(branchF))},
  {name:"Inventory المخزون",head:["الكود","الصنف","الوحدة","الكمية","التكلفة","القيمة","الحد الأدنى"],
   rows:S.items.map(i=>[i.code,i.name,i.unit,i.qty,i.cost,i.qty*i.cost,i.min])},
  {name:"Cust Aging أعمار عملاء",head:["الفئة Bucket","المبلغ Amount"],rows:agingRows(S.invoices)},

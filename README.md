@@ -13,6 +13,15 @@ An original, integrated, **local-first ERP web application usable for real work*
 
 > Designed by **Ahmed Ezzat Ahmed** (accountant — financial reporting, restaurant P&L, revenue reconciliation & Excel systems, Cairo & Remote). This is an original system: it is **not Odoo**, uses no Odoo code/branding/design, and makes **no claim of Odoo experience**. Built with AI assistance. The **Demo | تجريبي** workspace uses fully fictional SAMPLE data; create your own workspace for real data.
 
+## Phase 14 expansion (2026-12-29) | توسعة المرحلة الرابعة عشرة
+
+- **Budget vs actual موازنة وفعلي** — a new Budget module in the launcher and sidebar. Monthly budget lines per income or expense account from the chart of accounts and per branch, or one combined all-branches line, with add, edit and delete. Writing the same account, branch and month again updates the existing line instead of duplicating it. Bulk fill writes the same amount across the 12 months of a year, and copy-month copies every line of a month to another month, overwriting the same account and branch in the target.
+- **Actuals and variance فعلي وفرق** — actuals are pulled live from journal postings for the selected month and branch (income is credit minus debit, expense is debit minus credit), so posting a journal moves the comparison at once. Variance is actual minus budget in EGP and percent; revenue over budget is favorable and expense over budget is unfavorable, colored green or red, with on-target shown neutrally. A zero budget shows no percent instead of dividing by zero.
+- **Combined rule قاعدة المجمع** — in the combined all-branches view, a combined line for an account and month, when present, is the budget instead of the sum of branch lines, so the two are never double-counted. A single-branch view counts that branch lines only.
+- **Alerts تنبيهات** — an alerts list for the month when the absolute variance percent exceeds a configurable threshold (default 10%), or when an expense actual exceeds its budget at all. Favorable large variances alert too, labelled with their direction and reason, because the plan missed by a lot either way.
+- **Year to date and forecast من اول السنة والتوقع** — YTD budget vs actual through the selected month, full-year budget, year-end forecast (actual YTD plus remaining months budget) and run-rate forecast (actual YTD divided by elapsed months times 12), per account with income, expense and net totals, plus a budget-vs-actual bar chart in the existing chart style. These forecasts are planning arithmetic from your own numbers, not a promised outcome, and budgets post no journals.
+- **Seed, migration and export** — the Demo workspace seeds SAMPLE monthly budgets (November 2026 to October 2027) so the screen is alive against the SAMPLE journal; an empty workspace starts with no budgets and on-screen guidance. Phase 1-13 workspaces and older backups migrate automatically (`budgets` start empty, alert threshold 10%), existing data preserved. Backup format is now version 14; older backups still restore and migrate, and backups include budgets. Excel export gained a Budget vs Actual sheet with month variance, direction, alert reasons, YTD, full-year budget and both forecasts, in both the ExcelJS workbook and the offline fallback.
+
 ## Phase 13 expansion (2026-12-28) | توسعة المرحلة الثالثة عشرة
 
 - **Fixed assets اصول ثابتة** — an asset register inside Accounting feeding the generic Phase 4 depreciation schedules: unique code, name, category, branch, location, custodian, purchase and in-service dates, cost, salvage, useful life in months, straight-line or declining-balance percent per year, status active / disposed / fully-depreciated still in use, optional supplier and invoice reference, and notes. The register reconciles live against the ledger: register cost vs **1050 الاصول الثابتة** and register accumulated vs **1070 مجمع الاهلاك**, with the difference shown.
@@ -132,9 +141,10 @@ An original, integrated, **local-first ERP web application usable for real work*
 6. **Treasury & Bank الخزينة والبنك** — balances from journal, quick receipt/payment/deposit, bank statement import with saved mapping, match proposals by exception, proposal-only rules, adjusted-balance zero check, month-close checks, period lock, audit log and trash.
 7. **HR & Payroll الموارد البشرية والرواتب** — employees, cross-branch advances, deductions, net pay, payslip.
 8. **Reports التقارير** — branch P&L, sales vs collections, expenses, formatted Excel/CSV export + print.
-9. **Smart Import الاستيراد الذكي** — see above.
-10. **Setup & Learn الاعداد والتعليم** — guided setup, opening balances sheet, Arabic lessons.
-11. **Settings الإعدادات** — company, branches, currency, VAT, workspaces, backup/restore, cloud-coming-soon notice.
+9. **Budget vs Actual الموازنة والفعلي** — monthly budgets by account and branch, live journal actuals, variance and alerts, YTD and year-end forecasts.
+10. **Smart Import الاستيراد الذكي** — see above.
+11. **Setup & Learn الاعداد والتعليم** — guided setup, opening balances sheet, Arabic lessons.
+12. **Settings الإعدادات** — company, branches, currency, VAT, workspaces, backup/restore, cloud-coming-soon notice.
 
 ## Features
 

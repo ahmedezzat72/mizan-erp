@@ -79,7 +79,7 @@ for phrase in ["migratePhase2","docOpen","docPayStatus","allocateOldest","agingB
     check(f"phase2: {phrase}", phrase in html or phrase in readme)
 check("no silent delete of posted (guard)", 'doc.state!=="draft"' in html)
 check("draft delete only", "data-deldraft" in html and "حذف مسودة" in html)
-check("backup version 13 (old restores migrate)", 'version:13' in html)
+check("backup version 14 (old restores migrate)", 'version:14' in html)
 check("import creates allocations", html.count("allocations:[{docId:id,amount:paidAmt}]")==1)
 
 
@@ -204,7 +204,7 @@ for phrase in ["migratePhase13","fixedAssets","depreciationRuns","assetSettings"
                "assetForm","deprRunForm","disposalForm","transferForm","assetPolicyForm",
                "اصول ثابتة","تشغيل اهلاك","استبعاد اصل","امين عهدة","صافي القيمة الدفترية",
                "المرحلة 13","Phase 13","Fixed Assets اصول ثابتة","Depreciation Runs اهلاك",
-               "Disposals استبعادات","version:13","data-deprreverse","4050","5110","FA-001"]:
+               "Disposals استبعادات","data-deprreverse","4050","5110","FA-001"]:
     check(f"phase13: {phrase}", phrase in html or phrase in readme)
 check("opening asset no journal labelled", "اصل افتتاحي بدون قيد" in html)
 check("duplicate run blocked wording", "نفس الشهر لا يتشغل مرتين" in html)
@@ -212,6 +212,32 @@ check("approver differs from preparer wording", "معتمد مختلف عن ال
 check("transfer no journal wording", "بدون قيد" in html and "سجل حركة الاصول" in html)
 check("register vs ledger check", "مطابقة السجل مع الاستاذ" in html)
 check("empty workspace assets empty", "fixedAssets:[],depreciationRuns:[]" in html)
+
+# --- phase 14: budget vs actual by account and branch ---
+for phrase in ["migratePhase14","budgets","budgetSettings","budgetAccounts","validateBudgetLine",
+               "upsertBudget","removeBudget","budgetForMonth","budgetActual","budgetVariance",
+               "budgetAlert","budgetRows","budgetTotals","budgetYtd","fillBudgetYear",
+               "copyBudgetMonth","budgetSheetRows","BUDGET_EXPORT_HEAD","vBudget","bindPhase14",
+               "budgetForm","budgetBulkForm","budgetCopyForm","budgetSettingsForm","budgetMonthInput",
+               "data-budgetedit","data-budgetdel","budgetXlsxBtn","الموازنة والفعلي","كل الفروع مجمعة",
+               "تنبيهات الفرق","من اول السنة وتوقع نهاية السنة","تعبئة جماعية","نسخ شهر لشهر تاني",
+               "المرحلة 14","Phase 14","Budget vs Actual موازنة وفعلي","version:14","budPlan"]:
+    check(f"phase14: {phrase}", phrase in html or phrase in readme)
+check("budget module in launcher/sidebar/views", '["budget","🎯"' in html and "budget:vBudget" in html
+      and "budget:" in html)
+check("empty workspace budgets empty", "budgets:[],budgetSettings:{alertPct:10}" in html)
+check("seed SAMPLE budgets", "budMonths" in html and "2027-10" in html)
+check("budget sheet name fits Excel 31", len("Budget vs Actual موازنة وفعلي") <= 31)
+_p14ui = re.search(r"Phase 14: budget vs actual(.*?)function audit\(action", html, re.S)
+_p14pure = re.search(r"Phase 14 pure logic(.*?)//PURE-END", html, re.S)
+_p14readme = re.search(r"## Phase 14 expansion(.*?)## Phase 13 expansion", readme, re.S)
+check("phase14 sections found", bool(_p14ui and _p14pure and _p14readme))
+if _p14ui and _p14pure and _p14readme:
+    _p14all = _p14ui.group(1) + _p14pure.group(1) + _p14readme.group(1)
+    check("phase14 arabic has no shadda", "ّ" not in _p14all)
+    check("phase14 no salary/place/hours claims",
+          all(x not in _p14all for x in ["Shebin", "salary", "5 hours", "شبين"]))
+
 
 # --- logic checks via Node on pure functions ---
 import shutil, subprocess, tempfile, os
@@ -638,6 +664,138 @@ const migChain13=migratePhase12({customers:[],suppliers:[],invoices:[],bills:[],
 assert("phase12 backup migrates to phase13", migChain13.phase13&&migChain13.fixedAssets.length===0);
 assert("disposal rows gain loss", disposalRows([{id:"FA-D",code:"FA-D",name:"Old",status:"disposed",
  disposal:{date:"2026-12-20",buyer:"Buyer",proceeds:75000,nbv:60000,gainLoss:15000,journalId:"JE-9"}}])[0].gainLoss===15000);
+
+const acc14=[{code:"4010",name:"Sales",type:"income"},{code:"5030",name:"Rent",type:"expense"},
+ {code:"1010",name:"Cash",type:"asset"}];
+const br14=[{id:"b1",name:"Main"},{id:"b2",name:"Second"}];
+const jr14=[
+ {date:"2026-11-10",branch:"b1",lines:[{acc:"1030",debit:100000,credit:0},{acc:"4010",debit:0,credit:100000}]},
+ {date:"2026-12-10",branch:"b1",lines:[{acc:"1030",debit:120000,credit:0},{acc:"4010",debit:0,credit:120000}]},
+ {date:"2026-12-02",branch:"b1",lines:[{acc:"5030",debit:23000,credit:0},{acc:"1020",debit:0,credit:23000}]},
+ {date:"2026-12-10",branch:"b2",lines:[{acc:"1030",debit:50000,credit:0},{acc:"4010",debit:0,credit:50000},
+  {acc:"5030",debit:10000,credit:0},{acc:"1020",debit:0,credit:10000}]}];
+const bud14=[{id:"B1",account:"4010",branch:"b1",month:"2026-11",amount:90000},
+ {id:"B2",account:"4010",branch:"b1",month:"2026-12",amount:100000},
+ {id:"B3",account:"4010",branch:"b2",month:"2026-12",amount:60000},
+ {id:"B4",account:"5030",branch:"b1",month:"2026-12",amount:20000}];
+const bvInc=budgetVariance(100000,120000,"income");
+assert("variance revenue over favorable", bvInc.variance===20000&&bvInc.variancePct===20
+ &&bvInc.favorable===true&&bvInc.status==="favorable");
+const bvExp=budgetVariance(20000,23000,"expense");
+assert("variance expense over unfavorable", bvExp.variance===3000&&bvExp.variancePct===15
+ &&bvExp.favorable===false&&bvExp.status==="unfavorable");
+assert("variance expense under favorable", budgetVariance(20000,18000,"expense").favorable===true
+ &&budgetVariance(20000,18000,"expense").variancePct===-10);
+assert("variance revenue under unfavorable", budgetVariance(100000,80000,"income").favorable===false);
+assert("variance on target neutral", budgetVariance(5000,5000,"expense").status==="onTarget"
+ &&budgetVariance(5000,5000,"expense").favorable===null);
+assert("variance zero budget pct null", budgetVariance(0,5000,"income").variancePct===null
+ &&budgetVariance(0,5000,"income").favorable===true
+ &&budgetVariance(0,5000,"expense").favorable===false);
+assert("actual income sign month branch", budgetActual(jr14,"4010","income","all","2026-12","2026-12")===170000
+ &&budgetActual(jr14,"4010","income","b1","2026-12","2026-12")===120000
+ &&budgetActual(jr14,"4010","income","all","2026-11","2026-12")===270000);
+assert("actual expense sign", budgetActual(jr14,"5030","expense","all","2026-12","2026-12")===33000
+ &&budgetActual(jr14,"5030","expense","b2","2026-12","2026-12")===10000);
+assert("budget sum of branches combined view", budgetForMonth(bud14,"4010","all","2026-12")===160000
+ &&budgetForMonth(bud14,"4010","b1","2026-12")===100000);
+const budComb=bud14.concat([{id:"B5",account:"4010",branch:"all",month:"2026-12",amount:150000}]);
+assert("combined line overrides branch sum, branch view unchanged",
+ budgetForMonth(budComb,"4010","all","2026-12")===150000
+ &&budgetForMonth(budComb,"4010","b1","2026-12")===100000);
+const rows14=budgetRows(bud14,jr14,acc14,"all","2026-12",10);
+const rInc14=rows14.find(r=>r.account==="4010"),rExp14=rows14.find(r=>r.account==="5030");
+assert("budget rows combined variance", rows14.length===2&&rInc14.budget===160000&&rInc14.actual===170000
+ &&rInc14.variance===10000&&rInc14.variancePct===6.25&&rInc14.favorable===true&&!rInc14.alert);
+assert("budget rows expense alert pct and exceeded", rExp14.alert
+ &&rExp14.alertReasons.join("|")==="pct|exceeded"&&rExp14.variancePct===65);
+const tot14=budgetTotals(rows14);
+assert("budget totals net and alerts", tot14.incomeBudget===160000&&tot14.expenseActual===33000
+ &&tot14.netBudget===140000&&tot14.netActual===137000&&tot14.netVariance===-3000&&tot14.alerts===1);
+const rowsB1=budgetRows(bud14,jr14,acc14,"b1","2026-12",10);
+assert("favorable large variance still alerts pct",
+ rowsB1.find(r=>r.account==="4010").alert
+ &&rowsB1.find(r=>r.account==="4010").alertReasons.join("|")==="pct");
+assert("alert threshold configurable", budgetRows(bud14,jr14,acc14,"all","2026-12",70)
+ .find(r=>r.account==="5030").alertReasons.join("|")==="exceeded");
+assert("alert none within budget and threshold",
+ !budgetAlert({type:"expense",budget:20000,actual:19000,variancePct:-5},10).alert
+ &&!budgetAlert({type:"income",budget:0,actual:5000,variancePct:null},10).alert
+ &&budgetAlert({type:"expense",budget:0,actual:5000,variancePct:null},10).reasons.join("|")==="exceeded");
+assert("alert boundary equal threshold no pct alert",
+ !budgetAlert({type:"income",budget:10000,actual:11000,variancePct:10},10).alert);
+assert("validate budget line ok and guards",
+ validateBudgetLine({account:"4010",branch:"all",month:"2026-12",amount:1000},acc14,br14).length===0
+ &&validateBudgetLine({account:"1010",branch:"b1",month:"2026-12",amount:1000},acc14,br14).includes("account")
+ &&validateBudgetLine({account:"4010",branch:"b1",month:"2026-13",amount:1000},acc14,br14).includes("month")
+ &&validateBudgetLine({account:"4010",branch:"b1",month:"2026-12",amount:-5},acc14,br14).includes("amount")
+ &&validateBudgetLine({account:"4010",branch:"b9",month:"2026-12",amount:1000},acc14,br14).includes("branch"));
+const up14=bud14.map(b=>({...b}));
+const upR=upsertBudget(up14,{id:"BX",account:"4010",branch:"b1",month:"2026-12",amount:110000});
+assert("upsert updates same key no duplicate", !upR.created&&up14.length===4
+ &&budgetForMonth(up14,"4010","b1","2026-12")===110000);
+assert("upsert creates new key", upsertBudget(up14,{id:"B6",account:"5030",branch:"b2",
+ month:"2026-12",amount:9000}).created&&up14.length===5);
+assert("remove budget line", removeBudget(up14,"B6")&&up14.length===4&&!removeBudget(up14,"NOPE"));
+let seq14=1;const bulk14=[];
+const fillR=fillBudgetYear(bulk14,{account:"4010",branch:"all",year:"2027",amount:10000},
+ ()=>"BUD-"+(seq14++));
+assert("bulk fill 12 months", fillR.created===12&&bulk14.length===12
+ &&budgetForMonth(bulk14,"4010","all","2027-01")===10000
+ &&budgetForMonth(bulk14,"4010","all","2027-12")===10000);
+const fillR2=fillBudgetYear(bulk14,{account:"4010",branch:"all",year:"2027",amount:12000},
+ ()=>"BUD-"+(seq14++));
+assert("bulk fill refill overwrites", fillR2.updated===12&&bulk14.length===12
+ &&budgetForMonth(bulk14,"4010","all","2027-06")===12000);
+const copy14=bud14.map(b=>({...b}));
+copy14.push({id:"B7",account:"4010",branch:"b1",month:"2027-01",amount:1});
+const copyR=copyBudgetMonth(copy14,"2026-12","2027-01",()=>"BUD-"+(seq14++));
+assert("copy month overwrites target lines", copyR.copied===3
+ &&budgetForMonth(copy14,"4010","b1","2027-01")===100000
+ &&budgetForMonth(copy14,"5030","b1","2027-01")===20000
+ &&copy14.filter(b=>b.month==="2027-01").length===3);
+const budF=[];let seqF=1;
+fillBudgetYear(budF,{account:"4010",branch:"all",year:"2026",amount:10000},()=>"F-"+(seqF++));
+fillBudgetYear(budF,{account:"5030",branch:"all",year:"2026",amount:5000},()=>"F-"+(seqF++));
+const jrF=[{date:"2026-06-15",branch:"b1",lines:[{acc:"1030",debit:66000,credit:0},
+  {acc:"4010",debit:0,credit:66000}]},
+ {date:"2026-06-20",branch:"b1",lines:[{acc:"5030",debit:33000,credit:0},
+  {acc:"1020",debit:0,credit:33000}]}];
+const ytd14=budgetYtd(budF,jrF,acc14,"all","2026-06",10);
+const yInc=ytd14.rows.find(r=>r.account==="4010"),yExp=ytd14.rows.find(r=>r.account==="5030");
+assert("ytd budget actual variance", ytd14.elapsedMonths===6&&ytd14.remainingMonths===6
+ &&yInc.ytdBudget===60000&&yInc.ytdActual===66000&&yInc.variance===6000&&yInc.variancePct===10);
+assert("forecast actual plus remaining budget", yInc.remainingBudget===60000
+ &&yInc.fullYearBudget===120000&&yInc.forecast===126000&&yExp.forecast===63000);
+assert("run-rate forecast annualizes ytd", yInc.runRate===132000&&yExp.runRate===66000);
+assert("ytd totals net", ytd14.totals.ytdBudget.net===30000&&ytd14.totals.ytdActual.net===33000
+ &&ytd14.totals.forecast.net===63000&&ytd14.totals.runRate.net===66000);
+const mig14=migratePhase14({accounts:[],seq:{}});
+assert("phase14 migration defaults empty budgets", mig14.phase14&&mig14.budgets.length===0
+ &&mig14.budgetSettings.alertPct===10&&mig14.seq.budget===1);
+const migOld=migratePhase14({accounts:[{code:"4010",type:"income"}],journal:[]});
+assert("old backup without budgets loads empty", migOld.budgets.length===0&&migOld.phase14);
+const migDup=migratePhase14({accounts:[],seq:{},budgetSettings:{alertPct:-5},budgets:[
+ {account:"4010",branch:"b1",month:"2026-12",amount:1000},
+ {account:"4010",branch:"b1",month:"2026-12",amount:500},
+ {account:"4010",month:"2026-12",amount:-200},
+ {account:"4010",branch:"b1",month:"2026-13",amount:999},
+ {branch:"b1",month:"2026-12",amount:999}]});
+assert("migration merges duplicates drops invalid clamps",
+ migDup.budgets.length===2&&budgetForMonth(migDup.budgets,"4010","b1","2026-12")===1500
+ &&migDup.budgets.some(b=>b.branch==="all"&&b.amount===0)&&migDup.budgetSettings.alertPct===10);
+const migChain14=migratePhase13({accounts:[],seq:{}});
+assert("phase13 workspace migrates to phase14", migChain14.phase13&&migChain14.phase14
+ &&migChain14.budgets.length===0&&migChain14.budgetSettings.alertPct===10);
+const sheet14=budgetSheetRows(bud14,jr14,acc14,"all","2026-12",10,"All branches combined");
+const shInc=sheet14.find(r=>r[0]==="4010"),shExp=sheet14.find(r=>r[0]==="5030");
+assert("export sheet rows shape and head", BUDGET_EXPORT_HEAD.length===16&&sheet14.length===2
+ &&sheet14.every(r=>r.length===BUDGET_EXPORT_HEAD.length));
+assert("export sheet month and ytd values", shInc[5]===160000&&shInc[6]===170000&&shInc[7]===10000
+ &&shInc[8]===6.25&&shInc[10]===""&&shInc[11]===250000&&shInc[12]===270000
+ &&shInc[13]===250000&&shInc[14]===270000&&shInc[15]===270000);
+assert("export sheet alert reasons", shExp[10]==="pct|exceeded"&&shExp[9].includes("Unfavorable"));
+
 assert("opening accounts BS only", openingAccounts([{code:"1010",type:"asset"},{code:"4010",type:"income"},{code:"3090",type:"equity"}]).length===1);
 """
     with tempfile.NamedTemporaryFile("w",suffix=".js",delete=False,encoding="utf-8") as f:

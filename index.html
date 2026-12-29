@@ -118,11 +118,11 @@ const fmt=n=>Math.round(n).toLocaleString("en-US");
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 let lang=localStorage.getItem("mizan-lang")||"ar";
 const T={
-ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",budget:"الموازنة والفعلي",settings:"الإعدادات",import:"الاستيراد الذكي",setup:"الاعداد والتعليم",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 14 — موازنة مقابل فعلي بالحساب والفرع، 2026-12-29) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وموازنة وتقارير — كل عملية ترحل قيودها فورا وتتحرك القوائم لحظيا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
-en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",budget:"Budget vs Actual",settings:"Settings",import:"Smart Import",setup:"Setup & learn",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 14 — budget vs actual by account and branch, 2026-12-29) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll, budgets and reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
+ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",budget:"الموازنة والفعلي",recurring:"قيود متكررة واعتماد",settings:"الإعدادات",import:"الاستيراد الذكي",setup:"الاعداد والتعليم",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 15 — قوالب قيود متكررة باعتماد منفصل، 2026-12-29) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وموازنة وقيود متكررة وتقارير — كل عملية ترحل قيودها فورا وتتحرك القوائم لحظيا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
+en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",budget:"Budget vs Actual",recurring:"Recurring & Approval",settings:"Settings",import:"Smart Import",setup:"Setup & learn",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 15 — recurring journal templates with separate approval, 2026-12-29) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll, budgets, recurring journals and reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
 const t=k=>(T[lang]&&T[lang][k])||k;
-const MODULES=[["dashboard","📊","#e3f0f2"],["accounting","📒","#fdf0da"],["sales","🧾","#e2f4ea"],["purchases","🛒","#fdeeda"],["inventory","📦","#e8e6f7"],["treasury","🏦","#e3eff7"],["hr","👥","#fbe7ef"],["reports","📈","#eef7e2"],["budget","🎯","#fdf0da"],["import","📥","#e2f4ea"],["setup","🧭","#fdf0da"],["settings","⚙️","#eceff1"]];
-const MOD_DESC={dashboard:["مؤشرات ورسوم حية","Live KPIs & charts"],accounting:["قيود وأستاذ وميزان وقوائم","Journals, ledger, statements"],sales:["فواتير وتحصيل وأعمار ديون","Invoices, collections, aging"],purchases:["فواتير موردين وسداد","Bills & supplier payments"],inventory:["أصناف وجرد وتنبيهات","Items, counts, alerts"],treasury:["خزينة وبنك وتسوية","Cash, bank, reconciliation"],hr:["موظفون وسلف ورواتب","Employees, advances, payroll"],reports:["أرباح فروع ومطابقات","Branch P&L & reconciliations"],budget:["موازنة وفعلي وفروق وتنبيهات","Budget, actuals, variance & alerts"],import:["Excel وCSV بترتيب أعمدة ذكي","Excel/CSV with smart column mapping"],setup:["اعداد موجه وارصدة افتتاحية وتعليم","Guided setup, opening balances, learning"],settings:["شركة وفروع وضريبة ونسخ احتياطي","Company, branches, VAT, backup"]};
+const MODULES=[["dashboard","📊","#e3f0f2"],["accounting","📒","#fdf0da"],["sales","🧾","#e2f4ea"],["purchases","🛒","#fdeeda"],["inventory","📦","#e8e6f7"],["treasury","🏦","#e3eff7"],["hr","👥","#fbe7ef"],["reports","📈","#eef7e2"],["budget","🎯","#fdf0da"],["recurring","🔁","#e8e6f7"],["import","📥","#e2f4ea"],["setup","🧭","#fdf0da"],["settings","⚙️","#eceff1"]];
+const MOD_DESC={dashboard:["مؤشرات ورسوم حية","Live KPIs & charts"],accounting:["قيود وأستاذ وميزان وقوائم","Journals, ledger, statements"],sales:["فواتير وتحصيل وأعمار ديون","Invoices, collections, aging"],purchases:["فواتير موردين وسداد","Bills & supplier payments"],inventory:["أصناف وجرد وتنبيهات","Items, counts, alerts"],treasury:["خزينة وبنك وتسوية","Cash, bank, reconciliation"],hr:["موظفون وسلف ورواتب","Employees, advances, payroll"],reports:["أرباح فروع ومطابقات","Branch P&L & reconciliations"],budget:["موازنة وفعلي وفروق وتنبيهات","Budget, actuals, variance & alerts"],recurring:["قوالب قيود ومسودات واعتماد","Journal templates, drafts & approval"],import:["Excel وCSV بترتيب أعمدة ذكي","Excel/CSV with smart column mapping"],setup:["اعداد موجه وارصدة افتتاحية وتعليم","Guided setup, opening balances, learning"],settings:["شركة وفروع وضريبة ونسخ احتياطي","Company, branches, VAT, backup"]};
 function seed(){
  const S={company:"شركة النور التجارية (تجريبي)",currency:"EGP",vat:14,
  branches:[{id:"b1",name:"الفرع الرئيسي — القاهرة"},{id:"b2",name:"فرع التجمع"},{id:"b3",name:"فرع مدينة نصر"}],
@@ -139,7 +139,7 @@ priceLists:[{id:"PL-1",name:"تجزئة SAMPLE",type:"selling",currency:"EGP",en
  {id:"FA-2",code:"FA-002",name:"اثاث مكتبي SAMPLE",category:"اثاث",branch:"b1",location:"مكتب الادارة",custodian:"ادارة SAMPLE",purchaseDate:"2026-10-20",inServiceDate:"2026-11-01",cost:40000,salvage:4000,lifeMonths:60,method:"straight",decliningPct:0,status:"active",supplier:"s3",invoiceRef:"SAMPLE-FA-2",notes:"اصل افتتاحي ضمن قيد الافتتاح SAMPLE",openingAccum:0,accumDep:0,movements:[],disposal:null,acquisition:{mode:"opening",journalId:"",creditAcc:""}},
  {id:"FA-3",code:"FA-003",name:"اجهزة كمبيوتر SAMPLE",category:"اجهزة",branch:"b2",location:"مكتب الفرع",custodian:"موظف مبيعات SAMPLE",purchaseDate:"2026-10-25",inServiceDate:"2026-11-01",cost:30000,salvage:3000,lifeMonths:36,method:"straight",decliningPct:0,status:"active",supplier:"s3",invoiceRef:"SAMPLE-FA-3",notes:"اصل افتتاحي ضمن قيد الافتتاح SAMPLE",openingAccum:0,accumDep:0,movements:[],disposal:null,acquisition:{mode:"opening",journalId:"",creditAcc:""}},
  {id:"FA-4",code:"FA-004",name:"ثلاجة عرض SAMPLE",category:"معدات",branch:"b3",location:"صالة العرض",custodian:"مسؤول فرع SAMPLE",purchaseDate:"2026-11-10",inServiceDate:"2026-11-15",cost:20000,salvage:2000,lifeMonths:48,method:"declining",decliningPct:20,status:"active",supplier:"s3",invoiceRef:"SAMPLE-FA-4",notes:"اصل افتتاحي ضمن قيد الافتتاح SAMPLE، قسط متناقص للتجربة",openingAccum:0,accumDep:0,movements:[],disposal:null,acquisition:{mode:"opening",journalId:"",creditAcc:""}}],
- depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},phase13:true,budgets:[],budgetSettings:{alertPct:10},phase14:true,seq:{inv:1004,bill:504,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:2,grn:2,so:2,dn:1,qt:2,sqt:3,pl:3,pr:5,rma:2,asset:5,deprun:1,budget:1}};
+ depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},phase13:true,budgets:[],budgetSettings:{alertPct:10},phase14:true,recurringTemplates:[{id:"RT-1",name:"استحقاق ايجار شهري SAMPLE",description:"قالب تجريبي SAMPLE لاستحقاق ايجار كل شهر",schedule:"monthly",startMonth:"2027-01",active:true,createdBy:"SAMPLE",lines:[{account:"5030",debit:22000,credit:0,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc1"},description:"ايجار الشهر SAMPLE"},{account:"2050",debit:0,credit:22000,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc1"},description:"ايجار مستحق SAMPLE"}]},{id:"RT-2",name:"اطفاء تامين ربع سنوي SAMPLE",description:"قالب تجريبي SAMPLE لاطفاء تامين مدفوع مقدما كل ربع سنة من شهر البداية",schedule:"quarterly",startMonth:"2027-01",active:true,createdBy:"SAMPLE",lines:[{account:"5060",debit:6000,credit:0,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc2"},description:"مصروف تامين الفترة SAMPLE"},{account:"1060",debit:0,credit:6000,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc2"},description:"تامين مدفوع مقدما SAMPLE"}]}],recurringDrafts:[],recurringGeneratedKeys:[],phase15:true,seq:{inv:1004,bill:504,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:2,grn:2,so:2,dn:1,qt:2,sqt:3,pl:3,pr:5,rma:2,asset:5,deprun:1,budget:1,rt:3,rdraft:1}};
  const E=(date,branch,memo,lines)=>S.journal.push({id:"JE-"+(S.seq.je++),date,branch,memo,lines:lines.map(l=>({acc:l[0],debit:l[1]||0,credit:l[2]||0}))});
  E("2026-11-01","b1","قيد افتتاحي",[["1010",60000],["1020",240000],["1040",95000],["1050",180000],["2010",0,45000],["3010",0,450000],["3020",0,80000]]);
  const months=[["2026-11",0.88],["2026-12",1]];
@@ -199,10 +199,10 @@ const empName=id=>(S.employees.find(x=>x.id===id)||{}).name||id;
 function post(date,branch,memo,lines){const d=lines.reduce((s,l)=>s+(+l[1]||0),0),c=lines.reduce((s,l)=>s+(+l[2]||0),0);
  if(Math.abs(d-c)>0.01||d===0)return false;
  if(typeof isPeriodLocked==="function"&&isPeriodLocked(S.periodLocks||[],date)){toast("🔒 "+(lang==="ar"?"الفترة مقفلة — افتح القفل بسبب موثق الاول":"Period locked — unlock with a documented reason first"));return false}
- const jid="JE-"+(S.seq.je++);S.journal.push({id:jid,date,branch,memo,lines:lines.map(l=>({acc:l[0],debit:+l[1]||0,credit:+l[2]||0,dims:l[3]||{}}))});save();return jid}
-function bal(code,opt={}){let s=0;S.journal.forEach(j=>{if(opt.branch&&opt.branch!=="all"&&j.branch!==opt.branch)return;
+ const jid="JE-"+(S.seq.je++);S.journal.push({id:jid,date,branch,memo,lines:lines.map(l=>({acc:l[0],debit:+l[1]||0,credit:+l[2]||0,dims:l[3]||{},branch:l[4]||branch,description:l[5]||""}))});save();return jid}
+function bal(code,opt={}){let s=0;S.journal.forEach(j=>{
  if(opt.month&&!j.date.startsWith(opt.month))return;if(opt.until&&j.date>opt.until)return;
- j.lines.forEach(l=>{if(l.acc===code)s+=l.debit-l.credit})});return s}
+ j.lines.forEach(l=>{if(opt.branch&&opt.branch!=="all"&&(l.branch||j.branch)!==opt.branch)return;if(l.acc===code)s+=l.debit-l.credit})});return s}
 function typeBal(type,opt={}){return S.accounts.filter(a=>a.type===type).reduce((s,a)=>s+bal(a.code,opt),0)}
 function pl(opt={}){const inc=-typeBal("income",opt),exp=typeBal("expense",opt);return{inc,exp,net:inc-exp}}
 function toast(msg){$("#toast").innerHTML='<div class="toast">'+msg+"</div>";setTimeout(()=>$("#toast").innerHTML="",3200)}
@@ -1909,6 +1909,311 @@ function bindPhase14(){const ar=lang==="ar";
 function audit(action,record,before,after,reason){S.auditLog=S.auditLog||[];
  S.auditLog.unshift({id:"AUD-"+(S.seq.audit++),at:new Date().toISOString(),actor:wsName(),action,record:String(record||""),
  before:String(before??""),after:String(after??""),reason:String(reason||"")});if(S.auditLog.length>500)S.auditLog.length=500}
+
+/* ===== Phase 15: recurring journal templates + approval workflow ===== */
+let recurringEditId="",recurringPeriodSel="",recurringMsg="";
+function recurringStatusTag(st,ar){
+ const L={draft:[ar?"مسودة بانتظار اعتماد":"Draft awaiting approval","warn"],
+  approved:[ar?"معتمدة بانتظار ترحيل":"Approved awaiting posting","info"],
+  rejected:[ar?"مرفوضة":"Rejected","bad"],posted:[ar?"مرحلة":"Posted","ok"]};
+ const x=L[st]||[st,"info"];return '<span class="tag '+x[1]+'">'+x[0]+"</span>"}
+function recurringErrLabel(code,ar){
+ const L={name:ar?"اسم القالب":"template name",schedule:ar?"الجدول":"schedule",
+  startMonth:ar?"شهر البداية":"start month",lines:ar?"سطرين على الاقل":"at least two lines",
+  account:ar?"حساب غير موجود في الدليل":"account not in chart",
+  branch:ar?"فرع غير موجود":"branch not found",
+  lineAmount:ar?"كل سطر مدين او دائن بس وبمبلغ موجب":"each line debit or credit only, positive",
+  zero:ar?"الاجمالي لازم يكون اكبر من صفر":"total must be over zero",
+  unbalanced:ar?"القالب غير متوازن، المدين لازم يساوي الدائن":"template not balanced, debit must equal credit",
+  preparer:ar?"اسم المعد مطلوب":"preparer name required",
+  approver:ar?"اسم المعتمد مطلوب":"approver name required",
+  sameAsPreparer:ar?"الاعتماد لازم يكون باسم مختلف عن المعد":"approver must differ from preparer",
+  reason:ar?"سبب الرفض مطلوب":"rejection reason required",
+  notDraft:ar?"المسودة دي مش بانتظار اعتماد":"draft is not awaiting approval",
+  notOpen:ar?"المسودة دي مقفولة ولا تقبل رفض":"draft is closed and cannot be rejected",
+  notApproved:ar?"الترحيل بعد الاعتماد بس":"only approved drafts can post",
+  periodLocked:ar?"الفترة مقفلة، افتح القفل بسبب موثق الاول":"period locked, unlock with a documented reason first",
+  period:ar?"اختار فترة صحيحة":"pick a valid period",notFound:ar?"غير موجود":"not found"};
+ return L[code]||code}
+function recurringLineRow(line){const ar=lang==="ar";line=line||{};
+ const dims=line.dims||{};
+ const accOpts=S.accounts.map(a=>'<option value="'+a.code+'"'
+  +(a.code===line.account?" selected":"")+">"+a.code+" — "+esc(a.name)+"</option>").join("");
+ const brOpts=S.branches.map(b=>'<option value="'+b.id+'"'
+  +(b.id===line.branch?" selected":"")+">"+esc(b.name)+"</option>").join("");
+ return '<div class="rtline" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(150px,100%),1fr));gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px;margin:10px 0">'
+  +'<label>'+t("account")+'<select name="rtAccount">'+accOpts+"</select></label>"
+  +'<label>'+t("debit")+'<input type="number" name="rtDebit" min="0" step="0.01" value="'+(line.debit||"")+'"></label>'
+  +'<label>'+t("credit")+'<input type="number" name="rtCredit" min="0" step="0.01" value="'+(line.credit||"")+'"></label>'
+  +'<label>'+t("branch")+'<select name="rtBranch">'+brOpts+"</select></label>"
+  +'<label>'+(ar?"قناة":"Channel")+'<select name="rtChannel">'+dimOptions("channels",dims.channel)+"</select></label>"
+  +'<label>'+(ar?"مشروع":"Project")+'<select name="rtProject">'+dimOptions("projects",dims.project)+"</select></label>"
+  +'<label>'+(ar?"مركز تكلفة":"Cost center")+'<select name="rtCostCenter">'+dimOptions("costCenters",dims.costCenter)+"</select></label>"
+  +'<label>'+(ar?"بيان السطر":"Line description")+'<input name="rtDesc" value="'+esc(line.description||"")+'"></label>'
+  +'<div class="row" style="align-items:end"><button type="button" class="btn sm alt" data-rtdelline>🗑 '
+  +(ar?"حذف سطر":"Remove line")+"</button></div></div>"}
+function collectRecurringLines(form){
+ return[...form.querySelectorAll(".rtline")].map(row=>({
+  account:row.querySelector('[name="rtAccount"]').value,
+  debit:round2(+row.querySelector('[name="rtDebit"]').value||0),
+  credit:round2(+row.querySelector('[name="rtCredit"]').value||0),
+  branch:row.querySelector('[name="rtBranch"]').value,
+  dims:{channel:row.querySelector('[name="rtChannel"]').value,
+   project:row.querySelector('[name="rtProject"]').value,
+   costCenter:row.querySelector('[name="rtCostCenter"]').value},
+  description:row.querySelector('[name="rtDesc"]').value.trim()}))}
+function recurringBalanceText(lines,ar){const x=recurringTotals(lines);
+ return (ar?"مدين ":"Debit ")+fmt(x.debit)+" · "+(ar?"دائن ":"Credit ")+fmt(x.credit)
+  +" · "+t("diff")+" "+fmt(x.diff)+" · "+(x.balanced?t("balanced"):t("unbalanced"))}
+function vRecurring(){const ar=lang==="ar";
+ const templates=S.recurringTemplates||[],drafts=S.recurringDrafts||[];
+ const period=recurringPeriodSel||monthF;
+ const editTpl=templates.find(x=>x.id===recurringEditId)||null;
+ const formLines=editTpl?editTpl.lines
+  :[{account:"5030",debit:"",credit:"",branch:(S.branches[0]||{}).id||"",dims:{},description:""},
+    {account:"2050",debit:"",credit:"",branch:(S.branches[0]||{}).id||"",dims:{},description:""}];
+ const schedLabel=s=>s==="quarterly"?(ar?"ربع سنوي":"Quarterly"):(ar?"شهري":"Monthly");
+ const linesSummary=lines=>(lines||[]).map(l=>l.account+" "
+  +(l.debit?"Dr "+fmt(l.debit):"Cr "+fmt(l.credit))+" · "+esc(brName(l.branch))).join("<br>");
+ const tplRows=templates.map(tpl=>{const tot=recurringTotals(tpl.lines);
+  return "<tr><td><b>"+esc(tpl.name)+"</b><br><small>"+tpl.id
+   +(tpl.description?" · "+esc(tpl.description):"")+"</small></td><td>"
+   +schedLabel(tpl.schedule)+"<br><small>"+(ar?"من ":"from ")+tpl.startMonth+"</small></td><td>"
+   +(tpl.active===false?'<span class="tag bad">'+(ar?"موقوف":"Inactive")+"</span>"
+     :'<span class="tag ok">'+(ar?"نشط":"Active")+"</span>")
+   +'</td><td class="num">'+fmt(tot.debit)+"</td><td><small>"+linesSummary(tpl.lines)
+   +'</small></td><td><div class="row"><button class="btn sm alt" data-rtedit="'+tpl.id+'">✏ '
+   +(ar?"تعديل":"Edit")+'</button><button class="btn sm alt" data-rttoggle="'+tpl.id+'">'
+   +(tpl.active===false?(ar?"تفعيل":"Activate"):(ar?"ايقاف":"Deactivate"))
+   +'</button><button class="btn sm alt" data-rtdel="'+tpl.id+'">🗑 '+(ar?"حذف":"Delete")
+   +"</button></div></td></tr>"}).join("");
+ const draftRows=drafts.map(d=>{const tot=recurringTotals(d.lines);
+  const acts=[];
+  if(d.status==="draft")acts.push('<button class="btn sm" data-rtapprove="'+d.id+'">✔ '
+   +(ar?"اعتماد":"Approve")+"</button>");
+  if(d.status==="draft"||d.status==="approved")
+   acts.push('<button class="btn sm alt" data-rtreject="'+d.id+'">✗ '+(ar?"رفض":"Reject")+"</button>");
+  if(d.status==="approved")acts.push('<button class="btn sm amber" data-rtpost="'+d.id+'">📌 '
+   +(ar?"ترحيل":"Post")+"</button>");
+  return "<tr><td><b>"+d.id+"</b><br><small>"+esc(d.templateName||d.templateId)
+   +" · "+d.templateId+"</small></td><td>"+d.period+"<br><small>"+d.date
+   +'</small></td><td class="num">'+fmt(tot.debit)+"</td><td>"+esc(d.preparer||"")
+   +"</td><td>"+recurringStatusTag(d.status,ar)
+   +(d.approver?"<br><small>"+(ar?"اعتمد: ":"Approved by ")+esc(d.approver)+"</small>":"")
+   +(d.status==="rejected"?"<br><small>"+(ar?"رفض: ":"Rejected by ")+esc(d.rejectedBy||"")
+     +" — "+esc(d.rejectReason||"")+"</small>":"")
+   +(d.journalId?"<br><small>"+(ar?"قيد ":"Journal ")+d.journalId+"</small>":"")
+   +"</td><td><small>"+linesSummary(d.lines)+'</small></td><td><div class="row">'
+   +acts.join("")+"</div></td></tr>"}).join("");
+ return "<h1>🔁 "+t("recurring")+"</h1>"
+  +'<p class="sub">'+(ar
+   ?"المرحلة 15 — قالب قيد متكرر باسطر متوازنة وحساب وفرع وابعاد لكل سطر. التوليد لفترة مختارة يعمل مسودات بس ولا يرحل حاجة. الشهري يستحق كل شهر من شهر البداية، والربع سنوي يستحق كل 3 شهور من شهر البداية نفسه، فلو البداية يناير يبقى يناير وابريل ويوليو واكتوبر. نفس القالب ونفس الفترة لا يتولد مرتين. الاعتماد باسم مختلف عن المعد، والرفض بسبب، والترحيل للمعتمدة بس وبيقف لو الفترة مقفلة."
+   :"Phase 15 — a recurring journal template with balanced lines and account, branch and dimensions per line. Generating for a chosen period creates drafts only and posts nothing. Monthly is due every month from the start month; quarterly is due every 3 months from that same start month, so a January start means January, April, July and October. The same template and period cannot generate twice. Approval needs a name different from the preparer, rejection needs a reason, and only approved drafts post, blocked while the period is locked.")
+  +"</p>"
+  +(recurringMsg?'<div class="check">'+esc(recurringMsg)+"</div>":"")
+  +'<div class="grid kpis" style="margin-bottom:14px">'
+  +kpi(ar?"قوالب نشطة":"Active templates",
+    String(templates.filter(x=>x.active!==false).length)+" / "+templates.length,"")
+  +kpi(ar?"مسودات بانتظار اعتماد":"Drafts awaiting approval",
+    String(drafts.filter(d=>d.status==="draft").length),"")
+  +kpi(ar?"معتمدة بانتظار ترحيل":"Approved awaiting posting",
+    String(drafts.filter(d=>d.status==="approved").length),"")
+  +kpi(ar?"مرحلة":"Posted",String(drafts.filter(d=>d.status==="posted").length),"")
+  +"</div>"
+  +'<div class="card" style="margin-bottom:14px"><h2>🗓️ '
+  +(ar?"توليد مسودات فترة":"Generate drafts for a period")+'</h2>'
+  +'<form id="recurringGenForm"><div class="f">'
+  +'<label>'+(ar?"الفترة (شهر)":"Period (month)")
+  +'<input type="month" name="period" value="'+period+'" required></label>'
+  +'<label>'+(ar?"اسم المعد":"Preparer name")
+  +'<input name="preparer" required placeholder="'+(ar?"اسمك":"Your name")+'"></label>'
+  +'</div><p class="row"><button class="btn">🔁 '+(ar?"توليد المسودات":"Generate drafts")
+  +'</button><button type="button" class="btn amber" id="recurringXlsxBtn">📗 '
+  +(ar?"تصدير شيت القيود المتكررة Excel":"Export recurring sheet Excel")+"</button></p>"
+  +'<p class="sub">'+(ar
+   ?"المسودة بتاخد نسخة من اسطر القالب وقت التوليد وتاريخها اخر يوم في الفترة، وتعديل القالب بعد كده لا يغير مسودة اتولدت خلاص."
+   :"A draft snapshots the template lines at generation time and is dated the last day of the period; editing the template later never changes a generated draft.")
+  +"</p></form></div>"
+  +(templates.length?"":'<div class="empty">🔁 <b>'
+   +(ar?"لا قوالب متكررة بعد":"No recurring templates yet")+"</b><br>"
+   +(ar?"ابدأ من نموذج القالب تحت: اسم وجدول شهري او ربع سنوي وشهر بداية واسطر متوازنة مدين يساوي دائن. بعد الحفظ ولد مسودات الفترة واعتمدها باسم مختلف عن المعد قبل الترحيل."
+       :"Start with the template form below: a name, monthly or quarterly schedule, a start month and balanced lines where debit equals credit. Then generate period drafts and approve them under a different name before posting.")
+   +"</div>")
+  +'<div class="card" style="margin-bottom:14px"><h2>'
+  +(editTpl?(ar?"تعديل قالب":"Edit template")+" "+editTpl.id
+           :(ar?"قالب قيد متكرر جديد":"New recurring journal template"))
+  +'</h2><form id="recurringForm"><div class="f">'
+  +'<label>'+(ar?"اسم القالب":"Template name")+'<input name="name" required value="'
+  +esc(editTpl?editTpl.name:"")+'" placeholder="'
+  +(ar?"مثال: استحقاق ايجار شهري":"e.g. monthly rent accrual")+'"></label>'
+  +'<label>'+(ar?"الوصف":"Description")+'<input name="description" value="'
+  +esc(editTpl?editTpl.description||"":"")+'"></label>'
+  +'<label>'+(ar?"الجدول":"Schedule")+'<select name="schedule">'
+  +'<option value="monthly"'+(editTpl&&editTpl.schedule==="monthly"?" selected":"")+">"
+  +(ar?"شهري":"Monthly")+'</option><option value="quarterly"'
+  +(editTpl&&editTpl.schedule==="quarterly"?" selected":"")+">"
+  +(ar?"ربع سنوي (كل 3 شهور من شهر البداية)":"Quarterly (every 3 months from start month)")
+  +"</option></select></label>"
+  +'<label>'+(ar?"شهر البداية":"Start month")
+  +'<input type="month" name="startMonth" value="'+(editTpl?editTpl.startMonth:period)+'" required></label>'
+  +'<label>'+(ar?"الحالة":"Status")+'<select name="active">'
+  +'<option value="yes"'+(!editTpl||editTpl.active!==false?" selected":"")+">"
+  +(ar?"نشط":"Active")+'</option><option value="no"'
+  +(editTpl&&editTpl.active===false?" selected":"")+">"+(ar?"موقوف":"Inactive")
+  +"</option></select></label>"
+  +'<label>'+(ar?"انشأه":"Created by")+'<input name="createdBy" value="'
+  +esc(editTpl?editTpl.createdBy||"":"")+'"></label>'
+  +'</div><h3>'+(ar?"اسطر القالب":"Template lines")+'</h3><div id="recurringLines">'
+  +formLines.map(recurringLineRow).join("")+"</div>"
+  +'<p class="row"><button type="button" class="btn alt" id="recurringAddLine">＋ '
+  +(ar?"اضافة سطر":"Add line")+'</button><b id="recurringBalance">'
+  +recurringBalanceText(formLines,ar)+"</b></p>"
+  +'<p class="row"><button class="btn">💾 '
+  +(editTpl?(ar?"حفظ التعديل":"Save edit"):(ar?"حفظ القالب":"Save template"))+"</button>"
+  +(editTpl?'<button type="button" class="btn alt" id="recurringEditCancel">'
+    +(ar?"الغاء التعديل":"Cancel edit")+"</button>":"")
+  +"</p></form></div>"
+  +'<div class="card" style="margin-bottom:14px"><h2>'+(ar?"القوالب":"Templates")+"</h2>"
+  +tbl([[ar?"القالب":"Template"],[ar?"الجدول":"Schedule"],[t("status")],
+    [t("total"),1],[ar?"الاسطر":"Lines"],[""]],
+   tplRows||'<tr><td colspan="6">'+(ar?"لا قوالب بعد.":"No templates yet.")+"</td></tr>")
+  +"</div>"
+  +'<div class="card"><h2>'+(ar?"المسودات المتولدة وحالتها":"Generated drafts and their status")
+  +"</h2>"
+  +(drafts.length?"":'<p class="sub">'+(ar
+    ?"لا مسودات بعد. اختار فترة فوق وولد من القوالب النشطة المستحقة فيها."
+    :"No drafts yet. Pick a period above and generate from the active templates due in it.")+"</p>")
+  +tbl([[ar?"مسودة":"Draft"],[ar?"فترة وتاريخ":"Period / date"],[t("total"),1],
+    [ar?"المعد":"Preparer"],[t("status")],[ar?"الاسطر":"Lines"],[ar?"اجراء":"Action"]],
+   draftRows||'<tr><td colspan="7">—</td></tr>')
+  +"</div>"}
+function bindPhase15(){const ar=lang==="ar";
+ S.recurringTemplates=S.recurringTemplates||[];S.recurringDrafts=S.recurringDrafts||[];
+ S.recurringGeneratedKeys=S.recurringGeneratedKeys||[];
+ S.seq=S.seq||{};S.seq.rt=S.seq.rt||(S.recurringTemplates.length+1);
+ S.seq.rdraft=S.seq.rdraft||(S.recurringDrafts.length+1);
+ const xb=$("#recurringXlsxBtn");if(xb)xb.onclick=()=>exportExcel("Recurring");
+ const gf=$("#recurringGenForm");
+ if(gf)gf.onsubmit=e=>{e.preventDefault();const f=new FormData(gf);
+  const period=f.get("period"),preparer=String(f.get("preparer")||"").trim();
+  recurringPeriodSel=period||"";
+  const r=generateRecurringDrafts(S,period,preparer,
+   ()=>"RD-"+(S.seq.rdraft++),today(),S.accounts,S.branches);
+  if(r.error)return toast("✗ "+recurringErrLabel(r.error,ar));
+  r.created.forEach(d=>audit("recurringGenerate",d.id,"",
+   d.templateId+" "+d.period+" draft","preparer "+preparer));
+  const dup=r.skipped.filter(x=>x.reason==="duplicate").length;
+  const notDue=r.skipped.filter(x=>x.reason==="notDue").length;
+  const inactive=r.skipped.filter(x=>x.reason==="inactive").length;
+  const invalid=r.skipped.filter(x=>x.reason==="invalid").length;
+  recurringMsg=(ar?"اتولدت ":"Generated ")+r.created.length
+   +(ar?" مسودة لفترة ":" draft(s) for ")+period
+   +(dup?(ar?"، واتمنع تكرار ":"; duplicate blocked for ")+dup
+     +(ar?" قالب لان نفس القالب ونفس الفترة لا يتولد مرتين":" template(s) because the same template and period cannot generate twice"):"")
+   +(notDue?(ar?"، وغير مستحق في الفترة دي ":"; not due this period ")+notDue:"")
+   +(inactive?(ar?"، وموقوف ":"; inactive ")+inactive:"")
+   +(invalid?(ar?"، وقالب غير صالح ":"; invalid template ")+invalid:"")+".";
+  save();toast("🔁 "+r.created.length);render()};
+ const form=$("#recurringForm");
+ const refreshBal=()=>{const el=$("#recurringBalance");
+  if(el&&form)el.textContent=recurringBalanceText(collectRecurringLines(form),ar)};
+ const linesBox=$("#recurringLines");
+ if(linesBox){linesBox.addEventListener("input",refreshBal);
+  linesBox.addEventListener("change",refreshBal);
+  linesBox.addEventListener("click",e=>{
+   const b=e.target.closest("[data-rtdelline]");if(!b)return;
+   if(linesBox.querySelectorAll(".rtline").length<=2)
+    return toast("✗ "+recurringErrLabel("lines",ar));
+   b.closest(".rtline").remove();refreshBal()})}
+ const addBtn=$("#recurringAddLine");
+ if(addBtn)addBtn.onclick=()=>{linesBox.insertAdjacentHTML("beforeend",
+  recurringLineRow({account:"5060",branch:(S.branches[0]||{}).id||"",dims:{}}));
+  refreshBal()};
+ if(form)form.onsubmit=e=>{e.preventDefault();const f=new FormData(form);
+  const tpl={name:String(f.get("name")||"").trim(),
+   description:String(f.get("description")||"").trim(),schedule:f.get("schedule"),
+   startMonth:f.get("startMonth"),active:f.get("active")==="yes",
+   createdBy:String(f.get("createdBy")||"").trim(),lines:collectRecurringLines(form)};
+  const errs=validateRecurringTemplate(tpl,S.accounts,S.branches);
+  if(errs.length)return toast("✗ "+errs.map(c=>recurringErrLabel(c,ar)).join(" · "));
+  if(recurringEditId){const old=S.recurringTemplates.find(x=>x.id===recurringEditId);
+   if(!old)return;const before=old.name+" "+old.schedule+" "+old.startMonth;
+   Object.assign(old,tpl);
+   audit("recurringTemplateEdit",old.id,before,
+    old.name+" "+old.schedule+" "+old.startMonth+" "+recurringTotals(old.lines).debit,"");
+   recurringMsg=(ar?"اتعدل القالب ":"Template updated ")+old.id+".";
+   recurringEditId="";save();toast("✏ "+old.id);render();return}
+  tpl.id="RT-"+(S.seq.rt++);S.recurringTemplates.unshift(tpl);
+  audit("recurringTemplateCreate",tpl.id,"",
+   tpl.name+" "+tpl.schedule+" "+tpl.startMonth+" "+recurringTotals(tpl.lines).debit,
+   tpl.createdBy);
+  recurringMsg=(ar?"اتحفظ القالب ":"Template saved ")+tpl.id+".";
+  save();toast("🔁 "+tpl.id);render()};
+ const ec=$("#recurringEditCancel");
+ if(ec)ec.onclick=()=>{recurringEditId="";render()};
+ $$("[data-rtedit]").forEach(b=>b.onclick=()=>{recurringEditId=b.dataset.rtedit;render();
+  const el=$("#recurringForm");
+  if(el)el.scrollIntoView({behavior:"smooth",block:"start"})});
+ $$("[data-rttoggle]").forEach(b=>b.onclick=()=>{
+  const tpl=S.recurringTemplates.find(x=>x.id===b.dataset.rttoggle);if(!tpl)return;
+  tpl.active=tpl.active===false;
+  audit("recurringTemplateEdit",tpl.id,"active "+(!tpl.active),"active "+tpl.active,"");
+  save();render()});
+ $$("[data-rtdel]").forEach(b=>b.onclick=()=>{
+  const tpl=S.recurringTemplates.find(x=>x.id===b.dataset.rtdel);if(!tpl)return;
+  if(!confirm((ar?"حذف القالب؟ المسودات المتولدة منه هتفضل محفوظة بنسختها. "
+    :"Delete template? Drafts already generated from it stay as snapshots. ")
+   +tpl.id+" "+tpl.name))return;
+  S.recurringTemplates=S.recurringTemplates.filter(x=>x.id!==tpl.id);
+  if(recurringEditId===tpl.id)recurringEditId="";
+  audit("recurringTemplateDelete",tpl.id,tpl.name+" "+tpl.schedule,"deleted","");
+  save();toast("🗑 "+tpl.id);render()});
+ const findDraft=id=>S.recurringDrafts.find(d=>d.id===id);
+ $$("[data-rtapprove]").forEach(b=>b.onclick=()=>{const d=findDraft(b.dataset.rtapprove);
+  if(!d)return;
+  const approver=prompt(ar?"اسم المعتمد، لازم يختلف عن المعد ("+d.preparer+"):"
+   :"Approver name, must differ from preparer ("+d.preparer+"):");
+  if(approver===null)return;
+  const r=approveRecurringDraft(d,approver,today());
+  if(!r.ok)return toast("✗ "+recurringErrLabel(r.error,ar));
+  audit("recurringApprove",d.id,"draft","approved","approver "+d.approver);
+  recurringMsg=(ar?"اعتمدت المسودة ":"Draft approved ")+d.id+".";
+  save();toast("✔ "+d.id);render()});
+ $$("[data-rtreject]").forEach(b=>b.onclick=()=>{const d=findDraft(b.dataset.rtreject);
+  if(!d)return;
+  const by=prompt(ar?"اسم الرافض، لازم يختلف عن المعد ("+d.preparer+"):"
+   :"Rejected by, must differ from preparer ("+d.preparer+"):");
+  if(by===null)return;
+  const reason=prompt(ar?"سبب الرفض (مطلوب):":"Rejection reason (required):");
+  if(reason===null)return;
+  const r=rejectRecurringDraft(d,by,reason,today());
+  if(!r.ok)return toast("✗ "+recurringErrLabel(r.error,ar));
+  audit("recurringReject",d.id,"open","rejected",d.rejectedBy+": "+d.rejectReason);
+  recurringMsg=(ar?"اترفضت المسودة ":"Draft rejected ")+d.id
+   +(ar?"، ونفس القالب ونفس الفترة لا يتولد مرتين.":", and the same template and period cannot generate twice.");
+  save();toast("✗ "+d.id);render()});
+ $$("[data-rtpost]").forEach(b=>b.onclick=()=>{const d=findDraft(b.dataset.rtpost);
+  if(!d)return;
+  const errs=canPostRecurringDraft(d,S.periodLocks||[]);
+  if(errs.length)return toast("🔒 "+errs.map(c=>recurringErrLabel(c,ar)).join(" · "));
+  const tot=recurringTotals(d.lines);
+  if(!confirm((ar?"ترحيل المسودة المعتمدة؟ ":"Post the approved draft? ")
+   +d.id+" · "+d.templateName+" · "+d.period+" · "+fmt(tot.debit)+" "+S.currency
+   +(ar?"\nاعتمدها ":"\nApproved by ")+d.approver))return;
+  const entryBranch=(d.lines[0]||{}).branch||(S.branches[0]||{}).id;
+  const jid=post(d.date,entryBranch,d.memo+" "+d.templateId,
+   d.lines.map(l=>[l.account,l.debit,l.credit,l.dims||{},l.branch,l.description||""]));
+  if(!jid)return;
+  const je=S.journal.find(j=>j.id===jid);
+  if(je){je.recurringTemplateId=d.templateId;je.recurringPeriod=d.period;
+   je.recurringDraftId=d.id}
+  markRecurringPosted(d,jid,today());
+  audit("recurringPost",d.id,"approved","posted "+jid,
+   d.templateId+" "+d.period+" approver "+d.approver);
+  recurringMsg=(ar?"اترحلت المسودة ":"Draft posted ")+d.id
+   +(ar?" بقيد ":" as journal ")+jid+".";
+  save();toast("📌 "+jid);render()})}
+
 function docList(kind){return kind==="customer"?S.invoices:S.bills}
 function partyList(kind){return kind==="customer"?S.customers:S.suppliers}
 function partyName(kind,id){return kind==="customer"?custName(id):supName(id)}
@@ -2293,7 +2598,7 @@ function vSettings(){return "<h1>"+t("settings")+'</h1><div class="card"><form i
  +S.branches.map((b,i)=>'<label>'+t("branch")+" "+(i+1)+'<input name="br'+i+'" value="'+esc(b.name)+'"></label>').join("")
  +'</div><p class="row"><button class="btn">'+t("save")+'</button><button type="button" class="btn alt" id="resetBtn">↺ '+t("reset")+"</button></p></form>"
  +'</div>'+wsManagerHtml()}
-const VIEWS={home:vHome,dashboard:vDash,accounting:vAcc,sales:vSales,purchases:vPurch,inventory:vInv,treasury:vTreas,hr:vHR,reports:vReports,budget:vBudget,import:vImport,setup:vSetup,settings:vSettings};
+const VIEWS={home:vHome,dashboard:vDash,accounting:vAcc,sales:vSales,purchases:vPurch,inventory:vInv,treasury:vTreas,hr:vHR,reports:vReports,budget:vBudget,recurring:vRecurring,import:vImport,setup:vSetup,settings:vSettings};
 /* ===== Phase 4: schedules preview/approval + analytical dimensions ===== */
 function dimOptions(kind,sel){const list=(S.dimensions||{})[kind]||[];
  return '<option value="">— '+(lang==="ar"?"غير موسوم":"Untagged")+' —</option>'
@@ -2663,7 +2968,7 @@ function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   S.branches.forEach(b=>{const p=pl({branch:b.id,month:monthF});
    out+='"'+b.name+'",'+(-bal("4010",{branch:b.id,month:monthF}))+","+p.exp+","+p.net+"\n"});
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+out],{type:"text/csv"}));
-  a.download="mizan-report-"+monthF+".csv";a.click()};bindPhase3();bindPhase4();bindPhase5();bindPhase6();bindPhase8();bindPhase9();bindPhase10();bindPhase11();bindPhase12();bindPhase13();bindPhase14();bindExtra()}
+  a.download="mizan-report-"+monthF+".csv";a.click()};bindPhase3();bindPhase4();bindPhase5();bindPhase6();bindPhase8();bindPhase9();bindPhase10();bindPhase11();bindPhase12();bindPhase13();bindPhase14();bindPhase15();bindExtra()}
 $("#menuBtn").onclick=()=>$("#sideNav").classList.toggle("open");
 $("#homeBtn").onclick=()=>go("home");
 $("#langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("mizan-lang",lang);render()};
@@ -3055,7 +3360,7 @@ function dimensionPL(journal,accounts,key,month,branches,dimensions){
  const map={};
  (journal||[]).forEach(j=>{if(month&&!String(j.date).startsWith(month))return;
   (j.lines||[]).forEach(l=>{const ty=typeOf[l.acc];if(ty!=="income"&&ty!=="expense")return;
-   const id=key==="branch"?j.branch:((l.dims||{})[key]||"");
+   const id=key==="branch"?(l.branch||j.branch):((l.dims||{})[key]||"");
    const r=map[id]=map[id]||{id,label:labelOf(id),income:0,expense:0,net:0};
    if(ty==="income")r.income+= (+l.credit||0)-(+l.debit||0);else r.expense+=(+l.debit||0)-(+l.credit||0)})});
  return Object.values(map).map(r=>({...r,income:Math.round(r.income*100)/100,expense:Math.round(r.expense*100)/100,
@@ -3838,7 +4143,7 @@ function migratePhase14(st){st.accounts=st.accounts||[];
  if(!(+st.budgetSettings.alertPct>=0))st.budgetSettings.alertPct=10;
  st.budgetSettings.alertPct=round2(st.budgetSettings.alertPct);
  st.seq=st.seq||{};st.seq.budget=st.seq.budget||(st.budgets.length+1);
- st.phase14=true;return st}
+ st.phase14=true;return migratePhase15(st)}
 function budgetAccounts(accounts){return (accounts||[]).filter(a=>a.type==="income"||a.type==="expense")}
 function validateBudgetLine(line,accounts,branches){const e=[];line=line||{};
  const acc=(accounts||[]).find(a=>a.code===line.account);
@@ -3866,8 +4171,7 @@ function budgetForMonth(budgets,account,branch,month){
 function budgetActual(journal,account,type,branch,fromMonth,toMonth){let s=0;
  (journal||[]).forEach(j=>{const m=String(j.date||"").slice(0,7);
   if(fromMonth&&m<fromMonth)return;if(toMonth&&m>toMonth)return;
-  if(branch&&branch!=="all"&&j.branch!==branch)return;
-  (j.lines||[]).forEach(l=>{if(l.acc===account)
+  (j.lines||[]).forEach(l=>{if(l.acc===account&&(!branch||branch==="all"||(l.branch||j.branch)===branch))
    s+=(type==="income"?(+l.credit||0)-(+l.debit||0):(+l.debit||0)-(+l.credit||0))})});
  return round2(s)}
 function budgetVariance(budget,actual,type){const b=round2(budget),a=round2(actual);
@@ -3958,6 +4262,131 @@ function budgetSheetRows(budgets,journal,accounts,branch,month,threshold,scopeLa
    r.status==="favorable"?"مفضل Favorable":r.status==="unfavorable"?"غير مفضل Unfavorable":"على الموازنة On target",
    r.alert?r.alertReasons.join("|"):"",y.ytdBudget,y.ytdActual,y.fullYearBudget,y.forecast,y.runRate]})}
 
+/* Phase 15 pure logic: recurring journal templates + approval workflow */
+function recurringTotals(lines){let d=0,c=0;(lines||[]).forEach(l=>{d+=+l.debit||0;c+=+l.credit||0});
+ d=round2(d);c=round2(c);return{debit:d,credit:c,diff:round2(d-c),balanced:d>0&&Math.abs(d-c)<=0.01}}
+function recurringLineClean(l){l=l||{};const dims=l.dims||{};
+ return{account:String(l.account||""),debit:round2(Math.max(0,+l.debit||0)),
+ credit:round2(Math.max(0,+l.credit||0)),branch:String(l.branch||""),
+ dims:{channel:String(dims.channel||""),project:String(dims.project||""),
+ costCenter:String(dims.costCenter||"")},description:String(l.description||"")}}
+function validateRecurringTemplate(tpl,accounts,branches){const e=[];tpl=tpl||{};
+ if(!String(tpl.name||"").trim())e.push("name");
+ if(tpl.schedule!=="monthly"&&tpl.schedule!=="quarterly")e.push("schedule");
+ if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(tpl.startMonth||""))e.push("startMonth");
+ const lines=Array.isArray(tpl.lines)?tpl.lines:[];
+ if(lines.length<2)e.push("lines");
+ lines.forEach(l=>{const x=recurringLineClean(l);
+  if(!(accounts||[]).some(a=>a.code===x.account))e.push("account");
+  if(!(branches||[]).some(b=>b.id===x.branch))e.push("branch");
+  if((x.debit>0)===(x.credit>0))e.push("lineAmount")});
+ const t=recurringTotals(lines);
+ if(t.debit<=0||t.credit<=0)e.push("zero");
+ else if(Math.abs(t.diff)>0.01)e.push("unbalanced");
+ return[...new Set(e)]}
+function recurringMonthsDiff(fromMonth,toMonth){
+ const[a,b]=String(fromMonth).split("-").map(Number);
+ const[c,d]=String(toMonth).split("-").map(Number);return(c-a)*12+(d-b)}
+function recurringDue(tpl,period){if(!tpl||tpl.active===false)return false;
+ if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(period||""))return false;
+ if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(tpl.startMonth||""))return false;
+ const diff=recurringMonthsDiff(tpl.startMonth,period);if(diff<0)return false;
+ return tpl.schedule==="monthly"||(tpl.schedule==="quarterly"&&diff%3===0)}
+function recurringKey(templateId,period){return String(templateId)+"|"+String(period)}
+function generateRecurringDrafts(store,period,preparer,makeId,now,accounts,branches){
+ store=store||{};store.recurringTemplates=store.recurringTemplates||[];
+ store.recurringDrafts=store.recurringDrafts||[];
+ store.recurringGeneratedKeys=store.recurringGeneratedKeys||[];
+ const created=[],skipped=[];const who=String(preparer||"").trim();
+ if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(period||""))return{created,skipped,error:"period"};
+ if(!who)return{created,skipped,error:"preparer"};
+ store.recurringTemplates.forEach(tpl=>{
+  if(tpl.active===false){skipped.push({templateId:tpl.id,reason:"inactive"});return}
+  if(!recurringDue(tpl,period)){skipped.push({templateId:tpl.id,reason:"notDue"});return}
+  if(accounts&&branches&&validateRecurringTemplate(tpl,accounts,branches).length){
+   skipped.push({templateId:tpl.id,reason:"invalid"});return}
+  const key=recurringKey(tpl.id,period);
+  if(store.recurringGeneratedKeys.includes(key)
+   ||store.recurringDrafts.some(d=>d.templateId===tpl.id&&d.period===period)){
+   skipped.push({templateId:tpl.id,reason:"duplicate"});return}
+  const draft={id:makeId?makeId():"RD-"+Math.random().toString(36).slice(2,8),
+   templateId:tpl.id,templateName:tpl.name,period,date:monthEndIso(period),
+   memo:tpl.name+" — "+period,lines:(tpl.lines||[]).map(recurringLineClean),
+   preparer:who,status:"draft",approver:"",approvedAt:"",rejectReason:"",
+   rejectedBy:"",journalId:"",generatedAt:now||"",postedAt:""};
+  store.recurringDrafts.unshift(draft);store.recurringGeneratedKeys.push(key);
+  created.push(draft)});
+ return{created,skipped,error:""}}
+function recurringNameKey(s){return String(s||"").trim().toLowerCase()}
+function approveRecurringDraft(draft,approver,now){if(!draft)return{ok:false,error:"notFound"};
+ if(draft.status!=="draft")return{ok:false,error:"notDraft"};
+ const who=String(approver||"").trim();if(!who)return{ok:false,error:"approver"};
+ if(recurringNameKey(who)===recurringNameKey(draft.preparer))
+  return{ok:false,error:"sameAsPreparer"};
+ draft.status="approved";draft.approver=who;draft.approvedAt=now||"";
+ draft.rejectReason="";draft.rejectedBy="";return{ok:true,error:""}}
+function rejectRecurringDraft(draft,by,reason,now){if(!draft)return{ok:false,error:"notFound"};
+ if(draft.status!=="draft"&&draft.status!=="approved")return{ok:false,error:"notOpen"};
+ const who=String(by||"").trim();if(!who)return{ok:false,error:"approver"};
+ if(recurringNameKey(who)===recurringNameKey(draft.preparer))
+  return{ok:false,error:"sameAsPreparer"};
+ if(!String(reason||"").trim())return{ok:false,error:"reason"};
+ draft.status="rejected";draft.rejectedBy=who;
+ draft.rejectReason=String(reason).trim();draft.approver="";draft.approvedAt="";
+ return{ok:true,error:""}}
+function canPostRecurringDraft(draft,locks){const e=[];if(!draft)return["notFound"];
+ if(draft.status!=="approved")e.push("notApproved");
+ if(!recurringTotals(draft.lines).balanced)e.push("unbalanced");
+ if(isPeriodLocked(locks||[],draft.date))e.push("periodLocked");return e}
+function markRecurringPosted(draft,journalId,now){draft.status="posted";
+ draft.journalId=journalId;draft.postedAt=now||"";return draft}
+function migratePhase15(st){st.accounts=st.accounts||[];st.branches=st.branches||[];
+ const cleanLines=ls=>(Array.isArray(ls)?ls:[]).map(recurringLineClean).filter(l=>l.account);
+ st.recurringTemplates=(Array.isArray(st.recurringTemplates)?st.recurringTemplates:[])
+  .filter(x=>x&&String(x.name||"").trim()).map((x,i)=>({id:x.id||("RT-M"+(i+1)),
+   name:String(x.name),description:String(x.description||""),
+   schedule:x.schedule==="quarterly"?"quarterly":"monthly",
+   startMonth:/^\d{4}-(0[1-9]|1[0-2])$/.test(x.startMonth||"")?x.startMonth:"2027-01",
+   active:x.active!==false,createdBy:String(x.createdBy||""),lines:cleanLines(x.lines)}));
+ st.recurringDrafts=(Array.isArray(st.recurringDrafts)?st.recurringDrafts:[])
+  .filter(x=>x&&x.templateId&&/^\d{4}-(0[1-9]|1[0-2])$/.test(x.period||""))
+  .map((x,i)=>({id:x.id||("RD-M"+(i+1)),templateId:String(x.templateId),
+   templateName:String(x.templateName||""),period:x.period,
+   date:x.date||monthEndIso(x.period),memo:String(x.memo||""),
+   lines:cleanLines(x.lines),preparer:String(x.preparer||""),
+   status:["draft","approved","rejected","posted"].includes(x.status)?x.status:"draft",
+   approver:String(x.approver||""),approvedAt:String(x.approvedAt||""),
+   rejectReason:String(x.rejectReason||""),rejectedBy:String(x.rejectedBy||""),
+   journalId:String(x.journalId||""),generatedAt:String(x.generatedAt||""),
+   postedAt:String(x.postedAt||"")}));
+ const keys=new Set((Array.isArray(st.recurringGeneratedKeys)
+  ?st.recurringGeneratedKeys:[]).map(String));
+ st.recurringDrafts.forEach(d=>keys.add(recurringKey(d.templateId,d.period)));
+ st.recurringGeneratedKeys=[...keys];
+ st.seq=st.seq||{};st.seq.rt=st.seq.rt||(st.recurringTemplates.length+1);
+ st.seq.rdraft=st.seq.rdraft||(st.recurringDrafts.length+1);
+ st.phase15=true;return st}
+const RECURRING_EXPORT_HEAD=["النوع Kind","الرقم ID","القالب Template",
+ "الجدول او الفترة Schedule/Period","الحالة Status","الحساب Account","الفرع Branch",
+ "مدين Debit","دائن Credit","المعد Preparer","المعتمد Approver","القيد Journal",
+ "بيان السطر Line description","ملحوظة Note"];
+function recurringSheetRows(templates,drafts,accounts,branches){
+ const accLabel=code=>{const a=(accounts||[]).find(x=>x.code===code);
+  return a?a.code+" — "+a.name:code};
+ const brLabel=id=>{const b=(branches||[]).find(x=>x.id===id);return b?b.name:id};
+ const rows=[];
+ (templates||[]).forEach(tpl=>(tpl.lines||[]).forEach(l=>rows.push(
+  ["Template قالب",tpl.id,tpl.name,tpl.schedule+" from "+tpl.startMonth,
+   tpl.active===false?"inactive موقوف":"active نشط",accLabel(l.account),
+   brLabel(l.branch),+l.debit||0,+l.credit||0,tpl.createdBy||"","","",
+   l.description||"",tpl.description||""])));
+ (drafts||[]).forEach(d=>(d.lines||[]).forEach(l=>rows.push(
+  ["Draft مسودة",d.id,d.templateName||d.templateId,d.period,d.status,
+   accLabel(l.account),brLabel(l.branch),+l.debit||0,+l.credit||0,
+   d.preparer||"",d.approver||d.rejectedBy||"",d.journalId||"",
+   l.description||"",d.rejectReason||""])));
+ return rows}
+
 //PURE-END
 function today(){return new Date().toISOString().slice(0,10)}
 function wsKey(id){return "mizan-ws-data-"+id}
@@ -3975,7 +4404,7 @@ function emptyState(company,currency,branchNames){const s=seed();
  return{company:company||"شركتي",currency:currency||"EGP",vat:14,
  branches:(branchNames&&branchNames.length?branchNames:["الفرع الرئيسي"]).map((n,i)=>({id:"b"+(i+1),name:n})),
  accounts:s.accounts,journal:[],invoices:[],bills:[],customers:[],suppliers:[],items:[],employees:[],
- advances:[],deductions:{},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],schedules:[],dimensions:{channels:[],projects:[],costCenters:[]},phase2:true,phase3:true,phase4:true,purchaseOrders:[],goodsReceipts:[],matchSettings:{priceTolPct:2,priceTolAmt:500,qtyTol:0},salesOrders:[],deliveryNotes:[],quotations:[],supplierQuotes:[],priceLists:[],pricingRules:[],returns:[],creditSettings:{mode:"warn",includeOrders:true,overdueBlock:false,companyLimit:0,groupLimits:{}},paymentTerms:defaultPaymentTerms(),reminderSettings:{levels:[-5,0,3,14,30],enabled:true},reminderLog:[],purchaseReturns:[],fixedAssets:[],depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},budgets:[],budgetSettings:{alertPct:10},phase12:true,phase13:true,phase14:true,seq:{inv:1000,bill:500,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:1,grn:1,so:1,dn:1,qt:1,sqt:1,pl:1,pr:1,rma:1,pt:100,prt:1,rem:1,asset:1,deprun:1,budget:1},lastBackup:""}}
+ advances:[],deductions:{},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],schedules:[],dimensions:{channels:[],projects:[],costCenters:[]},phase2:true,phase3:true,phase4:true,purchaseOrders:[],goodsReceipts:[],matchSettings:{priceTolPct:2,priceTolAmt:500,qtyTol:0},salesOrders:[],deliveryNotes:[],quotations:[],supplierQuotes:[],priceLists:[],pricingRules:[],returns:[],creditSettings:{mode:"warn",includeOrders:true,overdueBlock:false,companyLimit:0,groupLimits:{}},paymentTerms:defaultPaymentTerms(),reminderSettings:{levels:[-5,0,3,14,30],enabled:true},reminderLog:[],purchaseReturns:[],fixedAssets:[],depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},budgets:[],budgetSettings:{alertPct:10},recurringTemplates:[],recurringDrafts:[],recurringGeneratedKeys:[],phase12:true,phase13:true,phase14:true,phase15:true,seq:{inv:1000,bill:500,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:1,grn:1,so:1,dn:1,qt:1,sqt:1,pl:1,pr:1,rma:1,pt:100,prt:1,rem:1,asset:1,deprun:1,budget:1,rt:1,rdraft:1},lastBackup:""}}
 function unlocked(id){return sessionStorage.getItem("mizan-unlocked-"+id)==="1"}
 function switchWs(id){const w=WS.find(x=>x.id===id);if(!w)return;
  if(w.pin&&!unlocked(id)){const pin=prompt(lang==="ar"?"أدخل الرقم السري المحلي لهذه المساحة:":"Enter this workspace local PIN:");
@@ -4005,7 +4434,7 @@ function payAcc(){const el=$("#payMethod");return el?el.value:"1020"}
 function download(name,content,type){const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain;charset=utf-8"}));a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-function exportBackup(){const payload={app:"mizan-erp",version:14,exportedAt:new Date().toISOString(),
+function exportBackup(){const payload={app:"mizan-erp",version:15,exportedAt:new Date().toISOString(),
  workspace:WS.find(w=>w.id===activeWs),data:S};
  download("mizan-backup-"+wsName().replace(/[^\w؀-ۿ-]+/g,"-")+"-"+today()+".json",
   JSON.stringify(payload,null,2),"application/json");
@@ -4173,7 +4602,7 @@ function exportSheets(only){const o={branch:branchF,month:monthF},p=pl(o);
  {name:"Trial Balance ميزان",head:["الحساب Account","مدين Debit","دائن Credit"],
   rows:S.accounts.map(a=>{const b=bal(a.code);return[a.code+" "+a.name,b>0?b:0,b<0?-b:0]})},
  {name:"Journal القيود",head:["رقم","التاريخ","الفرع","البيان","الحساب","مدين","دائن"],
-  rows:S.journal.flatMap(j=>j.lines.map(l=>[j.id,j.date,brName(j.branch),j.memo,accName(l.acc),l.debit,l.credit]))},
+  rows:S.journal.flatMap(j=>j.lines.map(l=>[j.id,j.date,brName(l.branch||j.branch),j.memo,accName(l.acc),l.debit,l.credit]))},
  {name:"Sales المبيعات",head:["رقم","التاريخ","الاستحقاق","الحالة","العميل","الفرع","قبل الضريبة","خصم","ضريبة","الإجمالي","المحصل","مرتجع","المفتوح"],
   rows:S.invoices.map(i=>[i.id,i.date,i.due||i.date,docPayStatus(i),custName(i.cust),brName(i.branch),i.net??i.total,i.discount||0,i.tax||0,i.total,i.paid,i.returned||0,docOpen(i)])},
  {name:"Purchases المشتريات",head:["رقم","التاريخ","الاستحقاق","الحالة","المورد","الفرع","قبل الضريبة","خصم","ضريبة","الإجمالي","المدفوع","مرتجع","المفتوح"],
@@ -4273,6 +4702,8 @@ function exportSheets(only){const o={branch:branchF,month:monthF},p=pl(o);
  {name:"Budget vs Actual موازنة وفعلي",head:BUDGET_EXPORT_HEAD,
    rows:budgetSheetRows(S.budgets||[],S.journal,S.accounts,branchF,budgetEffMonth(),
     (S.budgetSettings||{}).alertPct,branchF==="all"?"كل الفروع مجمعة All branches combined":brName(branchF))},
+ {name:"Recurring قيود متكررة",head:RECURRING_EXPORT_HEAD,
+  rows:recurringSheetRows(S.recurringTemplates||[],S.recurringDrafts||[],S.accounts,S.branches)},
  {name:"Inventory المخزون",head:["الكود","الصنف","الوحدة","الكمية","التكلفة","القيمة","الحد الأدنى"],
   rows:S.items.map(i=>[i.code,i.name,i.unit,i.qty,i.cost,i.qty*i.cost,i.min])},
  {name:"Cust Aging أعمار عملاء",head:["الفئة Bucket","المبلغ Amount"],rows:agingRows(S.invoices)},

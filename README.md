@@ -13,6 +13,14 @@ An original, integrated, **local-first ERP web application usable for real work*
 
 > Designed by **Ahmed Ezzat Ahmed** (accountant — financial reporting, restaurant P&L, revenue reconciliation & Excel systems, Cairo & Remote). This is an original system: it is **not Odoo**, uses no Odoo code/branding/design, and makes **no claim of Odoo experience**. Built with AI assistance. The **Demo | تجريبي** workspace uses fully fictional SAMPLE data; create your own workspace for real data.
 
+## Phase 15 expansion (2026-12-29) | توسعة المرحلة الخامسة عشرة
+
+- **Recurring journal templates قوالب قيود متكررة** — a new Recurring & Approval module in the launcher and sidebar. A template has a name, description, monthly or quarterly schedule, a start month, active or inactive status, and balanced lines: each line carries its own account from the chart, debit or credit amount, branch, channel / project / cost-center dimensions and a line description. A template saves only with at least two lines, valid accounts and branches, one positive side per line, and total debit equal to total credit over zero. The form shows the running debit, credit and difference while typing.
+- **Schedule rule قاعدة الجدول** — monthly templates are due every month from the start month. Quarterly templates are due every 3 months counted from that same start month, so a January start falls in January, April, July and October, while a February start falls in February, May, August and November. Inactive templates never generate.
+- **Generate drafts توليد مسودات** — choosing a period and a preparer name generates draft journal entries, dated the last day of the period, from the active templates due in that period. Generation posts nothing. Each draft snapshots the template lines at generation time, so editing a template later never changes a draft that already exists. The same template and the same period cannot generate twice, even after a rejection; the screen reports how many drafts were created and how many were blocked as duplicates, not due, inactive or invalid.
+- **Approval workflow دورة الاعتماد** — a draft must be approved under a name different from the preparer who generated it before it can post, and it can be rejected, also under a different name, only with a written reason. Only approved drafts post. Posting respects the period lock: a locked period blocks posting with a clear message until the lock is opened with a documented reason. The posted journal entry keeps its template id, period and draft id, and each line keeps its own branch and dimensions, so branch balances, budget actuals and dimension profit follow the line branch. Template create, edit and delete, generation, approval, rejection and posting all write to the existing audit log.
+- **Seed, migration and export** — the Demo workspace seeds two SAMPLE templates using existing chart accounts: a monthly rent accrual (Dr 5030 ايجارات / Cr 2050 مصروفات مستحقة) and a quarterly insurance amortisation (Dr 5060 مصروفات أخرى / Cr 1060 مصروفات مدفوعة مقدما), both starting January 2027 with no drafts generated yet. An empty workspace starts with no templates and on-screen guidance. Phase 1-14 workspaces and older backups migrate automatically (templates, drafts and generated keys start empty), existing data preserved. Backup format is now version 15; older backups still restore and migrate, and backups include templates, drafts and generated keys. Excel export gained a Recurring sheet listing template lines and generated draft lines with their status, preparer, approver and journal link, in both the ExcelJS workbook and the offline fallback. This is a local-first template and approval aid designed by an accountant; it makes no claim about any other product and the Demo data stays fictional SAMPLE data.
+
 ## Phase 14 expansion (2026-12-29) | توسعة المرحلة الرابعة عشرة
 
 - **Budget vs actual موازنة وفعلي** — a new Budget module in the launcher and sidebar. Monthly budget lines per income or expense account from the chart of accounts and per branch, or one combined all-branches line, with add, edit and delete. Writing the same account, branch and month again updates the existing line instead of duplicating it. Bulk fill writes the same amount across the 12 months of a year, and copy-month copies every line of a month to another month, overwriting the same account and branch in the target.
@@ -142,9 +150,10 @@ An original, integrated, **local-first ERP web application usable for real work*
 7. **HR & Payroll الموارد البشرية والرواتب** — employees, cross-branch advances, deductions, net pay, payslip.
 8. **Reports التقارير** — branch P&L, sales vs collections, expenses, formatted Excel/CSV export + print.
 9. **Budget vs Actual الموازنة والفعلي** — monthly budgets by account and branch, live journal actuals, variance and alerts, YTD and year-end forecasts.
-10. **Smart Import الاستيراد الذكي** — see above.
-11. **Setup & Learn الاعداد والتعليم** — guided setup, opening balances sheet, Arabic lessons.
-12. **Settings الإعدادات** — company, branches, currency, VAT, workspaces, backup/restore, cloud-coming-soon notice.
+10. **Recurring & Approval قيود متكررة واعتماد** — monthly/quarterly journal templates, period draft generation with duplicate block, approval by a different name, rejection with reason, period-lock-aware posting.
+11. **Smart Import الاستيراد الذكي** — see above.
+12. **Setup & Learn الاعداد والتعليم** — guided setup, opening balances sheet, Arabic lessons.
+13. **Settings الإعدادات** — company, branches, currency, VAT, workspaces, backup/restore, cloud-coming-soon notice.
 
 ## Features
 

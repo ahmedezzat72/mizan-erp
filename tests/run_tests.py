@@ -79,7 +79,7 @@ for phrase in ["migratePhase2","docOpen","docPayStatus","allocateOldest","agingB
     check(f"phase2: {phrase}", phrase in html or phrase in readme)
 check("no silent delete of posted (guard)", 'doc.state!=="draft"' in html)
 check("draft delete only", "data-deldraft" in html and "حذف مسودة" in html)
-check("backup version 14 (old restores migrate)", 'version:14' in html)
+check("backup version 15 (old restores migrate)", 'version:15' in html)
 check("import creates allocations", html.count("allocations:[{docId:id,amount:paidAmt}]")==1)
 
 
@@ -221,7 +221,7 @@ for phrase in ["migratePhase14","budgets","budgetSettings","budgetAccounts","val
                "budgetForm","budgetBulkForm","budgetCopyForm","budgetSettingsForm","budgetMonthInput",
                "data-budgetedit","data-budgetdel","budgetXlsxBtn","الموازنة والفعلي","كل الفروع مجمعة",
                "تنبيهات الفرق","من اول السنة وتوقع نهاية السنة","تعبئة جماعية","نسخ شهر لشهر تاني",
-               "المرحلة 14","Phase 14","Budget vs Actual موازنة وفعلي","version:14","budPlan"]:
+               "المرحلة 14","Phase 14","Budget vs Actual موازنة وفعلي","version 14","budPlan"]:
     check(f"phase14: {phrase}", phrase in html or phrase in readme)
 check("budget module in launcher/sidebar/views", '["budget","🎯"' in html and "budget:vBudget" in html
       and "budget:" in html)
@@ -237,6 +237,40 @@ if _p14ui and _p14pure and _p14readme:
     check("phase14 arabic has no shadda", "ّ" not in _p14all)
     check("phase14 no salary/place/hours claims",
           all(x not in _p14all for x in ["Shebin", "salary", "5 hours", "شبين"]))
+
+
+# --- phase 15: recurring journal templates + approval workflow ---
+for phrase in ["migratePhase15","recurringTemplates","recurringDrafts","recurringGeneratedKeys",
+               "recurringTotals","validateRecurringTemplate","recurringDue","recurringKey",
+               "generateRecurringDrafts","approveRecurringDraft","rejectRecurringDraft",
+               "canPostRecurringDraft","markRecurringPosted","recurringSheetRows",
+               "RECURRING_EXPORT_HEAD","vRecurring","bindPhase15","recurringForm",
+               "recurringGenForm","recurringAddLine","recurringXlsxBtn","data-rtapprove",
+               "data-rtreject","data-rtpost","data-rtedit","data-rtdel","data-rttoggle",
+               "قيود متكررة واعتماد","المرحلة 15","Phase 15","Recurring قيود متكررة",
+               "version:15","recurringTemplateCreate","recurringTemplateEdit",
+               "recurringTemplateDelete","recurringGenerate","recurringApprove",
+               "recurringReject","recurringPost","RT-1","RT-2","استحقاق ايجار شهري SAMPLE",
+               "اطفاء تامين ربع سنوي SAMPLE"]:
+    check(f"phase15: {phrase}", phrase in html or phrase in readme)
+check("recurring module in launcher/sidebar/views", '["recurring","🔁"' in html
+      and "recurring:vRecurring" in html and "bindPhase15()" in html)
+check("empty workspace recurring empty",
+      "recurringTemplates:[],recurringDrafts:[],recurringGeneratedKeys:[]" in html)
+check("recurring sheet name fits Excel 31", len("Recurring قيود متكررة") <= 31)
+check("duplicate generation wording", "لا يتولد مرتين" in html)
+check("approver differs wording phase15", "باسم مختلف عن المعد" in html)
+check("quarterly cycle documented", "كل 3 شهور من شهر البداية" in html
+      and "every 3 months counted from that same start month" in readme)
+_p15ui = re.search(r"Phase 15: recurring journal templates(.*?)function docList", html, re.S)
+_p15pure = re.search(r"Phase 15 pure logic(.*?)//PURE-END", html, re.S)
+_p15readme = re.search(r"## Phase 15 expansion(.*?)## Phase 14 expansion", readme, re.S)
+check("phase15 sections found", bool(_p15ui and _p15pure and _p15readme))
+if _p15ui and _p15pure and _p15readme:
+    _p15all = _p15ui.group(1) + _p15pure.group(1) + _p15readme.group(1)
+    check("phase15 arabic has no shadda", "ّ" not in _p15all)
+    check("phase15 no salary/place/hours claims",
+          all(x not in _p15all for x in ["Shebin", "salary", "5 hours", "شبين"]))
 
 
 # --- logic checks via Node on pure functions ---
@@ -795,6 +829,133 @@ assert("export sheet month and ytd values", shInc[5]===160000&&shInc[6]===170000
  &&shInc[8]===6.25&&shInc[10]===""&&shInc[11]===250000&&shInc[12]===270000
  &&shInc[13]===250000&&shInc[14]===270000&&shInc[15]===270000);
 assert("export sheet alert reasons", shExp[10]==="pct|exceeded"&&shExp[9].includes("Unfavorable"));
+
+const acc15=[{code:"5030",name:"rent",type:"expense"},{code:"2050",name:"accrued",type:"liab"},
+ {code:"5060",name:"other",type:"expense"},{code:"1060",name:"prepaid",type:"asset"},
+ {code:"4010",name:"sales",type:"income"}];
+const br15=[{id:"b1",name:"Main"},{id:"b2",name:"Second"}];
+const rent15={id:"RT-1",name:"Rent accrual",schedule:"monthly",startMonth:"2027-01",active:true,
+ lines:[{account:"5030",debit:22000,credit:0,branch:"b1",dims:{costCenter:"cc1"},description:"rent"},
+        {account:"2050",debit:0,credit:22000,branch:"b1",dims:{},description:"accrued"}]};
+const ins15={id:"RT-2",name:"Insurance",schedule:"quarterly",startMonth:"2027-01",active:true,
+ lines:[{account:"5060",debit:6000,credit:0,branch:"b2",dims:{},description:"insurance"},
+        {account:"1060",debit:0,credit:6000,branch:"b2",dims:{},description:"prepaid"}]};
+assert("recurring totals balanced", recurringTotals(rent15.lines).balanced
+ &&recurringTotals(rent15.lines).debit===22000&&recurringTotals(rent15.lines).diff===0);
+assert("validate template ok", validateRecurringTemplate(rent15,acc15,br15).length===0);
+assert("validate unbalanced blocked", validateRecurringTemplate(
+ {...rent15,lines:[rent15.lines[0],{...rent15.lines[1],credit:21000}]},acc15,br15).includes("unbalanced"));
+assert("validate one line blocked", validateRecurringTemplate(
+ {...rent15,lines:[rent15.lines[0]]},acc15,br15).includes("lines"));
+assert("validate bad account and branch blocked", validateRecurringTemplate(
+ {...rent15,lines:[{account:"9999",debit:5,credit:0,branch:"b9"},
+  {account:"2050",debit:0,credit:5,branch:"b1"}]},acc15,br15).join(",")==="account,branch");
+assert("validate both sides and zero blocked", validateRecurringTemplate(
+ {...rent15,lines:[{account:"5030",debit:5,credit:5,branch:"b1"},
+  {account:"2050",debit:0,credit:0,branch:"b1"}]},acc15,br15).includes("lineAmount")
+ &&validateRecurringTemplate({...rent15,lines:[
+  {account:"5030",debit:0,credit:0,branch:"b1"},
+  {account:"2050",debit:0,credit:0,branch:"b1"}]},acc15,br15).includes("zero"));
+assert("monthly due from start month", !recurringDue(rent15,"2026-12")
+ &&recurringDue(rent15,"2027-01")&&recurringDue(rent15,"2027-02")&&recurringDue(rent15,"2028-06"));
+assert("quarterly due jan apr jul oct", recurringDue(ins15,"2027-01")
+ &&!recurringDue(ins15,"2027-02")&&!recurringDue(ins15,"2027-03")
+ &&recurringDue(ins15,"2027-04")&&recurringDue(ins15,"2027-07")
+ &&recurringDue(ins15,"2027-10")&&recurringDue(ins15,"2028-01"));
+assert("quarterly cycle follows start month",
+ recurringDue({...ins15,startMonth:"2027-02"},"2027-05")
+ &&!recurringDue({...ins15,startMonth:"2027-02"},"2027-04"));
+assert("inactive template never due", !recurringDue({...rent15,active:false},"2027-01"));
+let seq15=1;const store15={recurringTemplates:[JSON.parse(JSON.stringify(rent15)),
+ JSON.parse(JSON.stringify(ins15)),{...JSON.parse(JSON.stringify(rent15)),id:"RT-3",active:false}],
+ recurringDrafts:[],recurringGeneratedKeys:[]};
+const gen15=generateRecurringDrafts(store15,"2027-04","Preparer A",
+ ()=>"RD-"+(seq15++),"2027-04-01",acc15,br15);
+assert("generate creates due drafts only", gen15.created.length===2
+ &&gen15.skipped.length===1&&gen15.skipped[0].reason==="inactive"
+ &&store15.recurringDrafts.length===2&&store15.recurringGeneratedKeys.length===2);
+const draft15=gen15.created.find(d=>d.templateId==="RT-1");
+assert("draft snapshot status date preparer", draft15.status==="draft"
+ &&draft15.date==="2027-04-30"&&draft15.period==="2027-04"
+ &&draft15.preparer==="Preparer A"&&draft15.journalId==="");
+const genDup=generateRecurringDrafts(store15,"2027-04","Preparer A",
+ ()=>"RD-"+(seq15++),"2027-04-02",acc15,br15);
+assert("duplicate generation blocked", genDup.created.length===0
+ &&genDup.skipped.filter(x=>x.reason==="duplicate").length===2
+ &&store15.recurringDrafts.length===2);
+const genMay=generateRecurringDrafts(store15,"2027-05","Preparer A",
+ ()=>"RD-"+(seq15++),"2027-05-01",acc15,br15);
+assert("next month monthly due quarterly not", genMay.created.length===1
+ &&genMay.created[0].templateId==="RT-1"
+ &&genMay.skipped.some(x=>x.templateId==="RT-2"&&x.reason==="notDue"));
+store15.recurringTemplates[0].lines[0].debit=99999;
+assert("template edit does not change draft", draft15.lines[0].debit===22000);
+assert("generate needs preparer and period",
+ generateRecurringDrafts(store15,"2027-06","",null,"",acc15,br15).error==="preparer"
+ &&generateRecurringDrafts(store15,"2027-13","Preparer A",null,"",acc15,br15).error==="period");
+assert("approve same preparer blocked",
+ approveRecurringDraft(draft15," preparer a ").error==="sameAsPreparer"
+ &&draft15.status==="draft");
+assert("post before approval blocked",
+ canPostRecurringDraft(draft15,[]).includes("notApproved"));
+assert("approve different name ok", approveRecurringDraft(draft15,"Approver B","2027-04-30").ok
+ &&draft15.status==="approved"&&draft15.approver==="Approver B");
+assert("approve twice blocked", approveRecurringDraft(draft15,"Approver C").error==="notDraft");
+assert("approved draft can post unlocked", canPostRecurringDraft(draft15,[]).length===0);
+assert("period lock blocks posting", canPostRecurringDraft(draft15,
+ [{month:"2027-04",active:true}]).includes("periodLocked")
+ &&canPostRecurringDraft(draft15,[{month:"2027-04",active:false}]).length===0);
+const draftIns=gen15.created.find(d=>d.templateId==="RT-2");
+assert("reject needs reason and different name",
+ rejectRecurringDraft(draftIns,"Approver B","").error==="reason"
+ &&rejectRecurringDraft(draftIns,"Preparer A","wrong").error==="sameAsPreparer"
+ &&draftIns.status==="draft");
+assert("reject with reason ok", rejectRecurringDraft(draftIns,"Approver B","wrong amount").ok
+ &&draftIns.status==="rejected"&&draftIns.rejectReason==="wrong amount");
+assert("rejected draft cannot post or regenerate",
+ canPostRecurringDraft(draftIns,[]).includes("notApproved")
+ &&generateRecurringDrafts(store15,"2027-04","Preparer A",null,"",acc15,br15)
+   .skipped.some(x=>x.templateId==="RT-2"&&x.reason==="duplicate"));
+markRecurringPosted(draft15,"JE-900","2027-04-30");
+assert("mark posted links journal", draft15.status==="posted"&&draft15.journalId==="JE-900");
+const jr15=[{id:"JE-900",date:draft15.date,branch:"b1",memo:draft15.memo,
+ recurringTemplateId:draft15.templateId,recurringPeriod:draft15.period,
+ lines:draft15.lines.map(l=>({acc:l.account,debit:l.debit,credit:l.credit,
+  branch:l.branch,dims:l.dims}))}];
+const td15=jr15.flatMap(j=>j.lines).reduce((s,l)=>s+l.debit,0);
+const tc15=jr15.flatMap(j=>j.lines).reduce((s,l)=>s+l.credit,0);
+assert("posted draft balanced trial balance zero", td15===22000&&tc15===22000&&td15-tc15===0);
+const jrSplit=[{date:"2027-04-30",branch:"b1",lines:[
+ {acc:"5030",debit:10000,credit:0,branch:"b2",dims:{}},
+ {acc:"2050",debit:0,credit:10000,branch:"b1",dims:{}}]}];
+assert("line branch drives budget actual", budgetActual(jrSplit,"5030","expense","b2","2027-04","2027-04")===10000
+ &&budgetActual(jrSplit,"5030","expense","b1","2027-04","2027-04")===0
+ &&budgetActual(jrSplit,"5030","expense","all","2027-04","2027-04")===10000);
+assert("line branch drives dimension PL",
+ dimensionPL(jrSplit,acc15,"branch","2027-04",br15,{channels:[],projects:[],costCenters:[]})
+  .find(r=>r.id==="b2").expense===10000);
+const mig15=migratePhase15({accounts:acc15,branches:br15,seq:{}});
+assert("phase15 migration defaults empty", mig15.phase15
+ &&mig15.recurringTemplates.length===0&&mig15.recurringDrafts.length===0
+ &&mig15.recurringGeneratedKeys.length===0&&mig15.seq.rt===1&&mig15.seq.rdraft===1);
+const oldJournal=[{id:"JE-1",date:"2026-12-01",branch:"b1",lines:[{acc:"5030",debit:5,credit:0}]}];
+const migChain15=migratePhase14({accounts:acc15,branches:br15,seq:{},journal:oldJournal});
+assert("v14 workspace migrates to v15 data untouched", migChain15.phase14&&migChain15.phase15
+ &&migChain15.recurringTemplates.length===0&&migChain15.journal===oldJournal
+ &&migChain15.journal[0].lines[0].debit===5);
+const migKeep=migratePhase15({accounts:acc15,branches:br15,seq:{rt:9,rdraft:9},
+ recurringTemplates:[rent15],recurringDrafts:[{id:"RD-7",templateId:"RT-1",period:"2027-01",
+  lines:rent15.lines,preparer:"Preparer A",status:"approved",approver:"Approver B"}],
+ recurringGeneratedKeys:[]});
+assert("v15 backup roundtrip and keys rebuilt", migKeep.recurringTemplates.length===1
+ &&migKeep.recurringDrafts[0].status==="approved"
+ &&migKeep.recurringGeneratedKeys.includes("RT-1|2027-01")&&migKeep.seq.rt===9);
+const sheet15=recurringSheetRows([rent15],[draft15],acc15,br15);
+assert("recurring export rows shape", RECURRING_EXPORT_HEAD.length===14
+ &&sheet15.length===4&&sheet15.every(r=>r.length===RECURRING_EXPORT_HEAD.length)
+ &&sheet15[0][0].includes("Template")&&sheet15[2][0].includes("Draft")
+ &&sheet15[2][4]==="posted"&&sheet15[2][11]==="JE-900");
+
 
 assert("opening accounts BS only", openingAccounts([{code:"1010",type:"asset"},{code:"4010",type:"income"},{code:"3090",type:"equity"}]).length===1);
 """

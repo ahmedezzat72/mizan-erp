@@ -79,7 +79,7 @@ for phrase in ["migratePhase2","docOpen","docPayStatus","allocateOldest","agingB
     check(f"phase2: {phrase}", phrase in html or phrase in readme)
 check("no silent delete of posted (guard)", 'doc.state!=="draft"' in html)
 check("draft delete only", "data-deldraft" in html and "حذف مسودة" in html)
-check("backup version 15 (old restores migrate)", 'version:15' in html)
+check("backup version 16 (old restores migrate)", 'version:16' in html)
 check("import creates allocations", html.count("allocations:[{docId:id,amount:paidAmt}]")==1)
 
 
@@ -248,7 +248,7 @@ for phrase in ["migratePhase15","recurringTemplates","recurringDrafts","recurrin
                "recurringGenForm","recurringAddLine","recurringXlsxBtn","data-rtapprove",
                "data-rtreject","data-rtpost","data-rtedit","data-rtdel","data-rttoggle",
                "قيود متكررة واعتماد","المرحلة 15","Phase 15","Recurring قيود متكررة",
-               "version:15","recurringTemplateCreate","recurringTemplateEdit",
+               "recurringTemplateCreate","recurringTemplateEdit",
                "recurringTemplateDelete","recurringGenerate","recurringApprove",
                "recurringReject","recurringPost","RT-1","RT-2","استحقاق ايجار شهري SAMPLE",
                "اطفاء تامين ربع سنوي SAMPLE"]:
@@ -272,6 +272,46 @@ if _p15ui and _p15pure and _p15readme:
     check("phase15 no salary/place/hours claims",
           all(x not in _p15all for x in ["Shebin", "salary", "5 hours", "شبين"]))
 
+
+
+# --- phase 16: multi-currency, user-entered rates, settlement, revaluation ---
+for phrase in ["migratePhase16","defaultCurrencies","validateCurrency","validateFxRate",
+               "latestFxRate","fxConvertLines","fxDocTotals","docCurrency","isForeignDoc",
+               "docTotalFx","docOpenFx","fxSettlementPlan","applyFxSettlement",
+               "fxRevaluationPreview","validateFxRevaluation","applyFxRevaluation",
+               "fxExposure","fxSheetRows","FX_EXPORT_HEAD","vFx","bindPhase16",
+               "fxCurrencyForm","fxRateForm","fxSettleForm","fxRevalPreviewForm",
+               "fxRevalPostForm","fxXlsxBtn","data-fxtoggle","data-fxedit","data-fxratedel",
+               "fxDocFields","fxDocBadge","عملات اجنبية وفروق عملة","المرحلة 16","Phase 16",
+               "FX عملات اجنبية","version:16","fxCurrencyCreate","fxRateCreate",
+               "fxSettlement","fxRevaluation","INV-1003","BILL-502",
+               "SAMPLE fictional rate, not live","4030","5090","fxRevalAdj"]:
+    check(f"phase16: {phrase}", phrase in html or phrase in readme)
+check("fx module in launcher/sidebar/views", '["fx","💱"' in html
+      and "fx:vFx" in html and "bindPhase16()" in html)
+check("empty workspace fx preset currencies no rates",
+      "currencies:defaultCurrencies(),fxRates:[],fxRevaluations:[]" in html)
+check("fx sheet name fits Excel 31", len("FX عملات اجنبية") <= 31)
+check("no live feed wording", "لا توجد تغذية اسعار مباشرة" in html
+      and "no live rate feed" in readme)
+check("user enters rates wording", "كل سعر صرف يدخله المستخدم بنفسه" in html)
+check("seed sample rates labelled", html.count("SAMPLE fictional rate, not live") == 2)
+check("seed foreign docs egp totals unchanged",
+      'total:72000,paid:0,item:"i1",qty:90,currency:"USD",fxRate:48,totalFx:1500' in html
+      and 'total:34000,paid:0,currency:"EUR",fxRate:34,totalFx:1000' in html)
+check("duplicate revaluation wording", "لا يعاد تقييمهما مرتين" in html)
+check("approver differs wording phase16", "مختلف عن المعد" in html)
+check("settlement gain loss accounts wording",
+      "مكسب فروق عملة 4030" in html and "خسارة 5090" in html)
+_p16ui = re.search(r"Phase 16: multi-currency(.*?)function docList", html, re.S)
+_p16pure = re.search(r"Phase 16 pure logic(.*?)//PURE-END", html, re.S)
+_p16readme = re.search(r"## Phase 16 expansion(.*?)## Phase 15 expansion", readme, re.S)
+check("phase16 sections found", bool(_p16ui and _p16pure and _p16readme))
+if _p16ui and _p16pure and _p16readme:
+    _p16all = _p16ui.group(1) + _p16pure.group(1) + _p16readme.group(1)
+    check("phase16 arabic has no shadda", "ّ" not in _p16all)
+    check("phase16 no salary/place/hours claims",
+          all(x not in _p16all for x in ["Shebin", "salary", "5 hours", "شبين"]))
 
 # --- logic checks via Node on pure functions ---
 import shutil, subprocess, tempfile, os
@@ -956,6 +996,165 @@ assert("recurring export rows shape", RECURRING_EXPORT_HEAD.length===14
  &&sheet15[0][0].includes("Template")&&sheet15[2][0].includes("Draft")
  &&sheet15[2][4]==="posted"&&sheet15[2][11]==="JE-900");
 
+
+
+const cur16=defaultCurrencies();
+assert("preset currencies egp base", cur16.map(c=>c.code).join(",")==="EGP,USD,EUR,SAR"
+ &&cur16[0].base&&cur16[0].active&&cur16.every(c=>c.active));
+assert("validate currency ok duplicate bad",
+ validateCurrency({code:"GBP",name:"Pound"},cur16).length===0
+ &&validateCurrency({code:"USD",name:"x"},cur16).includes("duplicate")
+ &&validateCurrency({code:"US",name:""},cur16).join(",")==="code,name");
+assert("validate fx rate ok", validateFxRate(
+ {code:"USD",date:"2026-12-01",rate:50,source:"bank",enteredBy:"A"},cur16).length===0);
+assert("validate fx rate guards",
+ validateFxRate({code:"EGP",date:"2026-12-01",rate:1,source:"x",enteredBy:"A"},cur16).includes("baseCurrency")
+ &&validateFxRate({code:"USD",date:"2026-02-30",rate:0,source:"",enteredBy:""},cur16).join(",")==="date,rate,source,enteredBy"
+ &&validateFxRate({code:"GBP",date:"2026-12-01",rate:60,source:"x",enteredBy:"A"},cur16).includes("currency"));
+const rates16=[{code:"USD",date:"2026-11-18",rate:48,source:"SAMPLE",enteredBy:"SAMPLE"},
+ {code:"USD",date:"2026-12-01",rate:50,source:"user",enteredBy:"A"},
+ {code:"EUR",date:"2026-11-20",rate:34,source:"SAMPLE",enteredBy:"SAMPLE"}];
+assert("latest entered rate asof and none",
+ latestFxRate(rates16,"USD","2026-11-30")===48&&latestFxRate(rates16,"USD")===50
+ &&latestFxRate(rates16,"SAR")===null&&latestFxRate(rates16,"EGP")===1
+ &&latestFxRateEntry(rates16,"EUR").date==="2026-11-20");
+const fxLines16=[{item:"i1",description:"x",qty:10,unit:"pc",convFactor:1,stockQty:10,
+ price:20,discount:10,taxRate:14,account:"4010"}];
+const fxTot16=fxDocTotals(fxLines16,48);
+assert("fx lines scaled price discount tax rate unchanged",
+ fxTot16.totalFx===216.6&&fxTot16.total===10396.8&&fxTot16.lines[0].price===960
+ &&fxTot16.lines[0].priceFx===20&&fxTot16.lines[0].discount===480
+ &&fxTot16.lines[0].discountFx===10&&fxTot16.lines[0].taxRate===14
+ &&fxTot16.lines[0].stockQty===10);
+const docFx16={id:"INV-1003",state:"posted",currency:"USD",fxRate:48,total:72000,
+ paid:24000,returned:4800,totalFx:1500,paidFx:500,returnedFx:100,earlyDiscountFx:0,fxRevalAdj:6000};
+assert("open fx and carrying includes reval adj",
+ docOpenFx(docFx16)===900&&docOpen(docFx16)===49200&&isForeignDoc(docFx16)
+ &&docCurrency({})==="EGP"&&!isForeignDoc({currency:"EGP"}));
+const invFx16={id:"INV-FX",state:"posted",branch:"b3",currency:"USD",fxRate:48,
+ total:72000,paid:0,returned:0,totalFx:1500,paidFx:0,returnedFx:0,fxRevalAdj:0};
+const settleGain=fxSettlementPlan("customer",invFx16,500,50,"1020");
+assert("settlement customer gain balanced",
+ settleGain.ok&&settleGain.carrying===24000&&settleGain.cashEgp===25000
+ &&settleGain.gainLoss===1000&&settleGain.balanced
+ &&settleGain.lines.some(l=>l[0]==="4030"&&l[2]===1000)
+ &&settleGain.lines.some(l=>l[0]==="1030"&&l[1]===0&&l[2]===24000));
+const settleLoss=fxSettlementPlan("customer",invFx16,500,46,"1010");
+assert("settlement customer loss to 5090",
+ settleLoss.cashEgp===23000&&settleLoss.gainLoss===-1000&&settleLoss.balanced
+ &&settleLoss.lines.some(l=>l[0]==="5090"&&l[1]===1000));
+const billFx16={id:"BILL-FX",state:"posted",branch:"b2",currency:"EUR",fxRate:34,
+ total:34000,paid:0,returned:0,totalFx:1000,paidFx:0,returnedFx:0,fxRevalAdj:0};
+const settleSupGain=fxSettlementPlan("supplier",billFx16,400,32,"1020");
+assert("settlement supplier gain balanced",
+ settleSupGain.carrying===13600&&settleSupGain.cashEgp===12800
+ &&settleSupGain.gainLoss===800&&settleSupGain.balanced
+ &&settleSupGain.lines.some(l=>l[0]==="2010"&&l[1]===13600)
+ &&settleSupGain.lines.some(l=>l[0]==="4030"&&l[2]===800));
+const settleSupLoss=fxSettlementPlan("supplier",billFx16,400,36,"1020");
+assert("settlement supplier loss to 5090",
+ settleSupLoss.cashEgp===14400&&settleSupLoss.gainLoss===-800
+ &&settleSupLoss.lines.some(l=>l[0]==="5090"&&l[1]===800));
+assert("settlement guards amount rate egp draft",
+ fxSettlementPlan("customer",invFx16,1500.01,50,"1020").errors.includes("amountAboveOpen")
+ &&fxSettlementPlan("customer",invFx16,10,0,"1020").errors.includes("rate")
+ &&fxSettlementPlan("customer",{...invFx16,currency:"EGP"},10,1,"1020").errors.includes("notForeign")
+ &&fxSettlementPlan("customer",{...invFx16,state:"draft"},10,50,"1020").errors.includes("notPosted"));
+const invApply16=JSON.parse(JSON.stringify(invFx16));
+applyFxSettlement(invApply16,settleGain);
+assert("apply settlement updates paid and paidFx",
+ invApply16.paid===24000&&invApply16.paidFx===500&&docOpen(invApply16)===48000
+ &&docOpenFx(invApply16)===1000);
+const invFull16={...invFx16,paid:48000,paidFx:1000,fxRevalAdj:2000};
+const settleFull=fxSettlementPlan("customer",invFull16,500,50,"1020");
+applyFxSettlement(invFull16,settleFull);
+assert("full settlement carrying exact with reval adj closes doc",
+ settleFull.carrying===26000&&settleFull.gainLoss===-1000
+ &&docOpen(invFull16)===0&&docOpenFx(invFull16)===0);
+const revalInv16={id:"INV-R",state:"posted",branch:"b1",currency:"USD",fxRate:48,
+ total:48000,paid:0,returned:0,totalFx:1000,paidFx:0,returnedFx:0,fxRevalAdj:0};
+const revalBill16={id:"BILL-R",state:"posted",branch:"b1",currency:"USD",fxRate:48,
+ total:24000,paid:0,returned:0,totalFx:500,paidFx:0,returnedFx:0,fxRevalAdj:0};
+const pv16=fxRevaluationPreview([revalInv16],[revalBill16],"USD",50,"2026-12",[]);
+assert("revaluation preview diffs pl balanced",
+ pv16.rows.length===2&&pv16.arDiff===2000&&pv16.apDiff===1000
+ &&pv16.totalDiff===3000&&pv16.plImpact===1000&&pv16.balanced
+ &&pv16.debit===3000&&pv16.credit===3000&&pv16.date==="2026-12-31"
+ &&pv16.rows[0].openFx===1000&&pv16.rows[0].carrying===48000&&pv16.rows[0].revalued===50000);
+const pvDown16=fxRevaluationPreview([revalInv16],[revalBill16],"USD",46,"2026-12",[]);
+assert("revaluation down pl loss balanced",
+ pvDown16.arDiff===-2000&&pvDown16.apDiff===-1000&&pvDown16.plImpact===-1000
+ &&pvDown16.balanced&&pvDown16.lines.some(l=>l[0]==="5090"&&l[1]===2000)
+ &&pvDown16.lines.some(l=>l[0]==="4030"&&l[2]===1000));
+assert("revaluation validate preparer approver duplicate zero",
+ validateFxRevaluation(pv16,"Preparer A","preparer a").includes("sameAsPreparer")
+ &&validateFxRevaluation(pv16,"","").join(",")==="preparer,approver"
+ &&validateFxRevaluation(pv16,"A","B").length===0
+ &&fxRevaluationPreview([revalInv16],[],"USD",50,"2026-12",
+   [{currency:"USD",month:"2026-12",status:"posted"}]).errors.includes("duplicate")
+ &&validateFxRevaluation(fxRevaluationPreview([revalInv16],[revalBill16],"USD",48,"2026-12",[]),
+   "A","B").includes("zeroDiff"));
+applyFxRevaluation([revalInv16],[revalBill16],pv16);
+assert("apply revaluation adj in doc open",
+ revalInv16.fxRevalAdj===2000&&docOpen(revalInv16)===50000
+ &&revalBill16.fxRevalAdj===1000&&docOpen(revalBill16)===25000);
+const expInv16={id:"INV-E",state:"posted",currency:"USD",total:48000,paid:0,returned:0,
+ totalFx:1000,paidFx:0,returnedFx:0,fxRevalAdj:0};
+const expBill16={id:"BILL-E",state:"posted",currency:"USD",total:24000,paid:0,returned:0,
+ totalFx:500,paidFx:0,returnedFx:0,fxRevalAdj:0};
+const exposure16=fxExposure([expInv16],[expBill16],rates16,cur16);
+const expUsd=exposure16.find(x=>x.currency==="USD");
+const expSar=exposure16.find(x=>x.currency==="SAR");
+assert("exposure ar ap net latest unrealized",
+ expUsd.arFx===1000&&expUsd.arCarrying===48000&&expUsd.apFx===500
+ &&expUsd.apCarrying===24000&&expUsd.netFx===500&&expUsd.latestRate===50
+ &&expUsd.netValue===25000&&expUsd.unrealizedDiff===1000);
+assert("exposure no entered rate stays null",
+ expSar.latestRate===null&&expSar.netValue===null&&expSar.unrealizedDiff===null);
+const mig16=migratePhase16({accounts:[],seq:{},
+ invoices:[{id:"INV-1",state:"posted",total:1000,paid:400,returned:100}],bills:[]});
+assert("phase16 migration defaults preset no rates egp docs",
+ mig16.phase16&&mig16.currencies.length===4&&mig16.fxRates.length===0
+ &&mig16.fxRevaluations.length===0&&mig16.seq.fxRate===1&&mig16.seq.fxReval===1
+ &&mig16.accounts.some(a=>a.code==="4030"&&a.type==="income")
+ &&mig16.accounts.some(a=>a.code==="5090"&&a.type==="expense")
+ &&mig16.invoices[0].currency==="EGP"&&mig16.invoices[0].fxRate===1
+ &&mig16.invoices[0].totalFx===1000&&mig16.invoices[0].paidFx===400
+ &&mig16.invoices[0].returnedFx===100&&mig16.invoices[0].fxRevalAdj===0);
+const migKeep16=migratePhase16({
+ accounts:[{code:"4030",name:"رسوم اعادة تخزين مرتجعات",type:"income"},
+  {code:"5090",name:"مصروف اصلاح مرتجعات",type:"expense"}],
+ seq:{fxRate:9,fxReval:9},currencies:[{code:"USD",name:"dollar",symbol:"$",active:true}],
+ fxRates:[{id:"FXR-1",code:"USD",date:"2026-11-18",rate:48,source:"SAMPLE",enteredBy:"SAMPLE"},
+  {code:"USD",date:"2026-11-19",rate:0,source:"bad",enteredBy:"x"},
+  {code:"EGP",date:"2026-11-19",rate:1,source:"bad",enteredBy:"x"}],
+ invoices:[{id:"INV-1003",state:"posted",currency:"USD",fxRate:48,total:72000,paid:24000,returned:0,totalFx:1500}],
+ bills:[]});
+assert("phase16 migration preserves foreign drops invalid rates renames shared accounts",
+ migKeep16.currencies[0].code==="EGP"&&migKeep16.currencies.length===2
+ &&migKeep16.fxRates.length===1&&migKeep16.invoices[0].paidFx===500
+ &&migKeep16.accounts[0].name.includes("مكاسب فروق عملة")
+ &&migKeep16.accounts[1].name.includes("خسائر فروق عملة")
+ &&migKeep16.seq.fxRate===9);
+const migChain16=migratePhase15({accounts:[],branches:[],seq:{},journal:oldJournal});
+assert("v15 workspace migrates to v16 data untouched",
+ migChain16.phase15&&migChain16.phase16&&migChain16.currencies.length===4
+ &&migChain16.fxRates.length===0&&migChain16.journal===oldJournal);
+const sheet16=fxSheetRows(cur16,rates16,[expInv16],[expBill16],
+ [{id:"FXV-1",currency:"USD",month:"2026-12",closingRate:50,preparer:"A",approver:"B",
+   status:"posted",journalId:"JE-9",totalDiff:3000,plImpact:1000,
+   lines:[{docId:"INV-E",kind:"customer",openFx:1000,carrying:48000,revalued:50000,diff:2000}]}]);
+assert("fx export rows shape and kinds",
+ FX_EXPORT_HEAD.length===15&&sheet16.every(r=>r.length===FX_EXPORT_HEAD.length)
+ &&sheet16.some(r=>r[0].includes("Currency"))&&sheet16.some(r=>r[0].includes("Rate"))
+ &&sheet16.some(r=>r[0].includes("OpenDoc"))&&sheet16.some(r=>r[0].includes("Exposure"))
+ &&sheet16.some(r=>r[0].includes("Revaluation"))&&sheet16.some(r=>r[0].includes("RevalLine")));
+const stmtFx16=buildStatement(
+ [{id:"INV-FX",date:"2026-11-18",total:72000,journalIds:["JE-1"]}],
+ [{id:"PAY-FX",date:"2026-12-15",amount:25000,unallocated:0,journalId:"JE-2",
+   allocations:[{docId:"INV-FX",amount:24000}],fxSettlement:true,amountFx:500,currency:"USD"}],
+ [],"","");
+assert("statement fx settlement credits carrying not cash", stmtFx16.closing===48000);
 
 assert("opening accounts BS only", openingAccounts([{code:"1010",type:"asset"},{code:"4010",type:"income"},{code:"3090",type:"equity"}]).length===1);
 """

@@ -118,15 +118,15 @@ const fmt=n=>Math.round(n).toLocaleString("en-US");
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 let lang=localStorage.getItem("mizan-lang")||"ar";
 const T={
-ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",budget:"الموازنة والفعلي",recurring:"قيود متكررة واعتماد",settings:"الإعدادات",import:"الاستيراد الذكي",setup:"الاعداد والتعليم",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 15 — قوالب قيود متكررة باعتماد منفصل، 2026-12-29) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وموازنة وقيود متكررة وتقارير — كل عملية ترحل قيودها فورا وتتحرك القوائم لحظيا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
-en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",budget:"Budget vs Actual",recurring:"Recurring & Approval",settings:"Settings",import:"Smart Import",setup:"Setup & learn",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 15 — recurring journal templates with separate approval, 2026-12-29) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll, budgets, recurring journals and reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
+ar:{home:"الرئيسية",dashboard:"لوحة القيادة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",budget:"الموازنة والفعلي",recurring:"قيود متكررة واعتماد",fx:"عملات اجنبية وفروق عملة",settings:"الإعدادات",import:"الاستيراد الذكي",setup:"الاعداد والتعليم",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP (المرحلة 16 — عملات اجنبية باسعار يدخلها المستخدم وتسوية واعادة تقييم، 2026-12-29) نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وموازنة وقيود متكررة وعملات اجنبية وتقارير — كل عملية ترحل قيودها فورا وتتحرك القوائم لحظيا.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
+en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",budget:"Budget vs Actual",recurring:"Recurring & Approval",fx:"Foreign Currency & FX",settings:"Settings",import:"Smart Import",setup:"Setup & learn",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP (Phase 16 — multi-currency with user-entered rates, settlement and revaluation, 2026-12-29) is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll, budgets, recurring journals, foreign currency and reports — every action posts its journal instantly and statements move live.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
 const t=k=>(T[lang]&&T[lang][k])||k;
-const MODULES=[["dashboard","📊","#e3f0f2"],["accounting","📒","#fdf0da"],["sales","🧾","#e2f4ea"],["purchases","🛒","#fdeeda"],["inventory","📦","#e8e6f7"],["treasury","🏦","#e3eff7"],["hr","👥","#fbe7ef"],["reports","📈","#eef7e2"],["budget","🎯","#fdf0da"],["recurring","🔁","#e8e6f7"],["import","📥","#e2f4ea"],["setup","🧭","#fdf0da"],["settings","⚙️","#eceff1"]];
-const MOD_DESC={dashboard:["مؤشرات ورسوم حية","Live KPIs & charts"],accounting:["قيود وأستاذ وميزان وقوائم","Journals, ledger, statements"],sales:["فواتير وتحصيل وأعمار ديون","Invoices, collections, aging"],purchases:["فواتير موردين وسداد","Bills & supplier payments"],inventory:["أصناف وجرد وتنبيهات","Items, counts, alerts"],treasury:["خزينة وبنك وتسوية","Cash, bank, reconciliation"],hr:["موظفون وسلف ورواتب","Employees, advances, payroll"],reports:["أرباح فروع ومطابقات","Branch P&L & reconciliations"],budget:["موازنة وفعلي وفروق وتنبيهات","Budget, actuals, variance & alerts"],recurring:["قوالب قيود ومسودات واعتماد","Journal templates, drafts & approval"],import:["Excel وCSV بترتيب أعمدة ذكي","Excel/CSV with smart column mapping"],setup:["اعداد موجه وارصدة افتتاحية وتعليم","Guided setup, opening balances, learning"],settings:["شركة وفروع وضريبة ونسخ احتياطي","Company, branches, VAT, backup"]};
+const MODULES=[["dashboard","📊","#e3f0f2"],["accounting","📒","#fdf0da"],["sales","🧾","#e2f4ea"],["purchases","🛒","#fdeeda"],["inventory","📦","#e8e6f7"],["treasury","🏦","#e3eff7"],["hr","👥","#fbe7ef"],["reports","📈","#eef7e2"],["budget","🎯","#fdf0da"],["recurring","🔁","#e8e6f7"],["fx","💱","#e3f0f2"],["import","📥","#e2f4ea"],["setup","🧭","#fdf0da"],["settings","⚙️","#eceff1"]];
+const MOD_DESC={dashboard:["مؤشرات ورسوم حية","Live KPIs & charts"],accounting:["قيود وأستاذ وميزان وقوائم","Journals, ledger, statements"],sales:["فواتير وتحصيل وأعمار ديون","Invoices, collections, aging"],purchases:["فواتير موردين وسداد","Bills & supplier payments"],inventory:["أصناف وجرد وتنبيهات","Items, counts, alerts"],treasury:["خزينة وبنك وتسوية","Cash, bank, reconciliation"],hr:["موظفون وسلف ورواتب","Employees, advances, payroll"],reports:["أرباح فروع ومطابقات","Branch P&L & reconciliations"],budget:["موازنة وفعلي وفروق وتنبيهات","Budget, actuals, variance & alerts"],recurring:["قوالب قيود ومسودات واعتماد","Journal templates, drafts & approval"],fx:["عملات واسعار يدوية وتسوية وتقييم","Currencies, manual rates, settlement & revaluation"],import:["Excel وCSV بترتيب أعمدة ذكي","Excel/CSV with smart column mapping"],setup:["اعداد موجه وارصدة افتتاحية وتعليم","Guided setup, opening balances, learning"],settings:["شركة وفروع وضريبة ونسخ احتياطي","Company, branches, VAT, backup"]};
 function seed(){
  const S={company:"شركة النور التجارية (تجريبي)",currency:"EGP",vat:14,
  branches:[{id:"b1",name:"الفرع الرئيسي — القاهرة"},{id:"b2",name:"فرع التجمع"},{id:"b3",name:"فرع مدينة نصر"}],
- accounts:[["1010","الخزينة","asset"],["1020","البنك","asset"],["1030","العملاء","asset"],["1040","المخزون","asset"],["1050","الأصول الثابتة","asset"],["2010","الموردون","liab"],["2020","ضريبة قيمة مضافة مستحقة","liab"],["2030","رواتب مستحقة","liab"],["3010","رأس المال","equity"],["3020","أرباح مرحلة","equity"],["4010","إيرادات المبيعات","income"],["4020","إيرادات أخرى","income"],["5010","تكلفة المبيعات","expense"],["5020","رواتب وأجور","expense"],["5030","إيجارات","expense"],["5040","مرافق وخدمات","expense"],["5050","عمولات منصات توصيل","expense"],["5060","مصروفات أخرى","expense"],["1060","مصروفات مدفوعة مقدما","asset"],["1070","مجمع الاهلاك","asset"],["2040","ايرادات مؤجلة","liab"],["2050","مصروفات مستحقة","liab"],["5070","مصروف اهلاك","expense"],["2060","مستلم غير مفوتر GRIR","liab"],["5080","فرق سعر شراء","expense"],["1045","بضاعة مسلمة غير مفوترة","asset"]].map(a=>({code:a[0],name:a[1],type:a[2]})),
+ accounts:[["1010","الخزينة","asset"],["1020","البنك","asset"],["1030","العملاء","asset"],["1040","المخزون","asset"],["1050","الأصول الثابتة","asset"],["2010","الموردون","liab"],["2020","ضريبة قيمة مضافة مستحقة","liab"],["2030","رواتب مستحقة","liab"],["3010","رأس المال","equity"],["3020","أرباح مرحلة","equity"],["4010","إيرادات المبيعات","income"],["4020","إيرادات أخرى","income"],["5010","تكلفة المبيعات","expense"],["5020","رواتب وأجور","expense"],["5030","إيجارات","expense"],["5040","مرافق وخدمات","expense"],["5050","عمولات منصات توصيل","expense"],["5060","مصروفات أخرى","expense"],["1060","مصروفات مدفوعة مقدما","asset"],["1070","مجمع الاهلاك","asset"],["2040","ايرادات مؤجلة","liab"],["2050","مصروفات مستحقة","liab"],["5070","مصروف اهلاك","expense"],["2060","مستلم غير مفوتر GRIR","liab"],["5080","فرق سعر شراء","expense"],["1045","بضاعة مسلمة غير مفوترة","asset"],["4030","رسوم اعادة تخزين مرتجعات ومكاسب فروق عملة","income"],["5090","مصروف اصلاح مرتجعات وخسائر فروق عملة","expense"]].map(a=>({code:a[0],name:a[1],type:a[2]})),
  journal:[],invoices:[],bills:[],customers:[{id:"c1",name:"عميل الجملة أ",terms:30,group:"جملة",priceListId:"PL-2",creditLimit:120000,overdueLimit:40000,creditHold:false,holdReason:"",bypassOrderCheck:false},{id:"c2",name:"عميل التجزئة ب",terms:14,group:"تجزئة",priceListId:"PL-1",creditLimit:60000,overdueLimit:20000,creditHold:false,holdReason:"",bypassOrderCheck:false},{id:"c3",name:"عميل الشركات ج",terms:45,group:"شركات",priceListId:"PL-2",creditLimit:60000,overdueLimit:30000,creditHold:false,holdReason:"",bypassOrderCheck:false},{id:"c4",name:"عميل نقدي",terms:0,group:"تجزئة",priceListId:"PL-1",creditLimit:0,overdueLimit:0,creditHold:false,holdReason:"",bypassOrderCheck:false}],
  suppliers:[{id:"s1",name:"مورد المواد الخام أ",group:"خامات",priceListId:""},{id:"s2",name:"مورد التغليف ب",group:"تغليف",priceListId:""},{id:"s3",name:"مورد الخدمات ج",group:"خدمات",priceListId:""}],
  items:[{id:"i1",code:"SKU-001",name:"صنف رئيسي أ",category:"منتجات رئيسية",salePrice:480,unit:"قطعة",purchaseUnit:"كرتونة",convFactor:20,valuationMethod:"fifo",qty:420,cost:85,min:100,reorderMax:600,safetyStock:60,leadDays:5,avgDaily:18,packMultiple:20,preferredSupplier:"s1"},{id:"i2",code:"SKU-002",name:"صنف رئيسي ب",category:"منتجات رئيسية",salePrice:620,unit:"قطعة",purchaseUnit:"كرتونة",convFactor:10,valuationMethod:"moving",qty:260,cost:140,min:80,reorderMax:400,safetyStock:40,leadDays:7,avgDaily:9,packMultiple:10,preferredSupplier:"s1"},{id:"i3",code:"SKU-003",name:"مواد تغليف",category:"تغليف",salePrice:300,unit:"كرتونة",purchaseUnit:"كرتونة",convFactor:1,valuationMethod:"moving",qty:38,cost:220,min:60,reorderMax:160,safetyStock:25,leadDays:4,avgDaily:8,packMultiple:10,preferredSupplier:"s2"},{id:"i4",code:"SKU-004",name:"مستلزمات تشغيل",category:"تشغيل",salePrice:210,unit:"وحدة",qty:150,cost:45,min:40,reorderMax:220,safetyStock:20,leadDays:3,avgDaily:5,packMultiple:10,preferredSupplier:"s3"},{id:"i5",code:"SKU-005",name:"منتج موسمي",category:"موسمي",salePrice:520,unit:"قطعة",qty:12,cost:310,min:25,reorderMax:90,safetyStock:10,leadDays:10,avgDaily:2,packMultiple:5,preferredSupplier:"s1"}],
@@ -139,7 +139,7 @@ priceLists:[{id:"PL-1",name:"تجزئة SAMPLE",type:"selling",currency:"EGP",en
  {id:"FA-2",code:"FA-002",name:"اثاث مكتبي SAMPLE",category:"اثاث",branch:"b1",location:"مكتب الادارة",custodian:"ادارة SAMPLE",purchaseDate:"2026-10-20",inServiceDate:"2026-11-01",cost:40000,salvage:4000,lifeMonths:60,method:"straight",decliningPct:0,status:"active",supplier:"s3",invoiceRef:"SAMPLE-FA-2",notes:"اصل افتتاحي ضمن قيد الافتتاح SAMPLE",openingAccum:0,accumDep:0,movements:[],disposal:null,acquisition:{mode:"opening",journalId:"",creditAcc:""}},
  {id:"FA-3",code:"FA-003",name:"اجهزة كمبيوتر SAMPLE",category:"اجهزة",branch:"b2",location:"مكتب الفرع",custodian:"موظف مبيعات SAMPLE",purchaseDate:"2026-10-25",inServiceDate:"2026-11-01",cost:30000,salvage:3000,lifeMonths:36,method:"straight",decliningPct:0,status:"active",supplier:"s3",invoiceRef:"SAMPLE-FA-3",notes:"اصل افتتاحي ضمن قيد الافتتاح SAMPLE",openingAccum:0,accumDep:0,movements:[],disposal:null,acquisition:{mode:"opening",journalId:"",creditAcc:""}},
  {id:"FA-4",code:"FA-004",name:"ثلاجة عرض SAMPLE",category:"معدات",branch:"b3",location:"صالة العرض",custodian:"مسؤول فرع SAMPLE",purchaseDate:"2026-11-10",inServiceDate:"2026-11-15",cost:20000,salvage:2000,lifeMonths:48,method:"declining",decliningPct:20,status:"active",supplier:"s3",invoiceRef:"SAMPLE-FA-4",notes:"اصل افتتاحي ضمن قيد الافتتاح SAMPLE، قسط متناقص للتجربة",openingAccum:0,accumDep:0,movements:[],disposal:null,acquisition:{mode:"opening",journalId:"",creditAcc:""}}],
- depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},phase13:true,budgets:[],budgetSettings:{alertPct:10},phase14:true,recurringTemplates:[{id:"RT-1",name:"استحقاق ايجار شهري SAMPLE",description:"قالب تجريبي SAMPLE لاستحقاق ايجار كل شهر",schedule:"monthly",startMonth:"2027-01",active:true,createdBy:"SAMPLE",lines:[{account:"5030",debit:22000,credit:0,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc1"},description:"ايجار الشهر SAMPLE"},{account:"2050",debit:0,credit:22000,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc1"},description:"ايجار مستحق SAMPLE"}]},{id:"RT-2",name:"اطفاء تامين ربع سنوي SAMPLE",description:"قالب تجريبي SAMPLE لاطفاء تامين مدفوع مقدما كل ربع سنة من شهر البداية",schedule:"quarterly",startMonth:"2027-01",active:true,createdBy:"SAMPLE",lines:[{account:"5060",debit:6000,credit:0,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc2"},description:"مصروف تامين الفترة SAMPLE"},{account:"1060",debit:0,credit:6000,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc2"},description:"تامين مدفوع مقدما SAMPLE"}]}],recurringDrafts:[],recurringGeneratedKeys:[],phase15:true,seq:{inv:1004,bill:504,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:2,grn:2,so:2,dn:1,qt:2,sqt:3,pl:3,pr:5,rma:2,asset:5,deprun:1,budget:1,rt:3,rdraft:1}};
+ depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},phase13:true,budgets:[],budgetSettings:{alertPct:10},phase14:true,recurringTemplates:[{id:"RT-1",name:"استحقاق ايجار شهري SAMPLE",description:"قالب تجريبي SAMPLE لاستحقاق ايجار كل شهر",schedule:"monthly",startMonth:"2027-01",active:true,createdBy:"SAMPLE",lines:[{account:"5030",debit:22000,credit:0,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc1"},description:"ايجار الشهر SAMPLE"},{account:"2050",debit:0,credit:22000,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc1"},description:"ايجار مستحق SAMPLE"}]},{id:"RT-2",name:"اطفاء تامين ربع سنوي SAMPLE",description:"قالب تجريبي SAMPLE لاطفاء تامين مدفوع مقدما كل ربع سنة من شهر البداية",schedule:"quarterly",startMonth:"2027-01",active:true,createdBy:"SAMPLE",lines:[{account:"5060",debit:6000,credit:0,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc2"},description:"مصروف تامين الفترة SAMPLE"},{account:"1060",debit:0,credit:6000,branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc2"},description:"تامين مدفوع مقدما SAMPLE"}]}],recurringDrafts:[],recurringGeneratedKeys:[],phase15:true,currencies:[{code:"EGP",name:"جنيه مصري Egyptian pound",symbol:"ج.م",active:true,base:true},{code:"USD",name:"دولار امريكي US dollar",symbol:"$",active:true},{code:"EUR",name:"يورو Euro",symbol:"€",active:true},{code:"SAR",name:"ريال سعودي Saudi riyal",symbol:"ر.س",active:true}],fxRates:[{id:"FXR-1",code:"USD",date:"2026-11-18",rate:48,source:"SAMPLE fictional rate, not live سعر تجريبي SAMPLE ليس سعرا مباشرا",enteredBy:"SAMPLE"},{id:"FXR-2",code:"EUR",date:"2026-11-20",rate:34,source:"SAMPLE fictional rate, not live سعر تجريبي SAMPLE ليس سعرا مباشرا",enteredBy:"SAMPLE"}],fxRevaluations:[],phase16:true,seq:{inv:1004,bill:504,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:2,grn:2,so:2,dn:1,qt:2,sqt:3,pl:3,pr:5,rma:2,asset:5,deprun:1,budget:1,rt:3,rdraft:1,fxRate:3,fxReval:1}};
  const E=(date,branch,memo,lines)=>S.journal.push({id:"JE-"+(S.seq.je++),date,branch,memo,lines:lines.map(l=>({acc:l[0],debit:l[1]||0,credit:l[2]||0}))});
  E("2026-11-01","b1","قيد افتتاحي",[["1010",60000],["1020",240000],["1040",95000],["1050",180000],["2010",0,45000],["3010",0,450000],["3020",0,80000]]);
  const months=[["2026-11",0.88],["2026-12",1]];
@@ -164,10 +164,10 @@ priceLists:[{id:"PL-1",name:"تجزئة SAMPLE",type:"selling",currency:"EGP",en
  S.bankStatementBalance=S.journal.reduce((sum,j)=>sum+j.lines.filter(l=>l.acc==="1020").reduce((a,l)=>a+l.debit-l.credit,0),0)+750;
  S.invoices=[{id:"INV-1001",date:"2026-12-03",due:"2026-12-17",cust:"c2",branch:"b2",total:48500,paid:48500,item:"i1",qty:120},
  {id:"INV-1002",date:"2026-12-06",due:"2027-01-05",cust:"c1",branch:"b1",total:96000,paid:40000,item:"i2",qty:200,lines:[{item:"i2",description:"صنف رئيسي ب SAMPLE",qty:150,unit:"قطعة",convFactor:1,stockQty:150,price:480,net:72000,discount:0,taxRate:0,tax:0,total:72000,account:"4010"},{item:"i1",description:"صنف رئيسي ا SAMPLE",qty:50,unit:"قطعة",convFactor:1,stockQty:50,price:480,net:24000,discount:0,taxRate:0,tax:0,total:24000,account:"4010"}]},
- {id:"INV-1003",date:"2026-11-18",due:"2026-12-18",cust:"c3",branch:"b3",total:72000,paid:0,item:"i1",qty:90},
+ {id:"INV-1003",date:"2026-11-18",due:"2026-12-18",cust:"c3",branch:"b3",total:72000,paid:0,item:"i1",qty:90,currency:"USD",fxRate:48,totalFx:1500,paidFx:0,returnedFx:0,earlyDiscountFx:0,fxRevalAdj:0},
  {id:"INV-1004",date:"2026-12-09",due:"2026-12-09",cust:"c4",branch:"b1",total:12500,paid:12500,item:"i4",qty:60}];
  S.bills=[{id:"BILL-501",date:"2026-12-04",due:"2026-12-24",sup:"s1",branch:"b1",total:88000,paid:50000,item:"i1",qty:50,lines:[{item:"i1",description:"خامات SAMPLE",qty:40,unit:"كرتونة",convFactor:20,stockQty:800,price:1700,net:68000,discount:0,taxRate:0,tax:0,total:68000,account:"1040"},{item:"i3",description:"تغليف SAMPLE",qty:10,unit:"كرتونة",convFactor:1,stockQty:10,price:2000,net:20000,discount:0,taxRate:0,tax:0,total:20000,account:"1040"}]},
- {id:"BILL-502",date:"2026-11-20",due:"2026-12-10",sup:"s2",branch:"b2",total:34000,paid:0},
+ {id:"BILL-502",date:"2026-11-20",due:"2026-12-10",sup:"s2",branch:"b2",total:34000,paid:0,currency:"EUR",fxRate:34,totalFx:1000,paidFx:0,returnedFx:0,earlyDiscountFx:0,fxRevalAdj:0},
  {id:"BILL-503",date:"2026-12-07",due:"2026-12-21",sup:"s3",branch:"b3",total:19500,paid:19500}];
  S.schedules=[
  {id:"SCH-1",type:"prepaid",name:"ايجار مدفوع مقدما SAMPLE",total:60000,salvage:0,start:"2027-01-31",count:12,freqMonths:1,basis:"months",debitAcc:"5030",creditAcc:"1060",branch:"b1",dims:{channel:"",project:"pr1",costCenter:"cc1"},splitText:"",creator:"SAMPLE",status:"active",posted:{},note:"معاينة فقط حتى اعتماد كل قسط"},
@@ -443,11 +443,14 @@ function collectDocLines(form,kind){const rows=[...form.querySelectorAll(".docli
    taxRate:+row.querySelector('[name="lineTaxRate"]').value||0,
    account:row.querySelector('[name="lineAccount"]').value})})}
 function refreshDocLineTotals(form,kind){if(!form)return;const lines=collectDocLines(form,kind);const t=docLineTotals(lines);
+ const curEl=form.querySelector('[name="docCurrency"]'),rateEl=form.querySelector('[name="fxRate"]');
+ const cur=curEl?curEl.value:S.currency,rate=rateEl?(+rateEl.value||0):0;
  [...form.querySelectorAll(".docline")].forEach((row,i)=>{const el=row.querySelector(".lineTotal");
-  if(el)el.textContent=fmt(lines[i].total)+" "+S.currency});
+  if(el)el.textContent=fmt(lines[i].total)+" "+cur});
  const id=kind==="customer"?"invLinesTotal":kind==="order"?"soLinesTotal":kind==="quote"?"quoteLinesTotal":kind==="supplierQuote"?"squoteLinesTotal":"billLinesTotal";const el=document.getElementById(id);
  if(el)el.textContent=(lang==="ar"?"قبل الضريبة ":"Net ")+fmt(t.net)+" · "+(lang==="ar"?"خصم ":"Discount ")+fmt(t.discount)
-  +" · "+(lang==="ar"?"ضريبة ":"Tax ")+fmt(t.tax)+" · "+(lang==="ar"?"الاجمالي ":"Total ")+fmt(t.total)+" "+S.currency}
+  +" · "+(lang==="ar"?"ضريبة ":"Tax ")+fmt(t.tax)+" · "+(lang==="ar"?"الاجمالي ":"Total ")+fmt(t.total)+" "+cur
+  +(cur!=="EGP"&&rate>0?" ≈ "+fmt(t.total*rate)+" EGP":"")}
 function bindDocLines(){[["#invForm","customer"],["#billForm","supplier"],["#soForm","order"],["#quoteForm","quote"],["#squoteForm","supplierQuote"]].forEach(([sel,kind])=>{
  const form=$(sel);if(!form)return;refreshDocLineTotals(form,kind);
  form.addEventListener("input",()=>refreshDocLineTotals(form,kind));
@@ -477,7 +480,11 @@ function docModal(){if(!docViewId)return"";const ar=lang==="ar";
  return '<div class="card" style="margin-top:14px"><h2>🧾 '+doc.id+" — "+esc(isSale?custName(doc.cust):supName(doc.sup))+'</h2>'
  +'<p class="sub">'+doc.date+" · "+(ar?"الاستحقاق ":"Due ")+(doc.due||doc.date)+" · "+esc(brName(doc.branch))+" · "+statusTag(doc)+"</p>"
  +tbl([[ar?"سطر":"Line"],[ar?"الوصف":"Description"],[t("qty"),1],[t("price"),1],[ar?"قبل الضريبة":"Net",1],[ar?"خصم":"Discount",1],[ar?"ضريبة":"Tax",1],[t("total"),1]],rows)
- +'<p><b>'+(ar?"اجمالي الاسطر: ":"Lines total: ")+fmt(t.total)+" "+S.currency+"</b> · "
+ +(isForeignDoc(doc)?'<p class="sub">'+(ar?"عملة المستند ":"Document currency ")+docCurrency(doc)
+   +" "+fxFmt(docTotalFx(doc))+" @ "+fxRateFmt(doc.fxRate)
+   +(ar?" · الاسطر تحت بالجنيه بعد التحويل · مفتوح بالعملة ":" · lines below in EGP after conversion · open FX ")
+   +fxFmt(docOpenFx(doc))+" "+docCurrency(doc)+"</p>":"")
+  +'<p><b>'+(ar?"اجمالي الاسطر: ":"Lines total: ")+fmt(t.total)+" "+S.currency+"</b> · "
  +(ar?"فرق الهيدر: ":"Header difference: ")+fmt(round2(doc.total-t.total))+"</p>"
  +'<p class="row"><button class="btn alt" onclick="window.print()">🖨 '+t("print")+'</button>'
  +'<button class="btn alt" data-closedocview>✕ '+(ar?"اغلاق":"Close")+"</button></p></div>"}
@@ -1355,7 +1362,7 @@ function bindPhase12(){const ar=lang==="ar";
   if(!confirm((ar?"خصم تعجيل ":"Early discount ")+fmt(plan.amount)+" "+S.currency
    +(ar?" على ":" on ")+inv.id+(ar?" والصافي المستحق ":" net due ")+fmt(plan.netToPay)+"؟"))return;
   const jid=post(today(),inv.branch,"خصم تعجيل تحصيل "+inv.id,[["5100",plan.amount],["1030",0,plan.amount]]);
-  if(!jid)return;inv.earlyDiscountTaken=round2((+inv.earlyDiscountTaken||0)+plan.amount);
+  if(!jid)return;inv.earlyDiscountTaken=round2((+inv.earlyDiscountTaken||0)+plan.amount);if(isForeignDoc(inv)&&inv.total>0)inv.earlyDiscountFx=round2((+inv.earlyDiscountFx||0)+docTotalFx(inv)*plan.amount/inv.total);
   inv.journalIds=[...(inv.journalIds||[]),jid];
   audit("earlyDiscount",inv.id,"",fmt(plan.amount),term.name);save();toast("⚡ "+inv.id);render()});
  const prf=$("#purchaseReturnForm");if(prf)prf.onsubmit=e=>{e.preventDefault();const f=new FormData(prf);
@@ -2214,6 +2221,376 @@ function bindPhase15(){const ar=lang==="ar";
    +(ar?" بقيد ":" as journal ")+jid+".";
   save();toast("📌 "+jid);render()})}
 
+/* ===== Phase 16: multi-currency, user-entered rates, settlement, revaluation ===== */
+let fxMsg="",fxEditCode="",fxRevalSel=null;
+function fxFmt(n){return (+n||0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})}
+function fxRateFmt(n){return (+n||0).toLocaleString("en-US",{maximumFractionDigits:6})}
+function fxErrLabel(code,ar){
+ const L={code:ar?"كود عملة من 3 حروف":"3-letter currency code",
+  name:ar?"اسم العملة":"currency name",duplicate:ar?"الكود موجود قبل كده":"code already exists",
+  baseCurrency:ar?"الجنيه هو عملة الاساس وسعره 1":"EGP is the base currency at rate 1",
+  currency:ar?"عملة غير موجودة في القائمة":"currency not in the list",
+  date:ar?"تاريخ صحيح":"valid date",rate:ar?"سعر اكبر من صفر":"rate over zero",
+  source:ar?"المصدر او ملحوظة السعر":"rate source or note",
+  enteredBy:ar?"اسم من ادخل السعر":"entered-by name",
+  kind:ar?"نوع المستند":"document kind",notFound:ar?"مستند غير موجود":"document not found",
+  notPosted:ar?"المستند لازم يكون مرحلا":"document must be posted",
+  notForeign:ar?"المستند ده بالجنيه، استخدم التحصيل او السداد العادي":"EGP document: use normal collection or payment",
+  amount:ar?"مبلغ بالعملة اكبر من صفر":"foreign amount over zero",
+  amountAboveOpen:ar?"المبلغ اكبر من المفتوح بالعملة":"amount above open foreign balance",
+  month:ar?"شهر صحيح":"valid month",
+  preparer:ar?"اسم المعد":"preparer name",approver:ar?"اسم المعتمد":"approver name",
+  sameAsPreparer:ar?"الاعتماد لازم يكون باسم مختلف عن المعد":"approver must differ from preparer",
+  noOpenDocs:ar?"لا مستندات مفتوحة بالعملة دي":"no open documents in this currency",
+  zeroDiff:ar?"فرق اعادة التقييم صفر، لا قيد يترحل":"revaluation difference is zero, nothing to post",
+  zero:ar?"اجمالي القيد صفر":"journal total is zero"};
+ return L[code]||code}
+function fxDocFields(){const ar=lang==="ar";
+ const list=(S.currencies||defaultCurrencies()).filter(c=>c.active!==false);
+ const opts=list.map(c=>'<option value="'+esc(c.code)+'">'+esc(c.code)+" — "+esc(c.name)+"</option>").join("");
+ return '<label>'+(ar?"عملة المستند":"Document currency")
+  +'<select name="docCurrency">'+opts+'</select></label>'
+  +'<label>'+(ar?"سعر الصرف (جنيه لكل وحدة)":"FX rate (EGP per unit)")
+  +'<input type="number" name="fxRate" min="0" step="any" placeholder="'
+  +(ar?"للعملة الاجنبية بس":"foreign currency only")+'"></label>'
+  +'<p class="sub" style="grid-column:1/-1">'+(ar
+   ?"الاسطر تتكتب بعملة المستند وتتحول للجنيه بسعر الصرف اللي تدخله بنفسك للترحيل والمخزون وحد الائتمان. لا توجد تغذية اسعار مباشرة. المستند بالجنيه سعره 1 وسيب خانة السعر فاضية. قوائم الاسعار بالجنيه لا تطبق على مستند اجنبي."
+   :"Lines are entered in the document currency and converted to EGP at the rate you enter yourself for posting, stock and credit checks. There is no live rate feed. EGP documents use rate 1, leave the rate blank. EGP price lists are not applied to a foreign document.")
+  +"</p>"}
+function fxDocBadge(doc){if(!isForeignDoc(doc))return "";
+ const ar=lang==="ar";
+ return "<br><small>"+docCurrency(doc)+" "+fxFmt(docTotalFx(doc))
+  +" @ "+fxRateFmt(doc.fxRate)+(doc.state==="posted"
+   ?" · "+(ar?"مفتوح ":"open ")+fxFmt(docOpenFx(doc))+" "+docCurrency(doc):"")
+  +"</small>"}
+function vFx(){const ar=lang==="ar";
+ const currencies=S.currencies||[],rates=S.fxRates||[],revals=S.fxRevaluations||[];
+ const openDocs=[...S.invoices.map(d=>({kind:"customer",doc:d})),
+  ...S.bills.map(d=>({kind:"supplier",doc:d}))]
+  .filter(x=>x.doc.state==="posted"&&isForeignDoc(x.doc)
+   &&(docOpenFx(x.doc)>0.005||docOpen(x.doc)>0.005));
+ const exposure=fxExposure(S.invoices,S.bills,rates,currencies);
+ const editCur=currencies.find(c=>c.code===fxEditCode)||null;
+ const curRows=currencies.map(c=>{const latest=latestFxRateEntry(rates,c.code);
+  return "<tr><td><b>"+esc(c.code)+"</b>"+(c.base?' <span class="tag info">'
+   +(ar?"اساس":"base")+"</span>":"")+"</td><td>"+esc(c.name)+"</td><td>"+esc(c.symbol||"")
+   +'</td><td class="num">'+(c.code==="EGP"?"1":latest?fxRateFmt(latest.rate)
+     +" <small>"+latest.date+"</small>":(ar?"لا سعر مدخل":"no rate entered"))
+   +"</td><td>"+(c.active===false?'<span class="tag bad">'+(ar?"موقوفة":"Inactive")+"</span>"
+     :'<span class="tag ok">'+(ar?"نشطة":"Active")+"</span>")
+   +'</td><td><div class="row"><button class="btn sm alt" data-fxedit="'+esc(c.code)+'">✏ '
+   +(ar?"تعديل":"Edit")+"</button>"
+   +(c.code==="EGP"?"":'<button class="btn sm alt" data-fxtoggle="'+esc(c.code)+'">'
+     +(c.active===false?(ar?"تفعيل":"Activate"):(ar?"ايقاف":"Deactivate"))+"</button>")
+   +"</div></td></tr>"}).join("");
+ const rateRows=rates.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date)))
+  .map(r=>"<tr><td>"+r.date+"</td><td><b>"+esc(r.code)+'</b></td><td class="num">'
+   +fxRateFmt(r.rate)+"</td><td>"+esc(r.source||"")+"</td><td>"+esc(r.enteredBy||"")
+   +'</td><td><button class="btn sm alt" data-fxratedel="'+esc(r.id)+'">🗑 '
+   +(ar?"حذف":"Delete")+"</button></td></tr>").join("");
+ const openRows=openDocs.map(x=>{const d=x.doc;
+  return "<tr><td><b>"+d.id+"</b><br><small>"+(x.kind==="customer"
+    ?esc(custName(d.cust)):esc(supName(d.sup)))+"</small></td><td>"
+   +(x.kind==="customer"?(ar?"فاتورة بيع":"Sales invoice"):(ar?"فاتورة مورد":"Supplier bill"))
+   +"</td><td>"+docCurrency(d)+'</td><td class="num">'+fxFmt(docTotalFx(d))
+   +'</td><td class="num">'+fxFmt(d.paidFx||0)+'</td><td class="num"><b>'
+   +fxFmt(docOpenFx(d))+'</b></td><td class="num">'+fmt(docOpen(d))
+   +'</td><td class="num">'+fxRateFmt(d.fxRate)+"</td><td>"+esc(brName(d.branch))
+   +"</td></tr>"}).join("");
+ const settleOpts=openDocs.filter(x=>docOpenFx(x.doc)>0.005).map(x=>{const d=x.doc;
+  return '<option value="'+x.kind+":"+d.id+'">'+d.id+" · "+docCurrency(d)+" "
+   +fxFmt(docOpenFx(d))+" · "+esc(x.kind==="customer"?custName(d.cust):supName(d.sup))
+   +"</option>"}).join("");
+ const foreignActive=currencies.filter(c=>c.code!=="EGP"&&c.active!==false);
+ const curOpts=foreignActive.map(c=>'<option value="'+esc(c.code)+'">'+esc(c.code)
+  +" — "+esc(c.name)+"</option>").join("");
+ let previewHtml="";
+ if(fxRevalSel){
+  const pv=fxRevaluationPreview(S.invoices,S.bills,fxRevalSel.currency,
+   fxRevalSel.rate,fxRevalSel.month,revals);
+  const pvRows=pv.rows.map(r=>"<tr><td><b>"+r.docId+"</b></td><td>"
+   +(r.kind==="customer"?(ar?"عميل":"Customer"):(ar?"مورد":"Supplier"))
+   +'</td><td class="num">'+fxFmt(r.openFx)+'</td><td class="num">'+fmt(r.carrying)
+   +'</td><td class="num">'+fmt(r.revalued)+'</td><td class="num"><b>'+fmt(r.diff)
+   +"</b></td></tr>").join("");
+  previewHtml='<div class="card" style="margin-bottom:14px"><h2>'
+   +(ar?"معاينة اعادة تقييم ":"Revaluation preview ")+pv.currency+" · "+pv.month
+   +" @ "+fxRateFmt(pv.closingRate)+"</h2>"
+   +(pv.errors.length?'<div class="check bad">✗ '
+     +pv.errors.map(c=>fxErrLabel(c,ar)).join(" · ")+"</div>":"")
+   +tbl([[ar?"مستند":"Document"],[ar?"النوع":"Kind"],[ar?"مفتوح بالعملة":"Open FX",1],
+     [ar?"قيمة دفترية EGP":"Carrying EGP",1],[ar?"بعد التقييم EGP":"Revalued EGP",1],
+     [ar?"الفرق EGP":"Diff EGP",1]],
+    pvRows||'<tr><td colspan="6">'+(ar?"لا مستندات مفتوحة بالعملة دي.":"No open documents in this currency.")+"</td></tr>")
+   +'<p><b>'+(ar?"اثر الربح والخسارة: ":"P&L impact: ")+fmt(pv.plImpact)+" EGP</b> · "
+   +(ar?"قيد متوازن مدين ":"Balanced journal debit ")+fmt(pv.debit)
+   +(ar?" يساوي دائن ":" equals credit ")+fmt(pv.credit)+"</p>"
+   +'<form id="fxRevalPostForm"><div class="f">'
+   +'<label>'+(ar?"اسم المعد":"Preparer name")+'<input name="preparer" required></label>'
+   +'<label>'+(ar?"اسم المعتمد (مختلف عن المعد)":"Approver name (different from preparer)")
+   +'<input name="approver" required></label></div>'
+   +'<p class="row"><button class="btn amber">📌 '
+   +(ar?"اعتماد وترحيل اعادة التقييم":"Approve and post revaluation")+"</button></p>"
+   +'<p class="sub">'+(ar
+     ?"الترحيل بتاريخ اخر يوم في الشهر ويحترم قفل الفترة. نفس العملة ونفس الشهر لا يعاد تقييمهما مرتين. فرق العملاء وفرق الموردين يروح لحساب 4030 مكاسب فروق عملة او 5090 خسائر فروق عملة."
+     :"Posting is dated the last day of the month and respects the period lock. The same currency and month cannot be revalued twice. Customer and supplier differences go to 4030 FX gain or 5090 FX loss.")
+   +"</p></form></div>"}
+ const exposureRows=exposure.map(x=>"<tr><td><b>"+x.currency+'</b></td><td class="num">'
+  +fxFmt(x.arFx)+'</td><td class="num">'+fmt(x.arCarrying)+'</td><td class="num">'
+  +fxFmt(x.apFx)+'</td><td class="num">'+fmt(x.apCarrying)+'</td><td class="num"><b>'
+  +fxFmt(x.netFx)+'</b></td><td class="num">'
+  +(x.latestRate===null?(ar?"لا سعر مدخل":"no rate entered")
+    :fxRateFmt(x.latestRate)+" <small>"+x.latestRateDate+"</small>")
+  +'</td><td class="num">'+(x.netValue===null?"—":fmt(x.netValue))
+  +'</td><td class="num">'+(x.unrealizedDiff===null?"—":fmt(x.unrealizedDiff))
+  +"</td></tr>").join("");
+ const revalRows=revals.map(r=>"<tr><td><b>"+esc(r.id)+"</b></td><td>"+esc(r.currency)
+  +"</td><td>"+esc(r.month)+'</td><td class="num">'+fxRateFmt(r.closingRate)
+  +'</td><td class="num">'+fmt(r.plImpact)+"</td><td>"+esc(r.preparer||"")
+  +"</td><td>"+esc(r.approver||"")+"</td><td>"+esc(r.journalId||"")+"</td></tr>").join("");
+ return "<h1>💱 "+t("fx")+"</h1>"
+  +'<p class="sub">'+(ar
+   ?"المرحلة 16 — عملات اجنبية بعملة اساس هي الجنيه المصري. كل سعر صرف يدخله المستخدم بنفسه مع مصدره وتاريخه، ولا توجد تغذية اسعار مباشرة ولا سعر يخترعه النظام. اسعار مساحة التجريبي مكتوب عليها SAMPLE وهي اسعار وهمية للتجربة بس. فواتير البيع والموردين بالعملة الاجنبية تتحول اسطرها للجنيه بسعر المستند للترحيل والمخزون، والتسوية من هنا تحسب مكسب او خسارة فروق عملة محققة، واعادة التقييم اخر الشهر باعتماد مختلف عن المعد."
+   :"Phase 16 — foreign currencies with EGP as the base currency. Every exchange rate is entered by the user with its source and date; there is no live rate feed and the system invents no rate. Demo workspace rates are labelled SAMPLE and are fictional trial rates only. Foreign sales invoices and supplier bills convert their lines to EGP at the document rate for posting and stock, settlement here computes realized FX gain or loss, and month-end revaluation needs an approver different from the preparer.")
+  +"</p>"
+  +(fxMsg?'<div class="check">'+esc(fxMsg)+"</div>":"")
+  +'<div class="grid kpis" style="margin-bottom:14px">'
+  +kpi(ar?"عملات نشطة":"Active currencies",
+    String(currencies.filter(c=>c.active!==false).length)+" / "+currencies.length,
+    ar?"الاساس EGP":"Base EGP")
+  +kpi(ar?"اسعار مدخلة":"Rates entered",String(rates.length),
+    ar?"يدوي بلا تغذية مباشرة":"Manual, no live feed")
+  +kpi(ar?"مستندات اجنبية مفتوحة":"Open foreign documents",String(openDocs.length),"")
+  +kpi(ar?"اعادات تقييم مرحلة":"Posted revaluations",String(revals.length),"")
+  +"</div>"
+  +'<p class="row"><button type="button" class="btn amber" id="fxXlsxBtn">📗 '
+  +(ar?"تصدير شيت العملات Excel":"Export FX sheet Excel")+"</button></p>"
+  +'<div class="card" style="margin-bottom:14px"><h2>'+(ar?"العملات":"Currencies")+"</h2>"
+  +tbl([[ar?"الكود":"Code"],[ar?"الاسم":"Name"],[ar?"الرمز":"Symbol"],
+    [ar?"اخر سعر مدخل":"Latest entered rate",1],[t("status")],[ar?"اجراء":"Action"]],
+   curRows||'<tr><td colspan="6">—</td></tr>')
+  +'<form id="fxCurrencyForm"><h3>'+(editCur?(ar?"تعديل عملة ":"Edit currency ")+editCur.code
+     :(ar?"عملة جديدة":"New currency"))+'</h3><div class="f">'
+  +'<label>'+(ar?"الكود (3 حروف)":"Code (3 letters)")
+  +'<input name="code" maxlength="3" required value="'+esc(editCur?editCur.code:"")+'"'
+  +(editCur?" readonly":"")+' placeholder="GBP"></label>'
+  +'<label>'+(ar?"الاسم":"Name")+'<input name="name" required value="'
+  +esc(editCur?editCur.name:"")+'"></label>'
+  +'<label>'+(ar?"الرمز":"Symbol")+'<input name="symbol" value="'
+  +esc(editCur?editCur.symbol||"":"")+'"></label>'
+  +'<label>'+(ar?"الحالة":"Status")+'<select name="active">'
+  +'<option value="yes"'+(!editCur||editCur.active!==false?" selected":"")+">"
+  +(ar?"نشطة":"Active")+'</option><option value="no"'
+  +(editCur&&editCur.active===false?" selected":"")+">"+(ar?"موقوفة":"Inactive")
+  +"</option></select></label></div>"
+  +'<p class="row"><button class="btn">💾 '+(editCur?(ar?"حفظ التعديل":"Save edit")
+     :(ar?"اضافة عملة":"Add currency"))+"</button>"
+  +(editCur?'<button type="button" class="btn alt" id="fxEditCancel">'
+     +(ar?"الغاء التعديل":"Cancel edit")+"</button>":"")
+  +"</p></form></div>"
+  +'<div class="card" style="margin-bottom:14px"><h2>'
+  +(ar?"اسعار الصرف المدخلة":"Entered exchange rates")+"</h2>"
+  +'<p class="sub">'+(ar
+   ?"السعر يعني كام جنيه لكل وحدة واحدة من العملة. اكتب مصدر السعر واسم من ادخله. النظام لا يجلب اسعارا من الانترنت."
+   :"Rate means EGP per one unit of the currency. Write the rate source and who entered it. The system fetches no rates from the internet.")
+  +"</p>"
+  +'<form id="fxRateForm"><div class="f">'
+  +'<label>'+(ar?"العملة":"Currency")+'<select name="code">'+curOpts+"</select></label>"
+  +'<label>'+t("date")+'<input type="date" name="date" value="'+today()+'" required></label>'
+  +'<label>'+(ar?"السعر (جنيه لكل وحدة)":"Rate (EGP per unit)")
+  +'<input type="number" name="rate" min="0" step="any" required></label>'
+  +'<label>'+(ar?"المصدر او ملحوظة":"Source or note")+'<input name="source" required placeholder="'
+  +(ar?"مثال: سعر بنك بتاريخه":"e.g. bank rate on that date")+'"></label>'
+  +'<label>'+(ar?"ادخله":"Entered by")+'<input name="enteredBy" required></label>'
+  +'</div><p class="row"><button class="btn">💾 '+(ar?"حفظ السعر":"Save rate")
+  +"</button></p></form>"
+  +tbl([[t("date")],[ar?"العملة":"Currency"],[ar?"السعر":"Rate",1],
+    [ar?"المصدر":"Source"],[ar?"ادخله":"Entered by"],[ar?"اجراء":"Action"]],
+   rateRows||'<tr><td colspan="6">'+(ar?"لا اسعار مدخلة بعد. ادخل اول سعر من النموذج فوق بمصدره.":"No rates entered yet. Enter the first rate above with its source.")+"</td></tr>")
+  +"</div>"
+  +'<div class="card" style="margin-bottom:14px"><h2>'
+  +(ar?"مستندات اجنبية مفتوحة":"Open foreign documents")+"</h2>"
+  +tbl([[ar?"مستند":"Document"],[ar?"النوع":"Kind"],[ar?"عملة":"Currency"],
+    [ar?"اجمالي بالعملة":"Total FX",1],[ar?"مسدد بالعملة":"Settled FX",1],
+    [ar?"مفتوح بالعملة":"Open FX",1],[ar?"مفتوح دفتري EGP":"Open carrying EGP",1],
+    [ar?"سعر المستند":"Doc rate",1],[t("branch")]],
+   openRows||'<tr><td colspan="9">'+(ar?"لا مستندات اجنبية مفتوحة. اعمل فاتورة بيع او فاتورة مورد واختار عملة اجنبية وسعر صرف من نموذج المستند.":"No open foreign documents. Create a sales invoice or supplier bill and pick a foreign currency and rate on the document form.")+"</td></tr>")
+  +"</div>"
+  +'<div class="card" style="margin-bottom:14px"><h2>'
+  +(ar?"تسوية تحصيل او سداد بالعملة الاجنبية":"Foreign collection or payment settlement")+"</h2>"
+  +'<p class="sub">'+(ar
+   ?"اختار مستند مفتوح والمبلغ المسدد بالعملة وسعر التسوية اللي تدخله. القيمة الدفترية للجزء المسدد تتناسب مع المفتوح، والنقدية بالجنيه تساوي المبلغ في سعر التسوية، والفرق مكسب فروق عملة 4030 او خسارة 5090 في قيد متوازن يحترم قفل الفترة. التحصيل والسداد العاديين بالجنيه لا يستخدموا للمستند الاجنبي."
+   :"Pick an open document, the foreign amount settled and the settlement rate you enter. The carrying EGP of the settled part is proportional to the open balance, cash EGP equals amount times settlement rate, and the difference is FX gain 4030 or FX loss 5090 in a balanced journal that respects the period lock. Normal EGP collection and payment are not used for a foreign document.")
+  +"</p>"
+  +(settleOpts
+   ?'<form id="fxSettleForm"><div class="f">'
+    +'<label>'+(ar?"المستند المفتوح":"Open document")+'<select name="doc">'+settleOpts+"</select></label>"
+    +'<label>'+(ar?"المبلغ المسدد بالعملة":"Amount settled (foreign)")
+    +'<input type="number" name="amountFx" min="0" step="any" required></label>'
+    +'<label>'+(ar?"سعر التسوية (جنيه لكل وحدة)":"Settlement rate (EGP per unit)")
+    +'<input type="number" name="settlementRate" min="0" step="any" required></label>'
+    +'<label>'+t("date")+'<input type="date" name="date" value="'+today()+'" required></label>'
+    +'<label>'+(ar?"خزينة او بنك":"Cash or bank")+'<select name="cashAcc">'
+    +'<option value="1020">🏦 '+(ar?"بنك":"Bank")+'</option><option value="1010">💵 '
+    +(ar?"خزينة نقدي":"Cash")+"</option></select></label>"
+    +'<label>'+(ar?"ادخله":"Entered by")+'<input name="enteredBy"></label>'
+    +'</div><p class="row"><button class="btn amber">✅ '
+    +(ar?"مراجعة وترحيل التسوية":"Review and post settlement")+"</button></p></form>"
+   :'<p class="sub">'+(ar?"لا مستند مفتوح بالعملة الاجنبية للتسوية.":"No open foreign document to settle.")+"</p>")
+  +"</div>"
+  +'<div class="card" style="margin-bottom:14px"><h2>'
+  +(ar?"اعادة تقييم اخر الشهر":"Month-end revaluation")+"</h2>"
+  +'<form id="fxRevalPreviewForm"><div class="f">'
+  +'<label>'+(ar?"العملة":"Currency")+'<select name="currency">'+curOpts+"</select></label>"
+  +'<label>'+(ar?"الشهر":"Month")+'<input type="month" name="month" value="'+monthF+'" required></label>'
+  +'<label>'+(ar?"سعر الاقفال اللي تدخله (جنيه لكل وحدة)":"Closing rate you enter (EGP per unit)")
+  +'<input type="number" name="closingRate" min="0" step="any" required></label>'
+  +'</div><p class="row"><button class="btn">🧮 '+(ar?"معاينة اعادة التقييم":"Preview revaluation")
+  +"</button></p></form></div>"
+  +previewHtml
+  +'<div class="card" style="margin-bottom:14px"><h2>'
+  +(ar?"تقرير التعرض للعملات":"Currency exposure report")+"</h2>"
+  +'<p class="sub">'+(ar
+   ?"المفتوح على العملاء والموردين بالعملة وبالقيمة الدفترية بالجنيه، والصافي بالعملة، وقيمته باخر سعر مدخل يدويا، والفرق غير المحقق. لو لا سعر مدخل تظهر القيمة شرطة ولا يخترع النظام سعرا."
+   :"Open receivables and payables in foreign currency and EGP carrying value, net foreign amount, its value at the latest manually entered rate, and the unrealized difference. With no entered rate the value shows a dash and the system invents no rate.")
+  +"</p>"
+  +tbl([[ar?"عملة":"Currency"],[ar?"عملاء بالعملة":"AR FX",1],[ar?"عملاء دفتري EGP":"AR carrying EGP",1],
+    [ar?"موردون بالعملة":"AP FX",1],[ar?"موردون دفتري EGP":"AP carrying EGP",1],
+    [ar?"صافي بالعملة":"Net FX",1],[ar?"اخر سعر مدخل":"Latest entered rate",1],
+    [ar?"صافي القيمة EGP":"Net value EGP",1],[ar?"فرق غير محقق EGP":"Unrealized diff EGP",1]],
+   exposureRows||'<tr><td colspan="9">—</td></tr>')
+  +"</div>"
+  +'<div class="card"><h2>'+(ar?"سجل اعادات التقييم":"Revaluation history")+"</h2>"
+  +tbl([[ar?"رقم":"ID"],[ar?"عملة":"Currency"],[ar?"شهر":"Month"],
+    [ar?"سعر اقفال":"Closing rate",1],[ar?"اثر ربح وخسارة EGP":"P&L impact EGP",1],
+    [ar?"المعد":"Preparer"],[ar?"المعتمد":"Approver"],[ar?"القيد":"Journal"]],
+   revalRows||'<tr><td colspan="8">'+(ar?"لا اعادات تقييم مرحلة بعد.":"No posted revaluations yet.")+"</td></tr>")
+  +"</div>"}
+function bindPhase16(){const ar=lang==="ar";
+ S.currencies=S.currencies&&S.currencies.length?S.currencies:defaultCurrencies();
+ S.fxRates=S.fxRates||[];S.fxRevaluations=S.fxRevaluations||[];
+ S.seq=S.seq||{};S.seq.fxRate=S.seq.fxRate||(S.fxRates.length+1);
+ S.seq.fxReval=S.seq.fxReval||(S.fxRevaluations.length+1);
+ const xb=$("#fxXlsxBtn");if(xb)xb.onclick=()=>exportExcel("FX");
+ const cf=$("#fxCurrencyForm");
+ if(cf)cf.onsubmit=e=>{e.preventDefault();const f=new FormData(cf);
+  const cur={code:fxCode(f.get("code")),name:String(f.get("name")||"").trim(),
+   symbol:String(f.get("symbol")||"").trim(),active:f.get("active")==="yes",
+   base:fxCode(f.get("code"))==="EGP"};
+  if(fxEditCode){const old=S.currencies.find(c=>c.code===fxEditCode);if(!old)return;
+   if(old.code==="EGP")cur.active=true;
+   const errs=validateCurrency({...cur,code:old.code},
+    S.currencies.filter(c=>c!==old));
+   if(errs.length)return toast("✗ "+errs.map(c=>fxErrLabel(c,ar)).join(" · "));
+   const before=old.name+" "+(old.active===false?"inactive":"active");
+   old.name=cur.name;old.symbol=cur.symbol;old.active=cur.active;
+   audit("fxCurrencyEdit",old.code,before,old.name+" "+(old.active?"active":"inactive"),"");
+   fxMsg=(ar?"اتعدلت العملة ":"Currency updated ")+old.code+".";fxEditCode="";
+   save();toast("💱 "+old.code);render();return}
+  const errs=validateCurrency(cur,S.currencies);
+  if(errs.length)return toast("✗ "+errs.map(c=>fxErrLabel(c,ar)).join(" · "));
+  S.currencies.push(cur);
+  audit("fxCurrencyCreate",cur.code,"",cur.name,"");
+  fxMsg=(ar?"اتضافت العملة ":"Currency added ")+cur.code+".";
+  save();toast("💱 "+cur.code);render()};
+ const ec=$("#fxEditCancel");if(ec)ec.onclick=()=>{fxEditCode="";render()};
+ $$("[data-fxedit]").forEach(b=>b.onclick=()=>{fxEditCode=b.dataset.fxedit;render();
+  const el=$("#fxCurrencyForm");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})});
+ $$("[data-fxtoggle]").forEach(b=>b.onclick=()=>{
+  const cur=S.currencies.find(c=>c.code===b.dataset.fxtoggle);
+  if(!cur||cur.code==="EGP")return;
+  cur.active=cur.active===false;
+  audit("fxCurrencyToggle",cur.code,"active "+(!cur.active),"active "+cur.active,"");
+  save();render()});
+ const rf=$("#fxRateForm");
+ if(rf)rf.onsubmit=e=>{e.preventDefault();const f=new FormData(rf);
+  const rate={id:"FXR-"+(S.seq.fxRate),code:fxCode(f.get("code")),date:f.get("date"),
+   rate:+f.get("rate")||0,source:String(f.get("source")||"").trim(),
+   enteredBy:String(f.get("enteredBy")||"").trim()};
+  const errs=validateFxRate(rate,S.currencies);
+  if(errs.length)return toast("✗ "+errs.map(c=>fxErrLabel(c,ar)).join(" · "));
+  S.seq.fxRate++;S.fxRates.push(rate);
+  audit("fxRateCreate",rate.id,"",rate.code+" "+rate.rate+" "+rate.date,rate.source);
+  fxMsg=(ar?"اتحفظ سعر ":"Rate saved ")+rate.code+" "+fxRateFmt(rate.rate)
+   +(ar?" بتاريخ ":" on ")+rate.date+(ar?" من ادخال يدوي.":" from manual entry.");
+  save();toast("💱 "+rate.code);render()};
+ $$("[data-fxratedel]").forEach(b=>b.onclick=()=>{
+  const rate=S.fxRates.find(r=>r.id===b.dataset.fxratedel);if(!rate)return;
+  if(!confirm((ar?"حذف السعر المدخل؟ ":"Delete entered rate? ")
+   +rate.code+" "+rate.rate+" "+rate.date))return;
+  S.fxRates=S.fxRates.filter(r=>r.id!==rate.id);
+  audit("fxRateDelete",rate.id,rate.code+" "+rate.rate+" "+rate.date,"deleted",rate.source);
+  save();toast("🗑 "+rate.id);render()});
+ const sf=$("#fxSettleForm");
+ if(sf)sf.onsubmit=e=>{e.preventDefault();const f=new FormData(sf);
+  const parts=String(f.get("doc")||"").split(":");
+  const kind=parts[0],doc=docList(kind).find(d=>d.id===parts.slice(1).join(":"));
+  const plan=fxSettlementPlan(kind,doc,+f.get("amountFx")||0,
+   +f.get("settlementRate")||0,f.get("cashAcc"));
+  if(!plan.ok)return toast("✗ "+plan.errors.map(c=>fxErrLabel(c,ar)).join(" · "));
+  const date=f.get("date")||today();
+  const gainText=plan.gainLoss>0?(ar?"مكسب فروق عملة ":"FX gain ")+fmt(plan.gainLoss)
+   :plan.gainLoss<0?(ar?"خسارة فروق عملة ":"FX loss ")+fmt(-plan.gainLoss)
+   :(ar?"لا مكسب ولا خسارة فروق عملة":"no FX gain or loss");
+  if(!confirm((ar?"ترحيل تسوية ":"Post settlement ")+doc.id+" · "
+   +fxFmt(plan.amountFx)+" "+plan.currency+" @ "+fxRateFmt(plan.settlementRate)
+   +(ar?"\nنقدية بالجنيه ":"\nCash EGP ")+fmt(plan.cashEgp)
+   +(ar?" · قيمة دفترية للجزء المسدد ":" · carrying EGP settled ")+fmt(plan.carrying)
+   +" · "+gainText+" EGP"))return;
+  const memo=(kind==="customer"?"تسوية تحصيل عملة اجنبية ":"تسوية سداد عملة اجنبية ")
+   +doc.id+" "+fxFmt(plan.amountFx)+" "+plan.currency;
+  const jid=post(date,doc.branch,memo,plan.lines.map(l=>[l[0],l[1],l[2]]));
+  if(!jid)return;
+  applyFxSettlement(doc,plan);
+  doc.journalIds=[...(doc.journalIds||[]),jid];
+  const pid="PAY-"+(S.seq.pay++);
+  S.payments.unshift({id:pid,date,partyType:kind,partyId:docPartyId(kind,doc),
+   branch:doc.branch,amount:plan.cashEgp,methodAcc:plan.cashAcc,journalId:jid,
+   allocations:[{docId:doc.id,amount:plan.carrying}],unallocated:0,
+   currency:plan.currency,amountFx:plan.amountFx,fxRate:plan.settlementRate,
+   carryingEgp:plan.carrying,gainLoss:plan.gainLoss,fxSettlement:true,
+   enteredBy:String(f.get("enteredBy")||"").trim()});
+  audit("fxSettlement",doc.id,"openFx "+plan.openFx,
+   "settled "+plan.amountFx+" "+plan.currency+" cash "+plan.cashEgp
+   +" gainLoss "+plan.gainLoss,jid);
+  fxMsg=(ar?"اترحلت تسوية ":"Settlement posted ")+doc.id+" · "+gainText+" EGP · "+jid+".";
+  save();toast("💱 "+jid);render()};
+ const pf=$("#fxRevalPreviewForm");
+ if(pf)pf.onsubmit=e=>{e.preventDefault();const f=new FormData(pf);
+  fxRevalSel={currency:fxCode(f.get("currency")),month:f.get("month"),
+   rate:+f.get("closingRate")||0};
+  fxMsg="";render();
+  const el=$("#fxRevalPostForm");if(el)el.scrollIntoView({behavior:"smooth",block:"start"})};
+ const postForm=$("#fxRevalPostForm");
+ if(postForm)postForm.onsubmit=e=>{e.preventDefault();if(!fxRevalSel)return;
+  const f=new FormData(postForm);
+  const preparer=String(f.get("preparer")||"").trim();
+  const approver=String(f.get("approver")||"").trim();
+  const pv=fxRevaluationPreview(S.invoices,S.bills,fxRevalSel.currency,
+   fxRevalSel.rate,fxRevalSel.month,S.fxRevaluations);
+  const errs=validateFxRevaluation(pv,preparer,approver);
+  if(errs.length)return toast("✗ "+errs.map(c=>fxErrLabel(c,ar)).join(" · "));
+  if(!confirm((ar?"ترحيل اعادة تقييم ":"Post revaluation ")+pv.currency+" "+pv.month
+   +" @ "+fxRateFmt(pv.closingRate)
+   +(ar?"\nاثر الربح والخسارة ":"\nP&L impact ")+fmt(pv.plImpact)+" EGP"
+   +(ar?"\nاعتماد باسم مختلف عن المعد: ":"\nApproved by a different name than preparer: ")
+   +approver))return;
+  const entryBranch=(pv.rows[0]||{}).branch||(S.branches[0]||{}).id;
+  const jid=post(pv.date,entryBranch,
+   "اعادة تقييم عملة "+pv.currency+" "+pv.month+" @ "+pv.closingRate,pv.lines);
+  if(!jid)return;
+  applyFxRevaluation(S.invoices,S.bills,pv);
+  const rec={id:"FXV-"+(S.seq.fxReval++),currency:pv.currency,month:pv.month,
+   date:pv.date,closingRate:pv.closingRate,preparer,approver,status:"posted",
+   journalId:jid,totalDiff:pv.totalDiff,plImpact:pv.plImpact,
+   lines:pv.rows,createdAt:today()};
+  S.fxRevaluations.unshift(rec);
+  audit("fxRevaluation",rec.id,"",pv.currency+" "+pv.month+" plImpact "+pv.plImpact,
+   "preparer "+preparer+" approver "+approver+" "+jid);
+  fxMsg=(ar?"اترحلت اعادة تقييم ":"Revaluation posted ")+pv.currency+" "+pv.month
+   +" · "+jid+".";
+  fxRevalSel=null;save();toast("💱 "+jid);render()}}
+
 function docList(kind){return kind==="customer"?S.invoices:S.bills}
 function partyList(kind){return kind==="customer"?S.customers:S.suppliers}
 function partyName(kind,id){return kind==="customer"?custName(id):supName(id)}
@@ -2336,10 +2713,10 @@ function vSales(){const rows=S.invoices.filter(i=>branchF==="all"||i.branch===br
    [t("unpaid"),rows.filter(i=>docPayStatus(i)==="unpaid")],[t("partial"),rows.filter(i=>docPayStatus(i)==="partial")],
    [t("paid"),rows.filter(i=>docPayStatus(i)==="paid"||docPayStatus(i)==="returned")]];
   list='<div class="kanban">'+cols.map(c=>'<div class="kcol"><h3>'+c[0]+" ("+c[1].length+")</h3>"
-   +c[1].map(i=>'<div class="kcard"><b>'+i.id+"</b> · "+esc(custName(i.cust))+"<br>"+fmt(i.total)+" "+S.currency
+   +c[1].map(i=>'<div class="kcard"><b>'+i.id+"</b> · "+esc(custName(i.cust))+"<br>"+fmt(i.total)+" "+S.currency+fxDocBadge(i)
     +" · "+statusTag(i)+"<br><small>"+i.date+" · "+esc(brName(i.branch))+"</small><p>"+docButtons("customer",i)+"</p></div>").join("")+"</div>").join("")+"</div>"}
  else list=tbl([["#"],[t("date")],[ar?"الاستحقاق":"Due"],[t("customer")],[t("branch")],[t("total"),1],[t("paid"),1],[ar?"مرتجع":"Returned",1],[ar?"المفتوح":"Open",1],[t("status")],[""]],
-  rows.map(i=>"<tr><td>"+i.id+docLinesSummary(i)+"</td><td>"+i.date+"</td><td>"+(i.due||i.date)+"</td><td>"+esc(custName(i.cust))+"</td><td>"+esc(brName(i.branch))
+  rows.map(i=>"<tr><td>"+i.id+docLinesSummary(i)+fxDocBadge(i)+"</td><td>"+i.date+"</td><td>"+(i.due||i.date)+"</td><td>"+esc(custName(i.cust))+"</td><td>"+esc(brName(i.branch))
    +'</td><td class="num">'+fmt(i.total)+'</td><td class="num">'+fmt(i.paid)+'</td><td class="num">'+fmt(i.returned||0)
    +'</td><td class="num"><b>'+fmt(docOpen(i))+"</b></td><td>"+statusTag(i)+"</td><td>"+docButtons("customer",i)+"</td></tr>").join(""));
  return "<h1>"+t("sales")+" "+payMethodSel()+'</h1>'+lifecycleNote()
@@ -2350,7 +2727,7 @@ function vSales(){const rows=S.invoices.filter(i=>branchF==="all"||i.branch===br
   +'<label>'+t("branch")+'<select name="branch">'+S.branches.map(b=>'<option value="'+b.id+'">'+esc(b.name)+"</option>").join("")+"</select></label>"
   +'<label>'+t("date")+'<input type="date" name="date" value="'+today()+'" required></label>'
   +'<label>'+(ar?"تاريخ الاستحقاق":"Due date")+'<input type="date" name="due" value="'+today()+'"></label>'
-  +paymentTermField("sales",S.customers[0])+pricingFields()+'</div>'+docLinesHtml("customer")+'<p class="row"><button class="btn alt" name="mode" value="draft">📝 '+(ar?"حفظ مسودة":"Save draft")
+  +paymentTermField("sales",S.customers[0])+pricingFields()+fxDocFields()+'</div>'+docLinesHtml("customer")+'<p class="row"><button class="btn alt" name="mode" value="draft">📝 '+(ar?"حفظ مسودة":"Save draft")
   +'</button><button class="btn" name="mode" value="confirmed">✔ '+(ar?"حفظ واعتماد":"Save & confirm")
   +'</button><button class="btn amber" name="mode" value="posted">📌 '+(ar?"اعتماد وترحيل فوري":"Confirm & post now")+"</button></p></form></div>"
   +docModal()+phase12SalesHtml()+phase11SalesHtml()+phase10SalesHtml()+phase9SalesHtml()+phase8SalesHtml()+allocPanel("customer")+list+agingCard(rows.filter(i=>i.state==="posted"),ar?"أعمار ديون العملاء":"Customer aging","customer")
@@ -2363,13 +2740,13 @@ function vPurch(){const rows=S.bills.filter(i=>branchF==="all"||i.branch===branc
   +'<label>'+(ar?"امر شراء مرتبط (اختياري)":"Linked PO (optional)")+'<select name="poId"><option value="">—</option>'+(S.purchaseOrders||[]).filter(p=>p.status!=="cancelled").map(p=>'<option value="'+p.id+'">'+p.id+" · "+esc(supName(p.sup))+"</option>").join("")+'</select></label>'
   +'<label>'+t("date")+'<input type="date" name="date" value="'+today()+'" required></label>'
   +'<label>'+(ar?"تاريخ الاستحقاق":"Due date")+'<input type="date" name="due" value="'+today()+'"></label>'
-  +paymentTermField("purchase",S.suppliers[0])
+  +paymentTermField("purchase",S.suppliers[0])+fxDocFields()
   +'</div>'+docLinesHtml("supplier")+'<p class="row"><button class="btn alt" name="mode" value="draft">📝 '+(ar?"حفظ مسودة":"Save draft")
   +'</button><button class="btn" name="mode" value="confirmed">✔ '+(ar?"حفظ واعتماد":"Save & confirm")
   +'</button><button class="btn amber" name="mode" value="posted">📌 '+(ar?"اعتماد وترحيل فوري":"Confirm & post now")+"</button></p></form></div>"
   +docModal()+phase12PurchHtml()+phase9PurchHtml()+phase6PurchHtml()+allocPanel("supplier")
   +tbl([["#"],[t("date")],[ar?"الاستحقاق":"Due"],[t("supplier")],[t("branch")],[t("total"),1],[t("paid"),1],[ar?"مرتجع":"Returned",1],[ar?"المفتوح":"Open",1],[t("status")],[""]],
-   rows.map(i=>"<tr><td>"+i.id+docLinesSummary(i)+"</td><td>"+i.date+"</td><td>"+(i.due||i.date)+"</td><td>"+esc(supName(i.sup))+"</td><td>"+esc(brName(i.branch))
+   rows.map(i=>"<tr><td>"+i.id+docLinesSummary(i)+fxDocBadge(i)+"</td><td>"+i.date+"</td><td>"+(i.due||i.date)+"</td><td>"+esc(supName(i.sup))+"</td><td>"+esc(brName(i.branch))
     +'</td><td class="num">'+fmt(i.total)+'</td><td class="num">'+fmt(i.paid)+'</td><td class="num">'+fmt(i.returned||0)
     +'</td><td class="num"><b>'+fmt(docOpen(i))+"</b></td><td>"+statusTag(i)+"</td><td>"+docButtons("supplier",i)+"</td></tr>").join(""))
   +agingCard(rows.filter(i=>i.state==="posted"),ar?"أعمار مستحقات الموردين":"Supplier aging","supplier")
@@ -2598,7 +2975,7 @@ function vSettings(){return "<h1>"+t("settings")+'</h1><div class="card"><form i
  +S.branches.map((b,i)=>'<label>'+t("branch")+" "+(i+1)+'<input name="br'+i+'" value="'+esc(b.name)+'"></label>').join("")
  +'</div><p class="row"><button class="btn">'+t("save")+'</button><button type="button" class="btn alt" id="resetBtn">↺ '+t("reset")+"</button></p></form>"
  +'</div>'+wsManagerHtml()}
-const VIEWS={home:vHome,dashboard:vDash,accounting:vAcc,sales:vSales,purchases:vPurch,inventory:vInv,treasury:vTreas,hr:vHR,reports:vReports,budget:vBudget,recurring:vRecurring,import:vImport,setup:vSetup,settings:vSettings};
+const VIEWS={home:vHome,dashboard:vDash,accounting:vAcc,sales:vSales,purchases:vPurch,inventory:vInv,treasury:vTreas,hr:vHR,reports:vReports,budget:vBudget,recurring:vRecurring,fx:vFx,import:vImport,setup:vSetup,settings:vSettings};
 /* ===== Phase 4: schedules preview/approval + analytical dimensions ===== */
 function dimOptions(kind,sel){const list=(S.dimensions||{})[kind]||[];
  return '<option value="">— '+(lang==="ar"?"غير موسوم":"Untagged")+' —</option>'
@@ -2826,6 +3203,18 @@ function createNote(kind,doc,amt,rqty,reason,opts){opts=opts||{};const ar=lang==
   noteLines.forEach(l=>{if(!l.item||l.returnedQty<=0)return;
    const it=S.items.find(x=>x.id===l.item);if(it)consumeStock(it,Math.min(l.returnedQty,it.qty))});
  }
+ if(isForeignDoc(doc)&&doc.total>0){
+  doc.returnedFx=round2((+doc.returnedFx||0)+docTotalFx(doc)*amt/doc.total);
+  const adjShare=round2((+doc.fxRevalAdj||0)*amt/doc.total);
+  if(Math.abs(adjShare)>0.005){
+   const adjLines=kind==="customer"
+    ?(adjShare>0?[["4030",adjShare],["1030",0,adjShare]]
+      :[["1030",-adjShare],["5090",0,-adjShare]])
+    :(adjShare>0?[["2010",adjShare],["5090",0,adjShare]]
+      :[["4030",-adjShare],["2010",0,-adjShare]]);
+   const adjJid=post(today(),doc.branch,"عكس فرق تقييم عملة مرتجع "+doc.id,adjLines);
+   if(adjJid){doc.fxRevalAdj=round2((+doc.fxRevalAdj||0)-adjShare);
+    doc.journalIds=[...(doc.journalIds||[]),adjJid]}}}
  doc.returned=round2((+doc.returned||0)+amt);
  S.notes.unshift({id:nid,type:kind==="customer"?"credit":"debit",docId:doc.id,partyType:kind,
   partyId:docPartyId(kind,doc),date:today(),branch:doc.branch,amount:amt,qty:rqty,reason,journalId:jid,lines:noteLines,rmaId:opts.rmaId||"",disposition:opts.disposition||"",purchaseReturnId:opts.purchaseReturnId||""});
@@ -2860,7 +3249,9 @@ function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
  $$("[data-postdoc]").forEach(b=>b.onclick=()=>{const{kind,doc}=findDoc(b.dataset.postdoc);
   if(doc)postDocument(kind,doc);render()});
  $$("[data-allocdoc]").forEach(b=>b.onclick=()=>{const{kind,doc}=findDoc(b.dataset.allocdoc);
-  if(!doc)return;allocDraft={kind,partyId:docPartyId(kind,doc),amount:docOpen(doc),
+  if(!doc)return;
+  if(isForeignDoc(doc)){toast("💱 "+(lang==="ar"?"مستند اجنبي، التسوية من وحدة العملات الاجنبية عشان فرق العملة يتحسب":"Foreign document: settle from the FX module so the exchange difference is computed"));go("fx");return}
+  allocDraft={kind,partyId:docPartyId(kind,doc),amount:docOpen(doc),
    allocations:allocateOldest(docList(kind).filter(d=>docPartyId(kind,d)===docPartyId(kind,doc)),docOpen(doc)).allocations};
   render();const el=$("#allocConfirm");if(el)el.scrollIntoView({behavior:"smooth"})});
  $$("[data-note]").forEach(b=>b.onclick=()=>{const{kind,doc}=findDoc(b.dataset.note);if(!doc)return;
@@ -2885,6 +3276,9 @@ function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
    const a=+f.get("alloc-"+d.id)||0;
    if(a<0||a>docOpen(d)+0.01)bad=d.id;
    if(a>0)allocations.push({docId:d.id,amount:Math.round(a*100)/100})});
+  const foreignAlloc=allocations.find(a=>{const d=docList(kind).find(x=>x.id===a.docId);
+   return d&&isForeignDoc(d)});
+  if(foreignAlloc)return toast("✗ "+(lang==="ar"?"مستند اجنبي في التخصيص، صفره وسويه من وحدة العملات الاجنبية: ":"Foreign document in allocation: zero it and settle from the FX module: ")+foreignAlloc.docId);
   const allocated=allocations.reduce((s,a)=>s+a.amount,0);
   if(bad)return toast("✗ "+(lang==="ar"?"تخصيص أكبر من المفتوح في ":"Allocation above open on ")+bad);
   if(allocated>allocDraft.amount+0.01)return toast("✗ "+(lang==="ar"?"مجموع التخصيص أكبر من مبلغ الدفعة":"Allocated total exceeds payment amount"));
@@ -2918,8 +3312,17 @@ function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   const jd={channel:f.get("dimChannel")||"",project:f.get("dimProject")||"",costCenter:f.get("dimCostCenter")||""};post(f.get("date"),f.get("branch"),f.get("memo"),[[f.get("dacc"),+f.get("amount"),0,jd],[f.get("cacc"),0,+f.get("amount"),jd]]);
   toast("✓ "+t("balanced"));render()};
  const inv=$("#invForm");if(inv)inv.onsubmit=e=>{e.preventDefault();const f=new FormData(inv);
-  const mode=(e.submitter&&e.submitter.value)||"draft";const lines=maybePriceLines(collectDocLines(inv,"customer"),f,S.customers.find(c=>c.id===f.get("cust")));
-  const errs=validateDocLines(lines);if(errs.length)return toast("✗ "+(lang==="ar"?"راجع الاسطر: ":"Check lines: ")+errs.join(", "));
+  const mode=(e.submitter&&e.submitter.value)||"draft";
+  const docCur=fxCode(f.get("docCurrency")||"EGP");
+  const docRate=docCur==="EGP"?1:(+f.get("fxRate")||0);
+  if(docCur!=="EGP"&&!(docRate>0))return toast("✗ "+fxErrLabel("rate",lang==="ar"));
+  if(docCur!=="EGP"&&!(S.currencies||[]).some(c=>c.code===docCur&&c.active!==false))
+   return toast("✗ "+fxErrLabel("currency",lang==="ar"));
+  const rawLines=docCur==="EGP"
+   ?maybePriceLines(collectDocLines(inv,"customer"),f,S.customers.find(c=>c.id===f.get("cust")))
+   :collectDocLines(inv,"customer");
+  const lines=docCur==="EGP"?rawLines:fxConvertLines(rawLines,docRate);
+  const errs=validateDocLines(rawLines);if(errs.length)return toast("✗ "+(lang==="ar"?"راجع الاسطر: ":"Check lines: ")+errs.join(", "));
   if(mode==="posted"){const need=aggregateLineStock(lines);
    for(const [itemId,qty] of Object.entries(need)){const it=S.items.find(x=>x.id===itemId);
     if(it&&qty>it.qty+0.0005)return toast("✗ "+(lang==="ar"?"كمية اكبر من المخزون: ":"Qty exceeds stock: ")+it.name)}}
@@ -2928,7 +3331,7 @@ function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
    const gate=creditGate(cust,docLineTotals(lines).total,"invoice","");
    if(!gate.ok)return;creditOverride=gate.override}
   const id="INV-"+(++S.seq.inv);
-  const doc=syncDocFromLines({id,date:f.get("date"),due:f.get("due")||f.get("date"),cust:f.get("cust"),branch:f.get("branch"),paid:0,returned:0,state:mode,priceListId:f.get("priceListId")||"",coupon:String(f.get("coupon")||""),lines,journalIds:[],creditOverride,paymentTermId:f.get("paymentTermId")||""},"customer");
+  const doc=syncDocFromLines({id,date:f.get("date"),due:f.get("due")||f.get("date"),cust:f.get("cust"),branch:f.get("branch"),paid:0,returned:0,state:mode,priceListId:f.get("priceListId")||"",coupon:String(f.get("coupon")||""),lines,journalIds:[],creditOverride,paymentTermId:f.get("paymentTermId")||"",currency:docCur,fxRate:docRate,totalFx:docLineTotals(rawLines).total,paidFx:0,returnedFx:0,earlyDiscountFx:0,fxRevalAdj:0},"customer");
   const invTerm=termById(doc.paymentTermId);
   doc.installments=invTerm?buildInstallments(doc.total,doc.date,invTerm)
    :[{n:1,label:"",pct:100,due:doc.due,amount:doc.total}];
@@ -2938,12 +3341,19 @@ function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   if(mode==="posted")postDocument("customer",doc);else{save();toast("📝 "+id)}
   render()};
  const bill=$("#billForm");if(bill)bill.onsubmit=e=>{e.preventDefault();const f=new FormData(bill);
-  const mode=(e.submitter&&e.submitter.value)||"draft";const lines=collectDocLines(bill,"supplier");
-  const errs=validateDocLines(lines);if(errs.length)return toast("✗ "+(lang==="ar"?"راجع الاسطر: ":"Check lines: ")+errs.join(", "));
+  const mode=(e.submitter&&e.submitter.value)||"draft";
+  const docCur=fxCode(f.get("docCurrency")||"EGP");
+  const docRate=docCur==="EGP"?1:(+f.get("fxRate")||0);
+  if(docCur!=="EGP"&&!(docRate>0))return toast("✗ "+fxErrLabel("rate",lang==="ar"));
+  if(docCur!=="EGP"&&!(S.currencies||[]).some(c=>c.code===docCur&&c.active!==false))
+   return toast("✗ "+fxErrLabel("currency",lang==="ar"));
+  const rawLines=collectDocLines(bill,"supplier");
+  const lines=docCur==="EGP"?rawLines:fxConvertLines(rawLines,docRate);
+  const errs=validateDocLines(rawLines);if(errs.length)return toast("✗ "+(lang==="ar"?"راجع الاسطر: ":"Check lines: ")+errs.join(", "));
   const id="BILL-"+(++S.seq.bill);
   const poId=f.get("poId")||"";const poDoc=poId?(S.purchaseOrders||[]).find(x=>x.id===poId):null;
   if(poDoc&&lines.some(l=>l.item!==poDoc.item))return toast("✗ "+(lang==="ar"?"فاتورة امر الشراء لازم كل اسطرها نفس صنف الامر":"PO bill lines must all be the PO item"));
-  const doc=syncDocFromLines({id,date:f.get("date"),due:f.get("due")||f.get("date"),sup:f.get("sup"),branch:f.get("branch"),paid:0,returned:0,state:mode,poId,lines,journalIds:[],paymentTermId:f.get("paymentTermId")||""},"supplier");
+  const doc=syncDocFromLines({id,date:f.get("date"),due:f.get("due")||f.get("date"),sup:f.get("sup"),branch:f.get("branch"),paid:0,returned:0,state:mode,poId,lines,journalIds:[],paymentTermId:f.get("paymentTermId")||"",currency:docCur,fxRate:docRate,totalFx:docLineTotals(rawLines).total,paidFx:0,returnedFx:0,earlyDiscountFx:0,fxRevalAdj:0},"supplier");
   const billTerm=termById(doc.paymentTermId);
   doc.installments=billTerm?buildInstallments(doc.total,doc.date,billTerm)
    :[{n:1,label:"",pct:100,due:doc.due,amount:doc.total}];
@@ -2968,7 +3378,7 @@ function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   S.branches.forEach(b=>{const p=pl({branch:b.id,month:monthF});
    out+='"'+b.name+'",'+(-bal("4010",{branch:b.id,month:monthF}))+","+p.exp+","+p.net+"\n"});
   const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+out],{type:"text/csv"}));
-  a.download="mizan-report-"+monthF+".csv";a.click()};bindPhase3();bindPhase4();bindPhase5();bindPhase6();bindPhase8();bindPhase9();bindPhase10();bindPhase11();bindPhase12();bindPhase13();bindPhase14();bindPhase15();bindExtra()}
+  a.download="mizan-report-"+monthF+".csv";a.click()};bindPhase3();bindPhase4();bindPhase5();bindPhase6();bindPhase8();bindPhase9();bindPhase10();bindPhase11();bindPhase12();bindPhase13();bindPhase14();bindPhase15();bindPhase16();bindExtra()}
 $("#menuBtn").onclick=()=>$("#sideNav").classList.toggle("open");
 $("#homeBtn").onclick=()=>go("home");
 $("#langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.setItem("mizan-lang",lang);render()};
@@ -3213,7 +3623,7 @@ function groupJournal(rows){const g={};rows.forEach((r,i)=>{const k=(r.ref||"")+
   balanced:Math.abs(x.lines.reduce((s,l)=>s+num(l.debit),0)-x.lines.reduce((s,l)=>s+num(l.credit),0))<0.01}))}
 
 function docOpen(doc){if(!doc||doc.state!=="posted")return 0;
- return Math.max(0,Math.round(((+doc.total||0)-(+doc.paid||0)-(+doc.returned||0)-(+doc.earlyDiscountTaken||0))*100)/100)}
+ return Math.max(0,Math.round(((+doc.total||0)-(+doc.paid||0)-(+doc.returned||0)-(+doc.earlyDiscountTaken||0)+(+doc.fxRevalAdj||0))*100)/100)}
 function docPayStatus(doc){if(doc.state==="draft")return "draft";if(doc.state==="confirmed")return "confirmed";
  const ret=+doc.returned||0,paid=+doc.paid||0;
  if(ret>0&&ret>=(+doc.total||0)-0.01)return "returned";
@@ -3237,8 +3647,13 @@ function reconcileControl(open,gl,unallocated,excessReturns){
 function buildStatement(docs,payments,notes,from,to){
  const moves=[];
  docs.forEach(d=>moves.push({date:d.date,ref:d.id,label:"فاتورة Invoice",debit:+d.total||0,credit:0,journalId:(d.journalIds||[])[0]||""}));
- payments.forEach(p=>moves.push({date:p.date,ref:p.id,label:(p.unallocated>0?"دفعة (منها غير مخصص "+p.unallocated+")":"دفعة مخصصة")+" Payment",
-  debit:0,credit:+p.amount||0,journalId:p.journalId||""}));
+ payments.forEach(p=>{const alloc=(p.allocations||[]).reduce((s,a)=>s+(+a.amount||0),0);
+   const credit=(p.allocations&&p.allocations.length)
+    ?Math.round((alloc+(+p.unallocated||0))*100)/100:(+p.amount||0);
+   moves.push({date:p.date,ref:p.id,
+    label:(p.fxSettlement?"تسوية عملة اجنبية FX settlement "+(p.amountFx||"")+" "+(p.currency||"")
+      :(p.unallocated>0?"دفعة (منها غير مخصص "+p.unallocated+")":"دفعة مخصصة"))+" Payment",
+    debit:0,credit,journalId:p.journalId||""})});
  notes.forEach(n=>moves.push({date:n.date,ref:n.id,label:(n.type==="credit"?"إشعار دائن Credit note":"إشعار مدين Debit note")+(n.reason?" — "+n.reason:""),
   debit:0,credit:+n.amount||0,journalId:n.journalId||""}));
  moves.sort((a,b)=>String(a.date).localeCompare(String(b.date))||String(a.ref).localeCompare(String(b.ref)));
@@ -4365,7 +4780,7 @@ function migratePhase15(st){st.accounts=st.accounts||[];st.branches=st.branches|
  st.recurringGeneratedKeys=[...keys];
  st.seq=st.seq||{};st.seq.rt=st.seq.rt||(st.recurringTemplates.length+1);
  st.seq.rdraft=st.seq.rdraft||(st.recurringDrafts.length+1);
- st.phase15=true;return st}
+ st.phase15=true;return migratePhase16(st)}
 const RECURRING_EXPORT_HEAD=["النوع Kind","الرقم ID","القالب Template",
  "الجدول او الفترة Schedule/Period","الحالة Status","الحساب Account","الفرع Branch",
  "مدين Debit","دائن Credit","المعد Preparer","المعتمد Approver","القيد Journal",
@@ -4387,6 +4802,261 @@ function recurringSheetRows(templates,drafts,accounts,branches){
    l.description||"",d.rejectReason||""])));
  return rows}
 
+/* Phase 16 pure logic: multi-currency, user-entered rates, settlement, revaluation, exposure.
+   EGP is the base currency. There is no live rate feed: every rate is entered by the user
+   (the Demo seed rates are labelled SAMPLE fictional rates). Rate = EGP per 1 foreign unit. */
+function fxCode(c){return String(c||"EGP").trim().toUpperCase()||"EGP"}
+function defaultCurrencies(){return[
+ {code:"EGP",name:"جنيه مصري Egyptian pound",symbol:"ج.م",active:true,base:true},
+ {code:"USD",name:"دولار امريكي US dollar",symbol:"$",active:true},
+ {code:"EUR",name:"يورو Euro",symbol:"€",active:true},
+ {code:"SAR",name:"ريال سعودي Saudi riyal",symbol:"ر.س",active:true}]}
+function validateCurrency(cur,currencies){const e=[];cur=cur||{};
+ const code=fxCode(cur.code);
+ if(!/^[A-Z]{3}$/.test(code))e.push("code");
+ if(!String(cur.name||"").trim())e.push("name");
+ if((currencies||[]).some(c=>fxCode(c.code)===code&&c!==cur))e.push("duplicate");
+ return[...new Set(e)]}
+function fxDateOk(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(String(d||"")))return false;
+ const x=new Date(d+"T00:00:00Z");return !isNaN(x)&&x.toISOString().slice(0,10)===d}
+function validateFxRate(r,currencies){const e=[];r=r||{};const code=fxCode(r.code);
+ if(code==="EGP")e.push("baseCurrency");
+ else if(currencies&&currencies.length&&!currencies.some(c=>fxCode(c.code)===code))e.push("currency");
+ if(!fxDateOk(r.date))e.push("date");
+ if(!(+r.rate>0))e.push("rate");
+ if(!String(r.source||"").trim())e.push("source");
+ if(!String(r.enteredBy||"").trim())e.push("enteredBy");
+ return[...new Set(e)]}
+function latestFxRateEntry(rates,code,asOf){const c=fxCode(code);if(c==="EGP")return null;
+ const rows=(rates||[]).filter(r=>fxCode(r.code)===c&&+r.rate>0&&fxDateOk(r.date)
+  &&(!asOf||r.date<=asOf)).slice()
+  .sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ return rows.length?rows[rows.length-1]:null}
+function latestFxRate(rates,code,asOf){if(fxCode(code)==="EGP")return 1;
+ const r=latestFxRateEntry(rates,code,asOf);return r?+r.rate:null}
+function fxConvertLines(lines,rate){const k=+rate>0?+rate:1;
+ return(lines||[]).map(raw=>{const l={...raw};
+  l.priceFx=+raw.price||0;l.discountFx=+raw.discount||0;
+  l.price=Math.round((+raw.price||0)*k*10000)/10000;
+  l.discount=round2((+raw.discount||0)*k);
+  delete l.legacy;delete l.net;delete l.tax;delete l.total;
+  return calcDocLine(l)})}
+function fxDocTotals(lines,rate){const fx=docLineTotals(lines);
+ const egpLines=fxConvertLines(lines,rate);const egp=docLineTotals(egpLines);
+ return{totalFx:fx.total,netFx:fx.net,discountFx:fx.discount,taxFx:fx.tax,
+  lines:egp.lines,net:egp.net,discount:egp.discount,tax:egp.tax,total:egp.total}}
+function docCurrency(doc){return fxCode(doc&&doc.currency)}
+function isForeignDoc(doc){return docCurrency(doc)!=="EGP"}
+function docTotalFx(doc){if(!doc)return 0;
+ if(doc.totalFx!==undefined&&doc.totalFx!==null&&doc.totalFx!=="")return round2(doc.totalFx);
+ if(!isForeignDoc(doc))return round2(doc.total||0);
+ const k=+doc.fxRate>0?+doc.fxRate:1;return round2((+doc.total||0)/k)}
+function docOpenFx(doc){if(!doc||doc.state!=="posted"||!isForeignDoc(doc))return 0;
+ return Math.max(0,round2(docTotalFx(doc)-(+doc.paidFx||0)-(+doc.returnedFx||0)
+  -(+doc.earlyDiscountFx||0)))}
+function fxSettlementPlan(kind,doc,amountFx,settlementRate,cashAcc){const e=[];
+ const amt=round2(amountFx),rate=+settlementRate||0;
+ const acc=["1010","1020"].includes(cashAcc)?cashAcc:"1020";
+ if(kind!=="customer"&&kind!=="supplier")e.push("kind");
+ if(!doc)e.push("notFound");
+ else{
+  if(doc.state!=="posted")e.push("notPosted");
+  if(!isForeignDoc(doc))e.push("notForeign");}
+ const openFx=doc?docOpenFx(doc):0,carryingOpen=doc?docOpen(doc):0;
+ if(!(amt>0))e.push("amount");
+ if(amt>openFx+0.005)e.push("amountAboveOpen");
+ if(!(rate>0))e.push("rate");
+ if(e.length)return{ok:false,errors:[...new Set(e)],openFx,carryingOpen};
+ const carrying=amt>=openFx-0.005?carryingOpen
+  :round2(carryingOpen*amt/openFx);
+ const cashEgp=round2(amt*rate);
+ const gainLoss=kind==="customer"?round2(cashEgp-carrying):round2(carrying-cashEgp);
+ let lines;
+ if(kind==="customer"){
+  lines=[[acc,cashEgp,0],["1030",0,carrying]];
+  if(gainLoss>0)lines.push(["4030",0,gainLoss]);
+  if(gainLoss<0)lines.push(["5090",round2(-gainLoss),0]);
+ }else{
+  lines=[["2010",carrying,0],[acc,0,cashEgp]];
+  if(gainLoss>0)lines.push(["4030",0,gainLoss]);
+  if(gainLoss<0)lines.push(["5090",round2(-gainLoss),0]);
+ }
+ lines=lines.filter(l=>l[1]>0||l[2]>0);
+ const debit=round2(lines.reduce((s,l)=>s+l[1],0));
+ const credit=round2(lines.reduce((s,l)=>s+l[2],0));
+ return{ok:debit>0&&Math.abs(debit-credit)<=0.01,errors:debit>0?[]:["zero"],
+  kind,currency:docCurrency(doc),amountFx:amt,settlementRate:rate,cashAcc:acc,
+  openFx,carryingOpen,carrying,cashEgp,gainLoss,lines,debit,credit,
+  balanced:Math.abs(debit-credit)<=0.01}}
+function applyFxSettlement(doc,plan){doc.paid=round2((+doc.paid||0)+plan.carrying);
+ doc.paidFx=round2((+doc.paidFx||0)+plan.amountFx);return doc}
+function fxRevaluationPreview(invoices,bills,currency,closingRate,month,revaluations){
+ const code=fxCode(currency),rate=+closingRate||0,e=[];
+ if(code==="EGP")e.push("baseCurrency");
+ if(!(rate>0))e.push("rate");
+ if(!/^\d{4}-(0[1-9]|1[0-2])$/.test(month||""))e.push("month");
+ if((revaluations||[]).some(r=>fxCode(r.currency)===code&&r.month===month
+   &&r.status!=="reversed"))e.push("duplicate");
+ const rows=[];
+ const add=(kind,docs)=>(docs||[]).forEach(doc=>{
+  if(!doc||doc.state!=="posted"||docCurrency(doc)!==code)return;
+  const openFx=docOpenFx(doc),carrying=docOpen(doc);
+  if(openFx<=0.005&&carrying<=0.005)return;
+  const revalued=round2(openFx*rate);
+  rows.push({docId:doc.id,kind,branch:doc.branch||"",currency:code,openFx,
+   carrying,revalued,diff:round2(revalued-carrying)})});
+ add("customer",invoices);add("supplier",bills);
+ const arDiff=round2(rows.filter(r=>r.kind==="customer").reduce((s,r)=>s+r.diff,0));
+ const apDiff=round2(rows.filter(r=>r.kind==="supplier").reduce((s,r)=>s+r.diff,0));
+ const byAccBranch={};
+ const push=(acc,branch,debit,credit)=>{const k=acc+"|"+(branch||"");
+  byAccBranch[k]=byAccBranch[k]||{acc,branch:branch||"",net:0};
+  byAccBranch[k].net=round2(byAccBranch[k].net+debit-credit)};
+ rows.forEach(r=>{if(Math.abs(r.diff)<=0.005)return;
+  const control=r.kind==="customer"?"1030":"2010";
+  if(r.kind==="customer"){
+   if(r.diff>0){push(control,r.branch,r.diff,0);push("4030",r.branch,0,r.diff)}
+   else{push("5090",r.branch,-r.diff,0);push(control,r.branch,0,-r.diff)}
+  }else{
+   if(r.diff>0){push("5090",r.branch,r.diff,0);push(control,r.branch,0,r.diff)}
+   else{push(control,r.branch,-r.diff,0);push("4030",r.branch,0,-r.diff)}
+  }});
+ const lines=Object.values(byAccBranch).filter(x=>Math.abs(x.net)>0.005)
+  .map(x=>[x.acc,x.net>0?x.net:0,x.net<0?round2(-x.net):0,{},x.branch,""])
+  .sort((a,b)=>a[0].localeCompare(b[0])||String(a[4]).localeCompare(String(b[4])));
+ const debit=round2(lines.reduce((s,l)=>s+l[1],0));
+ const credit=round2(lines.reduce((s,l)=>s+l[2],0));
+ return{currency:code,closingRate:rate,month,date:/^\d{4}-\d{2}$/.test(month||"")?monthEndIso(month):"",
+  rows,arDiff,apDiff,totalDiff:round2(arDiff+apDiff),plImpact:round2(arDiff-apDiff),
+  lines,debit,credit,balanced:debit>0&&Math.abs(debit-credit)<=0.01,errors:[...new Set(e)]}}
+function validateFxRevaluation(preview,preparer,approver){const e=[...(preview?preview.errors:["notFound"])];
+ const prep=String(preparer||"").trim(),appr=String(approver||"").trim();
+ if(!prep)e.push("preparer");
+ if(!appr)e.push("approver");
+ if(prep&&appr&&prep.toLowerCase()===appr.toLowerCase())e.push("sameAsPreparer");
+ if(preview&&!preview.rows.length)e.push("noOpenDocs");
+ if(preview&&preview.rows.length&&!preview.balanced)e.push("zeroDiff");
+ return[...new Set(e)]}
+function applyFxRevaluation(invoices,bills,preview){
+ const find=r=>((r.kind==="customer"?invoices:bills)||[]).find(d=>d.id===r.docId);
+ (preview.rows||[]).forEach(r=>{const doc=find(r);if(doc)
+  doc.fxRevalAdj=round2((+doc.fxRevalAdj||0)+r.diff)});
+ return preview}
+function fxExposure(invoices,bills,rates,currencies){
+ const codes=new Set((currencies||[]).map(c=>fxCode(c.code)));
+ [...(invoices||[]),...(bills||[])].forEach(d=>{if(isForeignDoc(d))codes.add(docCurrency(d))});
+ codes.delete("EGP");
+ return[...codes].sort().map(code=>{
+  const sum=(docs,fx)=>round2((docs||[]).filter(d=>d.state==="posted"&&docCurrency(d)===code)
+   .reduce((s,d)=>s+(fx?docOpenFx(d):docOpen(d)),0));
+  const arFx=sum(invoices,true),arCarrying=sum(invoices,false);
+  const apFx=sum(bills,true),apCarrying=sum(bills,false);
+  const entry=latestFxRateEntry(rates,code);
+  const latestRate=entry?+entry.rate:null;
+  const arValue=latestRate===null?null:round2(arFx*latestRate);
+  const apValue=latestRate===null?null:round2(apFx*latestRate);
+  return{currency:code,arFx,arCarrying,apFx,apCarrying,netFx:round2(arFx-apFx),
+   latestRate,latestRateDate:entry?entry.date:"",arValue,apValue,
+   netValue:latestRate===null?null:round2(arValue-apValue),
+   unrealizedDiff:latestRate===null?null
+    :round2((arValue-arCarrying)-(apValue-apCarrying))}})}
+function migratePhase16(st){st.accounts=st.accounts||[];
+ [["4030","رسوم اعادة تخزين مرتجعات ومكاسب فروق عملة","income",
+   "رسوم اعادة تخزين مرتجعات"],
+  ["5090","مصروف اصلاح مرتجعات وخسائر فروق عملة","expense",
+   "مصروف اصلاح مرتجعات"]]
+ .forEach(a=>{const found=st.accounts.find(x=>x.code===a[0]);
+  if(!found)st.accounts.push({code:a[0],name:a[1],type:a[2]});
+  else if(found.name===a[3])found.name=a[1]});
+ if(!Array.isArray(st.currencies)||!st.currencies.length)st.currencies=defaultCurrencies();
+ const seen=new Set();
+ st.currencies=st.currencies.filter(c=>c&&/^[A-Za-z]{3}$/.test(String(c.code||"").trim()))
+  .map(c=>({code:fxCode(c.code),name:String(c.name||fxCode(c.code)),
+   symbol:String(c.symbol||""),active:c.active!==false,base:fxCode(c.code)==="EGP"}))
+  .filter(c=>{if(seen.has(c.code))return false;seen.add(c.code);return true});
+ if(!st.currencies.some(c=>c.code==="EGP"))
+  st.currencies.unshift({code:"EGP",name:"جنيه مصري Egyptian pound",symbol:"ج.م",active:true,base:true});
+ st.currencies.forEach(c=>{if(c.code==="EGP"){c.active=true;c.base=true}});
+ st.fxRates=(Array.isArray(st.fxRates)?st.fxRates:[])
+  .filter(r=>r&&fxCode(r.code)!=="EGP"&&/^[A-Z]{3}$/.test(fxCode(r.code))
+   &&+r.rate>0&&fxDateOk(r.date))
+  .map((r,i)=>({id:r.id||("FXR-M"+(i+1)),code:fxCode(r.code),date:r.date,
+   rate:+r.rate,source:String(r.source||""),enteredBy:String(r.enteredBy||"")}));
+ st.fxRevaluations=(Array.isArray(st.fxRevaluations)?st.fxRevaluations:[])
+  .filter(r=>r&&fxCode(r.currency)!=="EGP"&&/^\d{4}-(0[1-9]|1[0-2])$/.test(r.month||""))
+  .map((r,i)=>({id:r.id||("FXV-M"+(i+1)),currency:fxCode(r.currency),month:r.month,
+   date:r.date||monthEndIso(r.month),closingRate:+r.closingRate||0,
+   preparer:String(r.preparer||""),approver:String(r.approver||""),
+   status:r.status==="reversed"?"reversed":"posted",journalId:String(r.journalId||""),
+   totalDiff:round2(r.totalDiff||0),plImpact:round2(r.plImpact||0),
+   lines:Array.isArray(r.lines)?r.lines:[],createdAt:String(r.createdAt||"")}));
+ const cleanDoc=doc=>{doc.currency=fxCode(doc.currency);
+  const total=round2(doc.total||0);
+  if(doc.currency==="EGP"){doc.fxRate=1;
+   if(doc.totalFx===undefined||doc.totalFx===null)doc.totalFx=total;
+   if(doc.paidFx===undefined||doc.paidFx===null)doc.paidFx=round2(doc.paid||0);
+   if(doc.returnedFx===undefined||doc.returnedFx===null)doc.returnedFx=round2(doc.returned||0);
+   if(doc.earlyDiscountFx===undefined||doc.earlyDiscountFx===null)
+    doc.earlyDiscountFx=round2(doc.earlyDiscountTaken||0);
+  }else{
+   if(doc.totalFx===undefined||doc.totalFx===null||doc.totalFx==="")
+    doc.totalFx=+doc.fxRate>0?round2(total/+doc.fxRate):total;
+   doc.totalFx=round2(doc.totalFx);
+   if(!(+doc.fxRate>0))doc.fxRate=doc.totalFx>0&&total>0
+    ?Math.round(total/doc.totalFx*1000000)/1000000:1;
+   const share=v=>total>0?round2(doc.totalFx*(+v||0)/total):0;
+   if(doc.paidFx===undefined||doc.paidFx===null)doc.paidFx=share(doc.paid);
+   if(doc.returnedFx===undefined||doc.returnedFx===null)doc.returnedFx=share(doc.returned);
+   if(doc.earlyDiscountFx===undefined||doc.earlyDiscountFx===null)
+    doc.earlyDiscountFx=share(doc.earlyDiscountTaken);
+  }
+  doc.paidFx=Math.max(0,round2(doc.paidFx||0));
+  doc.returnedFx=Math.max(0,round2(doc.returnedFx||0));
+  doc.earlyDiscountFx=Math.max(0,round2(doc.earlyDiscountFx||0));
+  doc.fxRevalAdj=round2(doc.fxRevalAdj||0);return doc};
+ (st.invoices||[]).forEach(cleanDoc);
+ (st.bills||[]).forEach(cleanDoc);
+ st.seq=st.seq||{};
+ st.seq.fxRate=st.seq.fxRate||(st.fxRates.length+1);
+ st.seq.fxReval=st.seq.fxReval||(st.fxRevaluations.length+1);
+ st.phase16=true;return st}
+const FX_EXPORT_HEAD=["النوع Kind","الرقم او الكود ID/Code","الاسم او الطرف Name/Party",
+ "التاريخ او الشهر Date/Month","العملة Currency","السعر Rate EGP per unit",
+ "المبلغ بالعملة Amount FX","المفتوح بالعملة Open FX","القيمة الدفترية EGP Carrying EGP",
+ "الفرق EGP Diff EGP","الحالة Status","المصدر او المعد Source/Preparer",
+ "المعتمد Approver","القيد Journal","ملحوظة Note"];
+function fxSheetRows(currencies,rates,invoices,bills,revaluations){
+ const rows=[];
+ (currencies||[]).forEach(c=>rows.push(["Currency عملة",fxCode(c.code),c.name||"",
+  "",fxCode(c.code),fxCode(c.code)==="EGP"?1:"","","","","",
+  c.active===false?"inactive موقوفة":"active نشطة","","","",
+  (c.symbol||"")+(c.base?" base اساس":"")]));
+ (rates||[]).slice().sort((a,b)=>String(a.date).localeCompare(String(b.date)))
+  .forEach(r=>rows.push(["Rate سعر مدخل",r.id||"",r.code||"",r.date||"",fxCode(r.code),
+   +r.rate||0,"","","","","entered مدخل يدويا",r.source||"",r.enteredBy||"","",
+   "user-entered, no live feed ادخال يدوي بلا تغذية مباشرة"]));
+ const openRows=(kind,docs)=>(docs||[]).filter(d=>d.state==="posted"&&isForeignDoc(d)
+   &&(docOpenFx(d)>0.005||docOpen(d)>0.005))
+  .forEach(d=>rows.push(["OpenDoc مستند مفتوح",d.id,kind,d.date||"",docCurrency(d),
+   +d.fxRate||0,docTotalFx(d),docOpenFx(d),docOpen(d),round2(d.fxRevalAdj||0),
+   "open مفتوح","","","",(d.journalIds||[]).join(",")]));
+ openRows("customer عميل",invoices);openRows("supplier مورد",bills);
+ fxExposure(invoices,bills,rates,currencies).forEach(x=>rows.push(
+  ["Exposure تعرض",x.currency,"AR/AP",x.latestRateDate||"",x.currency,
+   x.latestRate===null?"":x.latestRate,x.netFx,x.netFx,
+   round2(x.arCarrying-x.apCarrying),
+   x.unrealizedDiff===null?"":x.unrealizedDiff,
+   x.latestRate===null?"no entered rate لا سعر مدخل":"at latest entered rate باخر سعر مدخل",
+   "","","","AR "+x.arFx+" / AP "+x.apFx+" FX"]));
+ (revaluations||[]).forEach(r=>{rows.push(["Revaluation اعادة تقييم",r.id||"",
+   r.currency||"",r.month||"",fxCode(r.currency),+r.closingRate||0,"","",
+   "",round2(r.plImpact||0),r.status||"posted",r.preparer||"",r.approver||"",
+   r.journalId||"","totalDiff "+round2(r.totalDiff||0)]);
+  (r.lines||[]).forEach(l=>rows.push(["RevalLine سطر تقييم",l.docId||"",l.kind||"",
+   r.month||"",fxCode(r.currency),+r.closingRate||0,"",+l.openFx||0,
+   +l.carrying||0,round2(l.diff||0),"","","","","revalued "+(+l.revalued||0)]))});
+ return rows}
+
 //PURE-END
 function today(){return new Date().toISOString().slice(0,10)}
 function wsKey(id){return "mizan-ws-data-"+id}
@@ -4404,7 +5074,7 @@ function emptyState(company,currency,branchNames){const s=seed();
  return{company:company||"شركتي",currency:currency||"EGP",vat:14,
  branches:(branchNames&&branchNames.length?branchNames:["الفرع الرئيسي"]).map((n,i)=>({id:"b"+(i+1),name:n})),
  accounts:s.accounts,journal:[],invoices:[],bills:[],customers:[],suppliers:[],items:[],employees:[],
- advances:[],deductions:{},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],schedules:[],dimensions:{channels:[],projects:[],costCenters:[]},phase2:true,phase3:true,phase4:true,purchaseOrders:[],goodsReceipts:[],matchSettings:{priceTolPct:2,priceTolAmt:500,qtyTol:0},salesOrders:[],deliveryNotes:[],quotations:[],supplierQuotes:[],priceLists:[],pricingRules:[],returns:[],creditSettings:{mode:"warn",includeOrders:true,overdueBlock:false,companyLimit:0,groupLimits:{}},paymentTerms:defaultPaymentTerms(),reminderSettings:{levels:[-5,0,3,14,30],enabled:true},reminderLog:[],purchaseReturns:[],fixedAssets:[],depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},budgets:[],budgetSettings:{alertPct:10},recurringTemplates:[],recurringDrafts:[],recurringGeneratedKeys:[],phase12:true,phase13:true,phase14:true,phase15:true,seq:{inv:1000,bill:500,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:1,grn:1,so:1,dn:1,qt:1,sqt:1,pl:1,pr:1,rma:1,pt:100,prt:1,rem:1,asset:1,deprun:1,budget:1,rt:1,rdraft:1},lastBackup:""}}
+ advances:[],deductions:{},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],schedules:[],dimensions:{channels:[],projects:[],costCenters:[]},phase2:true,phase3:true,phase4:true,purchaseOrders:[],goodsReceipts:[],matchSettings:{priceTolPct:2,priceTolAmt:500,qtyTol:0},salesOrders:[],deliveryNotes:[],quotations:[],supplierQuotes:[],priceLists:[],pricingRules:[],returns:[],creditSettings:{mode:"warn",includeOrders:true,overdueBlock:false,companyLimit:0,groupLimits:{}},paymentTerms:defaultPaymentTerms(),reminderSettings:{levels:[-5,0,3,14,30],enabled:true},reminderLog:[],purchaseReturns:[],fixedAssets:[],depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},budgets:[],budgetSettings:{alertPct:10},recurringTemplates:[],recurringDrafts:[],recurringGeneratedKeys:[],currencies:defaultCurrencies(),fxRates:[],fxRevaluations:[],phase12:true,phase13:true,phase14:true,phase15:true,phase16:true,seq:{inv:1000,bill:500,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:1,grn:1,so:1,dn:1,qt:1,sqt:1,pl:1,pr:1,rma:1,pt:100,prt:1,rem:1,asset:1,deprun:1,budget:1,rt:1,rdraft:1,fxRate:1,fxReval:1},lastBackup:""}}
 function unlocked(id){return sessionStorage.getItem("mizan-unlocked-"+id)==="1"}
 function switchWs(id){const w=WS.find(x=>x.id===id);if(!w)return;
  if(w.pin&&!unlocked(id)){const pin=prompt(lang==="ar"?"أدخل الرقم السري المحلي لهذه المساحة:":"Enter this workspace local PIN:");
@@ -4434,7 +5104,7 @@ function payAcc(){const el=$("#payMethod");return el?el.value:"1020"}
 function download(name,content,type){const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain;charset=utf-8"}));a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-function exportBackup(){const payload={app:"mizan-erp",version:15,exportedAt:new Date().toISOString(),
+function exportBackup(){const payload={app:"mizan-erp",version:16,exportedAt:new Date().toISOString(),
  workspace:WS.find(w=>w.id===activeWs),data:S};
  download("mizan-backup-"+wsName().replace(/[^\w؀-ۿ-]+/g,"-")+"-"+today()+".json",
   JSON.stringify(payload,null,2),"application/json");
@@ -4521,8 +5191,8 @@ function runDocImport(rows,type,dry,skipped,payAccImp){const isSale=type==="sale
     total:r.total,account:isSale?"4010":(it?"1040":"5060"),legacy:true})});
   const id=isSale?"INV-"+(++S.seq.inv):"BILL-"+(++S.seq.bill);
   const doc=syncDocFromLines(isSale
-   ?{id,date:first.date,due:first.date,cust:party.id,branch:first.branch,paid:0,returned:0,state:"posted",ref:g.ref,lines,journalIds:[]}
-   :{id,date:first.date,due:first.date,sup:party.id,branch:first.branch,paid:0,returned:0,state:"posted",ref:g.ref,lines,journalIds:[]},
+   ?{id,date:first.date,due:first.date,cust:party.id,branch:first.branch,paid:0,returned:0,state:"posted",ref:g.ref,lines,journalIds:[],currency:"EGP",fxRate:1,paidFx:0,returnedFx:0,earlyDiscountFx:0,fxRevalAdj:0}
+   :{id,date:first.date,due:first.date,sup:party.id,branch:first.branch,paid:0,returned:0,state:"posted",ref:g.ref,lines,journalIds:[],currency:"EGP",fxRate:1,paidFx:0,returnedFx:0,earlyDiscountFx:0,fxRevalAdj:0},
    isSale?"customer":"supplier");
   const jids=[];
   if(isSale){jids.push(post(first.date,first.branch,"فاتورة بيع مستوردة "+id,
@@ -4603,17 +5273,18 @@ function exportSheets(only){const o={branch:branchF,month:monthF},p=pl(o);
   rows:S.accounts.map(a=>{const b=bal(a.code);return[a.code+" "+a.name,b>0?b:0,b<0?-b:0]})},
  {name:"Journal القيود",head:["رقم","التاريخ","الفرع","البيان","الحساب","مدين","دائن"],
   rows:S.journal.flatMap(j=>j.lines.map(l=>[j.id,j.date,brName(l.branch||j.branch),j.memo,accName(l.acc),l.debit,l.credit]))},
- {name:"Sales المبيعات",head:["رقم","التاريخ","الاستحقاق","الحالة","العميل","الفرع","قبل الضريبة","خصم","ضريبة","الإجمالي","المحصل","مرتجع","المفتوح"],
-  rows:S.invoices.map(i=>[i.id,i.date,i.due||i.date,docPayStatus(i),custName(i.cust),brName(i.branch),i.net??i.total,i.discount||0,i.tax||0,i.total,i.paid,i.returned||0,docOpen(i)])},
- {name:"Purchases المشتريات",head:["رقم","التاريخ","الاستحقاق","الحالة","المورد","الفرع","قبل الضريبة","خصم","ضريبة","الإجمالي","المدفوع","مرتجع","المفتوح"],
-  rows:S.bills.map(i=>[i.id,i.date,i.due||i.date,docPayStatus(i),supName(i.sup),brName(i.branch),i.net??i.total,i.discount||0,i.tax||0,i.total,i.paid,i.returned||0,docOpen(i)])},
+ {name:"Sales المبيعات",head:["رقم","التاريخ","الاستحقاق","الحالة","العميل","الفرع","قبل الضريبة","خصم","ضريبة","الإجمالي","المحصل","مرتجع","المفتوح","عملة","سعر صرف","اجمالي بالعملة","مفتوح بالعملة","فرق تقييم"],
+  rows:S.invoices.map(i=>[i.id,i.date,i.due||i.date,docPayStatus(i),custName(i.cust),brName(i.branch),i.net??i.total,i.discount||0,i.tax||0,i.total,i.paid,i.returned||0,docOpen(i),docCurrency(i),i.fxRate||1,docTotalFx(i),docOpenFx(i),i.fxRevalAdj||0])},
+ {name:"Purchases المشتريات",head:["رقم","التاريخ","الاستحقاق","الحالة","المورد","الفرع","قبل الضريبة","خصم","ضريبة","الإجمالي","المدفوع","مرتجع","المفتوح","عملة","سعر صرف","اجمالي بالعملة","مفتوح بالعملة","فرق تقييم"],
+  rows:S.bills.map(i=>[i.id,i.date,i.due||i.date,docPayStatus(i),supName(i.sup),brName(i.branch),i.net??i.total,i.discount||0,i.tax||0,i.total,i.paid,i.returned||0,docOpen(i),docCurrency(i),i.fxRate||1,docTotalFx(i),docOpenFx(i),i.fxRevalAdj||0])},
  {name:"Sales Lines اسطر مبيعات",head:["رقم","سطر","الوصف","الصنف","كمية","وحدة","سعر","قبل الضريبة","خصم","ضريبة %","ضريبة","اجمالي سطر","حساب"],
   rows:S.invoices.flatMap(d=>(d.lines||[]).map((l,i)=>[d.id,i+1,l.description||"",(S.items.find(x=>x.id===l.item)||{}).name||l.item||"",l.qty,l.unit||"",l.price,l.net,l.discount,l.taxRate,l.tax,l.total,l.account||"4010"]))},
  {name:"Purchase Lines اسطر مشتريات",head:["رقم","سطر","الوصف","الصنف","كمية شراء","وحدة شراء","معامل","كمية مخزون","سعر شراء","قبل الضريبة","خصم","ضريبة %","ضريبة","اجمالي سطر","حساب"],
   rows:S.bills.flatMap(d=>(d.lines||[]).map((l,i)=>[d.id,i+1,l.description||"",(S.items.find(x=>x.id===l.item)||{}).name||l.item||"",l.qty,l.unit||"",l.convFactor||1,l.stockQty,l.price,l.net,l.discount,l.taxRate,l.tax,l.total,l.account||"1040"]))},
- {name:"Payments دفعات وتخصيص",head:["رقم الدفعة","التاريخ","النوع","الطرف","الفرع","المبلغ","مخصص","غير مخصص","التخصيص"],
+ {name:"Payments دفعات وتخصيص",head:["رقم الدفعة","التاريخ","النوع","الطرف","الفرع","المبلغ","مخصص","غير مخصص","التخصيص","عملة","مبلغ بالعملة","سعر تسوية","قيمة دفترية مسددة","مكسب او خسارة عملة"],
   rows:(S.payments||[]).map(pay=>[pay.id,pay.date,pay.partyType,partyName(pay.partyType,pay.partyId),brName(pay.branch),pay.amount,
-   (pay.allocations||[]).reduce((s,a)=>s+a.amount,0),pay.unallocated||0,(pay.allocations||[]).map(a=>a.docId+": "+a.amount).join(" | ")])},
+   (pay.allocations||[]).reduce((s,a)=>s+a.amount,0),pay.unallocated||0,(pay.allocations||[]).map(a=>a.docId+": "+a.amount).join(" | "),
+   pay.currency||"EGP",pay.amountFx||"",pay.fxRate||"",pay.carryingEgp||"",pay.gainLoss??""])},
  {name:"Notes إشعارات مرتجع",head:["رقم الإشعار","التاريخ","النوع","عن مستند","الطرف","المبلغ","كمية","السبب"],
   rows:(S.notes||[]).map(n=>[n.id,n.date,n.type,n.docId,partyName(n.partyType,n.partyId),n.amount,n.qty||0,n.reason||""])},
  {name:"Aging Recon مطابقة أعمار",head:["البند","عملاء","موردون"],
@@ -4704,6 +5375,8 @@ function exportSheets(only){const o={branch:branchF,month:monthF},p=pl(o);
     (S.budgetSettings||{}).alertPct,branchF==="all"?"كل الفروع مجمعة All branches combined":brName(branchF))},
  {name:"Recurring قيود متكررة",head:RECURRING_EXPORT_HEAD,
   rows:recurringSheetRows(S.recurringTemplates||[],S.recurringDrafts||[],S.accounts,S.branches)},
+ {name:"FX عملات اجنبية",head:FX_EXPORT_HEAD,
+  rows:fxSheetRows(S.currencies||[],S.fxRates||[],S.invoices,S.bills,S.fxRevaluations||[])},
  {name:"Inventory المخزون",head:["الكود","الصنف","الوحدة","الكمية","التكلفة","القيمة","الحد الأدنى"],
   rows:S.items.map(i=>[i.code,i.name,i.unit,i.qty,i.cost,i.qty*i.cost,i.min])},
  {name:"Cust Aging أعمار عملاء",head:["الفئة Bucket","المبلغ Amount"],rows:agingRows(S.invoices)},

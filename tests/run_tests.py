@@ -79,7 +79,7 @@ for phrase in ["migratePhase2","docOpen","docPayStatus","allocateOldest","agingB
     check(f"phase2: {phrase}", phrase in html or phrase in readme)
 check("no silent delete of posted (guard)", 'doc.state!=="draft"' in html)
 check("draft delete only", "data-deldraft" in html and "حذف مسودة" in html)
-check("backup version 19 (old restores migrate)", 'version:19' in html)
+check("backup version 20 (old restores migrate)", 'version:20' in html)
 check("import creates allocations", html.count("allocations:[{docId:id,amount:paidAmt}]")==1)
 
 
@@ -369,7 +369,7 @@ for phrase in ["migratePhase18","dimBudgetYtd","fillDimBudgetYear","copyDimBudge
     check(f"phase18: {phrase}", phrase in html or phrase in readme)
 check("empty workspace dim views empty",
       "phase18:true,dimReportViews:[],dimCurrentView:null" in html
-      and "dimView:1},lastBackup" in html)
+      and "dimView:1,jdraft:1},lastBackup" in html)
 check("seed SAMPLE saved views labelled",
       "مراكز تكلفة من أول السنة SAMPLE" in html
       and "قنوات شهرية SAMPLE" in html and "dimView:3" in html)
@@ -449,6 +449,44 @@ if _p19ui and _p19pure and _p19readme:
     check("phase19 arabic has no shadda", chr(0x651) not in _p19all)
     check("phase19 no salary/place/hours claims",
           all(x not in _p19all for x in ["Shebin", "salary", "5 hours", "شبين"]))
+
+# --- phase 20: journal correction, reversal, posting controls ---
+for phrase in ["migratePhase20","phase20JournalHtml","bindPhase20",
+               "validateJournalDraft","canReverseJournal","reversalLines",
+               "findDuplicateJournal","verifyJournalChain","stampJournalChain",
+               "journalControlSheetRows","JOURNAL_CONTROL_EXPORT_HEAD",
+               "Journal Control رقابة قيود","journalDrafts","postingControls",
+               "data-jereverse","data-jecorrect","data-jecopy","data-jdapprove",
+               "data-jdreject","data-jdpost","jeControlsForm","jeFilterStatus",
+               "Phase 20","version:20","تصحيح القيود وعكسها وضوابط الترحيل",
+               "قيد يدوي جديد متعدد الأسطر","بانتظار اعتماد",
+               "عكس مجدول","سلسلة بصمة التحقق","يتصحح من مستنده",
+               "تسوية مصروف مستحق SAMPLE","تأمين مقدم سنوي SAMPLE",
+               "journalfix","تصحيح قيد مرحل"]:
+    check(f"phase20: {phrase}", phrase in html or phrase in readme)
+check("empty workspace journal drafts empty phase20",
+      "phase20:true,journalDrafts:[],postingControls:" in html
+      and "jdraft:1}" in html)
+check("journal control sheet fits Excel 31",
+      len("Journal Control رقابة قيود") <= 31)
+check("export journal control sheet once, shared paths",
+      html.count("Journal Control رقابة قيود") == 1
+      and "exportSheets(only)" in html)
+check("posted journal never edited guard in wording",
+      "القيد المرحل لا يتعدل ولا يتمسح" in html)
+_p20ui = re.search(r"Phase 20: journal correction(.*?)function vSales",
+                   html, re.S)
+_p20pure = re.search(r"Phase 20 pure logic(.*?)//PURE-END", html, re.S)
+_p20readme = re.search(r"## Phase 20 expansion(.*?)## Phase 19 expansion",
+                       readme, re.S)
+check("phase20 sections found", bool(_p20ui and _p20pure and _p20readme))
+if _p20ui and _p20pure and _p20readme:
+    _p20all = _p20ui.group(1) + _p20pure.group(1) + _p20readme.group(1)
+    check("phase20 arabic has no shadda", chr(0x651) not in _p20all)
+    check("phase20 no salary/place/hours claims",
+          all(x not in _p20all for x in ["Shebin", "5 hours", "شبين"]))
+    check("phase20 no copied-system claim",
+          "no experience with those systems is claimed" in _p20readme.group(1))
 
 # --- logic checks via Node on pure functions ---
 import shutil, subprocess, tempfile, os
@@ -1764,6 +1802,113 @@ console.log("ROUNDTRIP mizan journal rows="+rtRows19.length
  +" debitBefore=8000 debitAfter="+rtDebit19+" creditAfter="+rtCredit19);
 assert("invalid import date rejected not today",
  parseDate("31/02/2026")===""&&parseDate("2026-13-01")==="");
+/* Phase 20 journal correction, reversal, controls, chain, migration */
+const jeAcc20=[{code:"1010"},{code:"1020"},{code:"2050"},{code:"5060"}];
+const jeBr20=[{id:"b1",name:"Main"},{id:"b2",name:"Branch 2"}];
+const jeDims20={channels:[],projects:[{id:"pr1"}],costCenters:[{id:"cc2"}]};
+const jeDraft20={date:"2026-12-28",branch:"b1",memo:"Accrual SAMPLE",
+ ref:"DOC-1",createdBy:"Maker",lines:[
+  {acc:"5060",debit:3500.25,credit:0,dims:{project:"pr1",costCenter:"cc2"}},
+  {acc:"2050",debit:0,credit:3500.25,dims:{project:"pr1",costCenter:"cc2"}}]};
+const jeCtx20={accounts:jeAcc20,branches:jeBr20,dimensions:jeDims20,
+ controls:{approvalAbove:100000,requireRefAbove:50000,blockFuture:true,
+  requireMemo:true},locks:[],today:"2027-01-01",forPost:true};
+assert("phase20 balanced draft passes posting controls",
+ validateJournalDraft(jeDraft20,jeCtx20).length===0
+ &&journalTotals(jeDraft20.lines).diff===0);
+assert("phase20 unbalanced both sides negative unknown blocked",
+ validateJournalDraft({...jeDraft20,lines:[
+  {acc:"9999",debit:100,credit:50},{acc:"2050",debit:-1,credit:0}]},
+  jeCtx20).join(",").includes("account")
+ &&validateJournalDraft({...jeDraft20,lines:[
+  {acc:"5060",debit:100,credit:50},{acc:"2050",debit:0,credit:50}]},
+  jeCtx20).includes("bothSides")
+ &&validateJournalDraft({...jeDraft20,lines:[
+  {acc:"5060",debit:-5,credit:0},{acc:"2050",debit:0,credit:5}]},
+  jeCtx20).includes("negative"));
+assert("phase20 locked future ref controls",
+ validateJournalDraft(jeDraft20,{...jeCtx20,
+  locks:[{month:"2026-12",active:true}]}).includes("locked")
+ &&validateJournalDraft({...jeDraft20,date:"2027-02-01"},jeCtx20)
+  .includes("future")
+ &&validateJournalDraft({...jeDraft20,ref:"",lines:[
+   {acc:"5060",debit:60000,credit:0},{acc:"1020",debit:0,credit:60000}]},
+  jeCtx20).includes("ref"));
+assert("phase20 approval threshold maker checker basis",
+ approvalNeeded({lines:[{acc:"5060",debit:120000,credit:0},
+  {acc:"1020",debit:0,credit:120000}]},jeCtx20.controls)
+ &&!approvalNeeded(jeDraft20,jeCtx20.controls));
+const jeOrig20={id:"JE-9",date:"2026-12-10",branch:"b1",memo:"Manual SAMPLE",
+ source:"manual",status:"posted",lines:[
+  {acc:"5060",debit:1000,credit:0,dims:{costCenter:"cc2"},description:"x"},
+  {acc:"1010",debit:0,credit:1000,dims:{costCenter:"cc2"},description:"y"}]};
+assert("phase20 reversal swaps every line keeps dims",
+ canReverseJournal(jeOrig20).ok
+ &&reversalLines(jeOrig20)[0].credit===1000
+ &&reversalLines(jeOrig20)[1].debit===1000
+ &&reversalLines(jeOrig20)[0].dims.costCenter==="cc2");
+assert("phase20 system reversed and reversal entries blocked",
+ canReverseJournal({...jeOrig20,source:"document"}).reason==="systemSource"
+ &&canReverseJournal({...jeOrig20,status:"reversed"}).reason==="alreadyReversed"
+ &&canReverseJournal({...jeOrig20,reversalOf:"JE-8"}).reason==="isReversal");
+assert("phase20 correction plan needs reversal open date",
+ correctionPlan(jeOrig20,{date:"2027-01-01"},[]).needsReversal
+ &&correctionPlan(jeOrig20,{date:"2026-12-20"},
+   [{month:"2026-12",active:true}]).errors.includes("locked"));
+assert("phase20 duplicate signature finds same entry",
+ findDuplicateJournal([jeOrig20],[],
+  {date:jeOrig20.date,branch:"b1",memo:jeOrig20.memo,
+   lines:jeOrig20.lines},"").id==="JE-9"
+ &&!findDuplicateJournal([jeOrig20],[],
+  {date:jeOrig20.date,branch:"b1",memo:jeOrig20.memo,
+   lines:jeOrig20.lines,correctionOf:"JE-9"},""));
+const jeChain20=stampJournalChain([
+ {...jeOrig20,id:"JE-1"},{...jeOrig20,id:"JE-2",memo:"Second SAMPLE"}]);
+assert("phase20 fingerprint chain verifies",
+ verifyJournalChain(jeChain20).ok
+ &&jeChain20[1].prevHash===jeChain20[0].hash);
+const jeTamper20=JSON.parse(JSON.stringify(jeChain20));
+jeTamper20[0].lines[0].debit=9999;
+assert("phase20 fingerprint chain detects edit",
+ !verifyJournalChain(jeTamper20).ok
+ &&verifyJournalChain(jeTamper20).firstBroken==="JE-1");
+const mig20=migratePhase20({accounts:jeAcc20,branches:jeBr20,seq:{je:5},
+ journal:[{id:"JE-1",date:"2026-12-01",branch:"b1",
+  memo:"فاتورة بيع INV-1",lines:[{acc:"1010",debit:100,credit:0},
+   {acc:"5060",debit:0,credit:100}]},
+  {id:"JE-2",date:"2026-12-02",branch:"b1",memo:"تسوية قديمة",
+   lines:[{acc:"5060",debit:50,credit:0},
+    {acc:"1010",debit:0,credit:50}]}],
+ journalDrafts:[{id:"JD-7",date:"2026-12-03",branch:"b1",memo:"Draft",
+  lines:[],status:"pending",createdBy:"Maker"},
+  {id:"JD-7",date:"2026-12-03",branch:"b1",memo:"Duplicate",
+   lines:[],status:"draft",createdBy:"Maker"}],
+ postingControls:{approvalAbove:1000}});
+assert("phase20 migration classifies preserves dedupes stamps",
+ mig20.phase20&&mig20.journal.length===2
+ &&mig20.journal[0].source==="document"
+ &&mig20.journal[1].source==="legacy"
+ &&mig20.journalDrafts.length===1&&mig20.seq.jdraft===8
+ &&mig20.postingControls.approvalAbove===1000
+ &&verifyJournalChain(mig20.journal).ok);
+const jeRows20=journalControlSheetRows(mig20.journal,mig20.journalDrafts,
+ mig20.postingControls,jeAcc20,jeBr20);
+assert("phase20 control sheet rows shape and chain status",
+ jeRows20.length===4
+ &&jeRows20.every(r=>r.length===JOURNAL_CONTROL_EXPORT_HEAD.length)
+ &&String(jeRows20[0][15]).includes("Chain ok"));
+assert("phase20 month close counts journal drafts",
+ monthCloseChecks({month:"2026-12",journal:[],invoices:[],bills:[],
+  bankStatements:[],items:[],payments:[],periodLocks:[],
+  agingResidualCustomer:0,agingResidualSupplier:0,
+  journalDrafts:[{date:"2026-12-05",status:"pending",
+   lines:[{acc:"5060",debit:10,credit:0},
+    {acc:"1010",debit:0,credit:10}]}]})
+  .some(c=>c.key==="journalDrafts"&&!c.ok&&c.count===1));
+assert("phase20 source inference opening depreciation note",
+ inferJournalSource("قيد افتتاحي")==="opening"
+ &&inferJournalSource("إهلاك أصول شهر")==="depreciation"
+ &&inferJournalSource("إشعار دائن CN-1")==="note");
 assert("opening accounts BS only", openingAccounts([{code:"1010",type:"asset"},{code:"4010",type:"income"},{code:"3090",type:"equity"}]).length===1);
 """
     with tempfile.NamedTemporaryFile("w",suffix=".js",delete=False,encoding="utf-8") as f:

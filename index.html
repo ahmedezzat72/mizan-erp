@@ -135,8 +135,8 @@ const fmt=n=>Math.round(n).toLocaleString("en-US");
 const uid=p=>p+Math.random().toString(36).slice(2,8);
 let lang=localStorage.getItem("mizan-lang")||"ar";
 const T={
-ar:{home:"الرئيسية",dashboard:"لوحة المتابعة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",budget:"الموازنة والفعلي",recurring:"قيود متكررة واعتماد",fx:"عملات أجنبية وفروق عملة",settings:"الإعدادات",import:"الاستيراد الذكي",setup:"الإعداد والتعليم",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وموازنة وقيود متكررة وعملات أجنبية وتقارير أبعاد بأسطر قيودها — كل عملية ترحل قيودها فورا وتتحدث القوائم مباشرة.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
-en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",budget:"Budget vs Actual",recurring:"Recurring & Approval",fx:"Foreign Currency & FX",settings:"Settings",import:"Smart Import",setup:"Setup and learning",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll, budgets, recurring journals, foreign currency and dimension reports with their journal lines — every action posts its journal at once and the statements update immediately.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
+ar:{home:"الرئيسية",dashboard:"لوحة المتابعة",accounting:"المحاسبة",sales:"المبيعات والعملاء",purchases:"المشتريات والموردون",inventory:"المخزون",treasury:"الخزينة والبنك",hr:"الموارد البشرية والرواتب",reports:"التقارير",budget:"الموازنة والفعلي",recurring:"قيود متكررة واعتماد",fx:"عملات أجنبية وفروق عملة",settings:"الإعدادات",import:"الاستيراد الذكي",setup:"الإعداد والتعليم",allBranches:"كل الفروع",search:"بحث…",sample:"بيانات تجريبية SAMPLE",heroT:"كل شركتك في مكان واحد",heroP:"ميزان ERP نظام أصلي متكامل: محاسبة ومبيعات ومشتريات ومخزون وخزينة ورواتب وموازنة وقيود متكررة وعملات أجنبية وتقارير أبعاد بأسطر قيودها وتصحيح قيود بعكس مربوط وضوابط ترحيل واعتماد — كل عملية ترحل قيودها فورا وتتحدث القوائم مباشرة.",salesK:"المبيعات",collK:"التحصيلات",expK:"المصروفات",profitK:"صافي الربح",cashBank:"الخزينة + البنك",arK:"مستحقات العملاء",apK:"مستحقات الموردين",stockK:"قيمة المخزون",add:"إضافة",save:"حفظ وترحيل",date:"التاريخ",branch:"الفرع",amount:"المبلغ",memo:"البيان",account:"الحساب",debit:"مدين",credit:"دائن",balance:"الرصيد",total:"الإجمالي",status:"الحالة",customer:"العميل",supplier:"المورد",item:"الصنف",qty:"الكمية",price:"السعر",paid:"مدفوع",unpaid:"غير مدفوع",partial:"جزئي",collect:"تحصيل",pay:"سداد",name:"الاسم",reset:"إعادة البيانات التجريبية",print:"طباعة",exportCsv:"تصدير CSV",balanced:"متوازن — الفرق صفر ✓",unbalanced:"غير متوازن ✗",diff:"الفرق",month:"الشهر"},
+en:{home:"Home",dashboard:"Dashboard",accounting:"Accounting",sales:"Sales & Customers",purchases:"Purchases & Suppliers",inventory:"Inventory",treasury:"Treasury & Bank",hr:"HR & Payroll",reports:"Reports",budget:"Budget vs Actual",recurring:"Recurring & Approval",fx:"Foreign Currency & FX",settings:"Settings",import:"Smart Import",setup:"Setup and learning",allBranches:"All branches",search:"Search…",sample:"SAMPLE fictional data",heroT:"Your whole company in one place",heroP:"Mizan ERP is an original integrated system: accounting, sales, purchases, inventory, treasury, payroll, budgets, recurring journals, foreign currency and dimension reports with their journal lines, journal correction by linked reversal and posting controls with approval — every action posts its journal at once and the statements update immediately.",salesK:"Sales",collK:"Collections",expK:"Expenses",profitK:"Net profit",cashBank:"Cash + Bank",arK:"Receivables",apK:"Payables",stockK:"Stock value",add:"Add",save:"Save & post",date:"Date",branch:"Branch",amount:"Amount",memo:"Memo",account:"Account",debit:"Debit",credit:"Credit",balance:"Balance",total:"Total",status:"Status",customer:"Customer",supplier:"Supplier",item:"Item",qty:"Qty",price:"Price",paid:"Paid",unpaid:"Unpaid",partial:"Partial",collect:"Collect",pay:"Pay",name:"Name",reset:"Reset sample data",print:"Print",exportCsv:"Export CSV",balanced:"Balanced — zero difference ✓",unbalanced:"Not balanced ✗",diff:"Difference",month:"Month"}};
 const t=k=>(T[lang]&&T[lang][k])||k;
 const MODULES=[["dashboard","📊","#e3f0f2"],["accounting","📒","#fdf0da"],["sales","🧾","#e2f4ea"],["purchases","🛒","#fdeeda"],["inventory","📦","#e8e6f7"],["treasury","🏦","#e3eff7"],["hr","👥","#fbe7ef"],["reports","📈","#eef7e2"],["budget","🎯","#fdf0da"],["recurring","🔁","#e8e6f7"],["fx","💱","#e3f0f2"],["import","📥","#e2f4ea"],["setup","🧭","#fdf0da"],["settings","⚙️","#eceff1"]];
 const MOD_DESC={dashboard:["مؤشرات ورسوم حية","Live KPIs & charts"],accounting:["قيود وأستاذ وميزان وقوائم","Journals, ledger, statements"],sales:["فواتير وتحصيل وأعمار ديون","Invoices, collections, aging"],purchases:["فواتير موردين وسداد","Bills & supplier payments"],inventory:["أصناف وجرد وتنبيهات","Items, counts, alerts"],treasury:["خزينة وبنك وتسوية","Cash, bank, reconciliation"],hr:["موظفون وسلف ورواتب","Employees, advances, payroll"],reports:["أرباح فروع ومطابقات","Branch P&L & reconciliations"],budget:["موازنة وفعلي وفروق وتنبيهات","Budget, actuals, variance & alerts"],recurring:["قوالب قيود ومسودات واعتماد","Journal templates, drafts & approval"],fx:["عملات وأسعار يدوية وتسوية وتقييم","Currencies, manual rates, settlement & revaluation"],import:["Excel وCSV بترتيب أعمدة ذكي","Excel/CSV with smart column mapping"],setup:["إعداد موجه وأرصدة افتتاحية وتعليم","Guided setup, opening balances, learning"],settings:["شركة وفروع وضريبة ونسخ احتياطي","Company, branches, VAT, backup"]};
@@ -191,6 +191,19 @@ priceLists:[{id:"PL-1",name:"تجزئة SAMPLE",type:"selling",currency:"EGP",en
  {id:"SCH-2",type:"deferred",name:"عقد خدمة مؤجل SAMPLE",total:36000,salvage:0,start:"2027-01-31",count:12,freqMonths:1,basis:"months",debitAcc:"2040",creditAcc:"4020",branch:"b2",dims:{channel:"ch3",project:"pr1",costCenter:"cc3"},splitText:"",creator:"SAMPLE",status:"active",posted:{},note:""},
  {id:"SCH-3",type:"depreciation",name:"إهلاك معدات SAMPLE",total:180000,salvage:18000,start:"2027-01-31",count:60,freqMonths:1,basis:"months",debitAcc:"5070",creditAcc:"1070",branch:"b1",dims:{channel:"",project:"",costCenter:"cc1"},splitText:"",creator:"SAMPLE",status:"active",posted:{},note:"خط مستقيم"}];
  S.seq.sched=4;
+ S.postingControls={approvalAbove:100000,requireRefAbove:50000,blockFuture:true,requireMemo:true};
+ S.journalDrafts=[
+  {id:"JD-1",date:"2026-12-28",branch:"b1",memo:"تسوية مصروف مستحق SAMPLE",ref:"SAMPLE-JD-1",
+   lines:[{acc:"5060",debit:3500,credit:0,dims:{channel:"",project:"pr1",costCenter:"cc2"},branch:"b1",description:"مصروف مستحق SAMPLE"},
+          {acc:"2050",debit:0,credit:3500,dims:{channel:"",project:"pr1",costCenter:"cc2"},branch:"b1",description:"مصروفات مستحقة SAMPLE"}],
+   status:"draft",createdBy:"محاسب SAMPLE",createdAt:"2026-12-28T09:00:00.000Z",updatedAt:"2026-12-28T09:00:00.000Z",
+   approvedBy:"",rejectReason:"",correctionOf:"",correctionReason:"",reversalOf:"",copiedFrom:"",reverseDate:"2027-01-01"},
+  {id:"JD-2",date:"2026-12-29",branch:"b1",memo:"تأمين مقدم سنوي SAMPLE",ref:"SAMPLE-JD-2",
+   lines:[{acc:"1060",debit:120000,credit:0,dims:{channel:"",project:"pr1",costCenter:"cc2"},branch:"b1",description:"تأمين مدفوع مقدما SAMPLE"},
+          {acc:"1020",debit:0,credit:120000,dims:{channel:"",project:"pr1",costCenter:"cc2"},branch:"b1",description:"سداد بنكي SAMPLE"}],
+   status:"pending",createdBy:"محاسب SAMPLE",createdAt:"2026-12-29T09:00:00.000Z",updatedAt:"2026-12-29T09:00:00.000Z",
+   approvedBy:"",rejectReason:"",correctionOf:"",correctionReason:"",reversalOf:"",copiedFrom:"",reverseDate:""}];
+ S.seq.jdraft=3;
  const budMonths=["2026-11","2026-12","2027-01","2027-02","2027-03","2027-04","2027-05","2027-06","2027-07","2027-08","2027-09","2027-10"];
  const budPlan=[["4010","b1",175000],["4010","b2",135000],["4010","b3",125000],
   ["4020","all",3000],
@@ -219,10 +232,23 @@ const brName=id=>{const b=S.branches.find(x=>x.id===id);return b?b.name:id};
 const custName=id=>(S.customers.find(x=>x.id===id)||{}).name||id;
 const supName=id=>(S.suppliers.find(x=>x.id===id)||{}).name||id;
 const empName=id=>(S.employees.find(x=>x.id===id)||{}).name||id;
-function post(date,branch,memo,lines){const d=lines.reduce((s,l)=>s+(+l[1]||0),0),c=lines.reduce((s,l)=>s+(+l[2]||0),0);
+function post(date,branch,memo,lines,meta){meta=meta||{};
+ const d=lines.reduce((s,l)=>s+(+l[1]||0),0),c=lines.reduce((s,l)=>s+(+l[2]||0),0);
  if(Math.abs(d-c)>0.01||d===0)return false;
  if(typeof isPeriodLocked==="function"&&isPeriodLocked(S.periodLocks||[],date)){toast("🔒 "+(lang==="ar"?"الفترة مقفلة — افتح القفل بسبب موثق الأول":"Period locked — unlock with a documented reason first"));return false}
- const jid="JE-"+(S.seq.je++);S.journal.push({id:jid,date,branch,memo,lines:lines.map(l=>({acc:l[0],debit:+l[1]||0,credit:+l[2]||0,dims:l[3]||{},branch:l[4]||branch,description:l[5]||""}))});save();return jid}
+ const jid="JE-"+(S.seq.je++);
+ const entry={id:jid,date,branch,memo,ref:meta.ref||"",
+  source:meta.source||inferJournalSource(memo),sourceRef:meta.sourceRef||"",
+  status:"posted",createdBy:meta.createdBy||"",approvedBy:meta.approvedBy||"",
+  postedAt:new Date().toISOString(),reversalOf:meta.reversalOf||"",
+  reversedBy:"",correctionOf:meta.correctionOf||"",correctedBy:"",
+  copiedFrom:meta.copiedFrom||"",reverseReason:"",
+  lines:lines.map(l=>({acc:l[0],debit:+l[1]||0,credit:+l[2]||0,
+   dims:l[3]||{channel:"",project:"",costCenter:""},
+   branch:l[4]||branch,description:l[5]||""}))};
+ const prev=S.journal.length?S.journal[S.journal.length-1].hash||"":"";
+ entry.prevHash=prev;entry.hash=journalHash(entry,prev);
+ S.journal.push(entry);save();return jid}
 function bal(code,opt={}){let s=0;S.journal.forEach(j=>{
  if(opt.month&&!j.date.startsWith(opt.month))return;if(opt.until&&j.date>opt.until)return;
  j.lines.forEach(l=>{if(opt.branch&&opt.branch!=="all"&&(l.branch||j.branch)!==opt.branch)return;if(l.acc===code)s+=l.debit-l.credit})});return s}
@@ -261,12 +287,7 @@ function checks(){let td=0,tc=0;S.journal.forEach(j=>j.lines.forEach(l=>{td+=l.d
 function vAcc(){const tabs=[["coa",lang==="ar"?"دليل الحسابات":"Chart of accounts"],["journal",lang==="ar"?"القيود":"Journals"],["ledger",lang==="ar"?"دفتر الأستاذ":"Ledger"],["tb",lang==="ar"?"ميزان المراجعة":"Trial balance"],["pl","P&L"],["bs",lang==="ar"?"الميزانية":"Balance sheet"],["schedules",lang==="ar"?"جداول ومتكررات":"Schedules"],["dimensions",lang==="ar"?"أبعاد تحليلية":"Dimensions"],["assets",lang==="ar"?"أصول ثابتة":"Fixed assets"]];
  let body="";
  if(accTab==="coa")body=tbl([[t("account")],["النوع / Type"],["الرصيد / Balance",1]],S.accounts.map(a=>"<tr><td>"+a.code+" — "+esc(a.name)+"</td><td>"+a.type+'</td><td class="num">'+fmt(bal(a.code))+"</td></tr>").join(""));
- if(accTab==="journal"){body='<div class="card" style="margin-bottom:14px"><h2>'+(lang==="ar"?"قيد يدوي جديد (لازم يتوازن)":"New journal entry (must balance)")+'</h2><form id="jeForm"><div class="f">'
-  +'<label>'+t("date")+'<input type="date" name="date" value="2026-12-26" required></label><label>'+t("branch")+'<select name="branch">'+S.branches.map(b=>'<option value="'+b.id+'">'+esc(b.name)+"</option>").join("")+"</select></label>"
-  +'<label>'+t("memo")+'<input name="memo" required placeholder="…"></label><label>'+t("amount")+'<input type="number" name="amount" min="1" required></label>'
-  +'<label>'+t("debit")+'<select name="dacc">'+S.accounts.map(a=>'<option value="'+a.code+'">'+a.code+" "+esc(a.name)+"</option>").join("")+'</select></label><label>'+t("credit")+'<select name="cacc">'+S.accounts.map(a=>'<option value="'+a.code+'">'+a.code+" "+esc(a.name)+"</option>").join("")+'</select></label>'+dimFields({})
-  +'</div><p><button class="btn">'+t("save")+"</button></p></form></div>"
-  +tbl([["#"],[t("date")],[t("branch")],[t("memo")],[t("debit"),1],[t("credit"),1]],[...S.journal].reverse().slice(0,40).map(j=>"<tr><td>"+j.id+"</td><td>"+j.date+"</td><td>"+esc(brName(j.branch))+"</td><td>"+esc(j.memo)+'<br><small>'+j.lines.map(l=>l.acc+" "+(l.debit?"Dr "+fmt(l.debit):"Cr "+fmt(l.credit))).join(" · ")+'</small></td><td class="num">'+fmt(j.lines.reduce((s,l)=>s+l.debit,0))+'</td><td class="num">'+fmt(j.lines.reduce((s,l)=>s+l.credit,0))+"</td></tr>").join(""))}
+ if(accTab==="journal")body=phase20JournalHtml();
  if(accTab==="ledger"){let run=0;const rows=[];S.journal.forEach(j=>j.lines.forEach(l=>{if(l.acc===ledgerAcc){run+=l.debit-l.credit;rows.push("<tr><td>"+j.date+"</td><td>"+j.id+"</td><td>"+esc(j.memo)+'</td><td class="num">'+fmt(l.debit)+'</td><td class="num">'+fmt(l.credit)+'</td><td class="num">'+fmt(run)+"</td></tr>")}}));
   body='<div class="row" style="margin-bottom:12px"><select id="ledgerSel" style="min-height:46px;border-radius:12px;border:1px solid var(--line);padding:8px">'+S.accounts.map(a=>'<option value="'+a.code+'"'+(a.code===ledgerAcc?" selected":"")+">"+a.code+" "+esc(a.name)+"</option>").join("")+"</select></div>"
   +tbl([[t("date")],["#"],[t("memo")],[t("debit"),1],[t("credit"),1],[t("balance"),1]],rows.join("")||'<tr><td colspan="6">—</td></tr>')}
@@ -2749,14 +2770,547 @@ function journalModal(){if(!journalViewId)return "";const ar=lang==="ar";
  else entries=S.journal.filter(j=>j.id===journalViewId);
  const title=doc?(ar?"قيود المستند ":"Journals for ")+doc.id:journalViewId;
  const body=entries.length?entries.map(j=>"<h3>"+j.id+" · "+j.date+" · "+esc(brName(j.branch))+"</h3><p class=\"sub\">"+esc(j.memo)+"</p>"
+   +'<p class="sub">'+jeStatusTag(j.status||"posted")+" "+journalSourceLabel(j.source||"legacy",ar)
+   +(j.ref?" · "+(ar?"مرجع ":"ref ")+esc(j.ref):"")
+   +(j.createdBy?" · "+(ar?"منشئ ":"creator ")+esc(j.createdBy):"")
+   +(j.approvedBy?" · "+(ar?"معتمد ":"approver ")+esc(j.approvedBy):"")
+   +(j.hash?"<br>"+(ar?"بصمة تحقق ":"check fingerprint ")+j.hash:"")
+   +(j.reversedBy?' <button class="btn sm alt" data-journalentry="'+j.reversedBy+'">↩ '+j.reversedBy+"</button>":"")
+   +(j.correctedBy?' <button class="btn sm alt" data-journalentry="'+j.correctedBy+'">🛠 '+j.correctedBy+"</button>":"")
+   +(j.reversalOf?' <button class="btn sm alt" data-journalentry="'+j.reversalOf+'">↩ '+j.reversalOf+"</button>":"")
+   +(j.correctionOf?' <button class="btn sm alt" data-journalentry="'+j.correctionOf+'">🛠 '+j.correctionOf+"</button>":"")
+   +"</p>"
    +tbl([[t("account")],[t("debit"),1],[t("credit"),1]],
     j.lines.map(l=>"<tr><td>"+esc(accName(l.acc))+'</td><td class="num">'+fmt(l.debit)+'</td><td class="num">'+fmt(l.credit)+"</td></tr>").join("")
     +'<tr class="tot"><td>'+t("total")+'</td><td class="num">'+fmt(j.lines.reduce((s,l)=>s+l.debit,0))+'</td><td class="num">'+fmt(j.lines.reduce((s,l)=>s+l.credit,0))+"</td></tr>")).join("")
   :'<p class="sub">'+(doc&&doc.state!=="posted"
     ?(ar?"المستند مسودة/معتمد ولم يرحل بعد — لا يوجد قيد. الترحيل هو ما ينشئ القيد.":"Draft/confirmed document — not posted yet, so no journal exists. Posting creates the journal.")
     :(ar?"لا قيود مرتبطة — قد يكون مستندا قديما مرحلا بقيود مجمعة.":"No linked journals — this may be a older document posted inside aggregate entries."))+"</p>";
+ const trail=entries.length===1?(S.auditLog||[]).filter(a=>
+   a.record===entries[0].id||String(a.after||"").includes(entries[0].id)):[] ;
+ const trailHtml=trail.length?"<h3>"+(ar?"سجل تدقيق القيد":"Journal audit trail")+"</h3>"
+  +tbl([[ar?"الوقت":"Time"],[ar?"من":"Who"],[ar?"الإجراء":"Action"],
+    [ar?"قبل":"Before"],[ar?"بعد":"After"],[ar?"السبب":"Reason"]],
+   trail.slice(0,20).map(a=>"<tr><td>"+esc(String(a.at).slice(0,16).replace("T"," "))
+    +"</td><td>"+esc(a.actor)+"</td><td>"+esc(a.action)+"</td><td>"
+    +esc(a.before)+"</td><td>"+esc(a.after)+"</td><td>"
+    +esc(a.reason)+"</td></tr>").join("")):"";
  return '<div class="modalback" id="journalModalBack"><div class="modal" role="dialog" aria-modal="true"><div class="row sp"><h2>📒 '+esc(title)
-  +'</h2><button class="btn sm alt" id="journalClose">✕</button></div>'+body+"</div></div>"}
+  +'</h2><button class="btn sm alt" id="journalClose">✕</button></div>'+body+trailHtml+"</div></div>"}
+/* ===== Phase 20: journal correction, reversal and posting controls ===== */
+let jeEditId="",jeFormState=null,jeFilter={status:"all",source:"all",q:""};
+function jeCreatorDefault(){try{
+ return localStorage.getItem("mizan-je-creator")||""}catch(e){return ""}}
+function jeBlankForm(){return{date:today(),
+ branch:(S.branches[0]||{}).id||"",memo:"",ref:"",
+ createdBy:jeCreatorDefault(),reverseDate:"",correctionOf:"",
+ correctionReason:"",copiedFrom:"",reversalOf:"",
+ dims:{channel:"",project:"",costCenter:""},
+ lines:[{acc:"5060",debit:"",credit:"",description:""},
+  {acc:"2050",debit:"",credit:"",description:""}]}}
+function jeStatusTag(status){const ar=lang==="ar";
+ const cls={posted:"ok",reversed:"bad",draft:"info",pending:"warn",
+  rejected:"bad",scheduled:"warn",approved:"ok"}[status]||"info";
+ return '<span class="tag '+cls+'">'+journalStatusLabel(status,ar)+"</span>"}
+function jeDraftFromForm(form){const f=new FormData(form);
+ const count=+f.get("lineCount")||0,lines=[];
+ const dims={channel:f.get("dimChannel")||"",
+  project:f.get("dimProject")||"",costCenter:f.get("dimCostCenter")||""};
+ for(let i=0;i<count;i++){lines.push({acc:f.get("acc"+i)||"",
+  debit:+f.get("debit"+i)||0,credit:+f.get("credit"+i)||0,
+  description:String(f.get("desc"+i)||"").trim(),dims:{...dims},
+  branch:String(f.get("branch")||"")})}
+ return{date:String(f.get("date")||""),branch:String(f.get("branch")||""),
+  memo:String(f.get("memo")||"").trim(),ref:String(f.get("ref")||"").trim(),
+  createdBy:String(f.get("createdBy")||"").trim(),
+  reverseDate:String(f.get("reverseDate")||""),dims,
+  correctionOf:String(f.get("correctionOf")||""),
+  correctionReason:String(f.get("correctionReason")||""),
+  copiedFrom:String(f.get("copiedFrom")||""),
+  reversalOf:String(f.get("reversalOf")||""),
+  lines:cleanJournalLines(lines)}}
+function jeCtx(forPost){return{accounts:S.accounts,branches:S.branches,
+ dimensions:S.dimensions,controls:S.postingControls,
+ locks:S.periodLocks,today:today(),forPost:!!forPost}}
+function jeShowErrors(errs){const ar=lang==="ar";
+ toast("✗ "+errs.map(c=>journalErrorLabel(c,ar)).join(ar?"؛ ":"; "))}
+function jeSaveDraft(data,status){const now=new Date().toISOString();
+ try{localStorage.setItem("mizan-je-creator",data.createdBy||"")}catch(e){}
+ let draft=jeEditId?(S.journalDrafts||[]).find(d=>d.id===jeEditId):null;
+ if(draft){const before=draft.status+" "+fmt(journalTotals(draft.lines).debit);
+  Object.assign(draft,data,{status:status||"draft",updatedAt:now,
+   approvedBy:status==="pending"?draft.approvedBy:""});
+  audit("journalDraftEdit",draft.id,before,
+   draft.status+" "+fmt(journalTotals(draft.lines).debit),
+   draft.correctionReason||"")}
+ else{draft=cleanJournalDraft({...data,id:"JD-"+(S.seq.jdraft++),
+   status:status||"draft",createdAt:now,updatedAt:now});
+  S.journalDrafts.unshift(draft);
+  audit("journalDraftCreate",draft.id,"",
+   draft.status+" "+fmt(journalTotals(draft.lines).debit),
+   draft.correctionReason||"")}
+ save();return draft}
+function jePostLines(data,meta){return post(data.date,data.branch,
+ data.memo,data.lines.map(l=>[l.acc,l.debit,l.credit,l.dims,
+  l.branch||data.branch,l.description]),meta)}
+function jeFinishPosted(draft,jid,approver){
+ const ar=lang==="ar";
+ if(draft.reverseDate&&draft.reverseDate>draft.date){
+  const entry=S.journal.find(j=>j.id===jid);
+  const sched=cleanJournalDraft({id:"JD-"+(S.seq.jdraft++),
+   date:draft.reverseDate,branch:draft.branch,
+   memo:(ar?"عكس مجدول لقيد ":"Scheduled reversal of ")+jid,
+   ref:draft.ref,lines:reversalLines(entry),status:"scheduled",
+   createdBy:draft.createdBy,createdAt:new Date().toISOString(),
+   updatedAt:new Date().toISOString(),reversalOf:jid});
+  S.journalDrafts.unshift(sched);
+  audit("journalReversalScheduled",sched.id,jid,
+   "scheduled "+draft.reverseDate,"")}
+ S.journalDrafts=S.journalDrafts.filter(d=>d.id!==draft.id);
+ audit("journalDraftPost",draft.id,draft.status,
+  "posted "+jid+(approver?" approved by "+approver:""),
+  draft.correctionReason||"");
+ jeEditId="";jeFormState=null;save();
+ toast("📌 "+jid+" "+(ar?"اترحل":"posted"));render()}
+function jeAttemptPost(draft,approver){const ar=lang==="ar";
+ const errs=validateJournalDraft(draft,jeCtx(true));
+ if(errs.length){jeShowErrors(errs);return false}
+ const dup=findDuplicateJournal(S.journal,S.journalDrafts,draft,draft.id);
+ if(dup&&!confirm((ar?"فيه قيد او مسودة بنفس التاريخ والبيان والأسطر: "
+   :"An entry or draft with the same date, memo and lines exists: ")
+   +dup.id+(ar?". ترحل برغم ذلك؟":". Post anyway?")))return false;
+ if(approvalNeeded(draft,S.postingControls)&&!approver){
+  draft.status="pending";draft.updatedAt=new Date().toISOString();
+  audit("journalDraftPending",draft.id,"draft","pending approval",
+   fmt(journalTotals(draft.lines).debit));
+  jeEditId="";jeFormState=null;save();
+  toast("⏳ "+draft.id+" "+(ar
+   ?"فوق حد الاعتماد، بانتظار معتمد مختلف عن المنشئ"
+   :"above the approval limit, waiting for a different approver"));
+  render();return true}
+ if(draft.status==="scheduled"&&draft.reversalOf){
+  const orig=S.journal.find(j=>j.id===draft.reversalOf);
+  const gate=canReverseJournal(orig);
+  if(!gate.ok){toast("✗ "+gate.reason);return false}
+  const jid=jePostLines(draft,{source:"reversal",
+   sourceRef:orig.id,ref:draft.ref,createdBy:draft.createdBy,
+   approvedBy:approver||"",reversalOf:orig.id});
+  if(!jid)return false;
+  orig.status="reversed";orig.reversedBy=jid;
+  orig.reverseReason=orig.reverseReason||"scheduled reversal";
+  audit("journalReverse",orig.id,"posted","reversed "+jid,
+   orig.reverseReason);
+  jeFinishPosted(draft,jid,approver);return true}
+ if(draft.correctionOf){
+  const orig=S.journal.find(j=>j.id===draft.correctionOf);
+  if(!orig){toast("✗ "+draft.correctionOf);return false}
+  const plan=correctionPlan(orig,draft,S.periodLocks);
+  if(plan.errors.length){toast("✗ "+plan.errors.join(", "));return false}
+  let reversalId="";
+  if(plan.needsReversal){
+   reversalId=post(plan.reversalDate,orig.branch,
+    (ar?"عكس قيد ":"Reversal of ")+orig.id+" — "
+     +(draft.correctionReason||draft.memo),
+    reversalLines(orig).map(l=>[l.acc,l.debit,l.credit,l.dims,
+     l.branch||orig.branch,l.description]),
+    {source:"reversal",sourceRef:orig.id,ref:draft.ref,
+     createdBy:draft.createdBy,approvedBy:approver||"",
+     reversalOf:orig.id});
+   if(!reversalId)return false;
+   orig.status="reversed";orig.reversedBy=reversalId;
+   orig.reverseReason=draft.correctionReason||""}
+  const jid=jePostLines(draft,{source:"correction",
+   sourceRef:orig.id,ref:draft.ref,createdBy:draft.createdBy,
+   approvedBy:approver||"",correctionOf:orig.id,
+   copiedFrom:draft.copiedFrom||""});
+  if(!jid)return false;
+  orig.correctedBy=jid;
+  audit("journalCorrect",orig.id,"posted",
+   "reversed "+(reversalId||orig.reversedBy||"")+" corrected "+jid,
+   draft.correctionReason||"");
+  jeFinishPosted(draft,jid,approver);return true}
+ const jid=jePostLines(draft,{source:"manual",ref:draft.ref,
+  createdBy:draft.createdBy,approvedBy:approver||"",
+  copiedFrom:draft.copiedFrom||""});
+ if(!jid)return false;
+ jeFinishPosted(draft,jid,approver);return true}
+function phase20JournalHtml(){const ar=lang==="ar";
+ if(!jeFormState)jeFormState=jeBlankForm();
+ const fs=jeFormState,controls=cleanPostingControls(S.postingControls);
+ const drafts=S.journalDrafts||[];
+ const pending=drafts.filter(d=>d.status==="pending");
+ const scheduled=drafts.filter(d=>d.status==="scheduled");
+ const dueSched=scheduled.filter(d=>d.date<=today());
+ const reversed=S.journal.filter(j=>j.status==="reversed");
+ const chain=verifyJournalChain(S.journal);
+ const accOpts=sel=>S.accounts.map(a=>'<option value="'+a.code+'"'
+  +(a.code===sel?" selected":"")+">"+a.code+" "+esc(a.name)
+  +"</option>").join("");
+ const tot=journalTotals(fs.lines);
+ let h='<div class="grid kpis" style="margin-bottom:14px">'
+  +kpi(ar?"مسودات قيود":"Journal drafts",String(drafts.length),
+    ar?"لا تؤثر على الأرصدة":"No effect on balances")
+  +kpi(ar?"بانتظار اعتماد":"Pending approval",String(pending.length),
+    ar?"المعتمد مختلف عن المنشئ":"Approver differs from creator")
+  +kpi(ar?"عكس مجدول مستحق":"Scheduled reversals due",
+    String(dueSched.length),scheduled.length+" "+(ar?"مجدول":"scheduled"))
+  +kpi(ar?"قيود معكوسة":"Reversed entries",String(reversed.length),
+    ar?"الأصل والعكس باقيان في الدفاتر":"Original and reversal both stay")
+  +kpi(ar?"سلسلة بصمة التحقق":"Check fingerprint chain",
+    chain.ok?"✓":chain.firstBroken,
+    chain.checked+" "+(ar?"قيد مفحوص":"entries checked"),
+    chain.ok?"up":"down")+"</div>";
+ h+='<div class="card" style="margin-bottom:14px"><h2>🧾 '
+  +(ar?"تصحيح القيود وعكسها وضوابط الترحيل"
+    :"Journal correction, reversal and posting controls")+"</h2>"
+  +'<p class="sub">'+(ar
+   ?"القيد المرحل لا يتعدل ولا يتمسح. القيد اليدوي او القديم يتصحح بعكس مربوط ثم قيد صحيح جديد، والقيد الآلي من فاتورة او دفعة او رواتب او إهلاك يتصحح من مستنده الأصلي حتى لا تنفصل الدفاتر عن المستندات. المسودة لا تؤثر على الأرصدة، والترحيل يفحص التوازن والحسابات والفترة المقفلة والتاريخ والمرجع. بصمة التحقق المحلية تكشف تعديل قيد قديم او كسر ترتيب السلسلة، وهي ليست توقيعا قانونيا."
+   :"A posted entry is never edited or deleted. A manual or legacy entry is corrected by a linked reversal plus a corrected entry; a system entry from an invoice, payment, payroll or depreciation is corrected from its source document so the books never split from the documents. Drafts do not affect balances; posting checks balance, accounts, locked periods, dates and references. The local check fingerprint reveals edits to old entries or a broken chain; it is not a legal signature.")
+  +'</p><div class="row"><button type="button" class="btn sm alt" id="jeVerify">🔎 '
+  +(ar?"فحص سلسلة البصمة":"Verify fingerprint chain")+"</button></div></div>";
+ h+='<div class="card" style="margin-bottom:14px"><h2>'
+  +(jeEditId?(ar?"تعديل مسودة ":"Edit draft ")+jeEditId
+    :(ar?"قيد يدوي جديد متعدد الأسطر":"New multi-line manual journal"))
+  +(fs.correctionOf?' <span class="tag warn">'
+    +(ar?"تصحيح ":"Correction of ")+fs.correctionOf+"</span>":"")
+  +'</h2><form id="jeForm"><input type="hidden" name="lineCount" value="'
+  +fs.lines.length+'"><input type="hidden" name="correctionOf" value="'
+  +esc(fs.correctionOf||"")+'"><input type="hidden" name="correctionReason" value="'
+  +esc(fs.correctionReason||"")+'"><input type="hidden" name="copiedFrom" value="'
+  +esc(fs.copiedFrom||"")+'"><input type="hidden" name="reversalOf" value="'
+  +esc(fs.reversalOf||"")+'"><div class="f">'
+  +'<label>'+t("date")+'<input type="date" name="date" value="'
+  +esc(fs.date)+'" required></label>'
+  +'<label>'+t("branch")+'<select name="branch">'
+  +S.branches.map(b=>'<option value="'+b.id+'"'
+   +(b.id===fs.branch?" selected":"")+">"+esc(b.name)+"</option>").join("")
+  +"</select></label>"
+  +'<label>'+t("memo")+'<input name="memo" value="'+esc(fs.memo)
+  +'" required placeholder="'+(ar?"سبب القيد بوضوح":"Why this entry exists")+'"></label>'
+  +'<label>'+(ar?"مرجع المستند":"Document reference")
+  +'<input name="ref" value="'+esc(fs.ref||"")+'" placeholder="'
+  +(ar?"رقم مستند او كشف":"Document or statement number")+'"></label>'
+  +'<label>'+(ar?"المنشئ":"Creator")+'<input name="createdBy" value="'
+  +esc(fs.createdBy||"")+'" required placeholder="'
+  +(ar?"اسمك":"Your name")+'"></label>'
+  +'<label>'+(ar?"عكس مجدول في تاريخ (اختياري)":"Scheduled reversal date (optional)")
+  +'<input type="date" name="reverseDate" value="'+esc(fs.reverseDate||"")+'"></label>'
+  +dimFields(fs.dims||{})+"</div>";
+ fs.lines.forEach((l,i)=>{
+  h+='<div class="f" style="margin-top:10px">'
+   +'<label>'+t("account")+" "+(i+1)+'<select name="acc'+i+'">'
+   +accOpts(l.acc)+"</select></label>"
+   +'<label>'+t("debit")+'<input type="number" step="any" min="0" name="debit'
+   +i+'" value="'+(l.debit||"")+'" data-jeline></label>'
+   +'<label>'+t("credit")+'<input type="number" step="any" min="0" name="credit'
+   +i+'" value="'+(l.credit||"")+'" data-jeline></label>'
+   +'<label>'+(ar?"بيان السطر":"Line description")
+   +'<input name="desc'+i+'" value="'+esc(l.description||"")+'"></label>'
+   +(fs.lines.length>2?'<label>&nbsp;<button type="button" class="btn sm alt" data-jedel="'
+     +i+'">✕ '+(ar?"مسح السطر":"Remove line")+"</button></label>":"")
+   +"</div>"});
+ h+='<div class="check'+(Math.abs(tot.diff)>0.005?" bad":"")
+  +'" id="jeBalance">⚖️ '+(ar?"مدين ":"Debit ")+fmt(tot.debit)
+  +" · "+(ar?"دائن ":"Credit ")+fmt(tot.credit)+" · "
+  +(ar?"الفرق ":"Difference ")+fmt(tot.diff)+"</div>"
+  +'<p class="row"><button type="button" class="btn alt" id="jeAddLine">➕ '
+  +(ar?"إضافة سطر":"Add line")+'</button>'
+  +'<button class="btn alt" name="mode" value="draft">📝 '
+  +(ar?"حفظ مسودة":"Save draft")+'</button>'
+  +'<button class="btn" name="mode" value="post">📌 '
+  +(ar?"ترحيل":"Post")+"</button>"
+  +(jeEditId?'<button type="button" class="btn alt" id="jeCancelEdit">'
+    +(ar?"إلغاء التعديل":"Cancel editing")+"</button>":"")
+  +"</p></form></div>";
+ h+='<div class="card" style="margin-bottom:14px"><h2>⚙️ '
+  +(ar?"ضوابط ترحيل القيود اليدوية":"Manual journal posting controls")
+  +'</h2><form id="jeControlsForm"><div class="f">'
+  +'<label>'+(ar?"اعتماد لازم فوق مبلغ (صفر يعني مقفل)":"Approval required above (zero means off)")
+  +'<input type="number" step="any" min="0" name="approvalAbove" value="'
+  +controls.approvalAbove+'"></label>'
+  +'<label>'+(ar?"مرجع لازم فوق مبلغ (صفر يعني مقفل)":"Reference required above (zero means off)")
+  +'<input type="number" step="any" min="0" name="requireRefAbove" value="'
+  +controls.requireRefAbove+'"></label>'
+  +'<label>'+(ar?"منع تاريخ في المستقبل":"Block future dates")
+  +'<select name="blockFuture"><option value="1"'
+  +(controls.blockFuture?" selected":"")+">"+(ar?"نعم":"Yes")
+  +'</option><option value="0"'+(!controls.blockFuture?" selected":"")
+  +">"+(ar?"لا":"No")+"</option></select></label>"
+  +'<label>'+(ar?"بيان واضح لازم":"Clear memo required")
+  +'<select name="requireMemo"><option value="1"'
+  +(controls.requireMemo?" selected":"")+">"+(ar?"نعم":"Yes")
+  +'</option><option value="0"'+(!controls.requireMemo?" selected":"")
+  +">"+(ar?"لا":"No")+"</option></select></label></div>"
+  +'<p><button class="btn sm">'+(ar?"حفظ الضوابط":"Save controls")
+  +"</button></p></form></div>";
+ if(drafts.length){
+  h+="<h2>"+(ar?"مسودات واعتمادات وعكس مجدول"
+    :"Drafts, approvals and scheduled reversals")+"</h2>"
+   +tbl([[ar?"مسودة":"Draft"],[t("date")],[t("memo")],
+     [ar?"الحالة":"Status"],[ar?"المنشئ":"Creator"],[t("total"),1],[""]],
+    drafts.map(d=>{const tt=journalTotals(d.lines);
+     let acts='<button class="btn sm alt" data-jdedit="'+d.id+'">✏️ '
+      +(ar?"فتح":"Open")+"</button> ";
+     if(d.status==="pending"){
+      acts+='<button class="btn sm" data-jdapprove="'+d.id+'">✔ '
+       +(ar?"اعتماد وترحيل":"Approve and post")+"</button> "
+       +'<button class="btn sm alt" data-jdreject="'+d.id+'">✕ '
+       +(ar?"رفض للمراجعة":"Reject")+"</button> "}
+     else if(d.status==="scheduled"){
+      acts+=d.date<=today()
+       ?'<button class="btn sm" data-jdpost="'+d.id+'">📌 '
+        +(ar?"ترحيل العكس المستحق":"Post due reversal")+"</button> "
+       :'<span class="tag warn">'+(ar?"يستحق ":"Due ")+d.date+"</span> "}
+     else acts+='<button class="btn sm" data-jdpost="'+d.id+'">📌 '
+       +(ar?"ترحيل":"Post")+"</button> ";
+     acts+='<button class="btn sm alt" data-jddel="'+d.id+'">🗑</button>';
+     return "<tr><td>"+d.id+(d.correctionOf?"<br><small>"
+       +(ar?"تصحيح ":"corrects ")+d.correctionOf+"</small>":"")
+       +(d.reversalOf?"<br><small>"+(ar?"يعكس ":"reverses ")
+       +d.reversalOf+"</small>":"")+"</td><td>"+d.date+"</td><td>"
+       +esc(d.memo)+(d.rejectReason?"<br><small>✕ "
+       +esc(d.rejectReason)+"</small>":"")+"</td><td>"
+       +jeStatusTag(d.status)+"</td><td>"+esc(d.createdBy)
+       +'</td><td class="num">'+fmt(tt.debit)+"</td><td>"+acts
+       +"</td></tr>"}).join(""))}
+ const sources=[...new Set(S.journal.map(j=>j.source||"legacy"))].sort();
+ h+='<div class="card" style="margin:14px 0"><div class="f">'
+  +'<label>'+(ar?"حالة القيد":"Entry status")
+  +'<select id="jeFilterStatus"><option value="all">'
+  +(ar?"الكل":"All")+'</option><option value="posted"'
+  +(jeFilter.status==="posted"?" selected":"")+">"
+  +journalStatusLabel("posted",ar)+'</option><option value="reversed"'
+  +(jeFilter.status==="reversed"?" selected":"")+">"
+  +journalStatusLabel("reversed",ar)+"</option></select></label>"
+  +'<label>'+(ar?"مصدر القيد":"Entry source")
+  +'<select id="jeFilterSource"><option value="all">'
+  +(ar?"الكل":"All")+"</option>"
+  +sources.map(s=>'<option value="'+s+'"'
+   +(jeFilter.source===s?" selected":"")+">"
+   +journalSourceLabel(s,ar)+"</option>").join("")+"</select></label>"
+  +'<label>'+(ar?"بحث برقم او بيان او مرجع":"Search number, memo or reference")
+  +'<input id="jeFilterQ" value="'+esc(jeFilter.q)+'" placeholder="JE-"></label>'
+  +"</div></div>";
+ const q=jeFilter.q.trim().toLowerCase();
+ const rows=[...S.journal].reverse().filter(j=>
+  (jeFilter.status==="all"||(j.status||"posted")===jeFilter.status)
+  &&(jeFilter.source==="all"||(j.source||"legacy")===jeFilter.source)
+  &&(!q||(j.id+" "+j.memo+" "+(j.ref||"")+" "+(j.sourceRef||""))
+   .toLowerCase().includes(q))).slice(0,60);
+ h+=tbl([["#"],[t("date")],[t("branch")],[t("memo")],
+   [ar?"الحالة والمصدر":"Status and source"],[t("debit"),1],[""]],
+  rows.map(j=>{const gate=canReverseJournal(j);
+   let acts='<button class="btn sm alt" data-journalentry="'+j.id+'">👁 '
+    +(ar?"عرض":"View")+"</button> "
+    +'<button class="btn sm alt" data-jecopy="'+j.id+'">⧉ '
+    +(ar?"نسخ مسودة":"Copy as draft")+"</button> ";
+   if(gate.ok)acts+='<button class="btn sm alt" data-jereverse="'+j.id
+     +'">↩ '+(ar?"عكس":"Reverse")+"</button> "
+     +'<button class="btn sm" data-jecorrect="'+j.id+'">🛠 '
+     +(ar?"تصحيح":"Correct")+"</button>";
+   else if(gate.reason==="systemSource")
+    acts+="<small>"+(ar?"يتصحح من مستنده":"Correct from source")
+     +"</small>";
+   return "<tr><td>"+j.id+"</td><td>"+j.date+"</td><td>"
+    +esc(brName(j.branch))+"</td><td>"+esc(j.memo)
+    +(j.reversedBy?"<br><small>"+(ar?"عكسه ":"reversed by ")
+     +j.reversedBy+"</small>":"")
+    +(j.correctedBy?"<br><small>"+(ar?"صححه ":"corrected by ")
+     +j.correctedBy+"</small>":"")
+    +(j.reversalOf?"<br><small>"+(ar?"يعكس ":"reverses ")
+     +j.reversalOf+"</small>":"")
+    +(j.correctionOf?"<br><small>"+(ar?"يصحح ":"corrects ")
+     +j.correctionOf+"</small>":"")
+    +"<br><small>"+j.lines.map(l=>l.acc+" "
+     +(l.debit?"Dr "+fmt(l.debit):"Cr "+fmt(l.credit))).join(" · ")
+    +"</small></td><td>"+jeStatusTag(j.status||"posted")
+    +"<br><small>"+journalSourceLabel(j.source||"legacy",ar)
+    +'</small></td><td class="num">'
+    +fmt(journalTotals(j.lines).debit)+"</td><td>"+acts+"</td></tr>"})
+   .join("")||'<tr><td colspan="7">—</td></tr>');
+ if(S.journal.length>60)h+='<p class="sub">'
+  +(ar?"معروض أحدث 60 قيدا مطابقا للفلتر، والباقي في تصدير Excel."
+    :"Showing the newest 60 matching entries; the rest are in the Excel export.")
+  +"</p>";
+ return h+journalModal()}
+function bindPhase20(){const ar=lang==="ar";
+ const form=$("#jeForm");
+ const refreshBalance=()=>{if(!form)return;
+  const d=jeDraftFromForm(form),tt=journalTotals(d.lines);
+  const el=$("#jeBalance");if(!el)return;
+  el.className="check"+(Math.abs(tt.diff)>0.005?" bad":"");
+  el.textContent="⚖️ "+(ar?"مدين ":"Debit ")+fmt(tt.debit)
+   +" · "+(ar?"دائن ":"Credit ")+fmt(tt.credit)+" · "
+   +(ar?"الفرق ":"Difference ")+fmt(tt.diff)};
+ if(form){form.addEventListener("input",refreshBalance);
+  form.onsubmit=e=>{e.preventDefault();
+   const mode=(e.submitter&&e.submitter.value)||"draft";
+   const data=jeDraftFromForm(form);
+   const errs=validateJournalDraft(data,jeCtx(mode==="post"));
+   const draftErrs=mode==="draft"
+    ?errs.filter(c=>["date","branch","memo","creator","lines",
+      "account","dimension"].includes(c)):errs;
+   if(draftErrs.length){jeShowErrors(draftErrs);return}
+   const draft=jeSaveDraft(data,"draft");
+   if(mode==="post"){jeEditId=draft.id;jeAttemptPost(draft,"")}
+   else{jeEditId="";jeFormState=null;toast("📝 "+draft.id+" "
+     +(ar?"اتحفظت مسودة بلا أثر على الأرصدة"
+       :"saved as a draft with no effect on balances"));render()}}}
+ const add=$("#jeAddLine");
+ if(add)add.onclick=()=>{jeFormState=jeDraftFromForm(form);
+  jeFormState.dims={channel:jeFormState.lines[0].dims.channel,
+   project:jeFormState.lines[0].dims.project,
+   costCenter:jeFormState.lines[0].dims.costCenter};
+  jeFormState.lines.push({acc:"5060",debit:"",credit:"",
+   description:""});render()};
+ $$("[data-jedel]").forEach(b=>b.onclick=()=>{
+  jeFormState=jeDraftFromForm(form);
+  jeFormState.dims={channel:jeFormState.lines[0].dims.channel,
+   project:jeFormState.lines[0].dims.project,
+   costCenter:jeFormState.lines[0].dims.costCenter};
+  jeFormState.lines.splice(+b.dataset.jedel,1);render()});
+ const cancel=$("#jeCancelEdit");
+ if(cancel)cancel.onclick=()=>{jeEditId="";jeFormState=null;render()};
+ const verify=$("#jeVerify");
+ if(verify)verify.onclick=()=>{const r=verifyJournalChain(S.journal);
+  toast(r.ok?"✓ "+r.checked+" "+(ar
+    ?"قيد، سلسلة البصمة سليمة":"entries, fingerprint chain is sound")
+   :"✗ "+(ar?"السلسلة مكسورة عند ":"Chain broken at ")+r.firstBroken)};
+ const cf=$("#jeControlsForm");
+ if(cf)cf.onsubmit=e=>{e.preventDefault();const f=new FormData(cf);
+  const before=JSON.stringify(S.postingControls||{});
+  S.postingControls=cleanPostingControls({
+   approvalAbove:+f.get("approvalAbove")||0,
+   requireRefAbove:+f.get("requireRefAbove")||0,
+   blockFuture:f.get("blockFuture")==="1",
+   requireMemo:f.get("requireMemo")==="1"});
+  audit("postingControls","manual journals",before,
+   JSON.stringify(S.postingControls),"");
+  save();toast("⚙️ ✓");render()};
+ const fsEl=$("#jeFilterStatus"),foEl=$("#jeFilterSource"),
+  fqEl=$("#jeFilterQ");
+ if(fsEl)fsEl.onchange=()=>{jeFilter.status=fsEl.value;render()};
+ if(foEl)foEl.onchange=()=>{jeFilter.source=foEl.value;render()};
+ if(fqEl)fqEl.onchange=()=>{jeFilter.q=fqEl.value;render()};
+ $$("[data-jdedit]").forEach(b=>b.onclick=()=>{
+  const d=(S.journalDrafts||[]).find(x=>x.id===b.dataset.jdedit);
+  if(!d)return;jeEditId=d.id;
+  jeFormState={...d,dims:(d.lines[0]||{}).dims
+   ||{channel:"",project:"",costCenter:""},
+   lines:d.lines.map(l=>({...l}))};render();
+  const el=$("#jeForm");if(el)el.scrollIntoView({behavior:"smooth"})});
+ $$("[data-jdpost]").forEach(b=>b.onclick=()=>{
+  const d=(S.journalDrafts||[]).find(x=>x.id===b.dataset.jdpost);
+  if(d)jeAttemptPost(d,"")});
+ $$("[data-jdapprove]").forEach(b=>b.onclick=()=>{
+  const d=(S.journalDrafts||[]).find(x=>x.id===b.dataset.jdapprove);
+  if(!d)return;
+  const approver=String(prompt(ar
+   ?"اسم المعتمد (مختلف عن المنشئ "+d.createdBy+"):"
+   :"Approver name (different from creator "+d.createdBy+"):", "")
+   ||"").trim();
+  if(!approver||approver.toLowerCase()
+   ===String(d.createdBy).trim().toLowerCase()){
+   jeShowErrors(["approver"]);return}
+  d.approvedBy=approver;
+  audit("journalDraftApprove",d.id,"pending",
+   "approved by "+approver,"");
+  jeAttemptPost(d,approver)});
+ $$("[data-jdreject]").forEach(b=>b.onclick=()=>{
+  const d=(S.journalDrafts||[]).find(x=>x.id===b.dataset.jdreject);
+  if(!d)return;
+  const who=String(prompt(ar?"اسم المراجع:":"Reviewer name:","")
+   ||"").trim();if(!who)return;
+  const reason=String(prompt(ar?"سبب الرفض للمراجعة:"
+   :"Reason for rejection:","")||"").trim();if(!reason)return;
+  d.status="rejected";d.rejectReason=reason;d.approvedBy="";
+  d.updatedAt=new Date().toISOString();
+  audit("journalDraftReject",d.id,"pending",
+   "rejected by "+who,reason);
+  save();toast("✕ "+d.id);render()});
+ $$("[data-jddel]").forEach(b=>b.onclick=()=>{
+  const d=(S.journalDrafts||[]).find(x=>x.id===b.dataset.jddel);
+  if(!d)return;
+  if(!confirm((ar?"نقل المسودة للسلة؟ ":"Move draft to trash? ")
+   +d.id+(d.status==="scheduled"?(ar
+    ?" العكس المجدول هيتلغي والقيد الأصلي هيفضل مرحلا."
+    :" The scheduled reversal is cancelled and the original stays posted.")
+    :"")))return;
+  S.trash.unshift({id:"TR-"+(S.seq.trash++),kind:"journalDraft",
+   recordId:d.id,label:d.id+" "+d.memo,
+   deletedAt:new Date().toISOString(),reason:d.status,data:d});
+  S.journalDrafts=S.journalDrafts.filter(x=>x.id!==d.id);
+  if(jeEditId===d.id){jeEditId="";jeFormState=null}
+  audit("journalDraftTrash",d.id,d.status,"trash","");
+  save();toast("🗑 "+d.id);render()});
+ $$("[data-jecopy]").forEach(b=>b.onclick=()=>{
+  const j=S.journal.find(x=>x.id===b.dataset.jecopy);if(!j)return;
+  const draft=cleanJournalDraft({id:"JD-"+(S.seq.jdraft++),
+   date:today(),branch:j.branch,memo:j.memo,ref:j.ref||"",
+   lines:j.lines.map(l=>({...l})),status:"draft",
+   createdBy:jeCreatorDefault(),createdAt:new Date().toISOString(),
+   updatedAt:new Date().toISOString(),copiedFrom:j.id});
+  S.journalDrafts.unshift(draft);
+  audit("journalCopy",j.id,"posted","draft "+draft.id,"");
+  save();toast("⧉ "+draft.id);render()});
+ $$("[data-jereverse]").forEach(b=>b.onclick=()=>{
+  const j=S.journal.find(x=>x.id===b.dataset.jereverse);if(!j)return;
+  const gate=canReverseJournal(j);
+  if(!gate.ok){toast("✗ "+gate.reason);return}
+  const date=String(prompt(ar
+   ?"تاريخ القيد العكسي (سنة شهر يوم):"
+   :"Reversal date (year month day):",today())||"").trim();
+  if(!date)return;
+  if(!parseDate(date)||parseDate(date)!==date){
+   jeShowErrors(["date"]);return}
+  if(isPeriodLocked(S.periodLocks,date)){jeShowErrors(["locked"]);return}
+  if(cleanPostingControls(S.postingControls).blockFuture&&date>today()){
+   jeShowErrors(["future"]);return}
+  const reason=String(prompt(ar?"سبب العكس:":"Reversal reason:","")
+   ||"").trim();
+  if(!reason){jeShowErrors(["reason"]);return}
+  const creator=String(prompt(ar?"اسم منفذ العكس:":"Reversed by:",
+   jeCreatorDefault())||"").trim();
+  if(!creator){jeShowErrors(["creator"]);return}
+  try{localStorage.setItem("mizan-je-creator",creator)}catch(e){}
+  const jid=post(date,j.branch,
+   (ar?"عكس قيد ":"Reversal of ")+j.id+" — "+reason,
+   reversalLines(j).map(l=>[l.acc,l.debit,l.credit,l.dims,
+    l.branch||j.branch,l.description]),
+   {source:"reversal",sourceRef:j.id,ref:j.ref||"",
+    createdBy:creator,reversalOf:j.id});
+  if(!jid)return;
+  j.status="reversed";j.reversedBy=jid;j.reverseReason=reason;
+  audit("journalReverse",j.id,"posted","reversed "+jid,reason);
+  save();toast("↩ "+jid);render()});
+ $$("[data-jecorrect]").forEach(b=>b.onclick=()=>{
+  const j=S.journal.find(x=>x.id===b.dataset.jecorrect);if(!j)return;
+  const gate=canReverseJournal(j);
+  if(!gate.ok){toast("✗ "+gate.reason);return}
+  const reason=String(prompt(ar
+   ?"سبب التصحيح (هيظهر في العكس وسجل التدقيق):"
+   :"Correction reason (shown on the reversal and audit trail):","")
+   ||"").trim();
+  if(!reason){jeShowErrors(["reason"]);return}
+  const draft=cleanJournalDraft({id:"JD-"+(S.seq.jdraft++),
+   date:today(),branch:j.branch,
+   memo:j.memo+(ar?" — تصحيح":" — correction"),ref:j.ref||"",
+   lines:j.lines.map(l=>({...l})),status:"draft",
+   createdBy:jeCreatorDefault(),createdAt:new Date().toISOString(),
+   updatedAt:new Date().toISOString(),correctionOf:j.id,
+   correctionReason:reason,copiedFrom:j.id});
+  S.journalDrafts.unshift(draft);
+  audit("journalCorrectionDraft",j.id,"posted",
+   "correction draft "+draft.id,reason);
+  jeEditId=draft.id;
+  jeFormState={...draft,dims:(draft.lines[0]||{}).dims
+   ||{channel:"",project:"",costCenter:""},
+   lines:draft.lines.map(l=>({...l}))};
+  save();toast("🛠 "+draft.id+" "+(ar
+   ?"عدل الأسطر ثم رحل، العكس هيترحل مع التصحيح"
+   :"edit the lines then post; the reversal posts with the correction"));
+  render()})}
+
 function vSales(){const rows=S.invoices.filter(i=>branchF==="all"||i.branch===branchF);const ar=lang==="ar";
  let list;
  if(salesView==="kanban"){const cols=[[ar?"مسودة/معتمدة":"Draft/confirmed",rows.filter(i=>i.state!=="posted")],
@@ -2822,7 +3376,7 @@ function phase3Html(){const ar=lang==="ar";const bookLines=bankBookLines(S.journ
  const adj=adjustedBank(bal("1020"),S.bankStatementBalance,unmatchedBook,unmatchedStmt);
  const checks=monthCloseChecks({month:monthF,journal:S.journal,invoices:S.invoices,bills:S.bills,
   bankStatements:S.bankStatements,items:S.items,payments:S.payments,periodLocks:S.periodLocks,
-  agingResidualCustomer:agingRecon("customer").residual,agingResidualSupplier:agingRecon("supplier").residual});
+  agingResidualCustomer:agingRecon("customer").residual,agingResidualSupplier:agingRecon("supplier").residual,journalDrafts:S.journalDrafts});
  const checkLabel={journals:ar?"قيود غير متوازنة":"Unbalanced journals",drafts:ar?"مستندات مسودة او معتمدة لم ترحل":"Draft/confirmed documents",bank:ar?"استثناءات بنك غير معالجة":"Unresolved bank exceptions",stock:ar?"مخزون سالب":"Negative stock",unallocated:ar?"دفعات غير مخصصة":"Unallocated payments",aging:ar?"فرق اعمار مقابل الأستاذ":"Aging vs ledger residual",locked:ar?"الفترة مقفلة":"Period locked"};
  const locked=isPeriodLocked(S.periodLocks,monthF+"-01");
  const fields=[["date",ar?"التاريخ":"Date"],["desc",ar?"البيان":"Description"],["ref",ar?"المرجع":"Reference"],["deposit",ar?"ايداع":"Deposit"],["withdrawal",ar?"سحب":"Withdrawal"],[["amount",ar?"المبلغ بالاشارة: موجب ايداع وسالب سحب":"Signed amount: positive in, negative out"]]];
@@ -2970,7 +3524,7 @@ function bindPhase3(){
  $$("[data-bankruledel]").forEach(b=>b.onclick=()=>{const r=S.bankRules.find(x=>x.id===b.dataset.bankruledel);
   S.bankRules=S.bankRules.filter(x=>x.id!==b.dataset.bankruledel);audit("bankRuleDelete",b.dataset.bankruledel,r?r.name:"","","");save();render()});
  const lf=$("#lockForm");if(lf)lf.onsubmit=e=>{e.preventDefault();const reason=String(new FormData(lf).get("reason")).trim();if(!reason)return;
-  const open=monthCloseChecks({month:monthF,journal:S.journal,invoices:S.invoices,bills:S.bills,bankStatements:S.bankStatements,items:S.items,payments:S.payments,periodLocks:S.periodLocks,agingResidualCustomer:agingRecon("customer").residual,agingResidualSupplier:agingRecon("supplier").residual}).filter(c=>!c.ok&&c.key!=="locked");
+  const open=monthCloseChecks({month:monthF,journal:S.journal,invoices:S.invoices,bills:S.bills,bankStatements:S.bankStatements,items:S.items,payments:S.payments,periodLocks:S.periodLocks,agingResidualCustomer:agingRecon("customer").residual,agingResidualSupplier:agingRecon("supplier").residual,journalDrafts:S.journalDrafts}).filter(c=>!c.ok&&c.key!=="locked");
   if(open.length&&!confirm((lang==="ar"?"في فحوصات مفتوحة: ":"Open checks remain: ")+open.map(c=>c.key+" "+c.count).join(", ")+(lang==="ar"?". قفل برغم ذلك؟":". Lock anyway?")))return;
   S.periodLocks.unshift({id:"LOCK-"+(S.seq.lock++),month:monthF,active:true,lockedAt:new Date().toISOString(),reason,unlockedAt:"",unlockReason:""});
   audit("periodLock",monthF,"open","locked",reason);save();toast("🔒 "+monthF);render()};
@@ -2982,6 +3536,7 @@ function bindPhase3(){
   if(x.kind==="bankLine"){if(S.bankStatements.some(y=>y.id===x.recordId))return toast("✗ duplicate");S.bankStatements.unshift(x.data)}
   else if(x.kind==="customer"){if(S.invoices.some(y=>y.id===x.recordId))return toast("✗ duplicate");S.invoices.unshift(x.data)}
   else if(x.kind==="supplier"){if(S.bills.some(y=>y.id===x.recordId))return toast("✗ duplicate");S.bills.unshift(x.data)}
+  else if(x.kind==="journalDraft"){if((S.journalDrafts||[]).some(y=>y.id===x.recordId))return toast("✗ duplicate");S.journalDrafts.unshift(x.data)}
   S.trash=S.trash.filter(t=>t.id!==x.id);audit("trashRestore",x.recordId,"trash","restored","");save();toast("↩ "+x.recordId);render()});
  $$("[data-trashpurge]").forEach(b=>b.onclick=()=>{const x=S.trash.find(t=>t.id===b.dataset.trashpurge);if(!x)return;
   if(!confirm((lang==="ar"?"حذف نهائي لا يتراجع عنه؟ ":"Permanent purge, cannot undo? ")+x.label))return;
@@ -4144,7 +4699,7 @@ function createNote(kind,doc,amt,rqty,reason,opts){opts=opts||{};const ar=lang==
 function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
  $$("[data-acctab]").forEach(b=>b.onclick=()=>{accTab=b.dataset.acctab;render()});
  $$("[data-sv]").forEach(b=>b.onclick=()=>{salesView=b.dataset.sv;render()});
- bindDocLines();
+ bindDocLines();bindPhase20();
  $$("[data-docview]").forEach(b=>b.onclick=()=>{docViewId=b.dataset.docview;render()});
  $$("[data-closedocview]").forEach(b=>b.onclick=()=>{docViewId="";render()});
  const ls=$("#ledgerSel");if(ls)ls.onchange=()=>{ledgerAcc=ls.value;render()};
@@ -4229,10 +4784,6 @@ function bind(){$$("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));
   +tbl([[(lang==="ar"?"البند":"Item")],[t("amount"),1]],"<tr><td>"+(lang==="ar"?"الراتب الأساسي":"Base salary")+'</td><td class="num">'+fmt(r.e.salary)+"</td></tr><tr><td>"+(lang==="ar"?"سلف مخصومة":"Advances deducted")+'</td><td class="num">-'+fmt(r.adv)+"</td></tr><tr><td>"+(lang==="ar"?"خصومات":"Deductions")+'</td><td class="num">-'+fmt(r.ded)+'</td></tr><tr class="tot"><td>'+(lang==="ar"?"الصافي":"Net pay")+'</td><td class="num">'+fmt(r.net)+"</td></tr>")
   +'<p><button class="btn alt" onclick="window.print()">🖨 '+t("print")+"</button></p></div>";
   $("#payslip").scrollIntoView({behavior:"smooth"})});
- const je=$("#jeForm");if(je)je.onsubmit=e=>{e.preventDefault();const f=new FormData(je);
-  if(f.get("dacc")===f.get("cacc"))return toast("✗ "+(lang==="ar"?"الحسابان لا يمكن أن يكونا نفسه":"Debit and credit accounts must differ"));
-  const jd={channel:f.get("dimChannel")||"",project:f.get("dimProject")||"",costCenter:f.get("dimCostCenter")||""};post(f.get("date"),f.get("branch"),f.get("memo"),[[f.get("dacc"),+f.get("amount"),0,jd],[f.get("cacc"),0,+f.get("amount"),jd]]);
-  toast("✓ "+t("balanced"));render()};
  const inv=$("#invForm");if(inv)inv.onsubmit=e=>{e.preventDefault();const f=new FormData(inv);
   const mode=(e.submitter&&e.submitter.value)||"draft";
   const docCur=fxCode(f.get("docCurrency")||"EGP");
@@ -4325,6 +4876,7 @@ const LESSONS=[
  {id:"plBs",title:"قائمة الدخل والمركز المالي",body:"قائمة الدخل عن فترة: إيرادات ناقص مصروفات يساوي صافي ربح او خسارة. المركز المالي في لحظة: أصول تساوي التزامات زائد حقوق ملكية. الإيراد والمصروف بيقفلوا آخر السنة، والأصول والالتزامات بتكمل.",ex:"مبيعات شهر 80000 ومصروفات 65000 يبقى ربح الشهر 15000 في قائمة الدخل. البنك والمخزون والموردون يظهروا في المركز المالي.",q:"الإيجار الشهري يظهر فين؟",opts:["قائمة الدخل كمصروف","المركز المالي كاصل","مش بيظهر"],ans:0,why:"الإيجار مصروف فترة."},
  {id:"prepaid",title:"مقدمات ومستحقات وإهلاك",body:"دفعت تأمين سنة مقدما؟ ده اصل مدفوع مقدم بيتحول مصروف كل شهر. استلمت خدمة ولسه ما دفعتش؟ مصروف مستحق. الإهلاك بيوزع تكلفة الأصل على عمره الانتاجي، مش مصروف نقدي جديد.",ex:"تأمين 12000 عن سنة: كل شهر مصروف 1000 من حساب المدفوع مقدما. في ميزان الجداول بمعاينة واعتماد قبل الترحيل.",q:"اصل تكلفته 60000 وعمره 5 سنين وخردة صفر. إهلاك السنة خط مستقيم؟",opts:["60000","12000","3000"],ans:1,why:"60000 على 5 يساوي 12000 في السنة."},
  {id:"bank",title:"مطابقة البنك بالاستثناء",body:"قارن كشف البنك بدفاترك سطر بسطر. اللي مطابق يعدي، والباقي استثناءات: مصاريف بنكية، فوائد، شيكات معلقة، ايداعات بالطريق، او خطأ. ما تعملش قيد تسوية قبل ما تفهم سبب الفرق.",ex:"الكشف أقل من الدفاتر 450 مصاريف بنكية: قيد مدين مصروفات بنكية ودائن بنك 450 بعد المراجعة.",q:"شيك اصدرته ولسه ما اتصرفش من البنك. ده؟",opts:["مصروف جديد","فرق توقيت شيك معلق","إيراد"],ans:1,why:"القيد اتسجل عند الاصدار، والبنك لسه ما خصمش."},
+ {id:"journalfix",title:"تصحيح قيد مرحل",body:"القيد المرحل لا يتعدل ولا يتمسح. اليدوي يتصحح بعكس مربوط ثم قيد صحيح، والآلي من فاتورة او دفعة يتصحح من مستنده. المسودة لا تؤثر على الأرصدة، والقيد الكبير ينتظر معتمدا مختلفا عن المنشئ حسب الضوابط.",ex:"في ميزان مسودات قيود وعكس وتصحيح وضوابط ترحيل وسجل تدقيق وبصمة تحقق في تبويب القيود.",q:"رحلت قيدا يدويا على حساب غلط. تعمل ايه؟",opts:["تعدل الحساب في القيد المرحل","عكس مربوط ثم قيد صحيح بسبب موثق","تمسح القيد"],ans:1,why:"العكس والتصحيح يبقيان الأثر واضحا للمراجع."},
  {id:"close",title:"إقفال الشهر",body:"قبل قفل الشهر: راجع قيود غير متوازنة، مستندات مسودة، استثناءات بنك، مخزون سالب، دفعات غير مخصصة، واعمار عملاء وموردين مقابل حساب الرقابة. القفل يمنع التعديل بالغلط، وفتحه لازم يكون بسبب موثق.",ex:"في ميزان فحوصات إقفال تلقائية في الخزينة والبنك، والقفل بيحذر لو فيه بنود مفتوحة.",q:"اكتشفت خطأ في شهر مقفل. تعمل ايه؟",opts:["تعدل من غير ما حد يعرف","فتح موثق بسبب او قيد تصحيح في شهر مفتوح حسب السياسة","تمسح القيد"],ans:1,why:"التوثيق يحمي الدفاتر من التعديل الصامت."}];
 function vSetup(){const ar=lang==="ar";const su=S.setup||{};const op=su.opening||{lines:{},status:"draft"};
  const tabs=[["guide",ar?"إعداد موجه":"Guided setup"],["opening",ar?"أرصدة افتتاحية (شيت)":"Opening balances (sheet)"],["learn",ar?"دروس بالعربي":"Learn (Arabic)"]];
@@ -4686,14 +5238,21 @@ function monthCloseChecks(input){const month=input.month;
  const neg=(input.items||[]).filter(i=>i.qty<0);
  const unalloc=(input.payments||[]).filter(p=>inMonth(p.date)&&(+p.unallocated||0)>0.01);
  const agingDiff=Math.abs(+input.agingResidualCustomer||0)+Math.abs(+input.agingResidualSupplier||0);
- return[
+ const jeDrafts=(input.journalDrafts||[]).filter(d=>
+  inMonth(d.date)&&(d.status==="draft"||d.status==="pending"
+   ||d.status==="rejected"||(d.status==="scheduled"&&d.date<=month+"-31")));
+ const checks=[
   {key:"journals",ok:unbalanced.length===0,count:unbalanced.length,amount:0},
   {key:"drafts",ok:drafts.length===0,count:drafts.length,amount:drafts.reduce((s,d)=>s+(+d.total||0),0)},
   {key:"bank",ok:bankExc.length===0,count:bankExc.length,amount:bankExc.reduce((s,x)=>s+(+x.amount||0),0)},
   {key:"stock",ok:neg.length===0,count:neg.length,amount:0},
   {key:"unallocated",ok:unalloc.length===0,count:unalloc.length,amount:unalloc.reduce((s,p)=>s+(+p.unallocated||0),0)},
   {key:"aging",ok:agingDiff<=0.01,count:agingDiff>0.01?1:0,amount:Math.round(agingDiff*100)/100},
-  {key:"locked",ok:isPeriodLocked(input.periodLocks,month+"-01"),count:isPeriodLocked(input.periodLocks,month+"-01")?1:0,amount:0}]}
+  {key:"locked",ok:isPeriodLocked(input.periodLocks,month+"-01"),count:isPeriodLocked(input.periodLocks,month+"-01")?1:0,amount:0}];
+ if(input.journalDrafts)checks.splice(2,0,{key:"journalDrafts",
+  ok:jeDrafts.length===0,count:jeDrafts.length,
+  amount:jeDrafts.reduce((s,d)=>s+journalTotals(d.lines).debit,0)});
+ return checks}
 function trashBlockers(doc,notes,payments,locks){const blockers=[];
  if(!doc)return["notFound"];
  if(doc.state&&doc.state!=="draft")blockers.push("postedUseNote");
@@ -6590,7 +7149,7 @@ function migratePhase19(st){/* backup version:18 and older restore through this 
  (st.accounts||[]).forEach(a=>{if(a.code==="2060"
    &&a.name==="مستلم غير مفوتر")
   a.name="بضاعة مستلمة ولم تصل فاتورتها بعد"});
- st.phase19=true;return st}
+ st.phase19=true;return migratePhase20(st)}
 const DIM_DRILL_EXPORT_HEAD=["نوع السطر Row type","البعد Dimension","القيمة Value",
  "الفترة Period","من شهر From month","الى شهر To month","التاريخ Date",
  "مرجع القيد Entry ref","الحساب Account","البيان Description",
@@ -6668,6 +7227,228 @@ function budgetPhasingSheetRows(budgets,dimBudgets,accounts,branches,dimensions)
      round2(months.reduce((s,v)=>s+(typeof v==="number"?v:0),0))])})});
  return rows}
 
+/* ===== Phase 20 pure logic: journal correction, reversal, posting controls =====
+   Original design for Mizan. Posted entries are never edited or deleted here:
+   a manual or legacy entry is corrected by a linked reversal plus a corrected
+   entry, and a system entry is corrected from its source document instead. */
+function journalTotals(lines){let d=0,c=0;(lines||[]).forEach(l=>{
+  d=round2(d+(+l.debit||0));c=round2(c+(+l.credit||0))});
+ return{debit:d,credit:c,diff:round2(d-c),total:d}}
+function cleanJournalLines(lines){return (Array.isArray(lines)?lines:[])
+ .map(l=>({acc:String((l&&l.acc)||""),debit:round2(l&&l.debit),
+  credit:round2(l&&l.credit),
+  dims:{channel:String((l&&l.dims&&l.dims.channel)||""),
+   project:String((l&&l.dims&&l.dims.project)||""),
+   costCenter:String((l&&l.dims&&l.dims.costCenter)||"")},
+  branch:String((l&&l.branch)||""),
+  description:String((l&&l.description)||"")}))
+ .filter(l=>l.acc||l.debit||l.credit||l.description)}
+function cleanPostingControls(c){c=(c&&typeof c==="object")?c:{};
+ return{approvalAbove:Math.max(0,round2(c.approvalAbove)),
+  requireRefAbove:Math.max(0,round2(c.requireRefAbove)),
+  blockFuture:c.blockFuture!==false,requireMemo:c.requireMemo!==false}}
+function inferJournalSource(memo){const m=String(memo||"");
+ if(/عكس قيد أرصدة افتتاحية|قيد أرصدة افتتاحية|قيد افتتاحي|أرصدة افتتاحية/.test(m))return "opening";
+ if(/إهلاك|اهلاك/.test(m))return "depreciation";
+ if(/إشعار دائن|إشعار مدين|مرتجع/.test(m))return "note";
+ if(/فاتورة بيع|تكلفة فاتورة|فاتورة مورد/.test(m))return "document";
+ if(/تحصيل|سداد|دفعة|قبض|صرف/.test(m))return "payment";
+ if(/رواتب|راتب|سلفة|سلف/.test(m))return "payroll";
+ if(/عملة|تقييم|فرق سعر صرف/.test(m))return "fx";
+ if(/متكرر|استحقاق دوري/.test(m))return "recurring";
+ if(/مستورد|استيراد/.test(m))return "import";
+ if(/بنك|كشف/.test(m))return "bank";
+ if(/مخزون|تسليم|استلام|جرد/.test(m))return "inventory";
+ return "legacy"}
+function journalSourceLabel(source,ar){const L={
+ manual:[ar?"يدوي":"Manual"],legacy:[ar?"قديم غير مصنف":"Legacy"],
+ document:[ar?"مستند بيع او شراء":"Sales or purchase document"],
+ note:[ar?"إشعار مرتجع":"Return note"],payment:[ar?"تحصيل او سداد":"Receipt or payment"],
+ payroll:[ar?"رواتب":"Payroll"],depreciation:[ar?"إهلاك أصول":"Fixed asset depreciation"],
+ opening:[ar?"أرصدة افتتاحية":"Opening balances"],recurring:[ar?"قيد متكرر":"Recurring journal"],
+ fx:[ar?"عملات أجنبية":"Foreign currency"],bank:[ar?"بنك":"Bank"],
+ inventory:[ar?"مخزون":"Inventory"],import:[ar?"مستورد":"Imported"],
+ reversal:[ar?"قيد عكسي":"Reversal"],correction:[ar?"قيد تصحيح":"Correction"]};
+ return (L[source]||[source||"—"])[0]}
+function journalStatusLabel(status,ar){const L={
+ posted:ar?"مرحل":"Posted",reversed:ar?"معكوس":"Reversed",
+ draft:ar?"مسودة":"Draft",pending:ar?"بانتظار اعتماد":"Pending approval",
+ rejected:ar?"مرفوضة للمراجعة":"Rejected for review",
+ scheduled:ar?"عكس مجدول":"Scheduled reversal",
+ approved:ar?"معتمدة":"Approved"};
+ return L[status]||status||"—"}
+function journalErrorLabel(code,ar){const L={
+ date:ar?"تاريخ غير صالح، اكتبه يوم شهر سنة صحيح":"Invalid date",
+ branch:ar?"اختر فرعا موجودا":"Choose an existing branch",
+ memo:ar?"اكتب بيانا واضحا لسبب القيد":"Write a clear memo explaining the entry",
+ creator:ar?"اكتب اسم منشئ القيد":"Write the creator name",
+ lines:ar?"القيد يحتاج سطرين على الأقل":"At least two lines are needed",
+ account:ar?"فيه حساب غير موجود في الدليل":"A line uses an account that is not in the chart",
+ bothSides:ar?"السطر الواحد مدين او دائن، ليس الاثنين":"A line is debit or credit, not both",
+ negative:ar?"المبالغ لا تكون سالبة، اعكس الطرف بدل السالب":"Amounts cannot be negative; use the other side",
+ zeroLine:ar?"فيه سطر بمبلغ صفر، امسحه او اكتب مبلغه":"A line has a zero amount",
+ oneSide:ar?"لازم طرف مدين وطرف دائن على الأقل":"At least one debit and one credit are needed",
+ unbalanced:ar?"القيد غير متوازن، الفرق لازم يبقى صفر":"Entry is not balanced; the difference must be zero",
+ locked:ar?"شهر القيد مقفل، رحل في شهر مفتوح او افتح القفل بسبب موثق":"The entry month is locked; post in an open month or unlock with a documented reason",
+ future:ar?"تاريخ القيد في المستقبل وضوابط الترحيل تمنع ذلك":"The entry date is in the future and posting controls block it",
+ ref:ar?"المبلغ كبير حسب الضوابط ولازم مرجع مستند":"This amount needs a document reference under the controls",
+ dimension:ar?"فيه بعد تحليلي غير موجود":"A line uses an analytical dimension that does not exist",
+ reverseDate:ar?"تاريخ العكس المجدول لازم يكون بعد تاريخ القيد":"The scheduled reversal date must be after the entry date",
+ reason:ar?"اكتب سبب العكس او التصحيح":"Write the reversal or correction reason",
+ approver:ar?"المعتمد لازم يكون شخصا مختلفا عن المنشئ":"The approver must differ from the creator"};
+ return L[code]||code}
+function validateJournalDraft(draft,ctx){ctx=ctx||{};
+ const d=draft||{},controls=cleanPostingControls(ctx.controls),
+  lines=cleanJournalLines(d.lines),errs=[],tot=journalTotals(lines);
+ const accounts=new Set((ctx.accounts||[]).map(a=>a.code));
+ const branches=new Set((ctx.branches||[]).map(b=>b.id));
+ if(!parseDate(d.date)||parseDate(d.date)!==String(d.date))errs.push("date");
+ if(ctx.branches&&!branches.has(d.branch))errs.push("branch");
+ if(controls.requireMemo&&!String(d.memo||"").trim())errs.push("memo");
+ if(!String(d.createdBy||"").trim())errs.push("creator");
+ if(lines.length<2)errs.push("lines");
+ lines.forEach(l=>{
+  if(ctx.accounts&&!accounts.has(l.acc))errs.push("account");
+  if(l.debit>0&&l.credit>0)errs.push("bothSides");
+  if(l.debit<0||l.credit<0)errs.push("negative");
+  if(l.debit===0&&l.credit===0)errs.push("zeroLine");
+  if(l.branch&&ctx.branches&&!branches.has(l.branch))errs.push("branch");
+  if(ctx.dimensions){const dims=ctx.dimensions;
+   [["channels",l.dims.channel],["projects",l.dims.project],
+    ["costCenters",l.dims.costCenter]].forEach(([k,v])=>{
+     if(v&&!(dims[k]||[]).some(x=>x.id===v))errs.push("dimension")})}});
+ if(ctx.forPost){
+  if(!lines.some(l=>l.debit>0)||!lines.some(l=>l.credit>0))errs.push("oneSide");
+  if(Math.abs(tot.diff)>0.005||tot.debit<=0)errs.push("unbalanced");
+  if(isPeriodLocked(ctx.locks||[],d.date))errs.push("locked");
+  if(controls.blockFuture&&ctx.today&&String(d.date)>String(ctx.today))
+   errs.push("future");
+  if(controls.requireRefAbove>0&&tot.debit>controls.requireRefAbove
+   &&!String(d.ref||"").trim())errs.push("ref");
+  if(d.reverseDate&&(!parseDate(d.reverseDate)
+   ||String(d.reverseDate)<=String(d.date)))errs.push("reverseDate")}
+ return[...new Set(errs)]}
+function approvalNeeded(draft,controls){const c=cleanPostingControls(controls);
+ return c.approvalAbove>0
+  &&journalTotals((draft||{}).lines).debit>c.approvalAbove}
+function canReverseJournal(entry){if(!entry)return{ok:false,reason:"notFound"};
+ if(entry.reversalOf)return{ok:false,reason:"isReversal"};
+ if(entry.status==="reversed"||entry.reversedBy)
+  return{ok:false,reason:"alreadyReversed"};
+ if(!["manual","legacy","correction"].includes(entry.source||"legacy"))
+  return{ok:false,reason:"systemSource"};
+ return{ok:true,reason:""}}
+function reversalLines(entry){return cleanJournalLines((entry||{}).lines)
+ .map(l=>({...l,debit:l.credit,credit:l.debit}))}
+function journalSignature(x){const lines=cleanJournalLines((x||{}).lines)
+ .map(l=>[l.acc,l.debit,l.credit,l.branch||(x||{}).branch||"",
+  l.dims.channel,l.dims.project,l.dims.costCenter].join(":")).sort();
+ return[String((x||{}).date||""),String((x||{}).branch||""),
+  String((x||{}).memo||"").trim().toLowerCase(),lines.join("|")].join("~")}
+function findDuplicateJournal(journal,drafts,candidate,excludeId){
+ const sig=journalSignature(candidate);
+ const hit=(journal||[]).find(j=>j.id!==excludeId
+  &&j.id!==(candidate||{}).correctionOf
+  &&j.id!==(candidate||{}).reversalOf&&journalSignature(j)===sig);
+ if(hit)return hit;
+ return (drafts||[]).find(d=>d.id!==excludeId
+  &&journalSignature(d)===sig)||null}
+function jeHashString(str){let h1=0xdeadbeef,h2=0x41c6ce57;
+ const s=String(str||"");
+ for(let i=0;i<s.length;i++){const ch=s.charCodeAt(i);
+  h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}
+ h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);
+ h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);
+ return (h2>>>0).toString(16).padStart(8,"0")
+  +(h1>>>0).toString(16).padStart(8,"0")}
+function journalCanonical(entry){const e=entry||{};
+ return[e.id,e.date,e.branch,e.memo,e.ref||"",e.source||"",
+  e.sourceRef||"",e.reversalOf||"",e.correctionOf||"",
+  cleanJournalLines(e.lines).map(l=>[l.acc,l.debit,l.credit,
+   l.branch||e.branch||"",l.dims.channel,l.dims.project,
+   l.dims.costCenter,l.description].join(":")).join("|")].join("~")}
+function journalHash(entry,prevHash){
+ return jeHashString(String(prevHash||"")+"~"+journalCanonical(entry))}
+function stampJournalChain(journal){let prev="";
+ (journal||[]).forEach(j=>{if(!j.hash){j.prevHash=prev;
+   j.hash=journalHash(j,prev)}prev=j.hash});return journal}
+function verifyJournalChain(journal){const broken=[];let prev="";
+ (journal||[]).forEach(j=>{
+  if((j.prevHash||"")!==prev||j.hash!==journalHash(j,prev))
+   broken.push(j.id);
+  prev=j.hash||prev});
+ return{ok:broken.length===0,checked:(journal||[]).length,broken,
+  firstBroken:broken[0]||""}}
+function cleanJournalDraft(d){if(!d||typeof d!=="object")return null;
+ const status=["draft","pending","rejected","scheduled","approved"]
+  .includes(d.status)?d.status:"draft";
+ return{id:String(d.id||""),date:String(d.date||""),
+  branch:String(d.branch||""),memo:String(d.memo||""),
+  ref:String(d.ref||""),lines:cleanJournalLines(d.lines),
+  status,createdBy:String(d.createdBy||""),
+  createdAt:String(d.createdAt||""),updatedAt:String(d.updatedAt||""),
+  approvedBy:String(d.approvedBy||""),
+  rejectReason:String(d.rejectReason||""),
+  correctionOf:String(d.correctionOf||""),
+  correctionReason:String(d.correctionReason||""),
+  reversalOf:String(d.reversalOf||""),
+  copiedFrom:String(d.copiedFrom||""),
+  reverseDate:String(d.reverseDate||"")}}
+function correctionPlan(orig,draft,locks){
+ const errors=[];const gate=canReverseJournal(orig);
+ if(!gate.ok&&gate.reason!=="alreadyReversed")errors.push(gate.reason);
+ if(isPeriodLocked(locks||[],(draft||{}).date))errors.push("locked");
+ return{reversalDate:String((draft||{}).date||""),
+  needsReversal:gate.ok,errors:[...new Set(errors)]}}
+function migratePhase20(st){/* backup version:19 and older restore through this chain */
+ st.postingControls=cleanPostingControls(st.postingControls);
+ const seen=new Set();
+ st.journalDrafts=(Array.isArray(st.journalDrafts)?st.journalDrafts:[])
+  .map(cleanJournalDraft).filter(d=>d&&d.id&&!seen.has(d.id)
+   &&seen.add(d.id));
+ st.seq=st.seq||{};
+ const maxDraft=st.journalDrafts.reduce((m,d)=>{
+  const n=parseInt(String(d.id).replace(/\D/g,""),10);
+  return isNaN(n)?m:Math.max(m,n)},0);
+ st.seq.jdraft=Math.max(st.seq.jdraft||1,maxDraft+1);
+ (st.journal||[]).forEach(j=>{
+  j.status=j.status==="reversed"?"reversed":"posted";
+  j.source=j.source||inferJournalSource(j.memo);
+  j.sourceRef=j.sourceRef||"";j.ref=j.ref||"";
+  j.createdBy=j.createdBy||"";j.postedAt=j.postedAt||"";
+  j.reversalOf=j.reversalOf||"";j.reversedBy=j.reversedBy||"";
+  j.correctionOf=j.correctionOf||"";j.correctedBy=j.correctedBy||"";
+  j.copiedFrom=j.copiedFrom||"";j.reverseReason=j.reverseReason||""});
+ stampJournalChain(st.journal||[]);
+ st.phase20=true;return st}
+const JOURNAL_CONTROL_EXPORT_HEAD=["نوع السطر Row type","الرقم Number",
+ "التاريخ Date","الفرع Branch","البيان Memo","المرجع Ref","الحالة Status",
+ "المصدر Source","المنشئ Creator","المعتمد Approver","مدين Debit",
+ "دائن Credit","يعكس Reversal of","يصحح Correction of",
+ "معكوس بـ Reversed by","بصمة التحقق Check fingerprint",
+ "البصمة السابقة Previous fingerprint"];
+function journalControlSheetRows(journal,drafts,controls,accounts,branches){
+ const br=id=>{const b=(branches||[]).find(x=>x.id===id);
+  return b?b.name:id||""};
+ const chain=verifyJournalChain(journal||[]);
+ const c=cleanPostingControls(controls);
+ const rows=[["ضوابط Controls","","","","","","","","","",
+   c.approvalAbove,c.requireRefAbove,
+   "اعتماد فوق Approval above","مرجع لازم فوق Ref above",
+   c.blockFuture?"منع تاريخ مستقبل Block future":"تاريخ مستقبل مسموح Future allowed",
+   chain.ok?"سلسلة البصمة سليمة Chain ok":"سلسلة مكسورة عند Chain broken at "+chain.firstBroken,
+   chain.checked+" قيد مفحوص entries checked"]];
+ (drafts||[]).forEach(d=>{const t=journalTotals(d.lines);
+  rows.push(["مسودة Draft",d.id,d.date,br(d.branch),d.memo,d.ref,
+   d.status,"manual",d.createdBy,d.approvedBy||"",t.debit,t.credit,
+   d.reversalOf||"",d.correctionOf||"","","",""])});
+ (journal||[]).forEach(j=>{const t=journalTotals(j.lines);
+  rows.push(["قيد مرحل Posted",j.id,j.date,br(j.branch),j.memo,
+   j.ref||"",j.status||"posted",j.source||"legacy",j.createdBy||"",
+   j.approvedBy||"",t.debit,t.credit,j.reversalOf||"",
+   j.correctionOf||"",j.reversedBy||"",j.hash||"",j.prevHash||""])});
+ return rows}
+
 //PURE-END
 function today(){return new Date().toISOString().slice(0,10)}
 function wsKey(id){return "mizan-ws-data-"+id}
@@ -6685,7 +7466,7 @@ function emptyState(company,currency,branchNames){const s=seed();
  return{company:company||"شركتي",currency:currency||"EGP",vat:14,
  branches:(branchNames&&branchNames.length?branchNames:["الفرع الرئيسي"]).map((n,i)=>({id:"b"+(i+1),name:n})),
  accounts:s.accounts,journal:[],invoices:[],bills:[],customers:[],suppliers:[],items:[],employees:[],
- advances:[],deductions:{},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],schedules:[],dimensions:{channels:[],projects:[],costCenters:[]},phase2:true,phase3:true,phase4:true,purchaseOrders:[],goodsReceipts:[],matchSettings:{priceTolPct:2,priceTolAmt:500,qtyTol:0},salesOrders:[],deliveryNotes:[],quotations:[],supplierQuotes:[],priceLists:[],pricingRules:[],returns:[],creditSettings:{mode:"warn",includeOrders:true,overdueBlock:false,companyLimit:0,groupLimits:{}},paymentTerms:defaultPaymentTerms(),reminderSettings:{levels:[-5,0,3,14,30],enabled:true},reminderLog:[],purchaseReturns:[],fixedAssets:[],depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},budgets:[],budgetSettings:{alertPct:10},recurringTemplates:[],recurringDrafts:[],recurringGeneratedKeys:[],currencies:defaultCurrencies(),fxRates:[],fxRevaluations:[],dimBudgets:[],phase12:true,phase13:true,phase14:true,phase15:true,phase16:true,phase17:true,phase18:true,dimReportViews:[],dimCurrentView:null,phase19:true,dimDrill:null,seq:{inv:1000,bill:500,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:1,grn:1,so:1,dn:1,qt:1,sqt:1,pl:1,pr:1,rma:1,pt:100,prt:1,rem:1,asset:1,deprun:1,budget:1,rt:1,rdraft:1,fxRate:1,fxReval:1,dimBudget:1,dimView:1},lastBackup:""}}
+ advances:[],deductions:{},bankRec:{},payments:[],notes:[],bankStatements:[],bankRules:[],bankMapping:{},bankStatementBalance:null,periodLocks:[],auditLog:[],trash:[],schedules:[],dimensions:{channels:[],projects:[],costCenters:[]},phase2:true,phase3:true,phase4:true,purchaseOrders:[],goodsReceipts:[],matchSettings:{priceTolPct:2,priceTolAmt:500,qtyTol:0},salesOrders:[],deliveryNotes:[],quotations:[],supplierQuotes:[],priceLists:[],pricingRules:[],returns:[],creditSettings:{mode:"warn",includeOrders:true,overdueBlock:false,companyLimit:0,groupLimits:{}},paymentTerms:defaultPaymentTerms(),reminderSettings:{levels:[-5,0,3,14,30],enabled:true},reminderLog:[],purchaseReturns:[],fixedAssets:[],depreciationRuns:[],assetSettings:{firstMonthPolicy:"prorata"},budgets:[],budgetSettings:{alertPct:10},recurringTemplates:[],recurringDrafts:[],recurringGeneratedKeys:[],currencies:defaultCurrencies(),fxRates:[],fxRevaluations:[],dimBudgets:[],phase12:true,phase13:true,phase14:true,phase15:true,phase16:true,phase17:true,phase18:true,dimReportViews:[],dimCurrentView:null,phase19:true,dimDrill:null,phase20:true,journalDrafts:[],postingControls:{approvalAbove:0,requireRefAbove:0,blockFuture:true,requireMemo:true},seq:{inv:1000,bill:500,je:1,pay:1,note:1,bank:1,rule:1,audit:1,trash:1,lock:1,sched:1,dim:1,po:1,grn:1,so:1,dn:1,qt:1,sqt:1,pl:1,pr:1,rma:1,pt:100,prt:1,rem:1,asset:1,deprun:1,budget:1,rt:1,rdraft:1,fxRate:1,fxReval:1,dimBudget:1,dimView:1,jdraft:1},lastBackup:""}}
 function unlocked(id){return sessionStorage.getItem("mizan-unlocked-"+id)==="1"}
 function switchWs(id){const w=WS.find(x=>x.id===id);if(!w)return;
  if(w.pin&&!unlocked(id)){const pin=prompt(lang==="ar"?"أدخل الرقم السري المحلي لهذه المساحة:":"Enter this workspace's local PIN:");
@@ -6715,7 +7496,7 @@ function payAcc(){const el=$("#payMethod");return el?el.value:"1020"}
 function download(name,content,type){const a=document.createElement("a");
  a.href=URL.createObjectURL(new Blob([content],{type:type||"text/plain;charset=utf-8"}));a.download=name;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
-function exportBackup(){const payload={app:"mizan-erp",version:19,exportedAt:new Date().toISOString(),
+function exportBackup(){const payload={app:"mizan-erp",version:20,exportedAt:new Date().toISOString(),
  workspace:WS.find(w=>w.id===activeWs),data:S};
  download("mizan-backup-"+wsName().replace(/[^\w؀-ۿ-]+/g,"-")+"-"+today()+".json",
   JSON.stringify(payload,null,2),"application/json");
@@ -6851,7 +7632,7 @@ function runImport(dry){const type=imp.type;let ok=0;const skipped=[];
    const lines=[];let bad="";
    g.lines.forEach(l=>{const a=findAccount(l.account);if(!a)bad=l.account;else lines.push([a.code,l.debit,l.credit])});
    if(bad){skipped.push((lang==="ar"?"حساب غير معروف: ":"unknown account: ")+bad);return}
-   if(!dry)post(g.date,g.branch||S.branches[0].id,g.memo,lines);ok+=g.lines.length});
+   if(!dry)post(g.date,g.branch||S.branches[0].id,g.memo,lines,{source:"import",ref:g.ref||""});ok+=g.lines.length});
  }else rows.forEach(r=>{
   try{
    if(type==="customers"||type==="suppliers"){const name=String(r.get("name")||"").trim();
@@ -6891,8 +7672,10 @@ function exportSheets(only){const o={branch:branchF,month:monthF},p=pl(o);
    .concat([["صافي الربح Net profit",p.net]])},
  {name:"Trial Balance ميزان",head:["الحساب Account","مدين Debit","دائن Credit"],
   rows:S.accounts.map(a=>{const b=bal(a.code);return[a.code+" "+a.name,b>0?b:0,b<0?-b:0]})},
- {name:"Journal القيود",head:["رقم القيد","التاريخ","الفرع","البيان","الحساب","مدين","دائن"],
-  rows:S.journal.flatMap(j=>j.lines.map(l=>[j.id,j.date,brName(l.branch||j.branch),j.memo,accName(l.acc),l.debit,l.credit]))},
+ {name:"Journal القيود",head:["رقم القيد","التاريخ","الفرع","البيان","الحساب","مدين","دائن","حالة القيد","مصدر القيد","مرجع المستند","يعكس قيد","يصحح قيد","عكسه قيد","بصمة التحقق"],
+  rows:S.journal.flatMap(j=>j.lines.map(l=>[j.id,j.date,brName(l.branch||j.branch),j.memo,accName(l.acc),l.debit,l.credit,j.status||"posted",j.source||"legacy",j.ref||"",j.reversalOf||"",j.correctionOf||"",j.reversedBy||"",j.hash||""]))},
+ {name:"Journal Control رقابة قيود",noTotal:true,head:JOURNAL_CONTROL_EXPORT_HEAD,
+  rows:journalControlSheetRows(S.journal,S.journalDrafts||[],S.postingControls,S.accounts,S.branches)},
  {name:"Sales المبيعات",head:["رقم الفاتورة","تاريخ الفاتورة","تاريخ الاستحقاق","حالة السداد","العميل","الفرع","المبلغ قبل الضريبة","الخصم","ضريبة القيمة المضافة","إجمالي الفاتورة","المحصل من العميل","قيمة المرتجع","المبلغ المفتوح","العملة","سعر الصرف","الإجمالي بالعملة الأجنبية","المفتوح بالعملة الأجنبية","فرق إعادة التقييم"],
   rows:S.invoices.map(i=>[i.id,i.date,i.due||i.date,docPayStatus(i),custName(i.cust),brName(i.branch),i.net??i.total,i.discount||0,i.tax||0,i.total,i.paid,i.returned||0,docOpen(i),docCurrency(i),i.fxRate||1,docTotalFx(i),docOpenFx(i),i.fxRevalAdj||0])},
  {name:"Purchases المشتريات",head:["رقم فاتورة المورد","تاريخ الفاتورة","تاريخ الاستحقاق","حالة السداد","المورد","الفرع","المبلغ قبل الضريبة","الخصم","ضريبة القيمة المضافة","إجمالي الفاتورة","المسدد للمورد","قيمة المرتجع","المبلغ المفتوح","العملة","سعر الصرف","الإجمالي بالعملة الأجنبية","المفتوح بالعملة الأجنبية","فرق إعادة التقييم"],
